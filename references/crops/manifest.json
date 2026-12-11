@@ -1,0 +1,151 @@
+{
+  "version": 2,
+  "task": "P1.6",
+  "updated": "2026-12-10",
+  "sources": {
+    "desktop": {
+      "path": "../desktop.png",
+      "width": 1920,
+      "height": 6707,
+      "status": "MEASURED"
+    },
+    "mobile": {
+      "path": "../mobile.webp",
+      "width": 728,
+      "height": 12186,
+      "status": "MEASURED"
+    }
+  },
+  "compareViewports": {
+    "desktop": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "status": "MEASURED_CDP",
+      "playwrightProject": "desktop-reference"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "fileCropWidth": 728,
+      "fileCropHeight": 1576,
+      "status": "PROPOSED",
+      "playwrightProject": "mobile-reference",
+      "note": "1576 = round(728 * (844/390)); file scale ≈ 728/390 = 1.867"
+    }
+  },
+  "playwrightProjects": {
+    "chromium": {
+      "viewport": { "width": 1280, "height": 720 },
+      "purpose": "Default CI desktop smoke — not visual acceptance size"
+    },
+    "desktop-reference": {
+      "viewport": { "width": 1920, "height": 1080 },
+      "purpose": "Reference desktop crops + P2+ visual gates"
+    },
+    "mobile-chrome": {
+      "device": "Pixel 5",
+      "viewport": { "width": 393, "height": 727 },
+      "deviceScaleFactor": 2.75,
+      "purpose": "Functional mobile e2e (existing specs)"
+    },
+    "mobile-reference": {
+      "viewport": { "width": 390, "height": 844 },
+      "deviceScaleFactor": 2,
+      "purpose": "Compare to mobile-viewport-top-728x1576.png"
+    },
+    "tablet-chrome": {
+      "viewport": { "width": 768, "height": 1024 },
+      "purpose": "Tablet functional e2e — no reference crop yet"
+    }
+  },
+  "responsiveBehavior": {
+    "referenceMobileScreenshot": {
+      "status": "SCREENSHOT_DERIVED",
+      "layout": "Narrow left icon sidebar + main column + vertical edge controls (REGISTRATION, Bet slip); not single-column-only"
+    },
+    "referenceDesktopScreenshot": {
+      "status": "SCREENSHOT_DERIVED",
+      "layout": "Three columns with full left sidebar and right registration/bet slip @ 1920"
+    },
+    "tailwindBreakpoints": {
+      "md": "768px",
+      "lg": "1024px",
+      "status": "VERIFIED",
+      "source": "Tailwind v4 defaults; matches current shell classes"
+    }
+  },
+  "crops": [
+    {
+      "id": "desktop-viewport-1920x1080",
+      "source": "desktop",
+      "region": { "x": 0, "y": 0, "width": 1920, "height": 1080 },
+      "output": "references/crops/desktop-viewport-1920x1080.png",
+      "purpose": "Full first viewport vs Playwright desktop-reference"
+    },
+    {
+      "id": "desktop-betting-below-header",
+      "source": "desktop",
+      "region": { "x": 0, "y": 146, "width": 1920, "height": 934 },
+      "output": "references/crops/desktop-betting-below-header.png",
+      "purpose": "Betting layout region below site chrome"
+    },
+    {
+      "id": "desktop-left-sidebar-top",
+      "source": "desktop",
+      "region": { "x": 12, "y": 88, "width": 254, "height": 380 },
+      "output": "references/crops/desktop-left-sidebar-top.png",
+      "purpose": "Left sidebar top deck + sports panel (P3.1+ compare)"
+    },
+    {
+      "id": "desktop-column-gutters-scan",
+      "source": "desktop",
+      "region": { "x": 280, "y": 600, "width": 360, "height": 80 },
+      "output": "references/crops/desktop-column-gutters-scan.png",
+      "purpose": "Left gutter between sidebar and main (verification)"
+    },
+    {
+      "id": "desktop-column-gutters-right",
+      "source": "desktop",
+      "region": { "x": 1560, "y": 600, "width": 120, "height": 80 },
+      "output": "references/crops/desktop-column-gutters-right.png",
+      "purpose": "Right gutter between main and rail"
+    },
+    {
+      "id": "desktop-main-hero",
+      "source": "desktop",
+      "region": { "x": 333, "y": 146, "width": 1254, "height": 248 },
+      "output": "references/crops/desktop-main-hero.png",
+      "purpose": "Hero band (x SCREENSHOT_DERIVED, h MEASURED_CDP)"
+    },
+    {
+      "id": "desktop-express-panels",
+      "source": "desktop",
+      "region": { "x": 333, "y": 5780, "width": 1254, "height": 260 },
+      "output": "references/crops/desktop-express-panels.png",
+      "purpose": "Dual accumulator headers + first leg row (SCREENSHOT_DERIVED; y=5780 full-page desktop.png — not first viewport)"
+    },
+    {
+      "id": "desktop-main-match-feed",
+      "source": "desktop",
+      "region": { "x": 333, "y": 494, "width": 1254, "height": 300 },
+      "output": "references/crops/desktop-main-match-feed.png",
+      "purpose": "Main column match listing band below hero + TOP-EVENTS (SCREENSHOT_DERIVED y; P5.6 compare)"
+    },
+    {
+      "id": "desktop-match-champ-band",
+      "source": "desktop",
+      "region": { "x": 333, "y": 578, "width": 1254, "height": 250 },
+      "output": "references/crops/desktop-match-champ-band.png",
+      "purpose": "Dashboard toolbar + first champ row (P5.7 compare)"
+    },
+    {
+      "id": "mobile-viewport-top-728x1576",
+      "source": "mobile",
+      "region": { "x": 0, "y": 0, "width": 728, "height": 1576 },
+      "output": "references/crops/mobile-viewport-top-728x1576.png",
+      "purpose": "First-screen mobile compare (mobile-reference project)"
+    }
+  ]
+}

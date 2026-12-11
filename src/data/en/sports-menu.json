@@ -1,0 +1,50 @@
+[
+  {
+    "id": "live",
+    "labelKey": "nav.live",
+    "iconToken": "live",
+    "eventCount": 12
+  },
+  {
+    "id": "cricket",
+    "labelKey": "sports.cricket",
+    "iconToken": "sports:66",
+    "eventCount": 24
+  },
+  {
+    "id": "football",
+    "labelKey": "sports.football",
+    "iconToken": "sports:1",
+    "eventCount": 53
+  },
+  {
+    "id": "tennis",
+    "labelKey": "sports.tennis",
+    "iconToken": "sports:3",
+    "eventCount": 73
+  },
+  {
+    "id": "basketball",
+    "labelKey": "sports.basketball",
+    "iconToken": "sports:2",
+    "eventCount": 161
+  },
+  {
+    "id": "esports",
+    "labelKey": "sports.esports",
+    "iconToken": "sports:40",
+    "eventCount": 89
+  },
+  {
+    "id": "ice-hockey",
+    "labelKey": "sports.iceHockey",
+    "iconToken": "sports:4",
+    "eventCount": 68
+  },
+  {
+    "id": "volleyball",
+    "labelKey": "sports.volleyball",
+    "iconToken": "sports:6",
+    "eventCount": 29
+  }
+]

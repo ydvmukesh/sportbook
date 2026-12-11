@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "description": "User screen-share images for P8 image-to-code micro-tasks. Agent appends one entry per shared screen.",
+  "defaults": {
+    "viewport": "1920x1080",
+    "dpr": 1,
+    "playwrightProject": "desktop-reference"
+  },
+  "nextId": "P8.2",
+  "entries": [
+    {
+      "id": "P8.0",
+      "received": "2026-12-11",
+      "viewport": "1920x1080",
+      "region": "workflow-bootstrap",
+      "file": null,
+      "componentTargets": [],
+      "status": "IMPLEMENTED",
+      "notes": "Standing orders in AGENTS.md; intake folder + compare harness."
+    },
+    {
+      "id": "P8.1",
+      "received": "2026-12-11",
+      "viewport": "1920x1080",
+      "region": "left-sidebar",
+      "file": "p8-01-left-sidebar.png",
+      "componentTargets": [
+        "src/components/layout/left-sidebar-shell.tsx",
+        "src/components/layout/left-sidebar-collapse-button.tsx",
+        "src/components/layout/left-sidebar-deck-section.tsx",
+        "src/components/layout/sports-sidebar.tsx",
+        "src/components/layout/left-sidebar-sports-menu-tabs.tsx",
+        "src/components/layout/left-sidebar-sports-tree.tsx",
+        "src/components/layout/left-sidebar-live-menu-header.tsx",
+        "src/components/layout/top-games-section.tsx"
+      ],
+      "compareTarget": {
+        "dataSb": "left-sidebar",
+        "regressionCeiling": 0.72
+      },
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "Shell ~#2c5683; collapse/deck ~#3571ab/#244d75; LIVE tab ~#2a5a8a; sports panel white rounded ~12px; ALL/stream counts 953/464; Cricket first in list with (24) counts."
+    }
+  ],
+  "entrySchema": {
+    "id": "P8.n monotonic string",
+    "received": "ISO date",
+    "viewport": "1920x1080 | 390x844 when user overrides",
+    "region": "e.g. site-header, left-sidebar-top, match-dashboard",
+    "file": "p8-NN-region.png under this folder",
+    "componentTargets": [
+      "src/components/... relative paths"
+    ],
+    "compareTarget": {
+      "dataSb": "optional data-sb selector for element screenshot compare",
+      "dataLayout": "optional data-layout selector fallback",
+      "regressionCeiling": "optional diffPixelRatio ceiling for Playwright"
+    },
+    "status": "IN_PROGRESS | VISUALLY_VERIFIED | ACCEPTED",
+    "evidenceNotes": "optional colors/spacing seen in image",
+    "measuredDiffPixelRatio": "optional after compare run"
+  }
+}

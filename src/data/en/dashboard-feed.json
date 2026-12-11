@@ -1,0 +1,73 @@
+{
+  "championships": [
+    {
+      "id": "uefa-nations",
+      "nameKey": "champ.uefaNations",
+      "sportId": "football",
+      "isLive": true,
+      "events": [
+        {
+          "id": "evt-1",
+          "championshipId": "uefa-nations",
+          "startTime": "2026-12-10T18:00:00.000Z",
+          "isLive": true,
+          "liveMinute": 67,
+          "streamAvailable": true,
+          "home": {
+            "id": "eng",
+            "nameKey": "team.england",
+            "flagSrc": "/assets/teams/team-eng-16.webp"
+          },
+          "away": {
+            "id": "ger",
+            "nameKey": "team.germany",
+            "flagSrc": "/assets/teams/team-ger-16.webp"
+          },
+          "score": { "home": 1, "away": 0 },
+          "markets": [
+            {
+              "id": "mkt-1x2",
+              "outcomes": [
+                { "id": "w1", "labelKey": "outcome.w1", "odds": 1.92 },
+                { "id": "x", "labelKey": "outcome.x", "odds": 3.45 },
+                { "id": "w2", "labelKey": "outcome.w2", "odds": 4.1 }
+              ]
+            }
+          ],
+          "doubleChance": [
+            { "id": "1x", "labelKey": "outcome.1x", "odds": 1.24 },
+            { "id": "12", "labelKey": "outcome.12", "odds": 1.31 },
+            { "id": "2x", "labelKey": "outcome.2x", "odds": 1.88 }
+          ],
+          "extraMarketsCount": 5
+        }
+      ]
+    },
+    {
+      "id": "nba",
+      "nameKey": "champ.nba",
+      "sportId": "basketball",
+      "isLive": false,
+      "events": [
+        {
+          "id": "evt-2",
+          "championshipId": "nba",
+          "startTime": "2026-12-11T02:30:00.000Z",
+          "isLive": false,
+          "home": { "id": "lal", "nameKey": "team.lakers" },
+          "away": { "id": "bos", "nameKey": "team.celtics" },
+          "markets": [
+            {
+              "id": "mkt-1x2",
+              "outcomes": [
+                { "id": "w1", "labelKey": "outcome.w1", "odds": 1.78 },
+                { "id": "x", "labelKey": "outcome.x", "odds": 12 },
+                { "id": "w2", "labelKey": "outcome.w2", "odds": 2.05 }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

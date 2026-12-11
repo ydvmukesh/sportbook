@@ -1,0 +1,112 @@
+:root {
+  /*
+   * INSPECTED 2026-12-11 — reference site DevTools hex (semantic layer).
+   * Components use bg-sb-* only. Keep --sb-* prefix (required for Tailwind + tests).
+   */
+
+  --sb-color-page-bg: #1c4268;
+  --sb-color-gutter: #1c4268;
+  --sb-color-nav-deep: #1c4268;
+
+  --sb-color-nav-mid: #276aa5;
+  --sb-color-sidebar-deck-row: #276aa5;
+  --sb-color-sidebar-tab-live: #276aa5;
+  --sb-color-sidebar-tab-sports-idle: #205583;
+
+  --sb-color-sidebar-surface: #ffffff;
+  --sb-color-sidebar-row-hover: #f3f8fc;
+  --sb-color-sidebar-row-active: #d4dee8;
+
+  --sb-color-nav-control: #276aa5;
+  --sb-color-nav-toggle-bg: #205583;
+  --sb-color-nav-toggle-text: #a1bcd4;
+
+  --sb-color-surface-main: #ffffff;
+  --sb-color-surface-panel: hsl(var(--gray-20-bg));
+  --sb-color-surface-odds: #e9eef2;
+  --sb-color-surface-odds-hover: #dde5ec;
+
+  --sb-color-text-primary: #1d4268;
+  --sb-color-text-on-nav: #ffffff;
+  --sb-color-text-muted: hsl(var(--gray-100-clr-decent));
+
+  --sb-color-border-subtle: hsl(var(--gray--5-sep-alt));
+  --sb-color-border-list: #e9eef2;
+  --sb-color-champ-head: #d4dee8;
+  --sb-color-odds-value: #224f7c;
+
+  --sb-border-width: 1px;
+
+  --sb-color-accent-cta: #7eac2f;
+  --sb-color-accent-cta-hover: #6f9829;
+
+  --sb-color-live: hsl(var(--bad-0-bg));
+
+  --sb-font-family-base: var(--sb-font-roboto), "Roboto", sans-serif;
+  --sb-font-size-base: 16px;
+  --sb-line-height-base: 1.25;
+  --sb-font-weight-regular: 400;
+  --sb-font-weight-medium: 500;
+  --sb-font-weight-semibold: 600;
+
+  --sb-font-size-2xs: 10px;
+  --sb-font-size-xs: 11px;
+  --sb-font-size-sm: 12px;
+  --sb-font-size-md: 14px;
+  --sb-font-size-lg: 16px;
+
+  --sb-layout-sidebar-width: 254px;
+  --sb-layout-right-rail-width: 254px;
+  --sb-layout-column-gap: 12px;
+  --sb-layout-column-gap-secondary: 8px;
+  --sb-layout-gutter-width: 10px;
+  --sb-layout-mobile-icon-rail-width: 48px;
+  --sb-layout-mobile-edge-rail-width: 44px;
+
+  --sb-layout-site-header-height: 146px;
+  --sb-layout-hero-height: 248px;
+  --sb-layout-top-events-height: 86px;
+  --sb-layout-match-row-min-height: 52px;
+  --sb-layout-odds-cell-width: 44px;
+  --sb-layout-odds-cell-width-compact: 40px;
+  --sb-layout-odds-cell-height: 28px;
+  --sb-layout-odds-more-width: 32px;
+  --sb-layout-match-action-width: 44px;
+  --sb-layout-match-controls-width: 28px;
+  --sb-layout-express-panel-min-height: 200px;
+
+  --sb-space-0: 0px;
+  --sb-space-1: 4px;
+  --sb-space-2: 8px;
+  --sb-space-3: 12px;
+  --sb-space-4: 16px;
+  --sb-space-5: 20px;
+  --sb-space-6: 24px;
+
+  --sb-radius-none: 0px;
+  --sb-radius-sm: 4px;
+  --sb-radius-md: 6px;
+  --sb-radius-lg: 8px;
+  --sb-radius-xl: 12px;
+  --sb-radius-full: 9999px;
+
+  --sb-breakpoint-md: 768px;
+  --sb-breakpoint-lg: 1024px;
+  --sb-viewport-desktop-compare-width: 1920px;
+  --sb-viewport-desktop-compare-height: 1080px;
+  --sb-viewport-mobile-compare-width: 390px;
+  --sb-viewport-mobile-compare-height: 844px;
+  --sb-viewport-mobile-file-width: 728px;
+  --sb-viewport-mobile-file-height-scale: 1.867;
+
+  --sb-hero-from: #183269;
+  --sb-hero-to: #0f2447;
+  --sb-hero-live-from: hsl(var(--bad-0-bg));
+  --sb-hero-live-to: #b71c1c;
+
+  --sb-game-crash: #ff7043;
+  --sb-game-crystal: #26c6da;
+  --sb-game-hot: #ef5350;
+  --sb-game-slots: #ab47bc;
+  --sb-game-roulette: #66bb6a;
+}

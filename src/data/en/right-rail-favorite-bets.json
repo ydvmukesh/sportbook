@@ -1,0 +1,40 @@
+{
+  "slides": [
+    {
+      "id": "sa-bangladesh-live",
+      "eventId": "right-rail-fav-sa-bd",
+      "homeNameKey": "team.southAfrica",
+      "awayNameKey": "team.bangladesh",
+      "statusKey": "rightRail.favoriteBet.liveBadge",
+      "detailKey": "rightRail.favoriteBet.saBangladeshDetail",
+      "marketLabelKey": "rightRail.favoriteBet.market1x2W1",
+      "outcomeLabelKey": "outcome.w1",
+      "odds": 1.84,
+      "isLive": true
+    },
+    {
+      "id": "england-germany",
+      "eventId": "right-rail-fav-eng-ger",
+      "homeNameKey": "team.england",
+      "awayNameKey": "team.germany",
+      "statusKey": "rightRail.favoriteBet.upcomingBadge",
+      "detailKey": "rightRail.favoriteBet.engGermanyDetail",
+      "marketLabelKey": "rightRail.favoriteBet.market1x2W1",
+      "outcomeLabelKey": "outcome.w1",
+      "odds": 2.1,
+      "isLive": false
+    },
+    {
+      "id": "lakers-celtics",
+      "eventId": "right-rail-fav-nba",
+      "homeNameKey": "team.lakers",
+      "awayNameKey": "team.celtics",
+      "statusKey": "rightRail.favoriteBet.liveBadge",
+      "detailKey": "rightRail.favoriteBet.nbaDetail",
+      "marketLabelKey": "rightRail.favoriteBet.market1x2W1",
+      "outcomeLabelKey": "outcome.w1",
+      "odds": 1.72,
+      "isLive": true
+    }
+  ]
+}

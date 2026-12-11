@@ -1,0 +1,15 @@
+{
+  "phoneIllustrationSrc": "/assets/ui/phone-qr-illustration.svg",
+  "platforms": [
+    {
+      "id": "android",
+      "downloadHref": "/download/apk",
+      "qrImageSrc": "/assets/ui/qr-android.svg"
+    },
+    {
+      "id": "ios",
+      "downloadHref": "/download/ios",
+      "qrImageSrc": "/assets/ui/qr-android.svg"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@import "../styles/reference-palette.css";
+@import "../styles/tokens.css";
+
+@theme inline {
+  --color-sb-nav-deep: var(--sb-color-nav-deep);
+  --color-sb-nav-mid: var(--sb-color-nav-mid);
+  --color-sb-nav-control: var(--sb-color-nav-control);
+  --color-sb-nav-toggle-bg: var(--sb-color-nav-toggle-bg);
+  --color-sb-nav-toggle-text: var(--sb-color-nav-toggle-text);
+  --color-sb-sidebar-deck-row: var(--sb-color-sidebar-deck-row);
+  --color-sb-sidebar-tab-live: var(--sb-color-sidebar-tab-live);
+  --color-sb-sidebar-tab-sports-idle: var(--sb-color-sidebar-tab-sports-idle);
+  --color-sb-sidebar-surface: var(--sb-color-sidebar-surface);
+  --color-sb-sidebar-row-hover: var(--sb-color-sidebar-row-hover);
+  --color-sb-sidebar-row-active: var(--sb-color-sidebar-row-active);
+  --color-sb-surface-main: var(--sb-color-surface-main);
+  --color-sb-surface-panel: var(--sb-color-surface-panel);
+  --color-sb-surface-odds: var(--sb-color-surface-odds);
+  --color-sb-surface-odds-hover: var(--sb-color-surface-odds-hover);
+  --color-sb-text-primary: var(--sb-color-text-primary);
+  --color-sb-text-on-nav: var(--sb-color-text-on-nav);
+  --color-sb-text-muted: var(--sb-color-text-muted);
+  --color-sb-border-subtle: var(--sb-color-border-subtle);
+  --color-sb-border-list: var(--sb-color-border-list);
+  --color-sb-accent-cta: var(--sb-color-accent-cta);
+  --color-sb-accent-cta-hover: var(--sb-color-accent-cta-hover);
+  --color-sb-live: var(--sb-color-live);
+  --color-sb-champ-head: var(--sb-color-champ-head);
+  --color-sb-odds-value: var(--sb-color-odds-value);
+  --color-sb-page: var(--sb-color-page-bg);
+  --color-sb-gutter: var(--sb-color-gutter);
+  --width-sb-sidebar: var(--sb-layout-sidebar-width);
+  --width-sb-right-rail: var(--sb-layout-right-rail-width);
+  --width-sb-mobile-icon-rail: var(--sb-layout-mobile-icon-rail-width);
+  --width-sb-mobile-edge-rail: var(--sb-layout-mobile-edge-rail-width);
+  --spacing-sb-column-gap: var(--sb-layout-column-gap);
+  --spacing-sb-column-gap-secondary: var(--sb-layout-column-gap-secondary);
+  --spacing-sb-gutter: var(--sb-layout-gutter-width);
+  --spacing-sb-0: var(--sb-space-0);
+  --spacing-sb-1: var(--sb-space-1);
+  --spacing-sb-2: var(--sb-space-2);
+  --spacing-sb-3: var(--sb-space-3);
+  --spacing-sb-4: var(--sb-space-4);
+  --spacing-sb-5: var(--sb-space-5);
+  --spacing-sb-6: var(--sb-space-6);
+  --radius-sb-none: var(--sb-radius-none);
+  --radius-sb-sm: var(--sb-radius-sm);
+  --radius-sb-md: var(--sb-radius-md);
+  --radius-sb-lg: var(--sb-radius-lg);
+  --radius-sb-xl: var(--sb-radius-xl);
+  --radius-sb-full: var(--sb-radius-full);
+  --border-width-sb: var(--sb-border-width);
+  --height-sb-hero: var(--sb-layout-hero-height);
+  --height-sb-site-header: var(--sb-layout-site-header-height);
+  --font-sb-sans: var(--sb-font-family-base);
+  --text-sb-2xs: var(--sb-font-size-2xs);
+  --text-sb-xs: var(--sb-font-size-xs);
+  --text-sb-sm: var(--sb-font-size-sm);
+  --text-sb-md: var(--sb-font-size-md);
+  --text-sb-base: var(--sb-font-size-base);
+  --font-weight-sb-regular: var(--sb-font-weight-regular);
+  --font-weight-sb-medium: var(--sb-font-weight-medium);
+  --font-weight-sb-semibold: var(--sb-font-weight-semibold);
+  --font-weight-sb-bold: 700;
+  --leading-sb-base: var(--sb-line-height-base);
+  --height-sb-top-events: var(--sb-layout-top-events-height);
+  --min-height-sb-match-row: var(--sb-layout-match-row-min-height);
+  --min-height-sb-express-panel: var(--sb-layout-express-panel-min-height);
+}
+
+body {
+  background: var(--sb-color-page-bg);
+  color: var(--sb-color-text-primary);
+  font-family: var(--sb-font-family-base);
+  font-size: var(--sb-font-size-base);
+  line-height: var(--sb-line-height-base);
+  font-weight: var(--sb-font-weight-regular);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,239 @@
+export type Locale = "en";
+
+export type SidebarFavoriteMatch = {
+  id: string;
+  homeNameKey: string;
+  awayNameKey: string;
+  championshipKey?: string;
+};
+
+export type FavoriteMatchesFeed = {
+  items: SidebarFavoriteMatch[];
+};
+
+export type SidebarDeckMatchOutcome = {
+  id: string;
+  labelKey: string;
+  odds: number;
+};
+
+/** Recommended / Top Games featured event card (reference sidebar mock). */
+export type SidebarDeckMatchCard = {
+  id: string;
+  headerKey: string;
+  metaKey: string;
+  homeNameKey: string;
+  awayNameKey: string;
+  outcomes: SidebarDeckMatchOutcome[];
+};
+
+export type RecommendedFeed = {
+  items: SidebarDeckMatchCard[];
+};
+
+export type SidebarTopCompetitionItem = {
+  id: string;
+  nameKey: string;
+  /** ISO-like flag token for placeholder disc (eu, gb, de, …). */
+  countryCode: string;
+};
+
+export type TopCompetitionsFeed = {
+  items: SidebarTopCompetitionItem[];
+};
+
+export type TopGamesFeed = {
+  slides: SidebarDeckMatchCard[];
+};
+
+/** P4.5 — right rail “Bet on the favorite” carousel (mock). */
+export type RightRailFavoriteBetSlide = {
+  id: string;
+  eventId: string;
+  homeNameKey: string;
+  awayNameKey: string;
+  statusKey: string;
+  detailKey: string;
+  marketLabelKey: string;
+  outcomeLabelKey: string;
+  odds: number;
+  isLive: boolean;
+};
+
+export type RightRailFavoriteBetsFeed = {
+  slides: RightRailFavoriteBetSlide[];
+};
+
+export type MobileAppPlatformId = "android" | "ios";
+
+export type RightRailMobileAppPlatform = {
+  id: MobileAppPlatformId;
+  downloadHref: string;
+  qrImageSrc: string;
+};
+
+export type RightRailMobileAppPromoFeed = {
+  phoneIllustrationSrc: string;
+  platforms: RightRailMobileAppPlatform[];
+};
+
+export type SportMenuNode = {
+  id: string;
+  labelKey: string;
+  /** Maps to authorized sidebar sport glyph (`references/assets` sports|*). */
+  iconToken: string;
+  eventCount?: number;
+  children?: SportMenuNode[];
+};
+
+export type TeamSide = {
+  id: string;
+  nameKey: string;
+  /** Runtime path under `public/` when team crest is mapped (P5.8). */
+  flagSrc?: string;
+};
+
+export type Outcome = {
+  id: string;
+  labelKey: string;
+  odds: number;
+};
+
+export type MarketGroup = {
+  id: string;
+  outcomes: Outcome[];
+};
+
+export type SportEvent = {
+  id: string;
+  championshipId: string;
+  startTime: string;
+  isLive: boolean;
+  /** Live match minute (reference ui-team-scores clock column). */
+  liveMinute?: number;
+  home: TeamSide;
+  away: TeamSide;
+  score?: { home: number; away: number };
+  streamAvailable?: boolean;
+  markets: MarketGroup[];
+  /** Double chance column (reference 1X / 12 / 2X @ lg). */
+  doubleChance?: Outcome[];
+  /** “+N” more markets affordance. */
+  extraMarketsCount?: number;
+};
+
+export type Championship = {
+  id: string;
+  nameKey: string;
+  sportId: string;
+  isLive?: boolean;
+  events: SportEvent[];
+};
+
+export type DashboardFeed = {
+  championships: Championship[];
+};
+
+export type TopEventPromo = {
+  id: string;
+  titleKey: string;
+  subtitleKey?: string;
+  badgeKey?: string;
+  /** Reference TOP-EVENTS chip palette (placeholder art until asset mapping). */
+  accentVariant?:
+    | "ucl"
+    | "epl"
+    | "laliga"
+    | "bundesliga"
+    | "seriea"
+    | "ligue1";
+};
+
+export type TopEventsFeed = {
+  items: TopEventPromo[];
+};
+
+export type ExpressDayLeg = {
+  eventId: string;
+  outcomeId: string;
+  homeNameKey: string;
+  awayNameKey: string;
+  /** Primary market label (reference express-day-game footer). */
+  marketLabelKey: string;
+  outcomeLabelKey: string;
+  odds: number;
+  /** Mock schedule lines (reference date column). */
+  dateLine1: string;
+  dateLine2: string;
+  homeFlagSrc?: string;
+  awayFlagSrc?: string;
+  sportIconSrc: string;
+  champMetaKey: string;
+};
+
+export type ExpressDayPanelKind = "live" | "sports";
+
+export type ExpressDayPanel = {
+  id: string;
+  kind: ExpressDayPanelKind;
+  titleKey: string;
+  stepperIndex: number;
+  stepperTotal: number;
+  combinedOdds: number;
+  /** Reference “Bonus from 1xBet” multiplier (live panel). */
+  bonusMultiplier?: number;
+  legs: ExpressDayLeg[];
+};
+
+/** P6 — dual accumulator panels in main column. */
+export type ExpressDayFeed = {
+  panels: ExpressDayPanel[];
+};
+
+/** @deprecated Use ExpressDayPanel */
+export type ExpressDayBundle = ExpressDayPanel;
+
+export type BetSelection = {
+  id: string;
+  eventId: string;
+  homeNameKey: string;
+  awayNameKey: string;
+  outcomeLabelKey: string;
+  odds: number;
+};
+
+export type HeroBanner = {
+  id: string;
+  titleKey: string;
+  subtitleKey: string;
+  ctaKey: string;
+  variant: "brand" | "live";
+  /** Runtime path under `public/` when slide uses a full banner raster (copy in `home-hero` JSON). */
+  imageSrc?: string;
+};
+
+export type GameCard = {
+  id: string;
+  labelKey: string;
+  variant: "crash" | "crystal" | "hot" | "slots" | "roulette";
+};
+
+export type HomeHeroFeed = {
+  heroes: HeroBanner[];
+  games: GameCard[];
+};
+
+export type HomePageData = {
+  locale: Locale;
+  sportsMenu: SportMenuNode[];
+  favoriteMatches: FavoriteMatchesFeed;
+  recommended: RecommendedFeed;
+  topCompetitions: TopCompetitionsFeed;
+  topGames: TopGamesFeed;
+  dashboard: DashboardFeed;
+  topEvents: TopEventsFeed;
+  expressDay: ExpressDayFeed;
+  homeHero: HomeHeroFeed;
+  rightRailFavoriteBets: RightRailFavoriteBetsFeed;
+  rightRailMobileAppPromo: RightRailMobileAppPromoFeed;
+};

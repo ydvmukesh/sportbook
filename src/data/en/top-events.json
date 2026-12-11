@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "id": "top-ucl",
+      "titleKey": "promo.chip.ucl",
+      "accentVariant": "ucl"
+    },
+    {
+      "id": "top-epl",
+      "titleKey": "promo.chip.epl",
+      "accentVariant": "epl"
+    },
+    {
+      "id": "top-laliga",
+      "titleKey": "promo.chip.laliga",
+      "accentVariant": "laliga"
+    },
+    {
+      "id": "top-bundesliga",
+      "titleKey": "promo.chip.bundesliga",
+      "accentVariant": "bundesliga"
+    },
+    {
+      "id": "top-seriea",
+      "titleKey": "promo.chip.seriea",
+      "accentVariant": "seriea"
+    },
+    {
+      "id": "top-ligue1",
+      "titleKey": "promo.chip.ligue1",
+      "accentVariant": "ligue1"
+    }
+  ]
+}

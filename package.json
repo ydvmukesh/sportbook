@@ -1,0 +1,39 @@
+{
+  "name": "sportbook",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test",
+    "test:integration": "playwright test tests/p7-integration.spec.ts --project=desktop-reference --project=mobile-reference --project=tablet-chrome",
+    "test:layout": "playwright test tests/betting-layout-grid.spec.ts tests/mobile-shell-layout.spec.ts tests/mobile-layout.spec.ts tests/tablet-layout.spec.ts tests/p7-integration.spec.ts --project=desktop-reference --project=mobile-reference --project=tablet-chrome",
+    "test:reference-compare": "playwright test tests/reference-compare/layout-crops.spec.ts tests/reference-compare/left-sidebar-crop.spec.ts tests/reference-compare/main-hero-crop.spec.ts tests/reference-compare/express-panels-crop.spec.ts tests/reference-compare/match-feed-crop.spec.ts tests/reference-compare/match-champ-band-crop.spec.ts --project=desktop-reference --project=mobile-reference",
+    "test:p8-intake": "playwright test tests/reference-compare/user-intake-crop.spec.ts --project=desktop-reference",
+    "verify": "npm run check && npm run test:integration && npm run test:reference-compare",
+    "check:css-vars": "node scripts/check-css-vars.mjs",
+    "check": "npm run check:css-vars && npm run lint && npm run typecheck && npm run build"
+  },
+  "dependencies": {
+    "@radix-ui/react-tooltip": "^1.4.4",
+    "clsx": "^2.1.1",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
