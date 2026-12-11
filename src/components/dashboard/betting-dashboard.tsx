@@ -9,8 +9,8 @@ type BettingDashboardProps = {
 export function BettingDashboard({ locale, feed }: BettingDashboardProps) {
   return (
     <div
-      className="flex flex-col gap-sb-2 bg-sb-surface-panel p-sb-2 text-sb-sm"
-      data-sb="match-feed"
+      className="flex flex-col gap-2 bg-surface-panel p-2 text-sm"
+      data-ui="match-feed"
     >
       {feed.championships.map((championship) => (
         <ChampionshipGroup

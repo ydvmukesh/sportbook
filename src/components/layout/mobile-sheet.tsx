@@ -87,17 +87,17 @@ export function BottomSheet({
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
-      className="relative flex max-h-[85vh] w-full flex-col rounded-t-xl bg-sb-surface-panel p-3 shadow-xl"
+      className="relative flex max-h-[85vh] w-full flex-col rounded-t-xl bg-surface-panel p-3 shadow-xl"
     >
       <div className="mb-2 flex items-center justify-between gap-2">
-        <h2 id={titleId} className="text-sm font-semibold text-sb-text-primary">
+        <h2 id={titleId} className="text-sm font-semibold text-text-primary">
           {title}
         </h2>
         <button
           ref={closeRef}
           type="button"
           onClick={onClose}
-          className="rounded px-2 py-1 text-sm text-sb-text-muted hover:bg-sb-surface-main"
+          className="rounded px-2 py-1 text-sm text-text-muted hover:bg-surface-main"
         >
           {t(locale, "mobile.close")}
         </button>

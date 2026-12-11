@@ -11,8 +11,8 @@ test("P4.6 save and load bet slip via localStorage", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => localStorage.removeItem("sportbook:coupon:v1"));
 
-  const panel = page.locator('[data-sb-region="bet-slip-panel"]');
-  const saveLoad = panel.locator('[data-sb="coupon-save-load"]');
+  const panel = page.locator('[data-region="bet-slip-panel"]');
+  const saveLoad = panel.locator('[data-ui="coupon-save-load"]');
   await expect(saveLoad).toBeVisible();
 
   const saveBtn = saveLoad.getByRole("button", { name: "Save" });

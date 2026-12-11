@@ -4,23 +4,23 @@ test("P6 express panels stack on mobile", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile-chrome", "mobile layout");
   await page.goto("/");
 
-  const grid = page.locator('[data-sb="express-panels-grid"]');
+  const grid = page.locator('[data-ui="express-panels-grid"]');
   await expect(grid).toBeVisible();
 
   const columns = await grid.evaluate((el) => getComputedStyle(el).gridTemplateColumns);
   expect(columns.split(" ").length).toBe(1);
-  await expect(page.locator('[data-sb="express-panel"]')).toHaveCount(2);
+  await expect(page.locator('[data-ui="express-panel"]')).toHaveCount(2);
 });
 
 test("P6 express panels side by side on desktop", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop-reference", "desktop layout");
   await page.goto("/");
 
-  const grid = page.locator('[data-sb="express-panels-grid"]');
+  const grid = page.locator('[data-ui="express-panels-grid"]');
   const layout = await grid.evaluate((el) => {
     const style = getComputedStyle(el);
     const rect = el.getBoundingClientRect();
-    const panels = el.querySelectorAll('[data-sb="express-panel"]');
+    const panels = el.querySelectorAll('[data-ui="express-panel"]');
     const a = panels[0]?.getBoundingClientRect();
     const b = panels[1]?.getBoundingClientRect();
     return {

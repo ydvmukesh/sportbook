@@ -11,7 +11,7 @@ test("home page loads desktop sportbook shell", async ({ page }) => {
     page.locator("aside").getByRole("navigation", { name: "Sports" }),
   ).toBeVisible();
   await expect(page.getByRole("main")).toBeVisible();
-  await expect(page.locator('[data-sb="main-hero"]')).toBeVisible();
+  await expect(page.locator('[data-ui="main-hero"]')).toBeVisible();
   await expect(page.getByRole("region", { name: "Quick games" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "UEFA Nations League" })).toBeVisible();
   const uefaEvent = page

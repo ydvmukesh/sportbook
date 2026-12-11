@@ -20,7 +20,7 @@ test("odds selection and express day populate bet slip", async ({ page }) => {
   await expect(slip).toContainText("1.92");
 
   await page
-    .locator('[data-sb-kind="sports"]')
+    .locator('[data-kind="sports"]')
     .getByRole("button", { name: "Add to bet slip" })
     .click();
   await expect(slip).toContainText("Los Angeles Lakers");

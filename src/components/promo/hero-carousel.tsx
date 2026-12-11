@@ -9,8 +9,8 @@ import { HeroBannerSlide } from "./hero-banner";
 const navBtnClass = cn(
   "absolute top-1/2 z-[2] flex size-8 h-11 -translate-y-1/2 cursor-pointer items-center justify-center",
   "border-0 bg-black/25 p-0 text-xl leading-none text-white",
-  "rounded-sb-sm hover:bg-black/40",
-  "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sb-accent-cta",
+  "rounded-sm hover:bg-black/40",
+  "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
 );
 
 type HeroCarouselProps = {
@@ -43,16 +43,16 @@ export function HeroCarousel({ locale, heroes }: HeroCarouselProps) {
   return (
     <section
       aria-label={t(locale, "hero.regionLabel")}
-      className="relative h-sb-hero min-h-sb-hero"
-      data-sb="main-hero-carousel"
-      data-sb-carousel-index={index}
+      className="relative h-hero min-h-hero"
+      data-ui="main-hero-carousel"
+      data-carousel-index={index}
     >
       <HeroBannerSlide locale={locale} hero={hero} />
       {count > 1 ? (
         <>
           <button
             type="button"
-            className={cn(navBtnClass, "left-sb-1")}
+            className={cn(navBtnClass, "left-1")}
             aria-label={t(locale, "hero.prev")}
             onClick={() => goTo(index - 1)}
           >
@@ -60,14 +60,14 @@ export function HeroCarousel({ locale, heroes }: HeroCarouselProps) {
           </button>
           <button
             type="button"
-            className={cn(navBtnClass, "right-sb-1")}
+            className={cn(navBtnClass, "right-1")}
             aria-label={t(locale, "hero.next")}
             onClick={() => goTo(index + 1)}
           >
             ›
           </button>
           <div
-            className="absolute inset-x-0 bottom-sb-2 z-[2] flex flex-wrap items-center justify-center gap-1 px-sb-6"
+            className="absolute inset-x-0 bottom-2 z-[2] flex flex-wrap items-center justify-center gap-1 px-6"
             role="tablist"
             aria-label={t(locale, "hero.regionLabel")}
           >
@@ -80,8 +80,8 @@ export function HeroCarousel({ locale, heroes }: HeroCarouselProps) {
                 aria-selected={i === index}
                 onClick={() => goTo(i)}
                 className={cn(
-                  "h-1.5 cursor-pointer border-0 rounded-sb-full bg-white/35 p-0",
-                  "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sb-accent-cta",
+                  "h-1.5 cursor-pointer border-0 rounded-full bg-white/35 p-0",
+                  "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
                   i === index ? "w-[18px] bg-white/92" : "w-1.5",
                 )}
               />

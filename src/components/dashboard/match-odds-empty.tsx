@@ -11,15 +11,15 @@ export function MatchOddsEmpty({ locale, compact = false }: MatchOddsEmptyProps)
   return (
     <span
       className={cn(
-        "flex cursor-default items-center justify-center font-sb-medium text-sb-text-muted",
-        "h-[var(--sb-layout-odds-cell-height)] rounded-sb-sm bg-sb-surface-panel",
+        "flex cursor-default items-center justify-center font-medium text-text-muted",
+        "h-[var(--layout-odds-cell-height)] rounded-sm bg-surface-panel",
         compact
-          ? "min-w-[var(--sb-layout-odds-cell-width-compact)]"
-          : "min-w-[var(--sb-layout-odds-cell-width)]",
-        "text-sb-xs",
+          ? "min-w-[var(--layout-odds-cell-width-compact)]"
+          : "min-w-[var(--layout-odds-cell-width)]",
+        "text-xs",
       )}
-      data-sb="match-odds-cell"
-      data-sb-empty="true"
+      data-ui="match-odds-cell"
+      data-empty="true"
       aria-hidden
     >
       {t(locale, "match.oddsEmpty")}

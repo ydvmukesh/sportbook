@@ -10,7 +10,7 @@ test.beforeEach(({}, testInfo) => {
 test("P3.6 top games deck row is visible with featured card", async ({ page }) => {
   await page.goto("/");
 
-  const section = page.locator('[data-sb-region="left-sidebar-top-games"]');
+  const section = page.locator('[data-region="left-sidebar-top-games"]');
   await expect(section).toBeVisible();
   await expect(section.getByText("Top Games")).toBeVisible();
 
@@ -35,7 +35,7 @@ test("P3.6 top games deck row is visible with featured card", async ({ page }) =
 test("P3.6 top games stepper advances slide", async ({ page }) => {
   await page.goto("/");
 
-  const section = page.locator('[data-sb-region="left-sidebar-top-games"]');
+  const section = page.locator('[data-region="left-sidebar-top-games"]');
   await section.getByRole("button", { name: "Maximize" }).click();
 
   await expect(

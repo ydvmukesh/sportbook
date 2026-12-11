@@ -35,7 +35,7 @@ export function OddsCell({
       type="button"
       aria-label={ariaLabel}
       aria-pressed={isSelected}
-      data-sb="match-odds-cell"
+      data-ui="match-odds-cell"
       onClick={() =>
         addSelection({
           id: selectionId,
@@ -48,14 +48,14 @@ export function OddsCell({
       }
       className={cn(
         "flex cursor-pointer items-center justify-center border border-[rgb(197_213_229)] px-1",
-        "text-sb-2xs font-sb-semibold text-sb-odds-value tabular-nums",
-        "h-[var(--sb-layout-odds-cell-height)] rounded-sb-sm bg-sb-surface-odds",
+        "text-2xs font-semibold text-odds-value tabular-nums",
+        "h-[var(--layout-odds-cell-height)] rounded-sm bg-surface-odds",
         compact
-          ? "min-w-[var(--sb-layout-odds-cell-width-compact)]"
-          : "min-w-[var(--sb-layout-odds-cell-width)]",
-        "hover:bg-sb-surface-odds-hover",
-        "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sb-accent-cta",
-        isSelected && "bg-sb-accent-cta text-white",
+          ? "min-w-[var(--layout-odds-cell-width-compact)]"
+          : "min-w-[var(--layout-odds-cell-width)]",
+        "hover:bg-surface-odds-hover",
+        "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
+        isSelected && "bg-accent-cta text-white",
       )}
     >
       {outcome.odds.toFixed(2)}

@@ -11,9 +11,9 @@ type BetSlipSaveLoadProps = {
 };
 
 const actionBtn = cn(
-  "flex-1 cursor-pointer rounded-sb-sm border border-sb-border-subtle bg-sb-surface-panel",
-  "px-sb-2 py-1.5 text-sb-xs font-semibold tracking-wide text-sb-nav-mid uppercase",
-  "hover:bg-sb-sidebar-row-hover focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sb-accent-cta",
+  "flex-1 cursor-pointer rounded-sm border border-border-subtle bg-surface-panel",
+  "px-2 py-1.5 text-xs font-semibold tracking-wide text-nav-mid uppercase",
+  "hover:bg-sidebar-row-hover focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
   "disabled:cursor-not-allowed disabled:opacity-45",
 );
 
@@ -46,10 +46,10 @@ export function BetSlipSaveLoad({ locale }: BetSlipSaveLoadProps) {
 
   return (
     <div
-      data-sb="coupon-save-load"
-      className="mb-sb-2 border-b border-sb-border-subtle pb-sb-2"
+      data-ui="coupon-save-load"
+      className="mb-2 border-b border-border-subtle pb-2"
     >
-      <div className="flex gap-sb-2">
+      <div className="flex gap-2">
         <button
           type="button"
           className={actionBtn}
@@ -71,7 +71,7 @@ export function BetSlipSaveLoad({ locale }: BetSlipSaveLoadProps) {
         <p
           role="status"
           aria-live="polite"
-          className="mt-sb-1 text-sb-2xs leading-[1.35] text-sb-accent-cta"
+          className="mt-1 text-2xs leading-[1.35] text-accent-cta"
         >
           {t(locale, statusKey)}
         </p>

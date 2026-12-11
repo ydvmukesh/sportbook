@@ -45,8 +45,8 @@ export function LeftSidebarSectionToggle({
         type="button"
         className={cn(
           "flex w-9 shrink-0 cursor-pointer items-center justify-center border-0 border-l border-white/15 bg-black/10",
-          "text-sb-text-on-nav hover:bg-black/20",
-          "focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-sb-text-on-nav",
+          "text-text-on-nav hover:bg-black/20",
+          "focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-text-on-nav",
         )}
         aria-expanded={expanded}
         aria-controls={controlsId}

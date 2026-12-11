@@ -10,7 +10,7 @@ test.beforeEach(({}, testInfo) => {
 test("P4.3 By phone tab shows compact phone mega + SMS select", async ({ page }) => {
   await page.goto("/");
 
-  const phoneMega = page.locator('[data-sb-region="registration-phone-mega"]');
+  const phoneMega = page.locator('[data-region="registration-phone-mega"]');
   await expect(phoneMega).toBeVisible();
 
   await expect(phoneMega.getByRole("button", { name: /India \(\+91\)/ })).toBeVisible();
@@ -29,9 +29,9 @@ test("P4.3 One-click tab shows country and currency selects", async ({ page }) =
 
   await page.getByRole("tab", { name: "One-click" }).click();
 
-  const oneClick = page.locator('[data-sb-region="registration-one-click-fields"]');
+  const oneClick = page.locator('[data-region="registration-one-click-fields"]');
   await expect(oneClick).toBeVisible();
   await expect(oneClick.locator('select[name="country"]')).toBeVisible();
   await expect(oneClick.locator('select[name="currency"]')).toBeVisible();
-  await expect(page.locator('[data-sb-region="registration-phone-mega"]')).toHaveCount(0);
+  await expect(page.locator('[data-region="registration-phone-mega"]')).toHaveCount(0);
 });

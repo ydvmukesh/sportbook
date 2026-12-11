@@ -10,7 +10,7 @@ test.beforeEach(({}, testInfo) => {
 test("P3.4 recommended deck row is visible and expandable", async ({ page }) => {
   await page.goto("/");
 
-  const section = page.locator('[data-sb-region="left-sidebar-recommended"]');
+  const section = page.locator('[data-region="left-sidebar-recommended"]');
   await expect(section).toBeVisible();
   await expect(section.getByText("Recommended")).toBeVisible();
 

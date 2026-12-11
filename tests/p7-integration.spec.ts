@@ -6,16 +6,16 @@ const REPORT_PATH = path.join(
   process.cwd(),
   "test-results",
   "integration",
-  "p-sb-7-integration-report.json",
+  "p-7-integration-report.json",
 );
 
 const DESKTOP_LANDMARKS = [
-  '[data-sb="left-sidebar"]',
-  '[data-sb="right-rail"]',
-  '[data-sb="main-hero"]',
-  '[data-sb="top-events-strip"]',
-  '[data-sb="match-dashboard"]',
-  '[data-sb="express-panels"]',
+  '[data-ui="left-sidebar"]',
+  '[data-ui="right-rail"]',
+  '[data-ui="main-hero"]',
+  '[data-ui="top-events-strip"]',
+  '[data-ui="match-dashboard"]',
+  '[data-ui="express-panels"]',
 ] as const;
 
 test.describe("P7 integration — desktop shell @ desktop-reference", () => {
@@ -31,15 +31,15 @@ test.describe("P7 integration — desktop shell @ desktop-reference", () => {
       await expect(page.locator(selector).first()).toBeVisible();
     }
 
-    await expect(page.locator('[data-sb="express-panel"]')).toHaveCount(2);
-    await expect(page.locator('[data-sb-region="bet-slip-panel"]')).toBeVisible();
+    await expect(page.locator('[data-ui="express-panel"]')).toHaveCount(2);
+    await expect(page.locator('[data-region="bet-slip-panel"]')).toBeVisible();
     await expect(
-      page.locator('[data-sb-region="right-rail-favorite-bet"]'),
+      page.locator('[data-region="right-rail-favorite-bet"]'),
     ).toBeVisible();
     await expect(
-      page.locator('[data-sb-region="right-rail-mobile-app"]'),
+      page.locator('[data-region="right-rail-mobile-app"]'),
     ).toBeVisible();
-    await expect(page.locator('[data-sb="coupon-save-load"]')).toBeVisible();
+    await expect(page.locator('[data-ui="coupon-save-load"]')).toBeVisible();
   });
 
   test("odds, express bundle, and coupon save/load share bet slip state", async ({
@@ -48,8 +48,8 @@ test.describe("P7 integration — desktop shell @ desktop-reference", () => {
     await page.goto("/");
     await page.evaluate(() => localStorage.removeItem("sportbook:coupon:v1"));
 
-    const panel = page.locator('[data-sb-region="bet-slip-panel"]');
-    const saveLoad = panel.locator('[data-sb="coupon-save-load"]');
+    const panel = page.locator('[data-region="bet-slip-panel"]');
+    const saveLoad = panel.locator('[data-ui="coupon-save-load"]');
     const saveBtn = saveLoad.getByRole("button", { name: "Save" });
     const loadBtn = saveLoad.getByRole("button", { name: "Load" });
 
@@ -63,7 +63,7 @@ test.describe("P7 integration — desktop shell @ desktop-reference", () => {
     await expect(panel).toContainText("1.92");
 
     await page
-      .locator('[data-sb-kind="sports"]')
+      .locator('[data-kind="sports"]')
       .getByRole("button", { name: "Add to bet slip" })
       .click();
     await expect(panel).toContainText("Los Angeles Lakers");
@@ -87,15 +87,15 @@ test.describe("P7 integration — mobile shell @ mobile-reference", () => {
   }) => {
     await page.goto("/");
 
-    await expect(page.locator('[data-sb-region="mobile-icon-rail"]')).toBeVisible();
+    await expect(page.locator('[data-region="mobile-icon-rail"]')).toBeVisible();
     await expect(page.locator("#main-content")).toBeVisible();
-    await expect(page.locator('[data-sb="main-hero"]')).toBeVisible();
+    await expect(page.locator('[data-ui="main-hero"]')).toBeVisible();
     await expect(page.getByLabel("Sports shortcuts")).toBeVisible();
     await expect(
       page.getByRole("button", { name: "Open bet slip" }),
     ).toBeVisible();
-    await expect(page.locator('[data-sb="left-sidebar"]')).toBeHidden();
-    await expect(page.locator('[data-sb="right-rail"]')).toBeHidden();
+    await expect(page.locator('[data-ui="left-sidebar"]')).toBeHidden();
+    await expect(page.locator('[data-ui="right-rail"]')).toBeHidden();
   });
 });
 
@@ -107,10 +107,10 @@ test.describe("P7 integration — tablet shell @ tablet-chrome", () => {
   test("tablet shows expanded sidebar and bottom bet slip bar", async ({ page }) => {
     await page.goto("/");
 
-    await expect(page.locator('[data-sb="left-sidebar"]')).toBeVisible();
-    await expect(page.locator('[data-sb="match-dashboard"]')).toBeVisible();
+    await expect(page.locator('[data-ui="left-sidebar"]')).toBeVisible();
+    await expect(page.locator('[data-ui="match-dashboard"]')).toBeVisible();
     await expect(page.getByRole("navigation", { name: "Sports" })).toBeVisible();
-    await expect(page.locator('[data-sb="right-rail"]')).toBeHidden();
+    await expect(page.locator('[data-ui="right-rail"]')).toBeHidden();
   });
 });
 

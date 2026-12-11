@@ -32,20 +32,20 @@ export function RegistrationWidget({ locale }: RegistrationWidgetProps) {
 
   return (
     <section
-      data-sb-region="registration-widget"
+      data-region="registration-widget"
       aria-labelledby="sb-registration-heading"
-      className="flex flex-col rounded-sb-md bg-sb-sidebar-surface p-sb-2 text-sb-text-primary"
+      className="flex flex-col rounded-md bg-sidebar-surface p-2 text-text-primary"
     >
       <h2
         id="sb-registration-heading"
-        className="mb-sb-2 text-sb-sm font-semibold tracking-wide text-sb-nav-mid uppercase"
+        className="mb-2 text-sm font-semibold tracking-wide text-nav-mid uppercase"
       >
         {t(locale, "shell.registration")}
       </h2>
       <div
         role="tablist"
         aria-label={t(locale, "registration.tabsLabel")}
-        className="mb-sb-2 flex gap-1 rounded-sb-md bg-sb-champ-head p-[3px]"
+        className="mb-2 flex gap-1 rounded-md bg-champ-head p-[3px]"
       >
         {TABS.map((id) => {
           const active = tab === id;
@@ -62,10 +62,10 @@ export function RegistrationWidget({ locale }: RegistrationWidgetProps) {
                 setSubmitted(false);
               }}
               className={cn(
-                "flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-sb-sm border-0",
-                "p-2 px-sb-2 text-sb-sm font-medium bg-sb-surface-main text-sb-text-muted",
-                "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sb-accent-cta",
-                active && "bg-sb-nav-mid text-sb-text-on-nav [&_img]:brightness-[1.4]",
+                "flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-sm border-0",
+                "p-2 px-2 text-sm font-medium bg-surface-main text-text-muted",
+                "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
+                active && "bg-nav-mid text-text-on-nav [&_img]:brightness-[1.4]",
               )}
             >
               <Image
@@ -87,16 +87,16 @@ export function RegistrationWidget({ locale }: RegistrationWidgetProps) {
         aria-labelledby={`sb-registration-tab-${tab}`}
       >
         {tab === "phone" ? (
-          <header className="mb-sb-2">
-            <p className="mb-1 text-sb-sm font-semibold">
+          <header className="mb-2">
+            <p className="mb-1 text-sm font-semibold">
               {t(locale, "registration.tab.phone")}
             </p>
-            <p className="m-0 text-sb-xs leading-[1.35] text-sb-text-muted">
+            <p className="m-0 text-xs leading-[1.35] text-text-muted">
               {t(locale, "registration.phoneHint")}
             </p>
           </header>
         ) : null}
-        <form onSubmit={handleSubmit} className="flex flex-col gap-sb-2">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-2">
           {tab === "phone" ? (
             <RegistrationPhoneMegaField locale={locale} />
           ) : (
@@ -105,28 +105,28 @@ export function RegistrationWidget({ locale }: RegistrationWidgetProps) {
           <button
             type="submit"
             className={cn(
-              "mt-sb-1 cursor-pointer rounded-sb-md border-0 px-sb-3 py-[11px]",
-              "text-sb-sm font-semibold tracking-wide text-white uppercase bg-sb-accent-cta",
-              "hover:bg-sb-accent-cta-hover",
+              "mt-1 cursor-pointer rounded-md border-0 px-3 py-[11px]",
+              "text-sm font-semibold tracking-wide text-white uppercase bg-accent-cta",
+              "hover:bg-accent-cta-hover",
             )}
           >
             {t(locale, "registration.submitRegister")}
           </button>
           {submitted ? (
-            <p role="status" className="m-0 text-center text-sb-xs text-sb-accent-cta">
+            <p role="status" className="m-0 text-center text-xs text-accent-cta">
               {t(locale, "registration.mockSuccess")}
             </p>
           ) : null}
-          <p className="m-0 text-sb-2xs leading-[1.35] text-sb-text-muted">
+          <p className="m-0 text-2xs leading-[1.35] text-text-muted">
             {t(locale, "registration.legalMock")}
           </p>
         </form>
       </div>
       <p
-        data-sb-region="registration-bonus-ribbon"
+        data-region="registration-bonus-ribbon"
         className={cn(
-          "-mx-sb-2 -mb-sb-2 mt-sb-2 rounded-b-sb-md px-sb-2 py-2 text-center",
-          "text-sb-xs font-semibold tracking-wide text-white uppercase",
+          "-mx-2 -mb-2 mt-2 rounded-b-md px-2 py-2 text-center",
+          "text-xs font-semibold tracking-wide text-white uppercase",
           "bg-gradient-to-b from-[#3d8fd4] to-[#2f6a9e]",
         )}
       >

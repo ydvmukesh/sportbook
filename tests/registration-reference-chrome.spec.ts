@@ -15,12 +15,12 @@ test("P4.3b One-click tab shows promo, REGISTER, and bonus ribbon", async ({ pag
   await expect(page.getByLabel("Promo code (if you have one)")).toBeVisible();
 
   await expect(
-    page.locator('[data-sb-region="registration-widget"]').getByRole("button", {
+    page.locator('[data-region="registration-widget"]').getByRole("button", {
       name: "REGISTER",
     }),
   ).toBeVisible();
 
-  await expect(page.locator('[data-sb-region="registration-bonus-ribbon"]')).toContainText(
+  await expect(page.locator('[data-region="registration-bonus-ribbon"]')).toContainText(
     "BONUS ON YOUR 1ST DEPOSIT",
   );
 });
@@ -28,6 +28,6 @@ test("P4.3b One-click tab shows promo, REGISTER, and bonus ribbon", async ({ pag
 test("P4.3b phone tab keeps mega field without one-click promo", async ({ page }) => {
   await page.goto("/");
 
-  await expect(page.locator('[data-sb-region="registration-phone-mega"]')).toBeVisible();
+  await expect(page.locator('[data-region="registration-phone-mega"]')).toBeVisible();
   await expect(page.getByPlaceholder("Promo code (if you have one)")).toHaveCount(0);
 });

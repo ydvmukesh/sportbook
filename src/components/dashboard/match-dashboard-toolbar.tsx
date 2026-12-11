@@ -22,10 +22,10 @@ const SPORT_KEYS = [
 /** P5.7 — reference dashboard filter bars above match listing (mock chrome). */
 export function MatchDashboardToolbar({ locale }: { locale: Locale }) {
   return (
-    <div data-sb="match-dashboard-toolbar">
-      <div className="flex min-h-9 items-center gap-sb-2 bg-[#163a5e] px-sb-2 text-sb-text-on-nav">
+    <div data-ui="match-dashboard-toolbar">
+      <div className="flex min-h-9 items-center gap-2 bg-[#163a5e] px-2 text-text-on-nav">
         <nav
-          className="flex items-center gap-1 text-sb-xs opacity-90"
+          className="flex items-center gap-1 text-xs opacity-90"
           aria-label={t(locale, "matchDashboard.breadcrumbs")}
         >
           <span aria-hidden>⌂</span>
@@ -35,7 +35,7 @@ export function MatchDashboardToolbar({ locale }: { locale: Locale }) {
           <span aria-hidden>⚽</span>
         </nav>
         <div
-          className="hidden min-w-0 flex-1 flex-wrap gap-sb-2 lg:flex"
+          className="hidden min-w-0 flex-1 flex-wrap gap-2 lg:flex"
           role="tablist"
           aria-label={t(locale, "matchDashboard.tabsLabel")}
         >
@@ -46,9 +46,9 @@ export function MatchDashboardToolbar({ locale }: { locale: Locale }) {
               role="tab"
               aria-selected={tab.id === "matches"}
               className={cn(
-                "cursor-default border-0 bg-transparent px-0 py-1.5 text-sb-xs text-sb-text-on-nav opacity-85",
+                "cursor-default border-0 bg-transparent px-0 py-1.5 text-xs text-text-on-nav opacity-85",
                 tab.id === "matches" &&
-                  "border-b-2 border-sb-accent-cta font-sb-semibold opacity-100",
+                  "border-b-2 border-accent-cta font-semibold opacity-100",
               )}
             >
               {t(locale, tab.key)}
@@ -61,27 +61,27 @@ export function MatchDashboardToolbar({ locale }: { locale: Locale }) {
             type="search"
             readOnly
             placeholder={t(locale, "matchDashboard.searchPlaceholder")}
-            className="w-[140px] max-w-full rounded-sb-sm border-0 px-sb-2 py-1 text-sb-xs text-sb-text-primary"
+            className="w-[140px] max-w-full rounded-sm border-0 px-2 py-1 text-xs text-text-primary"
           />
         </label>
       </div>
-      <div className="flex flex-wrap items-center gap-sb-2 bg-sb-nav-mid px-sb-2 py-1.5 text-sb-text-on-nav">
-        <label className="flex items-center gap-sb-1 text-sb-2xs whitespace-nowrap">
+      <div className="flex flex-wrap items-center gap-2 bg-nav-mid px-2 py-1.5 text-text-on-nav">
+        <label className="flex items-center gap-1 text-2xs whitespace-nowrap">
           <input type="checkbox" disabled className="pointer-events-none absolute opacity-0" />
           <span
-            className="h-3.5 w-7 rounded-sb-full bg-white/25"
+            className="h-3.5 w-7 rounded-full bg-white/25"
             aria-hidden
           />
           <span>{t(locale, "matchDashboard.liveStreams")}</span>
         </label>
-        <ul className="m-0 flex flex-1 flex-wrap gap-sb-2 p-0 list-none">
+        <ul className="m-0 flex flex-1 flex-wrap gap-2 p-0 list-none">
           {SPORT_KEYS.map((key, index) => (
             <li key={key}>
               <button
                 type="button"
                 className={cn(
-                  "cursor-default border-0 bg-transparent px-1 py-0.5 text-sb-2xs opacity-85",
-                  index === 0 && "font-sb-semibold underline opacity-100 underline-offset-[3px]",
+                  "cursor-default border-0 bg-transparent px-1 py-0.5 text-2xs opacity-85",
+                  index === 0 && "font-semibold underline opacity-100 underline-offset-[3px]",
                 )}
                 aria-pressed={index === 0}
               >

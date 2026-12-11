@@ -34,40 +34,40 @@ export function RightRail({
 
   return (
     <aside
-      data-sb="right-rail"
+      data-ui="right-rail"
       data-layout-column="right"
-      data-sb-collapsed={collapsed ? "true" : "false"}
+      data-collapsed={collapsed ? "true" : "false"}
       aria-label={t(locale, "nav.rightPanel")}
       className={cn(
         layoutColumnRight,
         "min-h-0 shrink-0 self-stretch",
-        "w-full max-w-sb-right-rail bg-sb-nav-mid text-sb-text-on-nav",
-        "data-[sb-collapsed=true]:w-sb-mobile-icon-rail data-[sb-collapsed=true]:max-w-sb-mobile-icon-rail",
+        "w-full max-w-right-rail bg-nav-mid text-text-on-nav",
+        "data-[collapsed=true]:w-mobile-icon-rail data-[collapsed=true]:max-w-mobile-icon-rail",
       )}
     >
       <div
-        data-sb-region="right-rail-inner"
-        className="flex min-h-0 flex-1 flex-col p-sb-1 px-sb-2 pb-sb-2"
+        data-region="right-rail-inner"
+        className="flex min-h-0 flex-1 flex-col p-1 px-2 pb-2"
       >
         <div
-          data-sb-region="right-rail-panel"
-          className="flex min-h-0 flex-1 flex-col gap-sb-2"
+          data-region="right-rail-panel"
+          className="flex min-h-0 flex-1 flex-col gap-2"
         >
           <div
-            data-sb-region="right-rail-toolbar"
+            data-region="right-rail-toolbar"
             className="flex min-h-9 shrink-0 items-center"
           >
             <RightRailCollapseButton locale={locale} collapsed={collapsed} />
           </div>
           {collapsed ? <RightRailCollapsedEdge locale={locale} /> : null}
           <div
-            data-sb-region="right-rail-flyout"
+            data-region="right-rail-flyout"
             className={cn(
               "flex min-h-0 flex-1 flex-col",
               collapsed && "hidden",
             )}
           >
-            <div className="flex min-h-0 flex-1 flex-col gap-sb-2 overflow-y-auto">
+            <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto">
               <RegistrationWidget locale={locale} />
               <BetSlipPanel locale={locale} />
               <RightRailFavoriteBetWidget

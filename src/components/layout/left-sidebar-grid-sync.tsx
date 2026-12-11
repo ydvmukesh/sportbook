@@ -10,9 +10,9 @@ export function LeftSidebarGridSync() {
   useEffect(() => {
     const grid = document.querySelector('[data-layout="betting-grid"]');
     if (!grid) return;
-    grid.setAttribute("data-sb-left-collapsed", collapsed ? "true" : "false");
+    grid.setAttribute("data-left-collapsed", collapsed ? "true" : "false");
     return () => {
-      grid.removeAttribute("data-sb-left-collapsed");
+      grid.removeAttribute("data-left-collapsed");
     };
   }, [collapsed]);
 

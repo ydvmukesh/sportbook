@@ -11,13 +11,13 @@ test("P5.3 TOP-EVENTS strip lives in main column below hero", async ({ page }) =
   await page.goto("/");
 
   const main = page.locator('[data-layout-column="main"]');
-  const strip = main.locator('[data-sb="top-events-strip"]');
+  const strip = main.locator('[data-ui="top-events-strip"]');
   await expect(strip).toBeVisible();
   await expect(strip).toContainText("TOP-EVENTS");
 
   const metrics = await page.evaluate(() => {
-    const hero = document.querySelector('[data-sb="main-hero-region"]');
-    const topEvents = document.querySelector('[data-sb="top-events-strip"]');
+    const hero = document.querySelector('[data-ui="main-hero-region"]');
+    const topEvents = document.querySelector('[data-ui="top-events-strip"]');
     if (!hero || !topEvents) return null;
     const heroBox = hero.getBoundingClientRect();
     const stripBox = topEvents.getBoundingClientRect();
@@ -37,7 +37,7 @@ test("P5.3 TOP-EVENTS strip lives in main column below hero", async ({ page }) =
 
 test("P5.3 league chips visible", async ({ page }) => {
   await page.goto("/");
-  const strip = page.locator('[data-sb="top-events-strip"]');
+  const strip = page.locator('[data-ui="top-events-strip"]');
   await expect(strip.locator("article")).toHaveCount(6);
   await expect(strip.getByText("UCL")).toBeVisible();
   await expect(strip.getByText("EPL")).toBeVisible();

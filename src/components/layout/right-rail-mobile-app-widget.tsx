@@ -46,11 +46,11 @@ export function RightRailMobileAppWidget({
 
   return (
     <section
-      data-sb-region="right-rail-mobile-app"
+      data-region="right-rail-mobile-app"
       aria-labelledby="sb-mobile-app-heading"
-      className="flex flex-col overflow-hidden rounded-sb-md bg-sb-surface-main text-sb-text-primary"
+      className="flex flex-col overflow-hidden rounded-md bg-surface-main text-text-primary"
     >
-      <header className="flex items-stretch gap-sb-1 bg-sb-nav-mid p-sb-1">
+      <header className="flex items-stretch gap-1 bg-nav-mid p-1">
         <MobileAppTabList
           locale={locale}
           platform={platform}
@@ -59,9 +59,9 @@ export function RightRailMobileAppWidget({
         <button
           type="button"
           className={cn(
-            "flex w-6 shrink-0 cursor-pointer items-center justify-center rounded-sb-sm border-0",
-            "bg-sb-sidebar-surface hover:opacity-90",
-            "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sb-accent-cta",
+            "flex w-6 shrink-0 cursor-pointer items-center justify-center rounded-sm border-0",
+            "bg-sidebar-surface hover:opacity-90",
+            "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
           )}
           aria-label={t(locale, "rightRail.mobileApp.close")}
           onClick={handleClose}
@@ -75,7 +75,7 @@ export function RightRailMobileAppWidget({
           />
         </button>
       </header>
-      <div className="flex items-center gap-sb-2 p-sb-2">
+      <div className="flex items-center gap-2 p-2">
         <button
           type="button"
           className="relative shrink-0 cursor-pointer border-0 bg-transparent p-0"
@@ -98,21 +98,21 @@ export function RightRailMobileAppWidget({
             aria-hidden
           />
         </button>
-        <div className="flex min-w-0 flex-1 flex-col gap-sb-2">
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
           <a
             href={active.downloadHref}
-            className="flex items-center gap-sb-1 text-inherit no-underline"
+            className="flex items-center gap-1 text-inherit no-underline"
             onClick={(e) => e.preventDefault()}
           >
             <span
-              className="inline-flex h-4 w-4 items-center justify-center rounded-sm bg-sb-sidebar-surface text-[9px] font-bold text-white"
+              className="inline-flex h-4 w-4 items-center justify-center rounded-sm bg-sidebar-surface text-[9px] font-bold text-white"
               aria-hidden
             >
               {t(locale, "app.brand").charAt(0)}
             </span>
             <h3
               id="sb-mobile-app-heading"
-              className="m-0 text-sb-xs font-bold leading-tight uppercase"
+              className="m-0 text-xs font-bold leading-tight uppercase"
             >
               {t(locale, "rightRail.mobileApp.title")}
             </h3>
@@ -120,9 +120,9 @@ export function RightRailMobileAppWidget({
           <a
             href={active.downloadHref}
             className={cn(
-              "inline-flex w-fit items-center gap-sb-1 rounded-sb-full px-sb-2 py-sb-1",
-              "text-sb-xs text-white no-underline bg-sb-accent-cta hover:brightness-105",
-              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sb-nav-deep",
+              "inline-flex w-fit items-center gap-1 rounded-full px-2 py-1",
+              "text-xs text-white no-underline bg-accent-cta hover:brightness-105",
+              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-deep",
             )}
             onClick={(e) => e.preventDefault()}
           >
@@ -173,10 +173,10 @@ function MobileAppTabList({
             role="tab"
             aria-selected={selected}
             className={cn(
-              "flex min-h-7 flex-1 cursor-pointer items-center justify-center gap-sb-1 rounded-sb-sm border-0",
-              "bg-transparent text-sb-text-on-nav text-sb-xs",
-              "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sb-accent-cta",
-              selected && "bg-sb-nav-mid text-white",
+              "flex min-h-7 flex-1 cursor-pointer items-center justify-center gap-1 rounded-sm border-0",
+              "bg-transparent text-text-on-nav text-xs",
+              "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
+              selected && "bg-nav-mid text-white",
             )}
             onClick={() => onPlatformChange(tab.id)}
           >

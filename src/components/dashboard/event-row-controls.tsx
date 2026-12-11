@@ -10,12 +10,12 @@ type EventRowControlsProps = {
 export function EventRowControls({ locale }: EventRowControlsProps) {
   return (
     <div
-      className="hidden w-[var(--sb-layout-match-controls-width)] shrink-0 flex-col items-center gap-0.5 lg:flex"
-      data-sb-region="match-row-controls"
+      className="hidden w-[var(--layout-match-controls-width)] shrink-0 flex-col items-center gap-0.5 lg:flex"
+      data-region="match-row-controls"
     >
       <button
         type="button"
-        className="flex size-[22px] cursor-default items-center justify-center border-0 bg-sb-surface-panel p-0 opacity-90 rounded-sb-sm"
+        className="flex size-[22px] cursor-default items-center justify-center border-0 bg-surface-panel p-0 opacity-90 rounded-sm"
         tabIndex={-1}
         aria-label={t(locale, "match.pin")}
       >
@@ -29,7 +29,7 @@ export function EventRowControls({ locale }: EventRowControlsProps) {
       </button>
       <button
         type="button"
-        className="flex size-[22px] cursor-default items-center justify-center border-0 bg-sb-surface-panel p-0 opacity-90 rounded-sb-sm"
+        className="flex size-[22px] cursor-default items-center justify-center border-0 bg-surface-panel p-0 opacity-90 rounded-sm"
         tabIndex={-1}
         aria-label={t(locale, "match.favorite")}
       >

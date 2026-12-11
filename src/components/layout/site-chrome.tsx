@@ -9,7 +9,7 @@ export function SiteChrome({ children }: SiteChromeProps) {
   return (
     <div
       data-layout="site-chrome"
-      className="flex min-h-0 flex-col bg-sb-page lg:min-h-[var(--sb-layout-site-header-height)]"
+      className="flex min-h-0 flex-col bg-page lg:min-h-[var(--layout-site-header-height)]"
     >
       {children}
     </div>

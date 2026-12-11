@@ -48,10 +48,10 @@ export function SportbookShell({ data }: SportbookShellProps) {
         <LeftSidebarProvider>
           <RightRailProvider>
           <SbTooltipProvider>
-            <div className="relative mx-auto flex min-h-full w-full max-w-[var(--sb-viewport-desktop-compare-width)] flex-col bg-sb-page pb-0 md:pb-14 lg:pb-0">
+            <div className="relative mx-auto flex min-h-full w-full max-w-[var(--viewport-desktop-compare-width)] flex-col bg-page pb-0 md:pb-14 lg:pb-0">
               <SkipLink locale={locale} />
               <SiteChrome>
-                <header className="flex items-center justify-between gap-2 bg-sb-nav-deep px-4 py-2 text-sm text-sb-text-on-nav">
+                <header className="flex items-center justify-between gap-2 bg-nav-deep px-4 py-2 text-sm text-text-on-nav">
                   <div className="min-w-0">
                     <span className="font-semibold">{t(locale, "app.brand")}</span>
                   </div>
@@ -76,7 +76,7 @@ export function SportbookShell({ data }: SportbookShellProps) {
                   tabIndex={-1}
                   className={cn(
                     layoutColumnMain,
-                    "overflow-y-auto bg-sb-surface-panel p-2 md:p-3 lg:min-h-[calc(100vh-var(--sb-layout-site-header-height)-var(--sb-space-4))]",
+                    "overflow-y-auto bg-surface-panel p-2 md:p-3 lg:min-h-[calc(100vh-var(--layout-site-header-height)-var(--space-4))]",
                   )}
                 >
                   <HomeHeroBlock locale={locale} feed={homeHero} />

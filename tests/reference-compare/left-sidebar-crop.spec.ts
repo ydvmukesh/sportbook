@@ -33,10 +33,10 @@ const DECK_REGIONS = [
 
 async function stabilizeLeftSidebarForCompare(page: import("@playwright/test").Page) {
   await page.goto("/");
-  await expect(page.locator('[data-sb="left-sidebar"]')).toBeVisible();
+  await expect(page.locator('[data-ui="left-sidebar"]')).toBeVisible();
 
   for (const region of DECK_REGIONS) {
-    const section = page.locator(`[data-sb-region="${region}"]`);
+    const section = page.locator(`[data-region="${region}"]`);
     const toggle = section.getByRole("button", { name: "Maximize" });
     if (await toggle.isVisible()) {
       await toggle.click();
@@ -60,7 +60,7 @@ test.describe("P3.12 left sidebar crop", () => {
 
     await stabilizeLeftSidebarForCompare(page);
 
-    const aside = page.locator('[data-sb="left-sidebar"]');
+    const aside = page.locator('[data-ui="left-sidebar"]');
     const elementShot = await aside.screenshot();
 
     const result = await compareElementTopToReference(

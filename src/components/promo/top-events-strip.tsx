@@ -24,8 +24,8 @@ const CHIP_ACCENTS: Record<
 
 const scrollBtnClass = cn(
   "flex size-5 cursor-pointer items-center justify-center border-0 bg-black/22 p-0",
-  "text-[0.85rem] leading-none text-white rounded-sb-sm",
-  "hover:bg-black/35 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sb-accent-cta",
+  "text-[0.85rem] leading-none text-white rounded-sm",
+  "hover:bg-black/35 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
 );
 
 export function TopEventsStrip({ locale, items }: TopEventsStripProps) {
@@ -43,15 +43,15 @@ export function TopEventsStrip({ locale, items }: TopEventsStripProps) {
     <section
       aria-label={t(locale, "promo.stripLabel")}
       className={cn(
-        "mb-sb-2 flex min-h-sb-top-events items-stretch gap-sb-2 rounded-sb-md px-sb-2 py-sb-2 pl-sb-3",
+        "mb-2 flex min-h-top-events items-stretch gap-2 rounded-md px-2 py-2 pl-3",
         "bg-[linear-gradient(180deg,#1a4a86_0%,#276aa5_48%,#2b7bb8_100%)]",
         "shadow-[inset_0_1px_0_rgb(255_255_255/12%)]",
       )}
-      data-sb="top-events-strip"
-      data-sb-region="main-top-events"
+      data-ui="top-events-strip"
+      data-region="main-top-events"
     >
-      <div className="flex w-[5.5rem] shrink-0 flex-col justify-between pr-sb-1">
-        <p className="m-0 text-sb-xs leading-[1.15] font-extrabold tracking-[0.04em] text-white uppercase">
+      <div className="flex w-[5.5rem] shrink-0 flex-col justify-between pr-1">
+        <p className="m-0 text-xs leading-[1.15] font-extrabold tracking-[0.04em] text-white uppercase">
           {t(locale, "nav.topEvents")}
         </p>
         <div className="flex gap-0.5">
@@ -75,7 +75,7 @@ export function TopEventsStrip({ locale, items }: TopEventsStripProps) {
       </div>
       <div
         ref={trackRef}
-        className="flex min-w-0 flex-1 gap-sb-2 overflow-x-auto scroll-smooth [scrollbar-width:thin]"
+        className="flex min-w-0 flex-1 gap-2 overflow-x-auto scroll-smooth [scrollbar-width:thin]"
         tabIndex={0}
       >
         {items.map((item) => {
@@ -87,8 +87,8 @@ export function TopEventsStrip({ locale, items }: TopEventsStripProps) {
             <article key={item.id} className="w-[11.5rem] shrink-0">
               <div
                 className={cn(
-                  "flex h-full min-h-[calc(var(--sb-layout-top-events-height)-var(--sb-space-4))]",
-                  "items-center justify-between rounded-sb-md px-sb-2 py-sb-2 pl-sb-3",
+                  "flex h-full min-h-[calc(var(--layout-top-events-height)-var(--space-4))]",
+                  "items-center justify-between rounded-md px-2 py-2 pl-3",
                   "bg-[linear-gradient(135deg,rgb(18_52_96/92%)_0%,rgb(30_84_142/88%)_100%)]",
                   "shadow-[inset_0_0_0_1px_rgb(255_255_255/10%),0_2px_4px_rgb(0_0_0/15%)]",
                 )}
@@ -97,7 +97,7 @@ export function TopEventsStrip({ locale, items }: TopEventsStripProps) {
                   {t(locale, item.titleKey)}
                 </span>
                 <span
-                  className="relative flex size-[3.25rem] items-center justify-center overflow-hidden rounded-sb-sm opacity-95"
+                  className="relative flex size-[3.25rem] items-center justify-center overflow-hidden rounded-sm opacity-95"
                   style={{ background: accent }}
                   aria-hidden
                 >

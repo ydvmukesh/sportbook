@@ -14,7 +14,7 @@ test("mobile shell uses icon rail, main feed, and edge bet slip", async ({ page 
   await expect(page.getByRole("navigation", { name: "Sports filter" })).toBeHidden();
   await expect(page.getByRole("navigation", { name: "Sports shortcuts" })).toBeVisible();
 
-  await expect(page.locator('[data-sb="main-hero"]')).toBeVisible();
+  await expect(page.locator('[data-ui="main-hero"]')).toBeVisible();
   await expect(page.getByRole("button", { name: "Football" })).toBeVisible();
 
   await page

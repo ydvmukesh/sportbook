@@ -46,28 +46,28 @@ function SportMenuRow({
     : t(locale, "sidebar.expandSection");
 
   return (
-    <li data-sb-sport-id={item.id}>
-      <div className="flex items-stretch border-b border-sb-border-list">
+    <li data-sport-id={item.id}>
+      <div className="flex items-stretch border-b border-border-list">
         <button
           type="button"
           className={cn(
-            "flex min-w-0 flex-1 cursor-pointer items-center gap-sb-2 border-0 p-sb-2 px-sb-3 text-left text-sb-sm text-sb-text-primary",
+            "flex min-w-0 flex-1 cursor-pointer items-center gap-2 border-0 p-2 px-3 text-left text-sm text-text-primary",
             selected
-              ? "bg-sb-sidebar-row-active"
-              : "bg-sb-sidebar-surface hover:bg-sb-sidebar-row-hover",
-            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sb-nav-mid",
+              ? "bg-sidebar-row-active"
+              : "bg-sidebar-surface hover:bg-sidebar-row-hover",
+            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid",
           )}
           aria-current={selected ? "page" : undefined}
           onClick={onSelect}
         >
           <SidebarSportIcon
             token={item.iconToken}
-            className="h-5 w-5 shrink-0 text-sb-nav-mid"
+            className="h-5 w-5 shrink-0 text-nav-mid"
           />
           <span className="min-w-0 flex-1 truncate font-normal">
             {t(locale, item.labelKey)}
             {item.eventCount != null ? (
-              <span className="text-sb-text-muted" data-sb="sport-row-count">
+              <span className="text-text-muted" data-ui="sport-row-count">
                 {" "}
                 ({item.eventCount})
               </span>
@@ -78,9 +78,9 @@ function SportMenuRow({
           <button
             type="button"
             className={cn(
-              "flex w-8 shrink-0 cursor-pointer items-center justify-center border-0 border-l border-sb-border-list",
-              "bg-sb-sidebar-surface text-sb-text-muted hover:bg-sb-sidebar-row-hover hover:text-sb-text-primary",
-              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sb-nav-mid",
+              "flex w-8 shrink-0 cursor-pointer items-center justify-center border-0 border-l border-border-list",
+              "bg-sidebar-surface text-text-muted hover:bg-sidebar-row-hover hover:text-text-primary",
+              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid",
             )}
             aria-expanded={expanded}
             aria-controls={panelId}
@@ -97,11 +97,11 @@ function SportMenuRow({
       {expanded && item.children && item.children.length > 0 ? (
         <ul
           id={panelId}
-          className="mx-sb-2 mt-sb-1 list-none rounded-sb-sm bg-[color-mix(in_srgb,var(--sb-color-sidebar-surface)_88%,white)] p-sb-1 px-sb-2"
+          className="mx-2 mt-1 list-none rounded-sm bg-[color-mix(in_srgb,var(--color-sidebar-surface)_88%,white)] p-1 px-2"
         >
           {item.children.map((child) => (
             <li key={child.id}>
-              <span className="block py-sb-1 text-sb-xs text-sb-text-primary">
+              <span className="block py-1 text-xs text-text-primary">
                 {t(locale, child.labelKey)}
               </span>
             </li>
@@ -122,15 +122,15 @@ export function LeftSidebarSportsTree({
 
   return (
     <nav
-      data-sb-region="left-sidebar-sports-tree"
+      data-region="left-sidebar-sports-tree"
       aria-label={t(locale, "nav.sports")}
-      className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto bg-sb-sidebar-surface"
+      className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto bg-sidebar-surface"
     >
-      <div className="pb-sb-1">
-        <p className="m-0 px-sb-3 pt-sb-2 pb-sb-1 text-sb-xs font-normal text-sb-nav-mid/70">
+      <div className="pb-1">
+        <p className="m-0 px-3 pt-2 pb-1 text-xs font-normal text-nav-mid/70">
           {t(locale, "sidebar.sportsMenuTop")}
         </p>
-        <ul className="m-0 list-none border-t border-sb-border-list p-0">
+        <ul className="m-0 list-none border-t border-border-list p-0">
           {visibleItems.map((item) => (
             <SportMenuRow
               key={item.id}

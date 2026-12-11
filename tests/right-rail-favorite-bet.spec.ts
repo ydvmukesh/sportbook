@@ -10,7 +10,7 @@ test.beforeEach(({}, testInfo) => {
 test("P4.5 Bet on the favorite widget with carousel and add to slip", async ({ page }) => {
   await page.goto("/");
 
-  const widget = page.locator('[data-sb-region="right-rail-favorite-bet"]');
+  const widget = page.locator('[data-region="right-rail-favorite-bet"]');
   await expect(widget).toBeVisible();
   await expect(widget.getByRole("heading", { name: "Bet on the favorite!" })).toBeVisible();
   await expect(widget).toContainText("South Africa");
@@ -22,6 +22,6 @@ test("P4.5 Bet on the favorite widget with carousel and add to slip", async ({ p
 
   await widget.getByRole("button", { name: "Add to bet slip" }).click();
 
-  const slip = page.locator('[data-sb-region="bet-slip-panel"]');
+  const slip = page.locator('[data-region="bet-slip-panel"]');
   await expect(slip).toContainText("England");
 });

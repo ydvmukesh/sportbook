@@ -18,43 +18,43 @@ type LeftSidebarShellProps = {
 };
 
 const collapsedPeekPanelHoverLg = [
-  "lg:group-data-[sb-collapsed=true]/ls:group-data-[sb-hover-peek=true]/ls:absolute",
-  "lg:group-data-[sb-collapsed=true]/ls:group-data-[sb-hover-peek=true]/ls:inset-y-0",
-  "lg:group-data-[sb-collapsed=true]/ls:group-data-[sb-hover-peek=true]/ls:left-0",
-  "lg:group-data-[sb-collapsed=true]/ls:group-data-[sb-hover-peek=true]/ls:z-40",
-  "lg:group-data-[sb-collapsed=true]/ls:group-data-[sb-hover-peek=true]/ls:box-border",
-  "lg:group-data-[sb-collapsed=true]/ls:group-data-[sb-hover-peek=true]/ls:flex",
-  "lg:group-data-[sb-collapsed=true]/ls:group-data-[sb-hover-peek=true]/ls:w-sb-sidebar",
-  "lg:group-data-[sb-collapsed=true]/ls:group-data-[sb-hover-peek=true]/ls:flex-col",
-  "lg:group-data-[sb-collapsed=true]/ls:group-data-[sb-hover-peek=true]/ls:pt-sb-1",
-  "lg:group-data-[sb-collapsed=true]/ls:group-data-[sb-hover-peek=true]/ls:px-sb-2",
-  "lg:group-data-[sb-collapsed=true]/ls:group-data-[sb-hover-peek=true]/ls:pb-sb-2",
-  "lg:group-data-[sb-collapsed=true]/ls:group-data-[sb-hover-peek=true]/ls:bg-sb-nav-mid",
-  "lg:group-data-[sb-collapsed=true]/ls:group-data-[sb-hover-peek=true]/ls:shadow-[4px_0_12px_rgb(0_0_0_/_18%)]",
-  "lg:group-data-[sb-collapsed=true]/ls:group-data-[sb-hover-peek=true]/ls:pointer-events-auto",
+  "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:absolute",
+  "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:inset-y-0",
+  "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:left-0",
+  "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:z-40",
+  "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:box-border",
+  "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:flex",
+  "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:w-sidebar",
+  "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:flex-col",
+  "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:pt-1",
+  "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:px-2",
+  "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:pb-2",
+  "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:bg-nav-mid",
+  "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:shadow-[4px_0_12px_rgb(0_0_0_/_18%)]",
+  "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:pointer-events-auto",
 ] as const;
 
 const collapsedPeekPanelFocusLg = [
-  "lg:group-data-[sb-collapsed=true]/ls:group-focus-within/ls:absolute",
-  "lg:group-data-[sb-collapsed=true]/ls:group-focus-within/ls:inset-y-0",
-  "lg:group-data-[sb-collapsed=true]/ls:group-focus-within/ls:left-0",
-  "lg:group-data-[sb-collapsed=true]/ls:group-focus-within/ls:z-40",
-  "lg:group-data-[sb-collapsed=true]/ls:group-focus-within/ls:box-border",
-  "lg:group-data-[sb-collapsed=true]/ls:group-focus-within/ls:flex",
-  "lg:group-data-[sb-collapsed=true]/ls:group-focus-within/ls:w-sb-sidebar",
-  "lg:group-data-[sb-collapsed=true]/ls:group-focus-within/ls:flex-col",
-  "lg:group-data-[sb-collapsed=true]/ls:group-focus-within/ls:pt-sb-1",
-  "lg:group-data-[sb-collapsed=true]/ls:group-focus-within/ls:px-sb-2",
-  "lg:group-data-[sb-collapsed=true]/ls:group-focus-within/ls:pb-sb-2",
-  "lg:group-data-[sb-collapsed=true]/ls:group-focus-within/ls:bg-sb-nav-mid",
-  "lg:group-data-[sb-collapsed=true]/ls:group-focus-within/ls:shadow-[4px_0_12px_rgb(0_0_0_/_18%)]",
-  "lg:group-data-[sb-collapsed=true]/ls:group-focus-within/ls:pointer-events-auto",
+  "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:absolute",
+  "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:inset-y-0",
+  "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:left-0",
+  "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:z-40",
+  "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:box-border",
+  "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:flex",
+  "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:w-sidebar",
+  "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:flex-col",
+  "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:pt-1",
+  "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:px-2",
+  "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:pb-2",
+  "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:bg-nav-mid",
+  "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:shadow-[4px_0_12px_rgb(0_0_0_/_18%)]",
+  "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:pointer-events-auto",
 ] as const;
 
 const collapsedHiddenUnlessExpanded = [
-  "group-data-[sb-collapsed=true]/ls:hidden",
-  "lg:group-data-[sb-collapsed=true]/ls:group-data-[sb-hover-peek=true]/ls:flex",
-  "lg:group-data-[sb-collapsed=true]/ls:group-focus-within:flex",
+  "group-data-[collapsed=true]/ls:hidden",
+  "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:flex",
+  "lg:group-data-[collapsed=true]/ls:group-focus-within:flex",
 ] as const;
 
 /**
@@ -71,16 +71,16 @@ export function LeftSidebarShell({
   return (
     <aside
       data-layout-column="left"
-      data-sb="left-sidebar"
-      data-sb-collapsed={collapsed ? "true" : "false"}
-      data-sb-hover-peek={collapsed && hoverPeek ? "true" : "false"}
+      data-ui="left-sidebar"
+      data-collapsed={collapsed ? "true" : "false"}
+      data-hover-peek={collapsed && hoverPeek ? "true" : "false"}
       aria-label={t(locale, "nav.sidePanel")}
       className={cn(
         layoutColumnLeft,
-        "group/ls min-h-0 shrink-0 self-stretch bg-sb-nav-mid text-sb-text-on-nav text-sb-sm leading-sb-base",
+        "group/ls min-h-0 shrink-0 self-stretch bg-nav-mid text-text-on-nav text-sm leading-base",
         "md:w-44 md:max-w-44 lg:w-full lg:max-w-none",
-        "data-[sb-collapsed=true]:w-sb-mobile-icon-rail data-[sb-collapsed=true]:max-w-sb-mobile-icon-rail",
-        "lg:data-[sb-collapsed=true]:relative lg:data-[sb-collapsed=true]:overflow-visible",
+        "data-[collapsed=true]:w-mobile-icon-rail data-[collapsed=true]:max-w-mobile-icon-rail",
+        "lg:data-[collapsed=true]:relative lg:data-[collapsed=true]:overflow-visible",
       )}
       onMouseEnter={() => {
         if (collapsed) setHoverPeek(true);
@@ -89,10 +89,10 @@ export function LeftSidebarShell({
     >
       <div
         className={cn(
-          "flex min-h-0 flex-1 flex-col gap-sb-2 pt-sb-1 px-sb-2 pb-sb-2",
-          "lg:group-data-[sb-collapsed=true]/ls:relative lg:group-data-[sb-collapsed=true]/ls:overflow-visible",
+          "flex min-h-0 flex-1 flex-col gap-2 pt-1 px-2 pb-2",
+          "lg:group-data-[collapsed=true]/ls:relative lg:group-data-[collapsed=true]/ls:overflow-visible",
         )}
-        data-sb-region="left-sidebar-inner"
+        data-region="left-sidebar-inner"
       >
         <div
           className={cn(
@@ -100,11 +100,11 @@ export function LeftSidebarShell({
             ...collapsedPeekPanelHoverLg,
             ...collapsedPeekPanelFocusLg,
           )}
-          data-sb-region="left-sidebar-panel"
+          data-region="left-sidebar-panel"
         >
           <div
             className="flex min-h-9 shrink-0 items-center"
-            data-sb-region="left-sidebar-toolbar"
+            data-region="left-sidebar-toolbar"
           >
             <LeftSidebarCollapseButton
               locale={locale}
@@ -114,17 +114,17 @@ export function LeftSidebarShell({
           </div>
           <div
             className={cn(
-              "flex min-h-0 flex-1 flex-col gap-sb-2",
+              "flex min-h-0 flex-1 flex-col gap-2",
               ...collapsedHiddenUnlessExpanded,
             )}
-            data-sb-region="left-sidebar-flyout"
+            data-region="left-sidebar-flyout"
           >
             <div
               className={cn(
-                "flex shrink-0 flex-col gap-sb-2",
+                "flex shrink-0 flex-col gap-2",
                 ...collapsedHiddenUnlessExpanded,
               )}
-              data-sb-region="left-sidebar-deck"
+              data-region="left-sidebar-deck"
             >
               {deck}
             </div>
@@ -133,7 +133,7 @@ export function LeftSidebarShell({
                 "flex min-h-0 flex-1 flex-col overflow-hidden",
                 ...collapsedHiddenUnlessExpanded,
               )}
-              data-sb-region="left-sidebar-body"
+              data-region="left-sidebar-body"
             >
               {children}
             </div>

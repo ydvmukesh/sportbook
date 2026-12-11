@@ -40,9 +40,9 @@ test.describe("P5.1 main hero crop", () => {
     if (!crop) throw new Error(`Missing crop ${CROP_ID}`);
 
     await page.goto("/");
-    await expect(page.locator('[data-sb="main-hero"]')).toBeVisible();
+    await expect(page.locator('[data-ui="main-hero"]')).toBeVisible();
 
-    const region = page.locator('[data-sb="main-hero"]');
+    const region = page.locator('[data-ui="main-hero"]');
     const elementShot = await region.screenshot();
 
     const result = await compareElementToReferenceTopBand(

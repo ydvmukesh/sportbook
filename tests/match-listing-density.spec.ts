@@ -11,18 +11,18 @@ test.beforeEach(({}, testInfo) => {
 test("P5.4 match listing density contract", async ({ page }) => {
   await page.goto("/");
 
-  const feed = page.locator('[data-sb="match-feed"]');
+  const feed = page.locator('[data-ui="match-feed"]');
   await expect(feed).toBeVisible();
 
-  const row = page.locator('[data-sb="match-row"]').first();
+  const row = page.locator('[data-ui="match-row"]').first();
   await expect(row).toBeVisible();
 
   const metrics = await page.evaluate(() => {
-    const rowEl = document.querySelector('[data-sb="match-row"]');
+    const rowEl = document.querySelector('[data-ui="match-row"]');
     const oddsEl = document.querySelector(
-      '[data-sb="match-odds-cell"]:not([data-sb-empty])',
+      '[data-ui="match-odds-cell"]:not([data-empty])',
     );
-    const headEl = document.querySelector('[data-sb="match-champ-head"]');
+    const headEl = document.querySelector('[data-ui="match-champ-head"]');
     if (!rowEl || !oddsEl || !headEl) return null;
 
     const rowStyle = getComputedStyle(rowEl);
@@ -36,7 +36,7 @@ test("P5.4 match listing density contract", async ({ page }) => {
       oddsFontSize: oddsStyle.fontSize,
       headBg: headStyle.backgroundColor,
       marketHeadFirst: document
-        .querySelector('[data-sb="match-champ-markets-head"] span.text-center')
+        .querySelector('[data-ui="match-champ-markets-head"] span.text-center')
         ?.textContent,
     };
   });

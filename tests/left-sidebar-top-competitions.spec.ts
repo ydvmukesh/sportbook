@@ -10,7 +10,7 @@ test.beforeEach(({}, testInfo) => {
 test("P3.5 top competitions deck row is visible and expandable", async ({ page }) => {
   await page.goto("/");
 
-  const section = page.locator('[data-sb-region="left-sidebar-top-competitions"]');
+  const section = page.locator('[data-region="left-sidebar-top-competitions"]');
   await expect(section).toBeVisible();
   await expect(section.getByText("Top competitions")).toBeVisible();
 

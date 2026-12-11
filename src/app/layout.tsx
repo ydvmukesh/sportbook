@@ -6,7 +6,7 @@ const roboto = Roboto({
   subsets: ["latin"],
   weight: ["400", "500", "700"],
   display: "swap",
-  variable: "--sb-font-roboto",
+  variable: "--font-roboto",
 });
 
 export const metadata: Metadata = {

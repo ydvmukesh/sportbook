@@ -38,12 +38,12 @@ export function SbTooltip({
           sideOffset={6}
           avoidCollisions
           className={cn(
-            "z-[60] max-w-[220px] select-none rounded-sb-sm bg-sb-nav-deep px-sb-2 py-sb-1 text-sb-xs leading-sb-base text-sb-text-on-nav shadow-md",
+            "z-[60] max-w-[220px] select-none rounded-sm bg-nav-deep px-2 py-1 text-xs leading-base text-text-on-nav shadow-md",
             "motion-reduce:animate-none",
           )}
         >
           {content}
-          <Tooltip.Arrow className="fill-sb-nav-deep" width={10} height={5} />
+          <Tooltip.Arrow className="fill-nav-deep" width={10} height={5} />
         </Tooltip.Content>
       </Tooltip.Portal>
     </Tooltip.Root>

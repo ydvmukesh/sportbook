@@ -22,12 +22,12 @@ test("P3.1 left sidebar container contract", async ({ page }, testInfo) => {
 
   const desktop = isDesktopReference(testInfo.project.name);
 
-  const aside = page.locator('[data-sb="left-sidebar"]');
+  const aside = page.locator('[data-ui="left-sidebar"]');
   await expect(aside).toBeVisible();
 
   const metrics = await page.evaluate(() => {
-    const asideEl = document.querySelector('[data-sb="left-sidebar"]');
-    const innerEl = document.querySelector('[data-sb-region="left-sidebar-inner"]');
+    const asideEl = document.querySelector('[data-ui="left-sidebar"]');
+    const innerEl = document.querySelector('[data-region="left-sidebar-inner"]');
     const mainEl = document.querySelector('[data-layout-column="main"]');
     const mobileLeft = document.querySelector('[data-layout-column="mobile-left"]');
 

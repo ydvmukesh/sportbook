@@ -12,9 +12,9 @@ type RightRailCollapseButtonProps = {
 };
 
 const toggleBase = cn(
-  "flex cursor-pointer items-center justify-center gap-sb-2 rounded-sb-sm border-0",
-  "bg-sb-nav-toggle-bg p-sb-2 px-sb-3 text-sb-sm leading-sb-base text-sb-nav-toggle-text",
-  "hover:bg-sb-nav-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sb-text-on-nav",
+  "flex cursor-pointer items-center justify-center gap-2 rounded-sm border-0",
+  "bg-nav-toggle-bg p-2 px-3 text-sm leading-base text-nav-toggle-text",
+  "hover:bg-nav-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-nav",
 );
 
 function ChevronDoubleLeftIcon() {
@@ -62,7 +62,7 @@ export function RightRailCollapseButton({
       <SbTooltip content={collapseExpandLabel} side="left">
         <button
           type="button"
-          className={cn(toggleBase, "w-auto min-h-8 p-sb-2")}
+          className={cn(toggleBase, "w-auto min-h-8 p-2")}
           aria-label={collapseExpandLabel}
           aria-expanded={false}
           onClick={(event) => {

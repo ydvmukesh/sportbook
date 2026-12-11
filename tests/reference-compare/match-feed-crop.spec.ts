@@ -37,7 +37,7 @@ test.describe("P5.6 match feed crop", () => {
     if (!crop) throw new Error(`Missing crop ${CROP_ID}`);
 
     await page.goto("/");
-    const stack = page.locator('[data-sb="match-dashboard"]');
+    const stack = page.locator('[data-ui="match-dashboard"]');
     await expect(stack).toBeVisible();
 
     const elementShot = await stack.screenshot();
@@ -69,7 +69,7 @@ test.describe("P5.6 match feed crop", () => {
           matchApproxPercent: (1 - result.diffPixelRatio) * 100,
           referencePath: result.referencePath,
           captureMethod:
-            "[data-sb=match-feed] element screenshot top slice resized to manifest",
+            "[data-ui=match-feed] element screenshot top slice resized to manifest",
         },
         null,
         2,

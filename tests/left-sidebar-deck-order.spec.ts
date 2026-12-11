@@ -20,7 +20,7 @@ test("deck sections appear in reference order (favorites → recommended → top
       "left-sidebar-top-games",
     ];
     return regions.map((id) => {
-      const el = document.querySelector(`[data-sb-region="${id}"]`);
+      const el = document.querySelector(`[data-region="${id}"]`);
       if (!el) return -1;
       const rect = el.getBoundingClientRect();
       return Math.round(rect.top);

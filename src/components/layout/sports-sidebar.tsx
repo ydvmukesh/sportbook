@@ -55,8 +55,8 @@ export function SportsSidebar({
       <>
         <LeftSidebarSportsMenuTabs locale={locale} />
         <div
-          className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-b-sb-xl rounded-t-none bg-sb-sidebar-surface shadow-[0_1px_0_rgb(0_0_0_/_6%)]"
-          data-sb-region="left-sidebar-sports-panel"
+          className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-b-xl rounded-t-none bg-sidebar-surface shadow-[0_1px_0_rgb(0_0_0_/_6%)]"
+          data-region="left-sidebar-sports-panel"
         >
           {menuMode === "live" ? (
             <LeftSidebarLiveMenuHeader locale={locale} />

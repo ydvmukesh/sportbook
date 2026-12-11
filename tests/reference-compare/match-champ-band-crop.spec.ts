@@ -38,7 +38,7 @@ test.describe("P5.7 match champ band crop", () => {
     if (!crop) throw new Error(`Missing crop ${CROP_ID}`);
 
     await page.goto("/");
-    const stack = page.locator('[data-sb="match-dashboard"]');
+    const stack = page.locator('[data-ui="match-dashboard"]');
     await expect(stack).toBeVisible();
 
     const elementShot = await stack.screenshot();

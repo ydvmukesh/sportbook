@@ -14,8 +14,8 @@ export function TeamFlagIcon({ src, label }: TeamFlagIconProps) {
         alt=""
         width={14}
         height={14}
-        className="rounded-sb-full object-cover"
-        data-sb="match-team-flag"
+        className="rounded-full object-cover"
+        data-ui="match-team-flag"
       />
     </span>
   );

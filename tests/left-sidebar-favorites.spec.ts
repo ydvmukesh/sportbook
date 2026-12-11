@@ -12,7 +12,7 @@ test("P3.3 favorite matches deck row is visible and expandable", async ({
 }) => {
   await page.goto("/");
 
-  const section = page.locator('[data-sb-region="left-sidebar-favorites"]');
+  const section = page.locator('[data-region="left-sidebar-favorites"]');
   await expect(section).toBeVisible();
   await expect(section.getByText("Favorite matches")).toBeVisible();
 
@@ -31,7 +31,7 @@ test("P3.3 favorite matches deck row is visible and expandable", async ({
 test("P3.3 maximize toggle shows tooltip on hover", async ({ page }) => {
   await page.goto("/");
 
-  const section = page.locator('[data-sb-region="left-sidebar-favorites"]');
+  const section = page.locator('[data-region="left-sidebar-favorites"]');
   const maximizeToggle = section.getByRole("button", { name: "Maximize" });
   await maximizeToggle.focus();
 

@@ -24,17 +24,17 @@ export function MobileIconRail({ locale, items }: MobileIconRailProps) {
   return (
     <aside
       data-layout-column="mobile-left"
-      data-sb-region="mobile-icon-rail"
+      data-region="mobile-icon-rail"
       className={cn(
         layoutColumnMobileLeft,
-        "flex min-h-0 w-sb-mobile-icon-rail max-w-sb-mobile-icon-rail shrink-0 flex-col border-r border-white/12 bg-sb-nav-mid text-sb-text-on-nav",
+        "flex min-h-0 w-mobile-icon-rail max-w-mobile-icon-rail shrink-0 flex-col border-r border-white/12 bg-nav-mid text-text-on-nav",
       )}
     >
       <nav
         aria-label={t(locale, "mobile.iconRailLabel")}
         className="flex min-h-0 flex-1 flex-col"
       >
-        <ul className="m-0 flex list-none flex-col gap-sb-1 overflow-y-auto py-sb-1">
+        <ul className="m-0 flex list-none flex-col gap-1 overflow-y-auto py-1">
           {shortcuts.map((item) => {
             const selected = selectedSportId === item.id;
             const label = t(locale, item.labelKey);
@@ -45,18 +45,18 @@ export function MobileIconRail({ locale, items }: MobileIconRailProps) {
                     type="button"
                     aria-label={label}
                     aria-current={selected ? "page" : undefined}
-                    data-sb-sport-id={item.id}
+                    data-sport-id={item.id}
                     onClick={() => setSelectedSportId(item.id)}
                     className={cn(
-                      "flex w-full cursor-pointer items-center justify-center border-0 bg-transparent py-sb-2",
-                      "hover:bg-sb-nav-control focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sb-text-on-nav",
+                      "flex w-full cursor-pointer items-center justify-center border-0 bg-transparent py-2",
+                      "hover:bg-nav-control focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-text-on-nav",
                       selected &&
-                        "bg-sb-nav-control shadow-[inset_3px_0_0_0_var(--sb-color-accent-cta)]",
+                        "bg-nav-control shadow-[inset_3px_0_0_0_var(--color-accent-cta)]",
                     )}
                   >
                     <SidebarSportIcon
                       token={item.iconToken}
-                      className="h-5 w-5 shrink-0 text-sb-text-on-nav"
+                      className="h-5 w-5 shrink-0 text-text-on-nav"
                     />
                   </button>
                 </SbTooltip>

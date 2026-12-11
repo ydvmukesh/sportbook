@@ -7,7 +7,7 @@ import type { Locale, SidebarDeckMatchCard as MatchCard } from "@/types/sportboo
 
 function CricketSportIcon() {
   return (
-    <svg viewBox="0 0 32 32" className="h-5 w-5 shrink-0 text-sb-nav-mid" aria-hidden focusable="false">
+    <svg viewBox="0 0 32 32" className="h-5 w-5 shrink-0 text-nav-mid" aria-hidden focusable="false">
       <path
         fill="currentColor"
         d="M32 28a4 4 0 11-8 0 4 4 0 018 0zM3.9 25.3L.3 29a1 1 0 000 1.4l1.4 1.4c.4.4 1 .4 1.4 0l3.6-3.6L4 25.3zM31.4 4.8L27.2.6a2 2 0 00-2.9 0L10.2 14.7a2 2 0 000 2.9l.7.7-5.6 5.6 2.8 2.8 5.6-5.6.7.7c.8.8 2.1.8 2.9 0L31.4 7.7c.8-.8.8-2.1 0-2.9z"
@@ -18,7 +18,7 @@ function CricketSportIcon() {
 
 function HollowStarIcon() {
   return (
-    <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-sb-accent-cta" aria-hidden>
+    <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-accent-cta" aria-hidden>
       <path
         fill="none"
         stroke="currentColor"
@@ -51,42 +51,42 @@ export function SidebarDeckMatchCard({
   const away = t(locale, match.awayNameKey);
 
   return (
-    <article className="flex flex-col gap-sb-2 p-sb-2">
-      <div className="flex items-start gap-sb-2">
+    <article className="flex flex-col gap-2 p-2">
+      <div className="flex items-start gap-2">
         <CricketSportIcon />
-        <p className="m-0 min-w-0 flex-1 text-sb-xs font-medium leading-[1.2] text-sb-nav-mid">
+        <p className="m-0 min-w-0 flex-1 text-xs font-medium leading-[1.2] text-nav-mid">
           {t(locale, match.headerKey)}
         </p>
         {showFavoriteStar ? (
           <button
             type="button"
-            className="shrink-0 cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sb-text-primary"
+            className="shrink-0 cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
             aria-label={t(locale, "sidebar.addToFavorites")}
           >
             <HollowStarIcon />
           </button>
         ) : null}
       </div>
-      <p className="m-0 text-sb-xs leading-[1.25] text-[#8a9a3a]">
+      <p className="m-0 text-xs leading-[1.25] text-[#8a9a3a]">
         {t(locale, match.metaKey)}
       </p>
-      <ul className="m-0 flex list-none flex-col gap-sb-1 p-0">
-        <li className="flex items-center gap-sb-2 text-sb-sm font-medium text-sb-text-primary">
+      <ul className="m-0 flex list-none flex-col gap-1 p-0">
+        <li className="flex items-center gap-2 text-sm font-medium text-text-primary">
           <span
-            className="h-5 w-5 shrink-0 rounded-sb-sm bgborder-subtle"
+            className="h-5 w-5 shrink-0 rounded-sm bgborder-subtle"
             aria-hidden
           />
           <span className="truncate">{home}</span>
         </li>
-        <li className="flex items-center gap-sb-2 text-sb-sm font-medium text-sb-text-primary">
+        <li className="flex items-center gap-2 text-sm font-medium text-text-primary">
           <span
-            className="h-5 w-5 shrink-0 rounded-sb-sm bgborder-subtle"
+            className="h-5 w-5 shrink-0 rounded-sm bgborder-subtle"
             aria-hidden
           />
           <span className="truncate">{away}</span>
         </li>
       </ul>
-      <div className="flex gap-sb-2">
+      <div className="flex gap-2">
         {match.outcomes.map((outcome) => {
           const selectionId = `${match.id}-${outcome.id}`;
           const isSelected = selections.some((s) => s.id === selectionId);
@@ -96,11 +96,11 @@ export function SidebarDeckMatchCard({
               key={outcome.id}
               type="button"
               className={cn(
-                "flex flex-1 cursor-pointer items-center justify-between gap-sb-2 rounded-full",
-                "border border-sb-border-subtle bg-sb-surface-odds p-sb-1 px-sb-3 text-sb-xs font-medium text-sb-text-primary",
-                "hover:border-sb-border-list",
-                "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sb-text-primary",
-                "aria-pressed:border-sb-accent-cta aria-pressed:bg-[color-mix(in_srgb,var(--sb-color-accent-cta)_12%,white)]",
+                "flex flex-1 cursor-pointer items-center justify-between gap-2 rounded-full",
+                "border border-border-subtle bg-surface-odds p-1 px-3 text-xs font-medium text-text-primary",
+                "hover:border-border-list",
+                "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary",
+                "aria-pressed:border-accent-cta aria-pressed:bg-[color-mix(in_srgb,var(--color-accent-cta)_12%,white)]",
               )}
               aria-pressed={isSelected}
               aria-label={`${home} ${t(locale, "match.vs")} ${away}, ${label}`}

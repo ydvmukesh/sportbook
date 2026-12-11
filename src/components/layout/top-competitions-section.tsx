@@ -37,9 +37,9 @@ function TrophyChampIcon() {
 }
 
 const competitionItemClass = cn(
-  "flex w-full cursor-pointer items-center gap-sb-2 rounded-sb-sm border-0 bg-sb-nav-toggle-bg",
-  "p-sb-2 px-sb-3 text-left text-sb-nav-toggle-text hover:bg-sb-nav-control",
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sb-text-on-nav",
+  "flex w-full cursor-pointer items-center gap-2 rounded-sm border-0 bg-nav-toggle-bg",
+  "p-2 px-3 text-left text-nav-toggle-text hover:bg-nav-control",
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-nav",
 );
 
 export function TopCompetitionsSection({
@@ -54,7 +54,7 @@ export function TopCompetitionsSection({
       icon={<TrophyChampIcon />}
     >
       {feed.items.length > 0 ? (
-        <ul className="flex flex-col gap-0.5 px-sb-1 pb-sb-1">
+        <ul className="flex flex-col gap-0.5 px-1 pb-1">
           {feed.items.map((item) => (
             <li key={item.id}>
               <button type="button" className={competitionItemClass}>
@@ -64,7 +64,7 @@ export function TopCompetitionsSection({
                 >
                   {COMPETITION_FLAG[item.countryCode] ?? item.countryCode.toUpperCase()}
                 </span>
-                <span className="truncate text-sb-xs font-medium">
+                <span className="truncate text-xs font-medium">
                   {t(locale, item.nameKey)}
                 </span>
               </button>

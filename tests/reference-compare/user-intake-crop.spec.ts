@@ -64,7 +64,7 @@ test.describe("P8 user intake crop", () => {
   if (entries.length === 0) {
     test("no intake entries with file + compareTarget yet (P8.1+)", () => {
       test.info().annotations.push({
-        type: "p-sb-8-intake",
+        type: "p-8-intake",
         description:
           "Add manifest entry with file and compareTarget after user screen-share.",
       });
@@ -85,7 +85,7 @@ test.describe("P8 user intake crop", () => {
 
       await page.goto("/");
       const selector = entry.compareTarget?.dataSb
-        ? `[data-sb="${entry.compareTarget.dataSb}"]`
+        ? `[data-ui="${entry.compareTarget.dataSb}"]`
         : `[data-layout="${entry.compareTarget?.dataLayout}"]`;
       const element = page.locator(selector).first();
       await expect(element).toBeVisible();
@@ -119,7 +119,7 @@ test.describe("P8 user intake crop", () => {
         contentType: "image/png",
       });
 
-      const reportPath = path.join(REPORT_DIR, `p-sb-8-${entry.id}-report.json`);
+      const reportPath = path.join(REPORT_DIR, `p-8-${entry.id}-report.json`);
       fs.mkdirSync(path.dirname(reportPath), { recursive: true });
       fs.writeFileSync(
         reportPath,

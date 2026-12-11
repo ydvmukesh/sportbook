@@ -21,18 +21,18 @@ function formatKickoff(iso: string, locale: Locale): string {
 }
 
 const teamLineClass =
-  "grid grid-cols-[2.25rem_14px_minmax(0,1fr)_auto] items-center gap-sb-1 leading-[1.2]";
+  "grid grid-cols-[2.25rem_14px_minmax(0,1fr)_auto] items-center gap-1 leading-[1.2]";
 
 export function EventRow({ locale, event }: EventRowProps) {
   return (
     <article
       className={cn(
-        "grid min-h-sb-match-row grid-cols-[minmax(0,1fr)_auto] items-center gap-sb-2",
-        "border-b border-sb-border-list bg-sb-surface-main px-sb-2 py-sb-1",
+        "grid min-h-match-row grid-cols-[minmax(0,1fr)_auto] items-center gap-2",
+        "border-b border-border-list bg-surface-main px-2 py-1",
       )}
-      data-sb="match-row"
+      data-ui="match-row"
     >
-      <div className="flex min-w-0 items-center gap-sb-1">
+      <div className="flex min-w-0 items-center gap-1">
         <EventRowControls locale={locale} />
         <EventActionBar
           locale={locale}
@@ -42,11 +42,11 @@ export function EventRow({ locale, event }: EventRowProps) {
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <div className={teamLineClass}>
             {event.isLive ? (
-              <span className="text-sb-xs font-sb-semibold text-sb-live tabular-nums">
+              <span className="text-xs font-semibold text-live tabular-nums">
                 {event.liveMinute != null ? `${event.liveMinute}'` : t(locale, "section.live")}
               </span>
             ) : (
-              <span className="text-sb-xs text-sb-text-muted tabular-nums">
+              <span className="text-xs text-text-muted tabular-nums">
                 {formatKickoff(event.startTime, locale)}
               </span>
             )}
@@ -58,17 +58,17 @@ export function EventRow({ locale, event }: EventRowProps) {
             ) : (
               <span className="size-3.5" aria-hidden />
             )}
-            <span className="truncate font-sb-medium text-sb-text-primary">
+            <span className="truncate font-medium text-text-primary">
               {t(locale, event.home.nameKey)}
             </span>
             {event.score ? (
-              <span className="text-sb-xs font-sb-semibold text-sb-text-primary tabular-nums">
+              <span className="text-xs font-semibold text-text-primary tabular-nums">
                 {event.score.home}
               </span>
             ) : null}
           </div>
           <div className={teamLineClass}>
-            <span className="text-sb-xs text-sb-text-muted tabular-nums" aria-hidden />
+            <span className="text-xs text-text-muted tabular-nums" aria-hidden />
             {event.away.flagSrc ? (
               <TeamFlagIcon
                 src={event.away.flagSrc}
@@ -77,11 +77,11 @@ export function EventRow({ locale, event }: EventRowProps) {
             ) : (
               <span className="size-3.5" aria-hidden />
             )}
-            <span className="truncate font-sb-medium text-sb-text-primary">
+            <span className="truncate font-medium text-text-primary">
               {t(locale, event.away.nameKey)}
             </span>
             {event.score ? (
-              <span className="text-sb-xs font-sb-semibold text-sb-text-primary tabular-nums">
+              <span className="text-xs font-semibold text-text-primary tabular-nums">
                 {event.score.away}
               </span>
             ) : null}

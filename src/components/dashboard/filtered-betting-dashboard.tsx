@@ -26,7 +26,7 @@ export function FilteredBettingDashboard({
     return (
       <section
         aria-live="polite"
-        className="rounded bg-sb-surface-main p-6 text-center text-sm text-sb-text-muted shadow-sm"
+        className="rounded bg-surface-main p-6 text-center text-sm text-text-muted shadow-sm"
       >
         {t(locale, "sports.noEvents")}
       </section>

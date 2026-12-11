@@ -9,7 +9,7 @@ export function SkipLink({ locale }: SkipLinkProps) {
   return (
     <a
       href="#main-content"
-      className="absolute -left-[9999px] z-[100] rounded-sb-sm bg-sb-surface-main px-4 py-2 font-semibold text-sb-text-primary shadow-md focus:left-4 focus:top-4"
+      className="absolute -left-[9999px] z-[100] rounded-sm bg-surface-main px-4 py-2 font-semibold text-text-primary shadow-md focus:left-4 focus:top-4"
     >
       {t(locale, "a11y.skipToMain")}
     </a>

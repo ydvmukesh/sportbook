@@ -10,9 +10,9 @@ export function RightRailGridSync() {
   useEffect(() => {
     const grid = document.querySelector('[data-layout="betting-grid"]');
     if (!grid) return;
-    grid.setAttribute("data-sb-right-collapsed", collapsed ? "true" : "false");
+    grid.setAttribute("data-right-collapsed", collapsed ? "true" : "false");
     return () => {
-      grid.removeAttribute("data-sb-right-collapsed");
+      grid.removeAttribute("data-right-collapsed");
     };
   }, [collapsed]);
 

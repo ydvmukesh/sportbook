@@ -26,13 +26,13 @@ export function EventMarketsRow({ locale, event }: EventMarketsRowProps) {
       className={cn(
         "grid gap-0.5",
         extended
-          ? "grid-cols-[repeat(6,var(--sb-layout-odds-cell-width-compact))_var(--sb-layout-odds-more-width)]"
-          : "grid-cols-[repeat(3,var(--sb-layout-odds-cell-width))]",
+          ? "grid-cols-[repeat(6,var(--layout-odds-cell-width-compact))_var(--layout-odds-more-width)]"
+          : "grid-cols-[repeat(3,var(--layout-odds-cell-width))]",
       )}
       role="group"
       aria-label={t(locale, "match.mainMarket")}
-      data-sb="match-markets-row"
-      data-sb-extended={extended ? "true" : "false"}
+      data-ui="match-markets-row"
+      data-extended={extended ? "true" : "false"}
     >
       {mainMarket.outcomes.map((outcome) => (
         <OddsCell

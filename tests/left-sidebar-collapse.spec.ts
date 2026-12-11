@@ -12,11 +12,11 @@ test("P3.2 collapse control toggles sidebar width and content", async ({
 }) => {
   await page.goto("/");
 
-  const aside = page.locator('[data-sb="left-sidebar"]');
+  const aside = page.locator('[data-ui="left-sidebar"]');
   const toggle = page
-    .locator('[data-sb-region="left-sidebar-toolbar"]')
+    .locator('[data-region="left-sidebar-toolbar"]')
     .getByRole("button", { name: "Collapse block" });
-  const sportsTree = page.locator('[data-sb-region="left-sidebar-sports-tree"]');
+  const sportsTree = page.locator('[data-region="left-sidebar-sports-tree"]');
   const main = page.locator('[data-layout-column="main"]');
   const grid = page.locator('[data-layout="betting-grid"]');
 
@@ -33,13 +33,13 @@ test("P3.2 collapse control toggles sidebar width and content", async ({
   await toggle.click();
   await main.hover();
 
-  await expect(aside).toHaveAttribute("data-sb-collapsed", "true");
+  await expect(aside).toHaveAttribute("data-collapsed", "true");
   const collapsedToggle = page
-    .locator('[data-sb-region="left-sidebar-toolbar"]')
+    .locator('[data-region="left-sidebar-toolbar"]')
     .getByRole("button", { name: "Expand block" });
   await expect(collapsedToggle).toHaveAttribute("aria-expanded", "false");
   await expect(sportsTree).toBeHidden();
-  await expect(grid).toHaveAttribute("data-sb-left-collapsed", "true");
+  await expect(grid).toHaveAttribute("data-left-collapsed", "true");
 
   const collapsedWidth = await aside.evaluate((el) =>
     Math.round(el.getBoundingClientRect().width),
@@ -54,7 +54,7 @@ test("P3.2 collapse control toggles sidebar width and content", async ({
     Math.round(el.getBoundingClientRect().width),
   );
 
-  const toolbar = page.locator('[data-sb-region="left-sidebar-toolbar"]');
+  const toolbar = page.locator('[data-region="left-sidebar-toolbar"]');
   const railToolbarBox = await toolbar.evaluate((el) => {
     const r = el.getBoundingClientRect();
     return { left: Math.round(r.left), top: Math.round(r.top) };
@@ -71,7 +71,7 @@ test("P3.2 collapse control toggles sidebar width and content", async ({
   expect(Math.abs(peekToolbarBox.top - railToolbarBox.top)).toBeLessThanOrEqual(1);
 
   const panelWidth = await page
-    .locator('[data-sb-region="left-sidebar-panel"]')
+    .locator('[data-region="left-sidebar-panel"]')
     .evaluate((el) => Math.round(el.getBoundingClientRect().width));
   expect(panelWidth).toBeGreaterThanOrEqual(252);
   expect(panelWidth).toBeLessThanOrEqual(256);
@@ -86,7 +86,7 @@ test("P3.2 collapse control toggles sidebar width and content", async ({
   expect(mainWidthPeek).toBe(mainWidthCollapsed);
 
   const peekToggle = page
-    .locator('[data-sb-region="left-sidebar-toolbar"]')
+    .locator('[data-region="left-sidebar-toolbar"]')
     .getByRole("button", { name: "Pin block" });
   const toggleStyle = await peekToggle.evaluate((el) => {
     const s = getComputedStyle(el);
@@ -104,19 +104,19 @@ test("collapsed rail toggle shows Expand block tooltip on hover", async ({
   await page.goto("/");
 
   await page
-    .locator('[data-sb-region="left-sidebar-toolbar"]')
+    .locator('[data-region="left-sidebar-toolbar"]')
     .getByRole("button", { name: "Collapse block" })
     .click();
-  const aside = page.locator('[data-sb="left-sidebar"]');
+  const aside = page.locator('[data-ui="left-sidebar"]');
   const main = page.locator('[data-layout-column="main"]');
   const mainBox = await main.boundingBox();
   if (mainBox) {
     await page.mouse.move(mainBox.x + mainBox.width / 2, mainBox.y + 80);
   }
-  await expect(aside).toHaveAttribute("data-sb-hover-peek", "false");
+  await expect(aside).toHaveAttribute("data-hover-peek", "false");
 
   const toggle = page
-    .locator('[data-sb-region="left-sidebar-toolbar"]')
+    .locator('[data-region="left-sidebar-toolbar"]')
     .getByRole("button", { name: "Expand block" });
   await toggle.focus();
   await page.waitForTimeout(350);

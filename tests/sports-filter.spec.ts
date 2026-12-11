@@ -21,7 +21,7 @@ test("sports menu filters the event feed", async ({ page }) => {
 
 test("hero carousel advances to second slide", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator('[data-sb="hero-a11y-title"]')).toContainText(
+  await expect(page.locator('[data-ui="hero-a11y-title"]')).toContainText(
     "International partner of Serie A",
   );
   await page.getByRole("button", { name: "Next slide" }).click();

@@ -50,9 +50,9 @@ function StepAngleRight() {
 }
 
 const stepperBtnClass = cn(
-  "flex cursor-pointer items-center justify-center rounded-sb-sm border-0 bg-transparent",
-  "p-sb-1 text-sb-text-on-nav hover:bg-black/15",
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sb-text-on-nav",
+  "flex cursor-pointer items-center justify-center rounded-sm border-0 bg-transparent",
+  "p-1 text-text-on-nav hover:bg-black/15",
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-nav",
 );
 
 export function TopGamesSection({ locale, feed }: TopGamesSectionProps) {
@@ -75,8 +75,8 @@ export function TopGamesSection({ locale, feed }: TopGamesSectionProps) {
   const stepper =
     slideCount > 1 ? (
       <div
-        className="flex shrink-0 items-center gap-0.5 px-sb-1"
-        data-sb-region="left-sidebar-top-games-stepper"
+        className="flex shrink-0 items-center gap-0.5 px-1"
+        data-region="left-sidebar-top-games-stepper"
       >
         <button
           type="button"
@@ -86,9 +86,9 @@ export function TopGamesSection({ locale, feed }: TopGamesSectionProps) {
         >
           <StepAngleLeft />
         </button>
-        <span className="flex min-w-5 items-baseline justify-center gap-0.5 text-sb-text-on-nav">
-          <span className="text-sb-xs">{safeIndex + 1}</span>
-          <span className="text-sb-xs opacity-70">{slideCount}</span>
+        <span className="flex min-w-5 items-baseline justify-center gap-0.5 text-text-on-nav">
+          <span className="text-xs">{safeIndex + 1}</span>
+          <span className="text-xs opacity-70">{slideCount}</span>
         </span>
         <button
           type="button"
@@ -113,8 +113,8 @@ export function TopGamesSection({ locale, feed }: TopGamesSectionProps) {
       {slide ? (
         <div
           className={cn(
-            "mx-sb-1 mb-sb-1 flex flex-col overflow-hidden rounded-sb-xl",
-            "border border-sb-border-subtle bg-sb-surface-main text-sb-text-primary shadow-sm",
+            "mx-1 mb-1 flex flex-col overflow-hidden rounded-xl",
+            "border border-border-subtle bg-surface-main text-text-primary shadow-sm",
           )}
         >
           <SidebarDeckMatchCard locale={locale} match={slide} />

@@ -39,8 +39,8 @@ export function RecommendedSection({
       icon={<ThumbsUpIcon />}
     >
       {feed.items.length > 0 ? (
-        <div className="flex flex-col overflow-hidden rounded-sb-sm bg-sb-sidebar-surface">
-          <ul className="m-0 list-none divide-y divide-sb-border-subtle p-0">
+        <div className="flex flex-col overflow-hidden rounded-sm bg-sidebar-surface">
+          <ul className="m-0 list-none divide-y divide-border-subtle p-0">
             {feed.items.map((item) => (
               <li key={item.id}>
                 <SidebarDeckMatchCard locale={locale} match={item} />
@@ -50,9 +50,9 @@ export function RecommendedSection({
           <button
             type="button"
             className={cn(
-              "w-full cursor-pointer border-0 border-t border-sb-border-subtle bg-sb-sidebar-row-hover",
-              "p-sb-2 px-sb-3 text-sb-xs font-medium text-sb-nav-mid hover:bg-sb-sidebar-row-active",
-              "focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-sb-text-primary",
+              "w-full cursor-pointer border-0 border-t border-border-subtle bg-sidebar-row-hover",
+              "p-2 px-3 text-xs font-medium text-nav-mid hover:bg-sidebar-row-active",
+              "focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-text-primary",
             )}
           >
             {t(locale, "sidebar.recommendedShowAll")}

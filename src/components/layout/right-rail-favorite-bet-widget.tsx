@@ -70,11 +70,11 @@ export function RightRailFavoriteBetWidget({
 
   return (
     <section
-      data-sb-region="right-rail-favorite-bet"
+      data-region="right-rail-favorite-bet"
       aria-labelledby="sb-favorite-bet-heading"
-      className="shrink-0 rounded-sb-md bg-sb-sidebar-surface p-sb-2"
+      className="shrink-0 rounded-md bg-sidebar-surface p-2"
     >
-      <header className="mb-sb-2 flex items-center justify-between gap-sb-2">
+      <header className="mb-2 flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-1.5">
           <Image
             src="/assets/ui/icon-coupon-champ.svg"
@@ -85,35 +85,35 @@ export function RightRailFavoriteBetWidget({
           />
           <h3
             id="sb-favorite-bet-heading"
-            className="m-0 text-sb-sm font-semibold text-sb-nav-mid"
+            className="m-0 text-sm font-semibold text-nav-mid"
           >
             {t(locale, "rightRail.favoriteBet.title")}
           </h3>
         </div>
         {slideCount > 1 ? (
-          <div className="flex shrink-0 items-center gap-1 rounded-sb-sm bg-sb-surface-panel p-0.5 px-1">
+          <div className="flex shrink-0 items-center gap-1 rounded-sm bg-surface-panel p-0.5 px-1">
             <button
               type="button"
               className={cn(
                 "flex cursor-pointer items-center justify-center border-0 bg-transparent p-1",
-                "text-sb-nav-control hover:text-sb-nav-mid",
-                "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sb-accent-cta",
+                "text-nav-control hover:text-nav-mid",
+                "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
               )}
               aria-label={t(locale, "rightRail.favoriteBet.previous")}
               onClick={goPrev}
             >
               <StepAngleLeft />
             </button>
-            <span className="text-sb-xs text-sb-text-primary tabular-nums">
+            <span className="text-xs text-text-primary tabular-nums">
               <span>{safeIndex + 1}</span>
-              <span className="text-sb-text-muted">/{slideCount}</span>
+              <span className="text-text-muted">/{slideCount}</span>
             </span>
             <button
               type="button"
               className={cn(
                 "flex cursor-pointer items-center justify-center border-0 bg-transparent p-1",
-                "text-sb-nav-control hover:text-sb-nav-mid",
-                "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sb-accent-cta",
+                "text-nav-control hover:text-nav-mid",
+                "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
               )}
               aria-label={t(locale, "rightRail.favoriteBet.next")}
               onClick={goNext}
@@ -123,34 +123,34 @@ export function RightRailFavoriteBetWidget({
           </div>
         ) : null}
       </header>
-      <article className="rounded-sb-md border border-sb-border-subtle bg-sb-surface-main p-sb-2">
-        <div className="mb-1 flex items-start justify-between gap-sb-2">
-          <p className="m-0 text-sb-sm font-semibold leading-tight text-sb-text-primary">
+      <article className="rounded-md border border-border-subtle bg-surface-main p-2">
+        <div className="mb-1 flex items-start justify-between gap-2">
+          <p className="m-0 text-sm font-semibold leading-tight text-text-primary">
             {t(locale, slide.homeNameKey)} — {t(locale, slide.awayNameKey)}
           </p>
           {slide.isLive ? (
-            <span className="shrink-0 rounded-sb-sm bg-sb-accent-cta px-1.5 py-0.5 text-sb-2xs font-bold tracking-wide text-white">
+            <span className="shrink-0 rounded-sm bg-accent-cta px-1.5 py-0.5 text-2xs font-bold tracking-wide text-white">
               {t(locale, slide.statusKey)}
             </span>
           ) : null}
         </div>
-        <p className="mb-sb-2 text-sb-xs leading-[1.35] text-sb-text-muted">
+        <p className="mb-2 text-xs leading-[1.35] text-text-muted">
           {t(locale, slide.detailKey)}
         </p>
-        <div className="mb-sb-2 flex items-center gap-sb-2">
-          <span className="rounded-sb-sm border border-sb-border-subtle bg-sb-surface-panel px-2.5 py-1 text-sb-sm font-semibold tabular-nums">
+        <div className="mb-2 flex items-center gap-2">
+          <span className="rounded-sm border border-border-subtle bg-surface-panel px-2.5 py-1 text-sm font-semibold tabular-nums">
             {slide.odds.toFixed(2)}
           </span>
-          <span className="text-sb-xs text-sb-text-muted">
+          <span className="text-xs text-text-muted">
             {t(locale, slide.marketLabelKey)}
           </span>
         </div>
         <button
           type="button"
           className={cn(
-            "w-full cursor-pointer rounded-sb-md border-0 px-sb-2 py-[9px]",
-            "text-sb-sm font-medium text-white bg-sb-nav-control hover:bg-sb-nav-mid",
-            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sb-accent-cta",
+            "w-full cursor-pointer rounded-md border-0 px-2 py-[9px]",
+            "text-sm font-medium text-white bg-nav-control hover:bg-nav-mid",
+            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cta",
           )}
           onClick={handleAddToBetSlip}
         >

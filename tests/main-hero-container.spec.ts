@@ -12,12 +12,12 @@ test("P5.1 main hero container contract", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
 
-  const hero = page.locator('[data-sb="main-hero"]');
+  const hero = page.locator('[data-ui="main-hero"]');
   await expect(hero).toBeVisible();
 
   const metrics = await page.evaluate(() => {
-    const heroEl = document.querySelector('[data-sb="main-hero"]');
-    const carouselEl = document.querySelector('[data-sb="main-hero-carousel"]');
+    const heroEl = document.querySelector('[data-ui="main-hero"]');
+    const carouselEl = document.querySelector('[data-ui="main-hero-carousel"]');
     const mainEl = document.querySelector('[data-layout-column="main"]');
     if (!heroEl || !carouselEl || !mainEl) return null;
 

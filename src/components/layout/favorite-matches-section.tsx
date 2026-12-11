@@ -28,7 +28,7 @@ function StarIcon() {
 
 function FavoriteHintStarIcon() {
   return (
-    <svg viewBox="0 0 16 16" className="inline h-3.5 w-3.5 align-[-2px] text-sb-accent-cta" aria-hidden>
+    <svg viewBox="0 0 16 16" className="inline h-3.5 w-3.5 align-[-2px] text-accent-cta" aria-hidden>
       <path
         fill="currentColor"
         d="m8.8.5 2 4.1 4.5.8c.7.2 1 1 .5 1.5l-3.1 3.4.6 4.7c0 .7-.6 1.2-1.3 1l-4-2.1-4 2c-.6.3-1.3-.2-1.3-1l.6-4.6L.3 7c-.5-.5-.3-1.3.4-1.5l4.4-.8L7.3.5a.8.8 0 0 1 1.5 0Z"
@@ -38,9 +38,9 @@ function FavoriteHintStarIcon() {
 }
 
 const sublistItemClass = cn(
-  "block w-full cursor-pointer rounded-sb-sm border-0 bg-sb-nav-toggle-bg",
-  "p-sb-2 px-sb-3 text-left text-sb-nav-toggle-text hover:bg-sb-nav-control",
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sb-text-on-nav",
+  "block w-full cursor-pointer rounded-sm border-0 bg-nav-toggle-bg",
+  "p-2 px-3 text-left text-nav-toggle-text hover:bg-nav-control",
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-nav",
 );
 
 export function FavoriteMatchesSection({
@@ -55,15 +55,15 @@ export function FavoriteMatchesSection({
       icon={<StarIcon />}
     >
       {feed.items.length > 0 ? (
-        <ul className="flex flex-col gap-0.5 px-sb-1 pb-sb-1">
+        <ul className="flex flex-col gap-0.5 px-1 pb-1">
           {feed.items.map((item) => (
             <li key={item.id}>
               <button type="button" className={sublistItemClass}>
-                <span className="block truncate text-sb-xs font-medium">
+                <span className="block truncate text-xs font-medium">
                   {t(locale, item.homeNameKey)} — {t(locale, item.awayNameKey)}
                 </span>
                 {item.championshipKey ? (
-                  <span className="block truncate text-sb-2xs opacity-75">
+                  <span className="block truncate text-2xs opacity-75">
                     {t(locale, item.championshipKey)}
                   </span>
                 ) : null}
@@ -72,7 +72,7 @@ export function FavoriteMatchesSection({
           ))}
         </ul>
       ) : (
-        <p className="m-0 rounded-sb-sm bg-sb-sidebar-surface p-sb-3 px-sb-2 text-center text-sb-xs leading-[1.35] text-sb-nav-mid">
+        <p className="m-0 rounded-sm bg-sidebar-surface p-3 px-2 text-center text-xs leading-[1.35] text-nav-mid">
           {t(locale, "sidebar.favoritesEmptyPress")}{" "}
           <FavoriteHintStarIcon />{" "}
           {t(locale, "sidebar.favoritesEmptySuffix")}

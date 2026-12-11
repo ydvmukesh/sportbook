@@ -26,7 +26,7 @@ export function HeroBannerSlide({ locale, hero }: HeroBannerSlideProps) {
 
   if (hero.imageSrc) {
     return (
-      <div className="relative flex h-full overflow-hidden rounded-sb-md p-0 text-white">
+      <div className="relative flex h-full overflow-hidden rounded-md p-0 text-white">
         <Image
           src={hero.imageSrc}
           alt=""
@@ -35,8 +35,8 @@ export function HeroBannerSlide({ locale, hero }: HeroBannerSlideProps) {
           sizes="(min-width: 1024px) 1254px, 100vw"
           className="rounded-[inherit] object-cover object-center"
         />
-        <p className="sr-only" data-sb="hero-a11y">
-          <span data-sb="hero-a11y-title">{title}</span>
+        <p className="sr-only" data-ui="hero-a11y">
+          <span data-ui="hero-a11y-title">{title}</span>
           <span>{subtitle}</span>
         </p>
       </div>
@@ -46,27 +46,27 @@ export function HeroBannerSlide({ locale, hero }: HeroBannerSlideProps) {
   return (
     <div
       className={cn(
-        "relative flex h-full items-center justify-between gap-sb-4 overflow-hidden rounded-sb-md p-sb-4 px-sb-5 text-white",
+        "relative flex h-full items-center justify-between gap-4 overflow-hidden rounded-md p-4 px-5 text-white",
         hero.variant === "brand" && slideBrandAfter,
       )}
       style={{ background: HERO_GRADIENTS[hero.variant] }}
     >
       <div className="relative z-[1] min-w-0 flex-1">
-        <p className="text-sb-xs font-bold leading-[1.2] tracking-[0.06em] uppercase opacity-92">
+        <p className="text-xs font-bold leading-[1.2] tracking-[0.06em] uppercase opacity-92">
           {t(locale, "hero.sponsoredLabel")}
         </p>
-        <h2 className="mt-sb-1 text-[clamp(1.125rem,1.6vw,1.5rem)] leading-[1.15] font-bold uppercase">
+        <h2 className="mt-1 text-[clamp(1.125rem,1.6vw,1.5rem)] leading-[1.15] font-bold uppercase">
           {title}
         </h2>
-        <p className="mt-sb-1 max-w-md text-sb-sm leading-[1.3] opacity-92">{subtitle}</p>
+        <p className="mt-1 max-w-md text-sm leading-[1.3] opacity-92">{subtitle}</p>
       </div>
       <div className="relative z-[1] shrink-0">
         <button
           type="button"
           className={cn(
-            "cursor-pointer border-0 bg-sb-accent-cta px-[1.15rem] py-[0.55rem]",
-            "text-sb-xs leading-[1.2] font-bold tracking-[0.04em] text-white uppercase",
-            "rounded-sb-full shadow-[0_2px_6px_rgb(0_0_0/20%)]",
+            "cursor-pointer border-0 bg-accent-cta px-[1.15rem] py-[0.55rem]",
+            "text-xs leading-[1.2] font-bold tracking-[0.04em] text-white uppercase",
+            "rounded-full shadow-[0_2px_6px_rgb(0_0_0/20%)]",
             "hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
           )}
         >

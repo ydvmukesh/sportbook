@@ -16,11 +16,11 @@ export function RegistrationPhoneMegaField({ locale }: RegistrationPhoneMegaFiel
   const codeId = useId();
 
   return (
-    <div className="flex flex-col gap-sb-2" data-sb-region="registration-phone-mega">
+    <div className="flex flex-col gap-2" data-region="registration-phone-mega">
       <div
         className={cn(
-          "flex items-stretch gap-0 overflow-hidden rounded-sb-md border border-sb-border-subtle bg-sb-surface-main",
-          "focus-within:outline-2 focus-within:outline-offset-0 focus-within:outline-sb-accent-cta",
+          "flex items-stretch gap-0 overflow-hidden rounded-md border border-border-subtle bg-surface-main",
+          "focus-within:outline-2 focus-within:outline-offset-0 focus-within:outline-accent-cta",
         )}
       >
         <span className="hidden" aria-hidden>
@@ -29,8 +29,8 @@ export function RegistrationPhoneMegaField({ locale }: RegistrationPhoneMegaFiel
         <button
           type="button"
           className={cn(
-            "flex shrink-0 cursor-pointer items-center gap-1 border-0 border-r border-sb-border-subtle",
-            "bg-sb-surface-panel p-2 px-1.5 text-sb-sm text-sb-text-primary hover:bg-sb-sidebar-row-hover",
+            "flex shrink-0 cursor-pointer items-center gap-1 border-0 border-r border-border-subtle",
+            "bg-surface-panel p-2 px-1.5 text-sm text-text-primary hover:bg-sidebar-row-hover",
           )}
           aria-label={t(locale, "registration.phoneCountryIndia")}
           aria-haspopup="listbox"
@@ -59,7 +59,7 @@ export function RegistrationPhoneMegaField({ locale }: RegistrationPhoneMegaFiel
           name="phone"
           autoComplete="tel"
           required
-          className="min-w-0 flex-1 border-0 bg-transparent p-2 px-sb-2 text-sb-sm focus-visible:outline-none"
+          className="min-w-0 flex-1 border-0 bg-transparent p-2 px-2 text-sm focus-visible:outline-none"
           placeholder={t(locale, "registration.phonePlaceholder")}
           aria-label={t(locale, "registration.phone")}
         />
@@ -77,9 +77,9 @@ export function RegistrationPhoneMegaField({ locale }: RegistrationPhoneMegaFiel
           name="codeDelivery"
           defaultValue="sms"
           className={cn(
-            "w-full cursor-pointer appearance-none rounded-sb-md border border-sb-border-subtle",
-            "bg-sb-surface-main py-1.5 pr-7 pl-sb-2 text-sb-xs text-sb-text-primary",
-            "focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-sb-accent-cta",
+            "w-full cursor-pointer appearance-none rounded-md border border-border-subtle",
+            "bg-surface-main py-1.5 pr-7 pl-2 text-xs text-text-primary",
+            "focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent-cta",
           )}
         >
           <option value="sms">{t(locale, "registration.codeSms")}</option>

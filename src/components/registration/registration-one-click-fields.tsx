@@ -11,9 +11,9 @@ type RegistrationOneClickFieldsProps = {
 };
 
 const selectClass = cn(
-  "w-full cursor-pointer appearance-none rounded-sb-md border border-sb-border-subtle",
-  "bg-sb-surface-main py-2 pr-7 pl-sb-2 text-sb-sm text-sb-text-primary",
-  "focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-sb-accent-cta",
+  "w-full cursor-pointer appearance-none rounded-md border border-border-subtle",
+  "bg-surface-main py-2 pr-7 pl-2 text-sm text-text-primary",
+  "focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent-cta",
 );
 
 const caretClass =
@@ -26,9 +26,9 @@ export function RegistrationOneClickFields({ locale }: RegistrationOneClickField
   const promoId = useId();
 
   return (
-    <div className="flex flex-col gap-sb-2" data-sb-region="registration-one-click-fields">
+    <div className="flex flex-col gap-2" data-region="registration-one-click-fields">
       <label className="flex flex-col gap-1" htmlFor={countryId}>
-        <span className="text-sb-xs text-sb-text-muted">
+        <span className="text-xs text-text-muted">
           {t(locale, "registration.country")}
         </span>
         <span className="relative flex items-center">
@@ -49,7 +49,7 @@ export function RegistrationOneClickFields({ locale }: RegistrationOneClickField
         </span>
       </label>
       <label className="flex flex-col gap-1" htmlFor={currencyId}>
-        <span className="text-sb-xs text-sb-text-muted">
+        <span className="text-xs text-text-muted">
           {t(locale, "registration.currency")}
         </span>
         <span className="relative flex items-center">
@@ -62,7 +62,7 @@ export function RegistrationOneClickFields({ locale }: RegistrationOneClickField
         </span>
       </label>
       <label className="flex flex-col gap-1" htmlFor={promoId}>
-        <span className="text-sb-xs text-sb-text-muted">
+        <span className="text-xs text-text-muted">
           {t(locale, "registration.promoCode")}
         </span>
         <input
@@ -71,9 +71,9 @@ export function RegistrationOneClickFields({ locale }: RegistrationOneClickField
           name="promoCode"
           autoComplete="off"
           className={cn(
-            "w-full rounded-sb-md border border-sb-border-subtle bg-sb-surface-main",
-            "p-2 px-sb-2 text-sb-sm text-sb-text-primary",
-            "focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-sb-accent-cta",
+            "w-full rounded-md border border-border-subtle bg-surface-main",
+            "p-2 px-2 text-sm text-text-primary",
+            "focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent-cta",
           )}
         />
       </label>

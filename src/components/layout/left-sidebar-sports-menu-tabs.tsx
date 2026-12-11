@@ -19,7 +19,7 @@ function LiveSignalIcon({ active }: { active: boolean }) {
       viewBox="0 0 16 16"
       className={cn(
         "h-4 w-4 shrink-0",
-        active ? "text-sb-accent-cta" : "text-current",
+        active ? "text-accent-cta" : "text-current",
       )}
       aria-hidden
       focusable="false"
@@ -61,11 +61,11 @@ function SportsMenuTab({
       />
       <span
         className={cn(
-          "flex w-full items-center justify-center gap-sb-2 rounded-sb-sm py-2 px-sb-3 text-sb-sm font-semibold uppercase tracking-wide",
+          "flex w-full items-center justify-center gap-2 rounded-sm py-2 px-3 text-sm font-semibold uppercase tracking-wide",
           active
-            ? "bg-sb-sidebar-tab-live text-sb-text-on-nav"
-            : "bg-sb-sidebar-tab-sports-idle text-sb-text-on-nav",
-          "group-focus-within:outline-2 group-focus-within:-outline-offset-2 group-focus-within:outline-sb-text-on-nav",
+            ? "bg-sidebar-tab-live text-text-on-nav"
+            : "bg-sidebar-tab-sports-idle text-text-on-nav",
+          "group-focus-within:outline-2 group-focus-within:-outline-offset-2 group-focus-within:outline-text-on-nav",
         )}
       >
         {children}
@@ -81,8 +81,8 @@ export function LeftSidebarSportsMenuTabs({
 
   return (
     <div
-      className="grid shrink-0 grid-cols-2 gap-1 rounded-t-sb-xl bg-sb-champ-head p-[3px]"
-      data-sb-region="left-sidebar-sports-menu-tabs"
+      className="grid shrink-0 grid-cols-2 gap-1 rounded-t-xl bg-champ-head p-[3px]"
+      data-region="left-sidebar-sports-menu-tabs"
       role="tablist"
       aria-label={t(locale, "sidebar.sportsMenuTabs")}
     >

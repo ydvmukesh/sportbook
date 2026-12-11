@@ -39,7 +39,7 @@ test.describe("P6.1 express panels crop", () => {
     if (!crop) throw new Error(`Missing crop ${CROP_ID}`);
 
     await page.goto("/");
-    const region = page.locator('[data-sb="express-panels"]');
+    const region = page.locator('[data-ui="express-panels"]');
     await expect(region).toBeVisible();
     await region.scrollIntoViewIfNeeded();
 
@@ -72,7 +72,7 @@ test.describe("P6.1 express panels crop", () => {
           matchApproxPercent: (1 - result.diffPixelRatio) * 100,
           referencePath: result.referencePath,
           captureMethod:
-            "[data-sb=express-panels] element screenshot top slice resized to manifest 1254×260",
+            "[data-ui=express-panels] element screenshot top slice resized to manifest 1254×260",
         },
         null,
         2,

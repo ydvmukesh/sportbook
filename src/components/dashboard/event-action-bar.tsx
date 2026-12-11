@@ -16,7 +16,7 @@ type ActionIcon = {
 };
 
 const actionBtnClass =
-  "flex size-5 cursor-default items-center justify-center border-0 bg-sb-surface-panel p-0 text-sb-text-muted rounded-sb-sm";
+  "flex size-5 cursor-default items-center justify-center border-0 bg-surface-panel p-0 text-text-muted rounded-sm";
 
 /** P5.5 — reference dashboard-game-action-bar (authorized SVG icons). */
 export function EventActionBar({
@@ -39,8 +39,8 @@ export function EventActionBar({
 
   return (
     <div
-      className="hidden w-[var(--sb-layout-match-action-width)] shrink-0 items-start gap-0.5 lg:flex"
-      data-sb-region="match-action-bar"
+      className="hidden w-[var(--layout-match-action-width)] shrink-0 items-start gap-0.5 lg:flex"
+      data-region="match-action-bar"
     >
       {showStreamGroup ? (
         <div className="flex flex-col gap-0.5">
