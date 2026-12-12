@@ -49,10 +49,8 @@ export function OddsCell({
       className={cn(
         "flex cursor-pointer items-center justify-center border border-[rgb(197_213_229)] px-1",
         "text-2xs font-semibold text-odds-value tabular-nums",
-        "h-[var(--layout-odds-cell-height)] rounded-sm bg-surface-odds",
-        compact
-          ? "min-w-[var(--layout-odds-cell-width-compact)]"
-          : "min-w-[var(--layout-odds-cell-width)]",
+        "h-odds-cell rounded-sm bg-surface-odds",
+        compact ? "min-w-odds-cell-compact" : "min-w-odds-cell",
         "hover:bg-surface-odds-hover",
         "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
         isSelected && "bg-accent-cta text-white",

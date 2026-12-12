@@ -17,6 +17,8 @@ type LeftSidebarDeckSectionProps = {
   trailing?: ReactNode;
   children?: ReactNode;
   defaultExpanded?: boolean;
+  /** Stacked deck band (no per-row outer radius). */
+  stacked?: boolean;
 };
 
 /**
@@ -31,6 +33,7 @@ export function LeftSidebarDeckSection({
   trailing,
   children,
   defaultExpanded = false,
+  stacked = false,
 }: LeftSidebarDeckSectionProps) {
   const panelId = useId();
   const [expanded, setExpanded] = useState(defaultExpanded);
@@ -42,14 +45,19 @@ export function LeftSidebarDeckSection({
     <section
       data-region={region}
       aria-label={sectionLabel}
-      className="flex flex-col gap-1"
+      className={cn("flex flex-col", stacked ? "gap-0" : "gap-1")}
     >
-      <div className="flex items-stretch overflow-hidden rounded-lg bg-sidebar-deck-row shadow-[inset_0_0_0_1px_rgb(0_0_0_/_12%)]">
+      <div
+        className={cn(
+          "flex items-stretch overflow-hidden bg-sidebar-deck-row",
+          !stacked && "rounded-lg shadow-[inset_0_0_0_1px_rgb(0_0_0_/_12%)]",
+        )}
+      >
         <button
           type="button"
           className={cn(
             "flex min-w-0 flex-1 cursor-pointer items-center gap-2 border-0 bg-transparent",
-            "p-2 px-3 text-left text-sm font-medium text-text-on-nav",
+            "min-h-9 p-2 px-3 text-left text-md font-normal text-text-on-nav",
             "hover:bg-black/10 focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-text-on-nav",
           )}
           aria-expanded={expanded}

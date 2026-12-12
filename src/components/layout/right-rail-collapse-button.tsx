@@ -14,14 +14,14 @@ type RightRailCollapseButtonProps = {
 const toggleBase = cn(
   "flex cursor-pointer items-center justify-center gap-2 rounded-sm border-0",
   "bg-nav-toggle-bg p-2 px-3 text-sm leading-base text-nav-toggle-text",
-  "hover:bg-nav-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-nav",
+  "hover:bg-nav-toggle-hover hover:text-text-on-nav focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-nav",
 );
 
 function ChevronDoubleLeftIcon() {
   return (
     <svg
       viewBox="0 0 448 512"
-      className="h-3.5 w-3.5 shrink-0"
+      className="h-3 w-3 shrink-0"
       aria-hidden
       focusable="false"
     >
@@ -37,7 +37,7 @@ function ChevronDoubleRightIcon() {
   return (
     <svg
       viewBox="0 0 448 512"
-      className="h-3.5 w-3.5 shrink-0"
+      className="h-3 w-3 shrink-0"
       aria-hidden
       focusable="false"
     >

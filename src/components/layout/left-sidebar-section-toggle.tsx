@@ -9,7 +9,7 @@ function NavAngleIcon({ expanded }: { expanded: boolean }) {
   return (
     <svg
       viewBox="0 0 32 19"
-      className={`h-2.5 w-4 shrink-0 transition-transform ${expanded ? "rotate-180" : ""}`}
+      className={`size-2.5 shrink-0 opacity-90 transition-transform ${expanded ? "rotate-180" : ""}`}
       aria-hidden
       focusable="false"
     >
@@ -40,12 +40,12 @@ export function LeftSidebarSectionToggle({
     : t(locale, "sidebar.expandSection");
 
   return (
-    <SbTooltip content={actionLabel} side="left">
+    <SbTooltip content={actionLabel} side="bottom" align="end">
       <button
         type="button"
         className={cn(
-          "flex w-9 shrink-0 cursor-pointer items-center justify-center border-0 border-l border-white/15 bg-black/10",
-          "text-text-on-nav hover:bg-black/20",
+          "flex w-7 shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent",
+          "text-text-on-nav hover:bg-black/10",
           "focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-text-on-nav",
         )}
         aria-expanded={expanded}

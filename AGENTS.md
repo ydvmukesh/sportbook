@@ -238,18 +238,18 @@ Values below are **not** final theme tokens until P1.3–P1.5 are accepted.
 
 ### Styling convention (Tailwind migration — complete 2026-12-11)
 
-- **UI styling** is **Tailwind v4 utilities** in components via `cn()` ([`src/lib/cn.ts`](src/lib/cn.ts)) and `@theme` tokens (`bg-sb-page`, `text-sb-xs`, `w-sb-sidebar`, etc.) from [`tokens.css`](src/styles/tokens.css) + [`globals.css`](src/app/globals.css).
+- **UI styling** is **Tailwind v4 utilities** in components via `cn()` ([`src/lib/cn.ts`](src/lib/cn.ts)) and `@theme` tokens (e.g. `bg-page`, `text-sm`, `w-sidebar`, `gap-2`) from [`tokens.css`](src/styles/tokens.css) + [`globals.css`](src/app/globals.css). Arbitrary layout sizes may use theme utilities (`h-odds-cell`) or valid `var(--layout-*)` / `var(--color-*)`.
 - **`globals.css`** retains only `@import`, `@theme inline`, `body`, and `prefers-reduced-motion` base — **no** section BEM.
-- **Do not** reintroduce `.sb-*` layout rules in `globals.css`.
-- Keep **`data-sb` / `data-layout-column` / `data-sb-region`** for tests and layout sync ([`betting-layout-classes.ts`](src/lib/betting-layout-classes.ts) for grid).
+- **Do not** reintroduce legacy `.sb-*` layout rules in `globals.css`.
+- Keep **`data-ui` / `data-layout-column` / `data-region` / `data-left-collapsed` / `data-right-collapsed`** for tests and layout sync ([`betting-layout-classes.ts`](src/lib/betting-layout-classes.ts) for grid).
 
 ### Two-layer color theme (2026-12-11)
 
 | Layer | File | Rule |
 |-------|------|------|
 | Reference palette | [`reference-palette.css`](src/styles/reference-palette.css) | Live-site HSL triplets (`--primary-*`, `--gray-*`, `--accent-*`, …). **Do not** hand-tune during P8 UI tasks. |
-| Semantic map | [`tokens.css`](src/styles/tokens.css) | `--sb-color-*` → `bg-sb-*` meaning. **Inspected DevTools hex wins** over palette ladder (stamp `INSPECTED` in file); remaining slots may still `hsl(var(--reference-key))`. |
-| Tailwind | [`globals.css`](src/app/globals.css) | `@theme inline` → `bg-sb-page`, etc. Components **never** use `--primary-10-bg` class names. |
+| Semantic map | [`tokens.css`](src/styles/tokens.css) | `--color-*`, `--layout-*`, `--space-*`, etc. **Inspected DevTools hex wins** over palette ladder (stamp `INSPECTED` in file); remaining slots may still `hsl(var(--reference-key))`. |
+| Tailwind | [`globals.css`](src/app/globals.css) | `@theme inline` maps semantic tokens to utilities (`bg-page`, `text-text-primary`, …). Components **never** use raw `--primary-10-bg` class names. |
 
 Import order: `reference-palette.css` → `tokens.css` (after `tailwindcss` in `globals.css`).
 
@@ -423,13 +423,17 @@ Statuses: `NOT_STARTED` | `PLANNED` | `APPROVED` | `IN_PROGRESS` | `PARTIAL` | `
 
 **Defaults (locked 2026-12-11):** desktop compare **1920×1080**, DPR **1** (`desktop-reference`); every shared image archived under [`references/user-intake/`](references/user-intake/) + [`manifest.json`](references/user-intake/manifest.json).
 
+### Cursor agent rule (permanent screenshot behavior)
+
+Permanent screenshot-driven refinement: [`.cursor/rules/visual-refinement.mdc`](.cursor/rules/visual-refinement.mdc) (`alwaysApply: true`). **P8 micro-task IDs, intake manifest, npm gates, and ACCEPTED status remain in this section** — the rule defines Plan/Agent behavior only and does not replace the roadmap registry.
+
 ### When the user sends an image (or “ye match karo” / “next screen” / “P8” with little else)
 
 Treat as the **next P8.n micro-task** without re-asking stack or process:
 
 1. **Stack:** Next.js + Tailwind v4 utilities in TSX (`cn()`), tokens in [`tokens.css`](src/styles/tokens.css) / `@theme` — **no** new BEM in [`globals.css`](src/app/globals.css).
 2. **Evidence:** User intake image + [`references/desktop.png`](references/desktop.png) / crops **beat** live site; map assets from [`references/assets/`](references/assets/) when visibly verified → copy to `public/assets/`.
-3. **Scope:** One UI **region** per image; map to existing [`src/components/`](src/components/) — preserve `getHomePageData`, client islands, i18n, `data-sb` / `data-layout-column`.
+3. **Scope:** One UI **region** per image; map to existing [`src/components/`](src/components/) — preserve `getHomePageData`, client islands, i18n, `data-ui` / `data-layout-column` / collapse grid attrs.
 4. **Intake:** Save PNG as `references/user-intake/p8-NN-<region>.png`; append manifest entry (`id`, `region`, `componentTargets`, `status`).
 5. **Validate:** `npm run check` every P8.n; section Playwright if exists; `npm run verify` when layout/colors may affect reference crops; report **deltas vs intake image** — **not** “green build” acceptance.
 6. **Gate:** Mark **ACCEPTED** only on **user approval**; then advance to P8.(n+1).
@@ -676,6 +680,7 @@ _Last technical run: 2026-12-11, local `D:\Work\office\sportbook`. **Visual acce
 | 2026-12-11 | **Reference palette** — full HSL export in `reference-palette.css`; `--sb-color-*` remapped in `tokens.css` |
 | 2026-12-11 | **Inspected hex** — semantic colors in `tokens.css` overridden from reference DevTools (body, sidebar, odds, CTA) |
 | 2026-12-11 | **P4.6** Save/Load coupon → `localStorage` key `sportbook:coupon:v1` |
+| 2026-12-11 | **P8 Cursor rule** — [`.cursor/rules/visual-refinement.mdc`](.cursor/rules/visual-refinement.mdc) `alwaysApply: true`; AGENTS remains roadmap SoT |
 
 ---
 

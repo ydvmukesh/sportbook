@@ -19,7 +19,7 @@ test("P3.8 LIVE/SPORTS tabs switch menu mode and live subheader", async ({
     page.locator('[data-region="left-sidebar-live-menu-header"]'),
   ).toBeVisible();
   await expect(page.getByRole("button", { name: /All/i }).first()).toContainText(
-    "953",
+    "1215",
   );
 
   const sportsTab = tabs.getByText("Sports", { exact: true });

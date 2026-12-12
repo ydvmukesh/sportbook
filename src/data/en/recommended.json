@@ -1,38 +1,49 @@
 {
   "items": [
     {
-      "id": "rec-cooch-behar-sikkim-nagaland",
-      "headerKey": "champ.coochBeharU19",
-      "metaKey": "match.meta.coochBeharTest",
-      "homeNameKey": "team.sikkimU19",
-      "awayNameKey": "team.nagalandU19",
+      "id": "rec-delhi-saudagran",
+      "headerKey": "champ.delhiSaudagranPremier",
+      "metaKey": "match.meta.delhiSaudagranLive",
+      "homeNameKey": "team.royalPalms",
+      "awayNameKey": "team.greenPark",
+      "homeScore": "218",
+      "awayScore": "60/4 (11.5)",
+      "detailedScoreLines": ["218", "60/4 (11.5)"],
       "outcomes": [
-        { "id": "w1", "labelKey": "outcome.w1", "odds": 7.49 },
-        { "id": "w2", "labelKey": "outcome.w2", "odds": 1.088 }
+        { "id": "w1", "labelKey": "outcome.w1", "odds": 1.12 },
+        { "id": "x", "labelKey": "outcome.x", "odds": 25 },
+        { "id": "w2", "labelKey": "outcome.w2", "odds": 6.2 }
       ]
     },
     {
-      "id": "rec-state-a-bihar-nagaland",
-      "headerKey": "champ.stateATrophyU23",
-      "metaKey": "match.meta.stateAT20",
-      "homeNameKey": "team.biharU23",
-      "awayNameKey": "team.nagalandU23",
+      "id": "rec-baroda-corporate",
+      "active": true,
+      "headerKey": "champ.barodaCorporate",
+      "metaKey": "match.meta.barodaLive",
+      "homeNameKey": "team.chemoilAdvance",
+      "awayNameKey": "team.supernovaVadodara",
+      "homeScore": "146",
+      "awayScore": "60/4 (11.5)",
+      "detailedScoreLines": ["101/8 (18.1)", "0"],
       "outcomes": [
-        { "id": "w1", "labelKey": "outcome.w1", "odds": 1.182 },
+        { "id": "w1", "labelKey": "outcome.w1", "odds": 3.325 },
         { "id": "x", "labelKey": "outcome.x", "odds": 25 },
-        { "id": "w2", "labelKey": "outcome.w2", "odds": 4.27 }
+        { "id": "w2", "labelKey": "outcome.w2", "odds": 1.28 }
       ]
     },
     {
-      "id": "rec-state-a-saurashtra-jharkhand",
-      "headerKey": "champ.stateATrophyU23",
-      "metaKey": "match.meta.stateAT20",
-      "homeNameKey": "team.saurashtraU23",
-      "awayNameKey": "team.jharkhandU23",
+      "id": "rec-baroda-corporate-2",
+      "headerKey": "champ.barodaCorporate",
+      "metaKey": "match.meta.barodaLive",
+      "homeNameKey": "team.chemoilAdvance",
+      "awayNameKey": "team.supernovaVadodara",
+      "homeScore": "146",
+      "awayScore": "58/2 (6.0)",
+      "detailedScoreLines": ["146", "58/2 (6.0)"],
       "outcomes": [
-        { "id": "w1", "labelKey": "outcome.w1", "odds": 1.604 },
+        { "id": "w1", "labelKey": "outcome.w1", "odds": 4.69 },
         { "id": "x", "labelKey": "outcome.x", "odds": 25 },
-        { "id": "w2", "labelKey": "outcome.w2", "odds": 2.309 }
+        { "id": "w2", "labelKey": "outcome.w2", "odds": 1.15 }
       ]
     }
   ]

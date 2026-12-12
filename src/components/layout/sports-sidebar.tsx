@@ -45,10 +45,15 @@ export function SportsSidebar({
       collapsed={collapsed}
       deck={
         <>
-          <FavoriteMatchesSection locale={locale} feed={favoriteMatches} />
-          <RecommendedSection locale={locale} feed={recommended} />
-          <TopCompetitionsSection locale={locale} feed={topCompetitions} />
-          <TopGamesSection locale={locale} feed={topGames} />
+          <div
+            className="flex flex-col divide-y divide-white/15 overflow-hidden rounded-lg bg-sidebar-deck-row shadow-[0_2px_6px_rgb(0_0_0_/_12%)]"
+            data-region="left-sidebar-deck-stack"
+          >
+            <FavoriteMatchesSection locale={locale} feed={favoriteMatches} stacked />
+            <RecommendedSection locale={locale} feed={recommended} stacked />
+            <TopCompetitionsSection locale={locale} feed={topCompetitions} stacked />
+            <TopGamesSection locale={locale} feed={topGames} stacked />
+          </div>
         </>
       }
     >

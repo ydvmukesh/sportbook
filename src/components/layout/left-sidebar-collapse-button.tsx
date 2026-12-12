@@ -16,7 +16,7 @@ function ChevronDoubleLeftIcon() {
   return (
     <svg
       viewBox="0 0 448 512"
-      className="h-3.5 w-3.5 shrink-0"
+      className="h-3 w-3 shrink-0"
       aria-hidden
       focusable="false"
     >
@@ -32,7 +32,7 @@ function ChevronDoubleRightIcon() {
   return (
     <svg
       viewBox="0 0 448 512"
-      className="h-3.5 w-3.5 shrink-0"
+      className="h-3 w-3 shrink-0"
       aria-hidden
       focusable="false"
     >
@@ -77,8 +77,8 @@ export function LeftSidebarCollapseButton({
         type="button"
         className={cn(
           "flex w-full cursor-pointer items-center justify-center gap-2 rounded-sm border-0",
-          "rounded-lg bg-nav-toggle-bg p-2 px-3 text-sm font-medium leading-base text-nav-toggle-text",
-          "hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-nav",
+          "rounded-md border border-white/25 bg-white/5 p-2 px-3 text-sm font-medium leading-base text-nav-toggle-text",
+          "hover:bg-nav-toggle-hover hover:text-text-on-nav focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-nav",
         )}
         aria-label={label}
         aria-expanded={!collapsed}

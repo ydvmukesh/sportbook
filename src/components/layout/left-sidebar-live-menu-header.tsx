@@ -47,7 +47,7 @@ export function LeftSidebarLiveMenuHeader({
 
   return (
     <div
-      className="flex shrink-0 items-center justify-between border-b border-border-list bg-sidebar-surface px-3 py-2"
+      className="flex shrink-0 items-center justify-between border-b border-border-list bg-champ-head px-3 py-1.5"
       data-region="left-sidebar-live-menu-header"
     >
       <ul className="m-0 flex list-none items-center gap-3 p-0">

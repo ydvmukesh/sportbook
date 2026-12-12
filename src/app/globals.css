@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "../styles/reference-palette.css";
+/* @import "../styles/reference-palette.css"; */
 @import "../styles/tokens.css";
 
 @theme inline {
@@ -8,12 +8,18 @@
   --color-nav-control: var(--color-nav-control);
   --color-nav-toggle-bg: var(--color-nav-toggle-bg);
   --color-nav-toggle-text: var(--color-nav-toggle-text);
+  --color-nav-toggle-hover: var(--color-nav-toggle-hover);
+  --color-sidebar-column: var(--color-sidebar-column);
   --color-sidebar-deck-row: var(--color-sidebar-deck-row);
   --color-sidebar-tab-live: var(--color-sidebar-tab-live);
   --color-sidebar-tab-sports-idle: var(--color-sidebar-tab-sports-idle);
+  --color-sidebar-tab-hover: var(--color-sidebar-tab-hover);
   --color-sidebar-surface: var(--color-sidebar-surface);
   --color-sidebar-row-hover: var(--color-sidebar-row-hover);
   --color-sidebar-row-active: var(--color-sidebar-row-active);
+  --color-tooltip-bg: var(--color-tooltip-bg);
+  --color-tooltip-border: var(--color-tooltip-border);
+  --color-tooltip-text: var(--color-tooltip-text);
   --color-surface-main: var(--color-surface-main);
   --color-surface-panel: var(--color-surface-panel);
   --color-surface-odds: var(--color-surface-odds);
@@ -23,6 +29,12 @@
   --color-text-muted: var(--color-text-muted);
   --color-border-subtle: var(--color-border-subtle);
   --color-border-list: var(--color-border-list);
+  --color-deck-match-border: var(--color-deck-match-border);
+  --color-deck-match-link-hover: var(--color-deck-match-link-hover);
+  --color-deck-match-link-active: var(--color-deck-match-link-active);
+  --color-market-toggle-bg: var(--color-market-toggle-bg);
+  --color-market-toggle-hover: var(--color-market-toggle-hover);
+  --color-market-toggle-active: var(--color-market-toggle-active);
   --color-accent-cta: var(--color-accent-cta);
   --color-accent-cta-hover: var(--color-accent-cta-hover);
   --color-live: var(--color-live);
@@ -64,9 +76,88 @@
   --font-weight-semibold: var(--font-weight-semibold);
   --font-weight-bold: 700;
   --leading-base: var(--line-height-base);
+  --leading-tooltip: var(--line-height-tooltip);
+  --shadow-tooltip: var(--shadow-tooltip);
   --height-top-events: var(--layout-top-events-height);
   --min-height-match-row: var(--layout-match-row-min-height);
   --min-height-express-panel: var(--layout-express-panel-min-height);
+  --height-odds-cell: var(--layout-odds-cell-height);
+  --width-odds-cell: var(--layout-odds-cell-width);
+  --width-odds-cell-compact: var(--layout-odds-cell-width-compact);
+  --width-odds-more: var(--layout-odds-more-width);
+}
+
+/* Tooltip chrome — user spec (t47u / t67u); tokens in tokens.css */
+[data-ui="sb-tooltip-content"] {
+  background-color: var(--color-tooltip-bg);
+  color: var(--color-tooltip-text);
+  font-size: var(--font-size-tooltip);
+  line-height: var(--line-height-tooltip);
+  font-weight: var(--font-weight-tooltip);
+  padding: var(--padding-tooltip);
+  border: 1px solid var(--color-tooltip-border);
+  border-radius: var(--border-radius-tooltip);
+  box-shadow: var(--shadow-tooltip);
+  text-align: center;
+}
+
+/* Radix PopperArrow wrapper (positions diamond; do not override left) */
+[data-ui="sb-tooltip-content"][data-side="top"] > span:has([data-ui="sb-tooltip-arrow"]) {
+  top: auto !important;
+  bottom: var(--tooltip-arrow-position-bottom) !important;
+}
+
+[data-ui="sb-tooltip-content"][data-side="bottom"] > span:has([data-ui="sb-tooltip-arrow"]) {
+  bottom: auto !important;
+  top: var(--tooltip-arrow-position-top) !important;
+}
+
+[data-ui="sb-tooltip-arrow"] {
+  display: block;
+  width: var(--tooltip-arrow-size);
+  height: var(--tooltip-arrow-size);
+  background-color: var(--color-tooltip-bg);
+  border: 0 solid var(--color-tooltip-border);
+}
+
+/* Arrow on bottom edge — points down (tooltip above trigger) */
+[data-ui="sb-tooltip-content"][data-side="top"] [data-ui="sb-tooltip-arrow"] {
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+  transform: rotate(45deg) translateY(var(--tooltip-arrow-overlap));
+}
+
+/*
+ * Arrow on top edge — points up (tooltip below trigger).
+ * Radix wrapper uses rotate(180deg); same diamond borders as side=top.
+ */
+[data-ui="sb-tooltip-content"][data-side="bottom"] [data-ui="sb-tooltip-arrow"] {
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+  transform: rotate(45deg) translateY(calc(-1 * var(--tooltip-arrow-overlap)));
+}
+
+/* Arrow on right edge — points left */
+[data-ui="sb-tooltip-content"][data-side="left"] [data-ui="sb-tooltip-arrow"] {
+  border-top-width: 1px;
+  border-right-width: 1px;
+  transform: rotate(-45deg) translateX(var(--tooltip-arrow-overlap));
+}
+
+/* Arrow on left edge — points right */
+[data-ui="sb-tooltip-content"][data-side="right"] [data-ui="sb-tooltip-arrow"] {
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+  transform: rotate(-45deg) translateX(calc(-1 * var(--tooltip-arrow-overlap)));
+}
+
+@keyframes sb-top-games-slide-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 body {

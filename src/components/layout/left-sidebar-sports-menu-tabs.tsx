@@ -1,5 +1,6 @@
 "use client";
 
+import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import {
   type SidebarSportsMenuMode,
   useSportsNav,
@@ -45,13 +46,10 @@ function SportsMenuTab({
   onSelect: (mode: SidebarSportsMenuMode) => void;
   children: ReactNode;
 }) {
+  const tabLabel = mode === "live" ? t(locale, "nav.live") : t(locale, "nav.sports");
+
   return (
-    <label
-      className="group flex min-w-0 flex-1 cursor-pointer"
-      aria-label={
-        mode === "live" ? t(locale, "nav.live") : t(locale, "nav.sports")
-      }
-    >
+    <label className="group flex min-w-0 flex-1 cursor-pointer" aria-label={tabLabel}>
       <input
         type="radio"
         name="sport_menu_active_tab"
@@ -59,17 +57,19 @@ function SportsMenuTab({
         checked={active}
         onChange={() => onSelect(mode)}
       />
-      <span
-        className={cn(
-          "flex w-full items-center justify-center gap-2 rounded-sm py-2 px-3 text-sm font-semibold uppercase tracking-wide",
-          active
-            ? "bg-sidebar-tab-live text-text-on-nav"
-            : "bg-sidebar-tab-sports-idle text-text-on-nav",
-          "group-focus-within:outline-2 group-focus-within:-outline-offset-2 group-focus-within:outline-text-on-nav",
-        )}
-      >
-        {children}
-      </span>
+      <SbTooltip content={tabLabel} side="bottom" align="center">
+        <span
+          className={cn(
+            "flex w-full items-center justify-center gap-2 border-b-2 px-3 py-2 text-md uppercase tracking-wide",
+            "hover:bg-sidebar-tab-hover",
+            active
+              ? "border-b-accent-cta bg-sidebar-tab-live text-text-on-nav"
+              : "border-b-transparent bg-sidebar-tab-sports-idle text-nav-toggle-text",
+          )}
+        >
+          {children}
+        </span>
+      </SbTooltip>
     </label>
   );
 }
@@ -81,7 +81,7 @@ export function LeftSidebarSportsMenuTabs({
 
   return (
     <div
-      className="grid shrink-0 grid-cols-2 gap-1 rounded-t-xl bg-champ-head p-[3px]"
+      className="grid shrink-0 grid-cols-2 gap-0 overflow-hidden rounded-t-xl bg-sidebar-deck-row"
       data-region="left-sidebar-sports-menu-tabs"
       role="tablist"
       aria-label={t(locale, "sidebar.sportsMenuTabs")}

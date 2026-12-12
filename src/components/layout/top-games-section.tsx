@@ -1,5 +1,6 @@
 "use client";
 
+import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { LeftSidebarDeckSection } from "@/components/layout/left-sidebar-deck-section";
 import { SidebarDeckMatchCard } from "@/components/layout/sidebar-deck-match-card";
 import { cn } from "@/lib/cn";
@@ -10,6 +11,7 @@ import { useCallback, useState } from "react";
 type TopGamesSectionProps = {
   locale: Locale;
   feed: TopGamesFeed;
+  stacked?: boolean;
 };
 
 function AwardTopGamesIcon() {
@@ -55,7 +57,7 @@ const stepperBtnClass = cn(
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-nav",
 );
 
-export function TopGamesSection({ locale, feed }: TopGamesSectionProps) {
+export function TopGamesSection({ locale, feed, stacked }: TopGamesSectionProps) {
   const slideCount = feed.slides.length;
   const [slideIndex, setSlideIndex] = useState(0);
   const safeIndex =
@@ -78,26 +80,29 @@ export function TopGamesSection({ locale, feed }: TopGamesSectionProps) {
         className="flex shrink-0 items-center gap-0.5 px-1"
         data-region="left-sidebar-top-games-stepper"
       >
-        <button
-          type="button"
-          className={stepperBtnClass}
-          aria-label={t(locale, "sidebar.topGamesPrevious")}
-          onClick={goPrev}
-        >
-          <StepAngleLeft />
-        </button>
-        <span className="flex min-w-5 items-baseline justify-center gap-0.5 text-text-on-nav">
-          <span className="text-xs">{safeIndex + 1}</span>
-          <span className="text-xs opacity-70">{slideCount}</span>
+        <SbTooltip content={t(locale, "sidebar.topGamesPrevious")} side="top" align="end">
+          <button
+            type="button"
+            className={stepperBtnClass}
+            aria-label={t(locale, "sidebar.topGamesPrevious")}
+            onClick={goPrev}
+          >
+            <StepAngleLeft />
+          </button>
+        </SbTooltip>
+        <span className="min-w-10 text-center text-xs text-text-on-nav tabular-nums">
+          {safeIndex + 1} / {slideCount}
         </span>
-        <button
-          type="button"
-          className={stepperBtnClass}
-          aria-label={t(locale, "sidebar.topGamesNext")}
-          onClick={goNext}
-        >
-          <StepAngleRight />
-        </button>
+        <SbTooltip content={t(locale, "sidebar.topGamesNext")} side="top" align="end">
+          <button
+            type="button"
+            className={stepperBtnClass}
+            aria-label={t(locale, "sidebar.topGamesNext")}
+            onClick={goNext}
+          >
+            <StepAngleRight />
+          </button>
+        </SbTooltip>
       </div>
     ) : null;
 
@@ -109,12 +114,17 @@ export function TopGamesSection({ locale, feed }: TopGamesSectionProps) {
       icon={<AwardTopGamesIcon />}
       trailing={stepper}
       defaultExpanded
+      stacked={stacked}
     >
       {slide ? (
         <div
+          key={slide.id}
           className={cn(
-            "mx-1 mb-1 flex flex-col overflow-hidden rounded-xl",
-            "border border-border-subtle bg-surface-main text-text-primary shadow-sm",
+            "flex flex-col overflow-hidden bg-surface-main text-text-primary",
+            "animate-[sb-top-games-slide-fade_220ms_ease-out_both]",
+            stacked
+              ? "rounded-b-lg"
+              : "mx-1 mb-1 rounded-xl border border-border-subtle shadow-sm",
           )}
         >
           <SidebarDeckMatchCard locale={locale} match={slide} />

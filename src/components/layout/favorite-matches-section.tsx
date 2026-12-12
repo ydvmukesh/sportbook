@@ -8,6 +8,7 @@ import type { FavoriteMatchesFeed, Locale } from "@/types/sportbook";
 type FavoriteMatchesSectionProps = {
   locale: Locale;
   feed: FavoriteMatchesFeed;
+  stacked?: boolean;
 };
 
 function StarIcon() {
@@ -46,6 +47,7 @@ const sublistItemClass = cn(
 export function FavoriteMatchesSection({
   locale,
   feed,
+  stacked,
 }: FavoriteMatchesSectionProps) {
   return (
     <LeftSidebarDeckSection
@@ -53,6 +55,7 @@ export function FavoriteMatchesSection({
       region="left-sidebar-favorites"
       titleMessageKey="sidebar.favoriteMatches"
       icon={<StarIcon />}
+      stacked={stacked}
     >
       {feed.items.length > 0 ? (
         <ul className="flex flex-col gap-0.5 px-1 pb-1">

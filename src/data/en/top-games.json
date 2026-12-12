@@ -1,6 +1,21 @@
 {
   "slides": [
     {
+      "id": "top-game-baroda-corporate",
+      "headerKey": "champ.barodaCorporate",
+      "metaKey": "match.meta.barodaLive",
+      "homeNameKey": "team.chemoilAdvance",
+      "awayNameKey": "team.supernovaVadodara",
+      "homeScore": "146",
+      "awayScore": "58/2 (6.0)",
+      "detailedScoreLines": ["101/8 (18.1)", "0"],
+      "outcomes": [
+        { "id": "w1", "labelKey": "outcome.w1", "odds": 3.325 },
+        { "id": "x", "labelKey": "outcome.x", "odds": 25 },
+        { "id": "w2", "labelKey": "outcome.w2", "odds": 1.28 }
+      ]
+    },
+    {
       "id": "top-game-wi-pak-women",
       "headerKey": "match.wiVsPakWomen",
       "metaKey": "match.meta.wiPakWomenT20",
@@ -45,18 +60,6 @@
         { "id": "w1", "labelKey": "outcome.w1", "odds": 1.604 },
         { "id": "x", "labelKey": "outcome.x", "odds": 25 },
         { "id": "w2", "labelKey": "outcome.w2", "odds": 2.309 }
-      ]
-    },
-    {
-      "id": "top-game-wi-pak-women-2",
-      "headerKey": "match.wiVsPakWomen",
-      "metaKey": "match.meta.wiPakWomenT20",
-      "homeNameKey": "team.westIndiesWomen",
-      "awayNameKey": "team.pakistanWomen",
-      "outcomes": [
-        { "id": "w1", "labelKey": "outcome.w1", "odds": 1.342 },
-        { "id": "x", "labelKey": "outcome.x", "odds": 25 },
-        { "id": "w2", "labelKey": "outcome.w2", "odds": 3.33 }
       ]
     }
   ]

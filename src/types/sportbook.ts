@@ -20,10 +20,19 @@ export type SidebarDeckMatchOutcome = {
 /** Recommended / Top Games featured event card (reference sidebar mock). */
 export type SidebarDeckMatchCard = {
   id: string;
+  /** Mock event URL (card navigates here; odds stay separate controls). */
+  href?: string;
+  /** Current / selected event row — background #dbefff. */
+  active?: boolean;
   headerKey: string;
   metaKey: string;
   homeNameKey: string;
   awayNameKey: string;
+  /** Reference scoreline (Top Games). */
+  homeScore?: string;
+  awayScore?: string;
+  /** Expanded “Detailed score” rows (innings / over summary). */
+  detailedScoreLines?: string[];
   outcomes: SidebarDeckMatchOutcome[];
 };
 
@@ -36,6 +45,8 @@ export type SidebarTopCompetitionItem = {
   nameKey: string;
   /** ISO-like flag token for placeholder disc (eu, gb, de, …). */
   countryCode: string;
+  href?: string;
+  active?: boolean;
 };
 
 export type TopCompetitionsFeed = {

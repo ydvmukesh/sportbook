@@ -12,10 +12,8 @@ export function MatchOddsEmpty({ locale, compact = false }: MatchOddsEmptyProps)
     <span
       className={cn(
         "flex cursor-default items-center justify-center font-medium text-text-muted",
-        "h-[var(--layout-odds-cell-height)] rounded-sm bg-surface-panel",
-        compact
-          ? "min-w-[var(--layout-odds-cell-width-compact)]"
-          : "min-w-[var(--layout-odds-cell-width)]",
+        "h-odds-cell rounded-sm bg-surface-panel",
+        compact ? "min-w-odds-cell-compact" : "min-w-odds-cell",
         "text-xs",
       )}
       data-ui="match-odds-cell"

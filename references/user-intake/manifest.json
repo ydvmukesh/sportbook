@@ -6,7 +6,7 @@
     "dpr": 1,
     "playwrightProject": "desktop-reference"
   },
-  "nextId": "P8.2",
+  "nextId": "P8.5",
   "entries": [
     {
       "id": "P8.0",
@@ -26,20 +26,74 @@
       "file": "p8-01-left-sidebar.png",
       "componentTargets": [
         "src/components/layout/left-sidebar-shell.tsx",
-        "src/components/layout/left-sidebar-collapse-button.tsx",
-        "src/components/layout/left-sidebar-deck-section.tsx",
-        "src/components/layout/sports-sidebar.tsx",
-        "src/components/layout/left-sidebar-sports-menu-tabs.tsx",
-        "src/components/layout/left-sidebar-sports-tree.tsx",
-        "src/components/layout/left-sidebar-live-menu-header.tsx",
-        "src/components/layout/top-games-section.tsx"
+        "src/components/layout/sports-sidebar.tsx"
       ],
       "compareTarget": {
         "dataSb": "left-sidebar",
         "regressionCeiling": 0.72
       },
+      "status": "PARTIAL",
+      "evidenceNotes": "Superseded by later intake."
+    },
+    {
+      "id": "P8.2",
+      "received": "2026-12-11",
+      "viewport": "1920x1080",
+      "region": "left-sidebar",
+      "file": "p8-02-left-sidebar.png",
+      "componentTargets": [
+        "src/components/layout/left-sidebar-shell.tsx",
+        "src/components/layout/sports-sidebar.tsx"
+      ],
+      "compareTarget": {
+        "dataSb": "left-sidebar",
+        "regressionCeiling": 0.68
+      },
+      "status": "SUPERSEDED",
+      "evidenceNotes": "CLT Blast mock; superseded by P8.3 Baroda Corporate intake."
+    },
+    {
+      "id": "P8.3",
+      "received": "2026-12-11",
+      "viewport": "1920x1080",
+      "region": "left-sidebar",
+      "file": "p8-03-left-sidebar.png",
+      "componentTargets": [
+        "src/components/layout/left-sidebar-shell.tsx",
+        "src/components/layout/left-sidebar-collapse-button.tsx",
+        "src/components/layout/left-sidebar-deck-section.tsx",
+        "src/components/layout/sports-sidebar.tsx",
+        "src/components/layout/top-games-section.tsx",
+        "src/components/layout/sidebar-deck-match-card.tsx",
+        "src/components/layout/left-sidebar-sports-menu-tabs.tsx",
+        "src/components/layout/left-sidebar-live-menu-header.tsx",
+        "src/components/layout/left-sidebar-sports-tree.tsx",
+        "src/styles/tokens.css",
+        "src/data/en/top-games.json",
+        "src/data/en/sports-menu.json",
+        "src/data/en/sports-menu-live-meta.json",
+        "src/messages/en.json"
+      ],
+      "compareTarget": {
+        "dataSb": "left-sidebar",
+        "regressionCeiling": 0.65
+      },
       "status": "IN_PROGRESS",
-      "evidenceNotes": "Shell ~#2c5683; collapse/deck ~#3571ab/#244d75; LIVE tab ~#2a5a8a; sports panel white rounded ~12px; ALL/stream counts 953/464; Cricket first in list with (24) counts."
+      "evidenceNotes": "Baroda Corporate Championship slide 1/5; ALL 1161 stream 456; sport counts 13/47/18/49/55/42/40/11; odds 4.69/25/1.15; shell blue ~#235182 SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.4",
+      "received": "2026-12-12",
+      "viewport": "1920x1080",
+      "region": "sb-tooltip-deck-stream",
+      "file": "p8-04-deck-stream-tooltip.png",
+      "componentTargets": [
+        "src/components/a11y/sb-tooltip.tsx",
+        "src/styles/tokens.css",
+        "src/app/globals.css"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "Show video stream tooltip; bg #f3f8fc; border #c0d0de; text #276aa5 medium; arrow + shadow SCREENSHOT_DERIVED."
     }
   ],
   "entrySchema": {
@@ -52,7 +106,7 @@
       "src/components/... relative paths"
     ],
     "compareTarget": {
-      "dataSb": "optional data-sb selector for element screenshot compare",
+      "dataSb": "optional data-ui selector for element screenshot compare",
       "dataLayout": "optional data-layout selector fallback",
       "regressionCeiling": "optional diffPixelRatio ceiling for Playwright"
     },

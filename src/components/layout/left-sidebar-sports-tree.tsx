@@ -116,7 +116,7 @@ export function LeftSidebarSportsTree({
   locale,
   items,
 }: LeftSidebarSportsTreeProps) {
-  const { selectedSportId, setSelectedSportId } = useSportsNav();
+  const { selectedSportId, setSelectedSportId, menuMode } = useSportsNav();
 
   const visibleItems = items.filter((item) => item.id !== "live");
 
@@ -127,10 +127,17 @@ export function LeftSidebarSportsTree({
       className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto bg-sidebar-surface"
     >
       <div className="pb-1">
-        <p className="m-0 px-3 pt-2 pb-1 text-xs font-normal text-nav-mid/70">
-          {t(locale, "sidebar.sportsMenuTop")}
-        </p>
-        <ul className="m-0 list-none border-t border-border-list p-0">
+        {menuMode !== "live" ? (
+          <p className="m-0 px-3 pt-2 pb-1 text-xs font-normal text-nav-mid/70">
+            {t(locale, "sidebar.sportsMenuTop")}
+          </p>
+        ) : null}
+        <ul
+          className={cn(
+            "m-0 list-none p-0",
+            menuMode === "live" ? "" : "border-t border-border-list",
+          )}
+        >
           {visibleItems.map((item) => (
             <SportMenuRow
               key={item.id}

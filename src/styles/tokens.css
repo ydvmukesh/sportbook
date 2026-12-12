@@ -9,17 +9,40 @@
   --color-nav-deep: #1c4268;
 
   --color-nav-mid: #276aa5;
-  --color-sidebar-deck-row: #276aa5;
-  --color-sidebar-tab-live: #276aa5;
-  --color-sidebar-tab-sports-idle: #205583;
+  /* P8.2 intake — left column shell + deck bands */
+  --color-sidebar-column: #1a4371;
+  --color-sidebar-deck-row: #3571ab;
+  --color-sidebar-tab-live: #2a5a8a;
+  --color-sidebar-tab-sports-idle: #244d75;
+  --color-sidebar-tab-hover: #246094; /* INSPECTED — LIVE/SPORTS tab hover (P8 user) */
 
   --color-sidebar-surface: #ffffff;
   --color-sidebar-row-hover: #f3f8fc;
   --color-sidebar-row-active: #d4dee8;
 
+  /* INSPECTED — sidebar tooltip (user main spec t47u + P8.4) */
+  --color-tooltip-bg: #f3f8fc;
+  --color-tooltip-border: #c0d0de;
+  --color-tooltip-text: #276aa5;
+  --font-size-tooltip: 0.6875rem;
+  --line-height-tooltip: 0.8125rem;
+  --font-weight-tooltip: 400;
+  --border-radius: 4px;
+  --border-radius-tooltip: 8px;
+  --padding-tooltip: 0.5rem;
+  --shadow-tooltip: 0 0 0.3125rem #1d426833;
+  --tooltip-arrow-size: 0.5rem;
+  --tooltip-arrow-overlap: 0.25rem;
+  /* Radix arrow wrapper flush to bubble edge (reference Maximize / stream) */
+  --tooltip-arrow-position-bottom: 0px;
+  --tooltip-arrow-position-top: 1.5px;
+  /* Arrow inset from content edge (user t64u) */
+  --tooltip-arrow-padding: 5;
+
   --color-nav-control: #276aa5;
   --color-nav-toggle-bg: #205583;
-  --color-nav-toggle-text: #a1bcd4;
+  --color-nav-toggle-text: #a1bcd4; /* INSPECTED — collapse block label (P8.3 user) */
+  --color-nav-toggle-hover: #2c77ba; /* INSPECTED — collapse block hover (P8.3 user) */
 
   --color-surface-main: #ffffff;
   --color-surface-panel: hsl(var(--gray-20-bg));
@@ -32,6 +55,14 @@
 
   --color-border-subtle: hsl(var(--gray--5-sep-alt));
   --color-border-list: #e9eef2;
+  /* INSPECTED — sidebar deck match card / market toggles (P8 user) */
+  --color-deck-match-border: #e8eef2;
+  /* INSPECTED — deck match card link row (P8 user) */
+  --color-deck-match-link-hover: #f3f8fc;
+  --color-deck-match-link-active: #dbefff;
+  --color-market-toggle-bg: #d4dee8;
+  --color-market-toggle-hover: #b8deff;
+  --color-market-toggle-active: #dbefff;
   --color-champ-head: #d4dee8;
   --color-odds-value: #224f7c;
 

@@ -29,7 +29,7 @@ const collapsedPeekPanelHoverLg = [
   "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:pt-1",
   "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:px-2",
   "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:pb-2",
-  "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:bg-nav-mid",
+  "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:bg-sidebar-column",
   "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:shadow-[4px_0_12px_rgb(0_0_0_/_18%)]",
   "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:pointer-events-auto",
 ] as const;
@@ -46,7 +46,7 @@ const collapsedPeekPanelFocusLg = [
   "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:pt-1",
   "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:px-2",
   "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:pb-2",
-  "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:bg-nav-mid",
+  "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:bg-sidebar-column",
   "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:shadow-[4px_0_12px_rgb(0_0_0_/_18%)]",
   "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:pointer-events-auto",
 ] as const;
@@ -77,7 +77,7 @@ export function LeftSidebarShell({
       aria-label={t(locale, "nav.sidePanel")}
       className={cn(
         layoutColumnLeft,
-        "group/ls min-h-0 shrink-0 self-stretch bg-nav-mid text-text-on-nav text-sm leading-base",
+        "group/ls min-h-0 shrink-0 self-stretch bg-sidebar-column text-text-on-nav text-sm leading-base",
         "md:w-44 md:max-w-44 lg:w-full lg:max-w-none",
         "data-[collapsed=true]:w-mobile-icon-rail data-[collapsed=true]:max-w-mobile-icon-rail",
         "lg:data-[collapsed=true]:relative lg:data-[collapsed=true]:overflow-visible",
@@ -89,7 +89,7 @@ export function LeftSidebarShell({
     >
       <div
         className={cn(
-          "flex min-h-0 flex-1 flex-col gap-2 pt-1 px-2 pb-2",
+          "flex min-h-0 flex-1 flex-col gap-2 pt-1 pb-2",
           "lg:group-data-[collapsed=true]/ls:relative lg:group-data-[collapsed=true]/ls:overflow-visible",
         )}
         data-region="left-sidebar-inner"

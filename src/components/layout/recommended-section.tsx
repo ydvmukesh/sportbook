@@ -9,6 +9,7 @@ import type { Locale, RecommendedFeed } from "@/types/sportbook";
 type RecommendedSectionProps = {
   locale: Locale;
   feed: RecommendedFeed;
+  stacked?: boolean;
 };
 
 function ThumbsUpIcon() {
@@ -30,6 +31,7 @@ function ThumbsUpIcon() {
 export function RecommendedSection({
   locale,
   feed,
+  stacked,
 }: RecommendedSectionProps) {
   return (
     <LeftSidebarDeckSection
@@ -37,10 +39,11 @@ export function RecommendedSection({
       region="left-sidebar-recommended"
       titleMessageKey="sidebar.recommended"
       icon={<ThumbsUpIcon />}
+      stacked={stacked}
     >
       {feed.items.length > 0 ? (
-        <div className="flex flex-col overflow-hidden rounded-sm bg-sidebar-surface">
-          <ul className="m-0 list-none divide-y divide-border-subtle p-0">
+        <div className="flex flex-col overflow-hidden rounded-sm bg-surface-main">
+          <ul className="m-0 list-none divide-y divide-deck-match-border p-0">
             {feed.items.map((item) => (
               <li key={item.id}>
                 <SidebarDeckMatchCard locale={locale} match={item} />
@@ -50,7 +53,7 @@ export function RecommendedSection({
           <button
             type="button"
             className={cn(
-              "w-full cursor-pointer border-0 border-t border-border-subtle bg-sidebar-row-hover",
+              "w-full cursor-pointer border-0 border-t border-deck-match-border bg-sidebar-row-hover",
               "p-2 px-3 text-xs font-medium text-nav-mid hover:bg-sidebar-row-active",
               "focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-text-primary",
             )}
