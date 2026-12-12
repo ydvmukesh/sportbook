@@ -97,6 +97,13 @@ export type SportMenuNode = {
   children?: SportMenuNode[];
 };
 
+/** P8.6 — sidebar sports list: Top block + Categories A–Z + mobile rail shortcuts. */
+export type SportsMenuFeed = {
+  railShortcuts: SportMenuNode[];
+  top: SportMenuNode[];
+  categoriesAz: SportMenuNode[];
+};
+
 export type TeamSide = {
   id: string;
   nameKey: string;
@@ -236,7 +243,7 @@ export type HomeHeroFeed = {
 
 export type HomePageData = {
   locale: Locale;
-  sportsMenu: SportMenuNode[];
+  sportsMenu: SportsMenuFeed;
   favoriteMatches: FavoriteMatchesFeed;
   recommended: RecommendedFeed;
   topCompetitions: TopCompetitionsFeed;

@@ -19,6 +19,8 @@
   --color-sidebar-surface: #ffffff;
   --color-sidebar-row-hover: #f3f8fc;
   --color-sidebar-row-active: #d4dee8;
+  /* P8.6 — sports menu “Categories from A to Z” band SCREENSHOT_DERIVED ~#ebf2f8 */
+  --color-sidebar-menu-section-band: #ebf2f8;
 
   /* INSPECTED — sidebar tooltip (user main spec t47u + P8.4) */
   --color-tooltip-bg: #f3f8fc;
@@ -34,7 +36,7 @@
   --tooltip-arrow-size: 0.5rem;
   --tooltip-arrow-overlap: 0.25rem;
   /* Radix arrow wrapper flush to bubble edge (reference Maximize / stream) */
-  --tooltip-arrow-position-bottom: 0px;
+  --tooltip-arrow-position-bottom: 7.5px;
   --tooltip-arrow-position-top: 1.5px;
   /* Arrow inset from content edge (user t64u) */
   --tooltip-arrow-padding: 5;

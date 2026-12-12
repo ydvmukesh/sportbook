@@ -195,7 +195,7 @@ export function SidebarDeckMatchCard({
           {detailedOpen ? (
             <div
               data-region="sidebar-deck-detailed-score"
-              className="flex w-25 flex-col items-center gap-0.5 pt-0.5 text-center"
+              className="flex w-25 flex-col items-center gap-0.5 pt-1 text-center"
             >
               {detailedLines.map((line, index) => (
                 <p

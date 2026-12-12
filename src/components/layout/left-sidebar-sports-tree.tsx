@@ -5,19 +5,19 @@ import { SidebarSportIcon } from "@/components/layout/sidebar-sport-icon";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
-import type { Locale, SportMenuNode } from "@/types/sportbook";
+import type { Locale, SportMenuNode, SportsMenuFeed } from "@/types/sportbook";
 import { useId, useState } from "react";
 
 type LeftSidebarSportsTreeProps = {
   locale: Locale;
-  items: SportMenuNode[];
+  menu: SportsMenuFeed;
 };
 
 function SportRowAngleIcon({ expanded }: { expanded: boolean }) {
   return (
     <svg
       viewBox="0 0 32 19"
-      className={`h-2 w-3 shrink-0 transition-transform ${expanded ? "rotate-180" : ""}`}
+      className={`h-2 w-3 shrink-0 text-nav-mid transition-transform ${expanded ? "rotate-180" : ""}`}
       aria-hidden
     >
       <path
@@ -47,11 +47,11 @@ function SportMenuRow({
 
   return (
     <li data-sport-id={item.id}>
-      <div className="flex items-stretch border-b border-border-list">
+      <div className="flex min-h-10 items-stretch border-b border-border-list">
         <button
           type="button"
           className={cn(
-            "flex min-w-0 flex-1 cursor-pointer items-center gap-2 border-0 p-2 px-3 text-left text-sm text-text-primary",
+            "flex min-w-0 flex-1 cursor-pointer items-center gap-2 border-0 py-2.5 px-3 text-left text-sm text-text-primary",
             selected
               ? "bg-sidebar-row-active"
               : "bg-sidebar-surface hover:bg-sidebar-row-hover",
@@ -67,19 +67,19 @@ function SportMenuRow({
           <span className="min-w-0 flex-1 truncate font-normal">
             {t(locale, item.labelKey)}
             {item.eventCount != null ? (
-              <span className="text-text-muted" data-ui="sport-row-count">
+              <span className="text-text-primary" data-ui="sport-row-count">
                 {" "}
                 ({item.eventCount})
               </span>
             ) : null}
           </span>
         </button>
-        <SbTooltip content={maximizeLabel} side="left">
+        <SbTooltip content={maximizeLabel} side="auto" align="end">
           <button
             type="button"
             className={cn(
               "flex w-8 shrink-0 cursor-pointer items-center justify-center border-0 border-l border-border-list",
-              "bg-sidebar-surface text-text-muted hover:bg-sidebar-row-hover hover:text-text-primary",
+              "bg-sidebar-surface text-nav-mid hover:bg-sidebar-row-hover hover:text-text-primary",
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid",
             )}
             aria-expanded={expanded}
@@ -112,13 +112,39 @@ function SportMenuRow({
   );
 }
 
-export function LeftSidebarSportsTree({
+function SportsMenuSectionList({
   locale,
   items,
-}: LeftSidebarSportsTreeProps) {
-  const { selectedSportId, setSelectedSportId, menuMode } = useSportsNav();
+  selectedSportId,
+  onSelectSport,
+  listClassName,
+}: {
+  locale: Locale;
+  items: SportMenuNode[];
+  selectedSportId: string;
+  onSelectSport: (id: string) => void;
+  listClassName?: string;
+}) {
+  return (
+    <ul className={cn("m-0 list-none p-0", listClassName)}>
+      {items.map((item) => (
+        <SportMenuRow
+          key={item.id}
+          locale={locale}
+          item={item}
+          selected={selectedSportId === item.id}
+          onSelect={() => onSelectSport(item.id)}
+        />
+      ))}
+    </ul>
+  );
+}
 
-  const visibleItems = items.filter((item) => item.id !== "live");
+export function LeftSidebarSportsTree({
+  locale,
+  menu,
+}: LeftSidebarSportsTreeProps) {
+  const { selectedSportId, setSelectedSportId } = useSportsNav();
 
   return (
     <nav
@@ -127,27 +153,34 @@ export function LeftSidebarSportsTree({
       className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto bg-sidebar-surface"
     >
       <div className="pb-1">
-        {menuMode !== "live" ? (
-          <p className="m-0 px-3 pt-2 pb-1 text-xs font-normal text-nav-mid/70">
-            {t(locale, "sidebar.sportsMenuTop")}
-          </p>
-        ) : null}
-        <ul
-          className={cn(
-            "m-0 list-none p-0",
-            menuMode === "live" ? "" : "border-t border-border-list",
-          )}
+        <p
+          className="m-0 px-3 pt-2 pb-1 text-xs font-normal text-nav-mid/70"
+          data-ui="sports-menu-section-top"
         >
-          {visibleItems.map((item) => (
-            <SportMenuRow
-              key={item.id}
-              locale={locale}
-              item={item}
-              selected={selectedSportId === item.id}
-              onSelect={() => setSelectedSportId(item.id)}
-            />
-          ))}
-        </ul>
+          {t(locale, "sidebar.sportsMenuTop")}
+        </p>
+        <SportsMenuSectionList
+          locale={locale}
+          items={menu.top}
+          selectedSportId={selectedSportId}
+          onSelectSport={setSelectedSportId}
+          listClassName="border-t border-border-list"
+        />
+        <p
+          className={cn(
+            "m-0 border-y border-border-list bg-sidebar-menu-section-band",
+            "px-3 py-1.5 text-xs font-normal text-nav-mid/70",
+          )}
+          data-ui="sports-menu-section-atoz"
+        >
+          {t(locale, "sidebar.sportsMenuCategoriesAtoZ")}
+        </p>
+        <SportsMenuSectionList
+          locale={locale}
+          items={menu.categoriesAz}
+          selectedSportId={selectedSportId}
+          onSelectSport={setSelectedSportId}
+        />
       </div>
     </nav>
   );

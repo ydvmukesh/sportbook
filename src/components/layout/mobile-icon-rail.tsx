@@ -40,7 +40,7 @@ export function MobileIconRail({ locale, items }: MobileIconRailProps) {
             const label = t(locale, item.labelKey);
             return (
               <li key={item.id}>
-                <SbTooltip content={label} side="right">
+                <SbTooltip content={label} side="auto">
                   <button
                     type="button"
                     aria-label={label}

@@ -57,7 +57,7 @@ function SportsMenuTab({
         checked={active}
         onChange={() => onSelect(mode)}
       />
-      <SbTooltip content={tabLabel} side="bottom" align="center">
+      <SbTooltip content={tabLabel}  align="center">
         <span
           className={cn(
             "flex w-full items-center justify-center gap-2 border-b-2 px-3 py-2 text-md uppercase tracking-wide",

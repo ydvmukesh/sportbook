@@ -14,14 +14,14 @@ import type {
   FavoriteMatchesFeed,
   Locale,
   RecommendedFeed,
-  SportMenuNode,
+  SportsMenuFeed,
   TopCompetitionsFeed,
   TopGamesFeed,
 } from "@/types/sportbook";
 
 type SportsSidebarProps = {
   locale: Locale;
-  items: SportMenuNode[];
+  menu: SportsMenuFeed;
   favoriteMatches: FavoriteMatchesFeed;
   recommended: RecommendedFeed;
   topCompetitions: TopCompetitionsFeed;
@@ -30,7 +30,7 @@ type SportsSidebarProps = {
 
 export function SportsSidebar({
   locale,
-  items,
+  menu,
   favoriteMatches,
   recommended,
   topCompetitions,
@@ -66,7 +66,7 @@ export function SportsSidebar({
           {menuMode === "live" ? (
             <LeftSidebarLiveMenuHeader locale={locale} />
           ) : null}
-          <LeftSidebarSportsTree locale={locale} items={items} />
+          <LeftSidebarSportsTree locale={locale} menu={menu} />
         </div>
       </>
     </LeftSidebarShell>

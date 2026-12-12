@@ -69,13 +69,14 @@ export function LeftSidebarLiveMenuHeader({
             type="button"
             className={cn(
               liveSubtabClass,
-              liveCoverage === "stream" && "text-nav-mid",
+              "text-nav-toggle-text font-normal",
+              liveCoverage === "stream" && "font-semibold text-nav-mid",
             )}
             aria-label={t(locale, "sidebar.liveStreamOnly")}
             onClick={() => setLiveCoverage("stream")}
           >
             <StreamIcon />
-            <span className="font-semibold">{streamCount}</span>
+            <span>{streamCount}</span>
           </button>
         </li>
       </ul>

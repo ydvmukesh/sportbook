@@ -37,4 +37,5 @@ test("P3.3 maximize toggle shows tooltip on hover", async ({ page }) => {
 
   const tooltip = page.getByRole("tooltip", { name: "Maximize" });
   await expect(tooltip).toBeVisible({ timeout: 3000 });
+  await expect(tooltip).toHaveAttribute("data-side", "top");
 });

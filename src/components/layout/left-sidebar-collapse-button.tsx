@@ -70,7 +70,6 @@ export function LeftSidebarCollapseButton({
   return (
     <SbTooltip
       content={tooltipLabel}
-      side="right"
       disableTooltip={!tooltipLabel}
     >
       <button

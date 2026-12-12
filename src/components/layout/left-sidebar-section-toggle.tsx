@@ -40,7 +40,7 @@ export function LeftSidebarSectionToggle({
     : t(locale, "sidebar.expandSection");
 
   return (
-    <SbTooltip content={actionLabel} side="bottom" align="end">
+    <SbTooltip content={actionLabel}  align="end">
       <button
         type="button"
         className={cn(

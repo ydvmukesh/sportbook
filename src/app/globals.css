@@ -17,6 +17,7 @@
   --color-sidebar-surface: var(--color-sidebar-surface);
   --color-sidebar-row-hover: var(--color-sidebar-row-hover);
   --color-sidebar-row-active: var(--color-sidebar-row-active);
+  --color-sidebar-menu-section-band: var(--color-sidebar-menu-section-band);
   --color-tooltip-bg: var(--color-tooltip-bg);
   --color-tooltip-border: var(--color-tooltip-border);
   --color-tooltip-text: var(--color-tooltip-text);
@@ -135,20 +136,6 @@
   border-right-width: 1px;
   border-bottom-width: 1px;
   transform: rotate(45deg) translateY(calc(-1 * var(--tooltip-arrow-overlap)));
-}
-
-/* Arrow on right edge — points left */
-[data-ui="sb-tooltip-content"][data-side="left"] [data-ui="sb-tooltip-arrow"] {
-  border-top-width: 1px;
-  border-right-width: 1px;
-  transform: rotate(-45deg) translateX(var(--tooltip-arrow-overlap));
-}
-
-/* Arrow on left edge — points right */
-[data-ui="sb-tooltip-content"][data-side="right"] [data-ui="sb-tooltip-arrow"] {
-  border-bottom-width: 1px;
-  border-left-width: 1px;
-  transform: rotate(-45deg) translateX(calc(-1 * var(--tooltip-arrow-overlap)));
 }
 
 @keyframes sb-top-games-slide-fade {

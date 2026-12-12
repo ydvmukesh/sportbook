@@ -1,13 +1,45 @@
 "use client";
 
 import * as Tooltip from "@radix-ui/react-tooltip";
-import type { ReactNode } from "react";
+import {
+  type ReactNode,
+  type Ref,
+  useCallback,
+  useRef,
+  useState,
+} from "react";
 import { cn } from "@/lib/cn";
+
+/**
+ * App-wide tooltip (P8.4 chrome in globals.css). Arrow only on **top** or **bottom**
+ * edge (`data-side` is `top` | `bottom` only). Default `side="auto"` picks vertical
+ * side with more viewport space. Use `align` (`start` | `end`) to hug rail controls.
+ *
+ * `auto` prefers **top** unless the trigger is flush with the viewport top; bottom tabs keep `side="bottom"`.
+ */
 
 /** Matches `--tooltip-arrow-padding` in tokens.css (Radix prop is unitless px). */
 const TOOLTIP_ARROW_PADDING = 5;
 /** Matches `--tooltip-arrow-size-px` — Popper measures arrow box from these. */
 const TOOLTIP_ARROW_PX = 8;
+
+export type SbTooltipSide = "top" | "bottom";
+export type SbTooltipSideProp = SbTooltipSide | "auto";
+
+/** Prefer top (reference deck / rail controls); bottom only when top is cramped. */
+export function computePreferredVerticalSide(rect: DOMRect): SbTooltipSide {
+  const spaceTop = rect.top;
+  const minTopComfort = 40;
+  if (spaceTop < minTopComfort) {
+    return "bottom";
+  }
+  return "top";
+}
+
+/** @deprecated Use computePreferredVerticalSide — vertical-only tooltips. */
+export function computePreferredSide(rect: DOMRect): SbTooltipSide {
+  return computePreferredVerticalSide(rect);
+}
 
 export function SbTooltipProvider({ children }: { children: ReactNode }) {
   return (
@@ -19,7 +51,7 @@ export function SbTooltipProvider({ children }: { children: ReactNode }) {
 
 type SbTooltipProps = {
   content: ReactNode;
-  side?: "top" | "right" | "bottom" | "left";
+  side?: SbTooltipSideProp;
   align?: "start" | "center" | "end";
   disableTooltip?: boolean;
   children: ReactNode;
@@ -27,26 +59,49 @@ type SbTooltipProps = {
 
 export function SbTooltip({
   content,
-  side = "top",
+  side = "auto",
   align = "center",
   disableTooltip = false,
   children,
 }: SbTooltipProps) {
+  const triggerRef = useRef<HTMLElement>(null);
+  const [autoSide, setAutoSide] = useState<SbTooltipSide>("top");
+
+  const resolvedSide = side === "auto" ? autoSide : side;
+
+  const handleOpenChange = useCallback(
+    (open: boolean) => {
+      if (open && side === "auto" && triggerRef.current) {
+        setAutoSide(
+          computePreferredVerticalSide(
+            triggerRef.current.getBoundingClientRect(),
+          ),
+        );
+      }
+    },
+    [side],
+  );
+
   if (disableTooltip) {
     return <>{children}</>;
   }
 
   return (
-    <Tooltip.Root>
-      <Tooltip.Trigger asChild>{children}</Tooltip.Trigger>
+    <Tooltip.Root onOpenChange={handleOpenChange}>
+      <Tooltip.Trigger
+        ref={triggerRef as Ref<HTMLButtonElement>}
+        asChild
+      >
+        {children}
+      </Tooltip.Trigger>
       <Tooltip.Portal>
         <Tooltip.Content
           data-ui="sb-tooltip-content"
-          side={side}
+          side={resolvedSide}
           align={align}
           sideOffset={4}
           arrowPadding={TOOLTIP_ARROW_PADDING}
-          avoidCollisions
+          avoidCollisions={false}
           className={cn(
             "z-[60] max-w-[220px] select-none overflow-visible",
             "motion-reduce:animate-none",

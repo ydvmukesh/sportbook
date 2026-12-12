@@ -1,56 +1,140 @@
-[
-  {
-    "id": "live",
-    "labelKey": "nav.live",
-    "iconToken": "live",
-    "eventCount": 12
-  },
-  {
-    "id": "cricket",
-    "labelKey": "sports.cricket",
-    "iconToken": "sports:66",
-    "eventCount": 17
-  },
-  {
-    "id": "football",
-    "labelKey": "sports.football",
-    "iconToken": "sports:1",
-    "eventCount": 52
-  },
-  {
-    "id": "tennis",
-    "labelKey": "sports.tennis",
-    "iconToken": "sports:3",
-    "eventCount": 21
-  },
-  {
-    "id": "basketball",
-    "labelKey": "sports.basketball",
-    "iconToken": "sports:2",
-    "eventCount": 55
-  },
-  {
-    "id": "volleyball",
-    "labelKey": "sports.volleyball",
-    "iconToken": "sports:6",
-    "eventCount": 41
-  },
-  {
-    "id": "table-tennis",
-    "labelKey": "sports.tableTennis",
-    "iconToken": "sports:10",
-    "eventCount": 45
-  },
-  {
-    "id": "ice-hockey",
-    "labelKey": "sports.iceHockey",
-    "iconToken": "sports:4",
-    "eventCount": 40
-  },
-  {
-    "id": "horse-racing",
-    "labelKey": "sports.horseRacing",
-    "iconToken": "sports:44",
-    "eventCount": 12
-  }
-]
+{
+  "railShortcuts": [
+    {
+      "id": "live",
+      "labelKey": "nav.live",
+      "iconToken": "live",
+      "eventCount": 12
+    },
+    {
+      "id": "cricket",
+      "labelKey": "sports.cricket",
+      "iconToken": "sports:66",
+      "eventCount": 20
+    },
+    {
+      "id": "football",
+      "labelKey": "sports.football",
+      "iconToken": "sports:1",
+      "eventCount": 313
+    },
+    {
+      "id": "tennis",
+      "labelKey": "sports.tennis",
+      "iconToken": "sports:3",
+      "eventCount": 17
+    },
+    {
+      "id": "basketball",
+      "labelKey": "sports.basketball",
+      "iconToken": "sports:2",
+      "eventCount": 90
+    },
+    {
+      "id": "volleyball",
+      "labelKey": "sports.volleyball",
+      "iconToken": "sports:6",
+      "eventCount": 63
+    },
+    {
+      "id": "table-tennis",
+      "labelKey": "sports.tableTennis",
+      "iconToken": "sports:10",
+      "eventCount": 40
+    },
+    {
+      "id": "ice-hockey",
+      "labelKey": "sports.iceHockey",
+      "iconToken": "sports:4",
+      "eventCount": 39
+    },
+    {
+      "id": "horse-racing",
+      "labelKey": "sports.horseRacing",
+      "iconToken": "sports:44",
+      "eventCount": 7
+    }
+  ],
+  "top": [
+    {
+      "id": "cricket",
+      "labelKey": "sports.cricket",
+      "iconToken": "sports:66",
+      "eventCount": 20
+    },
+    {
+      "id": "football",
+      "labelKey": "sports.football",
+      "iconToken": "sports:1",
+      "eventCount": 313
+    },
+    {
+      "id": "tennis",
+      "labelKey": "sports.tennis",
+      "iconToken": "sports:3",
+      "eventCount": 17
+    },
+    {
+      "id": "basketball",
+      "labelKey": "sports.basketball",
+      "iconToken": "sports:2",
+      "eventCount": 90
+    },
+    {
+      "id": "volleyball",
+      "labelKey": "sports.volleyball",
+      "iconToken": "sports:6",
+      "eventCount": 63
+    },
+    {
+      "id": "table-tennis",
+      "labelKey": "sports.tableTennis",
+      "iconToken": "sports:10",
+      "eventCount": 40
+    },
+    {
+      "id": "ice-hockey",
+      "labelKey": "sports.iceHockey",
+      "iconToken": "sports:4",
+      "eventCount": 39
+    },
+    {
+      "id": "horse-racing",
+      "labelKey": "sports.horseRacing",
+      "iconToken": "sports:44",
+      "eventCount": 7
+    },
+    {
+      "id": "esports",
+      "labelKey": "sports.esports",
+      "iconToken": "sports:40",
+      "eventCount": 13
+    },
+    {
+      "id": "badminton",
+      "labelKey": "sports.badminton",
+      "iconToken": "sports:16",
+      "eventCount": 7
+    }
+  ],
+  "categoriesAz": [
+    {
+      "id": "athletics",
+      "labelKey": "sports.athletics",
+      "iconToken": "sports:29",
+      "eventCount": 17
+    },
+    {
+      "id": "bandy",
+      "labelKey": "sports.bandy",
+      "iconToken": "sports:4",
+      "eventCount": 1
+    },
+    {
+      "id": "basketball-3x3",
+      "labelKey": "sports.basketball3x3",
+      "iconToken": "sports:2",
+      "eventCount": 2
+    }
+  ]
+}

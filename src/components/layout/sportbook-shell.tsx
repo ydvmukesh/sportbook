@@ -61,10 +61,10 @@ export function SportbookShell({ data }: SportbookShellProps) {
               <BettingLayoutGrid>
                 <LeftSidebarGridSync />
                 <RightRailGridSync />
-                <MobileIconRail locale={locale} items={sportsMenu} />
+                <MobileIconRail locale={locale} items={sportsMenu.railShortcuts} />
                 <SportsSidebar
                   locale={locale}
-                  items={sportsMenu}
+                  menu={sportsMenu}
                   favoriteMatches={favoriteMatches}
                   recommended={recommended}
                   topCompetitions={topCompetitions}

@@ -59,7 +59,7 @@ export function RightRailCollapseButton({
 
   if (collapsed) {
     return (
-      <SbTooltip content={collapseExpandLabel} side="left">
+      <SbTooltip content={collapseExpandLabel} side="auto">
         <button
           type="button"
           className={cn(toggleBase, "w-auto min-h-8 p-2")}
