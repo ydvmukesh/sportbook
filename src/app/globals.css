@@ -19,6 +19,10 @@
   --color-sidebar-row-active: var(--color-sidebar-row-active);
   --color-sidebar-menu-section-band: var(--color-sidebar-menu-section-band);
   --color-sidebar-menu-section-label: var(--color-sidebar-menu-section-label);
+  --color-sidebar-sport-sublink-text: var(--color-sidebar-sport-sublink-text);
+  --color-sidebar-sport-sublink-bg: var(--color-sidebar-sport-sublink-bg);
+  --color-sidebar-sport-sublink-bg-hover: var(--color-sidebar-sport-sublink-bg-hover);
+  --padding-sidebar-sport-sublink: var(--padding-sidebar-sport-sublink);
   --color-tooltip-bg: var(--color-tooltip-bg);
   --color-tooltip-border: var(--color-tooltip-border);
   --color-tooltip-text: var(--color-tooltip-text);

@@ -88,20 +88,38 @@ export type RightRailMobileAppPromoFeed = {
   platforms: RightRailMobileAppPlatform[];
 };
 
+export type SportMenuSubLink = {
+  id: string;
+  labelKey: string;
+  href: string;
+};
+
 export type SportMenuNode = {
   id: string;
   labelKey: string;
   /** Maps to authorized sidebar sport glyph (`references/assets` sports|*). */
   iconToken: string;
   eventCount?: number;
+  /** Expanded row links (e.g. `/en/statistic`); defaults to statistics + results mock. */
+  subLinks?: SportMenuSubLink[];
   children?: SportMenuNode[];
 };
 
-/** P8.6 — sidebar sports list: Top block + Categories A–Z + mobile rail shortcuts. */
+/** Named band below Top / A–Z / 1xPlay (reference: Alternative sports, Esports streams, …). */
+export type SportsMenuNamedSection = {
+  id: string;
+  titleKey: string;
+  items: SportMenuNode[];
+};
+
+/** P8.6 — sidebar sports list: Top + Categories A–Z + 1xPlay + extra bands + rail shortcuts. */
 export type SportsMenuFeed = {
   railShortcuts: SportMenuNode[];
   top: SportMenuNode[];
   categoriesAz: SportMenuNode[];
+  play1x: SportMenuNode[];
+  /** Sections rendered after `play1x`, same chrome as Top / A–Z. */
+  additionalSections: SportsMenuNamedSection[];
 };
 
 export type TeamSide = {

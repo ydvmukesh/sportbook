@@ -5,7 +5,13 @@ import { SidebarSportIcon } from "@/components/layout/sidebar-sport-icon";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
-import type { Locale, SportMenuNode, SportsMenuFeed } from "@/types/sportbook";
+import type {
+  Locale,
+  SportMenuNode,
+  SportMenuSubLink,
+  SportsMenuFeed,
+  SportsMenuNamedSection,
+} from "@/types/sportbook";
 import { useId, useState } from "react";
 
 type LeftSidebarSportsTreeProps = {
@@ -13,11 +19,33 @@ type LeftSidebarSportsTreeProps = {
   menu: SportsMenuFeed;
 };
 
-function SportRowAngleIcon({ expanded }: { expanded: boolean }) {
+const sportsMenuSectionHeaderClass = cn(
+  "m-0 border-t border-border-list bg-sidebar-menu-section-band",
+  "px-3 py-1.5 text-md font-normal text-sidebar-menu-section-label",
+);
+
+const sportSubLinkClass = cn(
+  "block w-full rounded-sm border-0 text-left text-xs font-medium uppercase",
+  "p-1 text-sidebar-sport-sublink-text bg-sidebar-sport-sublink-bg",
+  "hover:bg-sidebar-sport-sublink-bg-hover",
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid",
+);
+
+function SportRowAngleIcon({
+  expanded,
+  className,
+}: {
+  expanded: boolean;
+  className?: string;
+}) {
   return (
     <svg
       viewBox="0 0 32 19"
-      className={`h-2 w-2.5 shrink-0 text-text-primary transition-transform ${expanded ? "rotate-180" : ""}`}
+      className={cn(
+        "h-2 w-2.5 shrink-0 transition-transform",
+        className ?? "text-text-primary",
+        expanded && "rotate-180",
+      )}
       aria-hidden
     >
       <path
@@ -33,17 +61,28 @@ function SportMenuRow({
   item,
   selected,
   onSelect,
+  rowTone = "default",
 }: {
   locale: Locale;
   item: SportMenuNode;
   selected: boolean;
   onSelect: () => void;
+  rowTone?: "default" | "play1x";
 }) {
+  const labelTone =
+    rowTone === "play1x"
+      ? "text-sidebar-menu-section-label"
+      : "text-text-primary";
+  const iconTone =
+    rowTone === "play1x"
+      ? "text-sidebar-menu-section-label"
+      : "text-nav-mid";
   const panelId = useId();
   const [expanded, setExpanded] = useState(false);
   const maximizeLabel = expanded
     ? t(locale, "sidebar.collapseSection")
     : t(locale, "sidebar.expandSection");
+  const subLinks = item.subLinks;
 
   return (
     <li data-sport-id={item.id}>
@@ -51,7 +90,8 @@ function SportMenuRow({
         <button
           type="button"
           className={cn(
-            "flex min-w-0 flex-1 cursor-pointer items-center gap-2 border-0 py-1.5 px-2 text-left text-md text-text-primary",
+            "flex min-w-0 flex-1 cursor-pointer items-center gap-2 border-0 py-1.5 px-2 text-left text-md",
+            labelTone,
             selected
               ? "bg-sidebar-row-active"
               : "bg-sidebar-surface hover:bg-sidebar-row-hover",
@@ -62,12 +102,12 @@ function SportMenuRow({
         >
           <SidebarSportIcon
             token={item.iconToken}
-            className="h-5 w-5 shrink-0 text-nav-mid"
+            className={cn("h-5 w-5 shrink-0", iconTone)}
           />
           <span className="min-w-0 flex-1 truncate font-normal">
             {t(locale, item.labelKey)}
             {item.eventCount != null ? (
-              <span className="text-text-primary" data-ui="sport-row-count">
+              <span className={labelTone} data-ui="sport-row-count">
                 {" "}
                 ({item.eventCount})
               </span>
@@ -79,7 +119,10 @@ function SportMenuRow({
             type="button"
             className={cn(
               "flex w-8 shrink-0 cursor-pointer items-center justify-center border-0 border-l border-border-list",
-              "bg-sidebar-surface text-nav-mid hover:bg-sidebar-row-hover hover:text-text-primary",
+              "bg-sidebar-surface hover:bg-sidebar-row-hover",
+              rowTone === "play1x"
+                ? "text-sidebar-menu-section-label hover:opacity-90"
+                : "text-nav-mid hover:text-text-primary",
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid",
             )}
             aria-expanded={expanded}
@@ -90,25 +133,88 @@ function SportMenuRow({
               setExpanded((open) => !open);
             }}
           >
-            <SportRowAngleIcon expanded={expanded} />
+            <SportRowAngleIcon
+              expanded={expanded}
+              className={
+                rowTone === "play1x"
+                  ? "text-sidebar-menu-section-label"
+                  : undefined
+              }
+            />
           </button>
         </SbTooltip>
       </div>
-      {expanded && item.children && item.children.length > 0 ? (
+      {expanded && subLinks && subLinks.length > 0 ? (
         <ul
           id={panelId}
-          className="mx-2 mt-1 list-none rounded-sm bg-[color-mix(in_srgb,var(--color-sidebar-surface)_88%,white)] p-1 px-2"
+          className="m-0 list-none border-b border-border-list p-1 px-2"
+          data-ui="sport-row-sublinks"
         >
-          {item.children.map((child) => (
-            <li key={child.id}>
-              <span className="block py-1 text-xs text-text-primary">
-                {t(locale, child.labelKey)}
-              </span>
+          {subLinks.map((link) => (
+            <li key={link.id} className="py-0.5">
+              <a href={link.href} className={sportSubLinkClass}>
+                {t(locale, link.labelKey)}
+              </a>
+            </li>
+          ))}
+          {item.children?.map((child) => (
+            <li key={child.id} className="py-0.5">
+              <span className={sportSubLinkClass}>{t(locale, child.labelKey)}</span>
             </li>
           ))}
         </ul>
       ) : null}
     </li>
+  );
+}
+
+function SportsMenuBand({
+  locale,
+  sectionId,
+  titleKey,
+  items,
+  selectedSportId,
+  onSelectSport,
+  rowTone = "default",
+  headerDataUi,
+  listClassName,
+}: {
+  locale: Locale;
+  sectionId: string;
+  titleKey: string;
+  items: SportMenuNode[];
+  selectedSportId: string;
+  onSelectSport: (id: string) => void;
+  rowTone?: "default" | "play1x";
+  headerDataUi: string;
+  listClassName?: string;
+}) {
+  if (items.length === 0) {
+    return null;
+  }
+
+  const headerClass =
+    sectionId === "top"
+      ? cn(
+          "m-0 bg-sidebar-menu-section-band px-3 pt-2 pb-1",
+          "text-md font-normal text-sidebar-menu-section-label",
+        )
+      : sportsMenuSectionHeaderClass;
+
+  return (
+    <section data-ui="sports-menu-section" data-section-id={sectionId}>
+      <p className={headerClass} data-ui={headerDataUi}>
+        {t(locale, titleKey)}
+      </p>
+      <SportsMenuSectionList
+        locale={locale}
+        items={items}
+        selectedSportId={selectedSportId}
+        onSelectSport={onSelectSport}
+        listClassName={listClassName}
+        rowTone={rowTone}
+      />
+    </section>
   );
 }
 
@@ -118,12 +224,14 @@ function SportsMenuSectionList({
   selectedSportId,
   onSelectSport,
   listClassName,
+  rowTone = "default",
 }: {
   locale: Locale;
   items: SportMenuNode[];
   selectedSportId: string;
   onSelectSport: (id: string) => void;
   listClassName?: string;
+  rowTone?: "default" | "play1x";
 }) {
   return (
     <ul className={cn("m-0 list-none p-0", listClassName)}>
@@ -134,6 +242,7 @@ function SportsMenuSectionList({
           item={item}
           selected={selectedSportId === item.id}
           onSelect={() => onSelectSport(item.id)}
+          rowTone={rowTone}
         />
       ))}
     </ul>
@@ -153,37 +262,49 @@ export function LeftSidebarSportsTree({
       className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto bg-sidebar-surface"
     >
       <div className="pb-1">
-        <p
-          className={cn(
-            "m-0 bg-sidebar-menu-section-band px-3 pt-2 pb-1",
-            "text-md font-normal text-sidebar-menu-section-label",
-          )}
-          data-ui="sports-menu-section-top"
-        >
-          {t(locale, "sidebar.sportsMenuTop")}
-        </p>
-        <SportsMenuSectionList
+        <SportsMenuBand
           locale={locale}
+          sectionId="top"
+          titleKey="sidebar.sportsMenuTop"
           items={menu.top}
           selectedSportId={selectedSportId}
           onSelectSport={setSelectedSportId}
+          headerDataUi="sports-menu-section-top"
           listClassName="border-t border-border-list"
         />
-        <p
-          className={cn(
-            "m-0 border-y border-border-list bg-sidebar-menu-section-band",
-            "px-3 py-1.5 text-md font-normal text-sidebar-menu-section-label",
-          )}
-          data-ui="sports-menu-section-atoz"
-        >
-          {t(locale, "sidebar.sportsMenuCategoriesAtoZ")}
-        </p>
-        <SportsMenuSectionList
+        <SportsMenuBand
           locale={locale}
+          sectionId="categories-az"
+          titleKey="sidebar.sportsMenuCategoriesAtoZ"
           items={menu.categoriesAz}
           selectedSportId={selectedSportId}
           onSelectSport={setSelectedSportId}
+          headerDataUi="sports-menu-section-atoz"
         />
+        {menu.play1x.length > 0 ? (
+          <SportsMenuBand
+            locale={locale}
+            sectionId="play1x"
+            titleKey="sidebar.sportsMenu1xPlay"
+            items={menu.play1x}
+            selectedSportId={selectedSportId}
+            onSelectSport={setSelectedSportId}
+            headerDataUi="sports-menu-section-1xplay"
+            rowTone="play1x"
+          />
+        ) : null}
+        {menu.additionalSections.map((section: SportsMenuNamedSection) => (
+          <SportsMenuBand
+            key={section.id}
+            locale={locale}
+            sectionId={section.id}
+            titleKey={section.titleKey}
+            items={section.items}
+            selectedSportId={selectedSportId}
+            onSelectSport={setSelectedSportId}
+            headerDataUi={`sports-menu-section-${section.id}`}
+          />
+        ))}
       </div>
     </nav>
   );

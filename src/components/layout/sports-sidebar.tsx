@@ -4,6 +4,7 @@ import { FavoriteMatchesSection } from "@/components/layout/favorite-matches-sec
 import { LeftSidebarLiveMenuHeader } from "@/components/layout/left-sidebar-live-menu-header";
 import { LeftSidebarShell } from "@/components/layout/left-sidebar-shell";
 import { LeftSidebarSportsMenuTabs } from "@/components/layout/left-sidebar-sports-menu-tabs";
+import { SportsMenuBottomActions } from "@/components/layout/sports-menu-bottom-actions";
 import { LeftSidebarSportsTree } from "@/components/layout/left-sidebar-sports-tree";
 import { RecommendedSection } from "@/components/layout/recommended-section";
 import { TopCompetitionsSection } from "@/components/layout/top-competitions-section";
@@ -67,6 +68,7 @@ export function SportsSidebar({
             <LeftSidebarLiveMenuHeader locale={locale} />
           ) : null}
           <LeftSidebarSportsTree locale={locale} menu={menu} />
+          <SportsMenuBottomActions locale={locale} />
         </div>
       </>
     </LeftSidebarShell>

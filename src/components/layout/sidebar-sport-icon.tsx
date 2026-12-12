@@ -3,11 +3,37 @@ type SidebarSportIconProps = {
   className?: string;
 };
 
+/** 1xPlay app sports — copied from `references/assets` (sports|236…). */
+const PLAY_SPORT_SRC: Record<string, string> = {
+  "sports:236": "/assets/sidebar/play/sports-236.svg",
+  "sports:243": "/assets/sidebar/play/sports-243.svg",
+  "sports:311": "/assets/sidebar/play/sports-311.svg",
+  "sports:210": "/assets/sidebar/play/sports-210.svg",
+  "sports:320": "/assets/sidebar/play/sports-320.svg",
+  "sports:287": "/assets/sidebar/play/sports-287.svg",
+  "sports:327": "/assets/sidebar/play/sports-327.svg",
+  "sports:310": "/assets/sidebar/play/sports-310.svg",
+  "sports:313": "/assets/sidebar/play/sports-313.svg",
+  "sports:317": "/assets/sidebar/play/sports-317.svg",
+};
+
 /** Authorized sport glyphs (`references/assets` sports|* paths). */
 export function SidebarSportIcon({
   token,
   className = "h-5 w-5 shrink-0",
 }: SidebarSportIconProps) {
+  const playSrc = PLAY_SPORT_SRC[token];
+  if (playSrc) {
+    return (
+      <img
+        src={playSrc}
+        alt=""
+        aria-hidden
+        className={`${className} object-contain`}
+      />
+    );
+  }
+
   if (token === "live") {
     return (
       <svg viewBox="0 0 16 16" className={className} aria-hidden focusable="false">

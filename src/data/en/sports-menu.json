@@ -136,5 +136,129 @@
       "iconToken": "sports:2",
       "eventCount": 2
     }
+  ],
+  "play1x": [
+    {
+      "id": "baccarat",
+      "labelKey": "play1x.baccarat",
+      "iconToken": "sports:236",
+      "eventCount": 5
+    },
+    {
+      "id": "battleships",
+      "labelKey": "play1x.battleships",
+      "iconToken": "sports:243",
+      "eventCount": 2
+    },
+    {
+      "id": "card-basketball",
+      "labelKey": "play1x.cardBasketball",
+      "iconToken": "sports:311",
+      "eventCount": 3
+    },
+    {
+      "id": "card-cricket",
+      "labelKey": "play1x.cardCricket",
+      "iconToken": "sports:210",
+      "eventCount": 4
+    },
+    {
+      "id": "card-football",
+      "labelKey": "play1x.cardFootball",
+      "iconToken": "sports:320",
+      "eventCount": 3
+    },
+    {
+      "id": "crosses-and-noughts",
+      "labelKey": "play1x.crossesAndNoughts",
+      "iconToken": "sports:287",
+      "eventCount": 3
+    }
+  ],
+  "additionalSections": [
+    {
+      "id": "alternative-sports",
+      "titleKey": "sidebar.sportsMenuAlternativeSports",
+      "items": [
+        {
+          "id": "alt-football",
+          "labelKey": "sports.football",
+          "iconToken": "sports:1",
+          "eventCount": 4
+        }
+      ]
+    },
+    {
+      "id": "esports-streams",
+      "titleKey": "sidebar.sportsMenuEsportsStreams",
+      "items": [
+        {
+          "id": "esports-ski-jumping",
+          "labelKey": "sports.esportsSkiJumping",
+          "iconToken": "sports:327",
+          "eventCount": 2
+        },
+        {
+          "id": "esports-streams-football",
+          "labelKey": "sports.football",
+          "iconToken": "sports:1",
+          "eventCount": 18
+        },
+        {
+          "id": "esports-streams-basketball",
+          "labelKey": "sports.basketball",
+          "iconToken": "sports:2",
+          "eventCount": 9
+        }
+      ]
+    },
+    {
+      "id": "marble-live",
+      "titleKey": "sidebar.sportsMenuMarbleLive",
+      "items": [
+        {
+          "id": "marble-football",
+          "labelKey": "sports.marbleFootball",
+          "iconToken": "sports:40",
+          "eventCount": 1
+        },
+        {
+          "id": "marble-golf",
+          "labelKey": "sports.marbleGolf",
+          "iconToken": "sports:40",
+          "eventCount": 1
+        }
+      ]
+    },
+    {
+      "id": "esports-live",
+      "titleKey": "sidebar.sportsMenuEsportsLive",
+      "items": [
+        {
+          "id": "world-of-warcraft",
+          "labelKey": "sports.worldOfWarcraft",
+          "iconToken": "sports:310",
+          "eventCount": 2
+        },
+        {
+          "id": "cuphead",
+          "labelKey": "sports.cuphead",
+          "iconToken": "sports:313",
+          "eventCount": 1
+        },
+        {
+          "id": "esports-quidditch",
+          "labelKey": "sports.esportsQuidditch",
+          "iconToken": "sports:317",
+          "eventCount": 2
+        },
+        {
+          "id": "esports-ski-jumping-live",
+          "labelKey": "sports.esportsSkiJumping",
+          "iconToken": "sports:327",
+          "eventCount": 4
+        }
+      ]
+    }
   ]
 }

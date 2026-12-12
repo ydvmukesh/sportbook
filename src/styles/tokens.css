@@ -22,6 +22,11 @@
   /* P8.6+ — sports menu Top + A–Z band (user #f3f8fc) */
   --color-sidebar-menu-section-band: #f3f8fc;
   --color-sidebar-menu-section-label: #224f7c;
+  /* Expanded sport row — Statistics / Results (user INSPECTED) */
+  --color-sidebar-sport-sublink-text: #276aa5;
+  --color-sidebar-sport-sublink-bg: #d4dee8;
+  --color-sidebar-sport-sublink-bg-hover: #dee6ed;
+  --padding-sidebar-sport-sublink: 0.25rem;
 
   /* INSPECTED — sidebar tooltip (user main spec t47u + P8.4) */
   --color-tooltip-bg: #f3f8fc;
