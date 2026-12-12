@@ -53,6 +53,8 @@ type SbTooltipProps = {
   content: ReactNode;
   side?: SbTooltipSideProp;
   align?: "start" | "center" | "end";
+  /** Only applied when `align` is `start` or `end`. */
+  alignOffset?: number;
   disableTooltip?: boolean;
   children: ReactNode;
 };
@@ -61,6 +63,7 @@ export function SbTooltip({
   content,
   side = "auto",
   align = "center",
+  alignOffset = 0,
   disableTooltip = false,
   children,
 }: SbTooltipProps) {
@@ -99,6 +102,7 @@ export function SbTooltip({
           data-ui="sb-tooltip-content"
           side={resolvedSide}
           align={align}
+          alignOffset={alignOffset}
           sideOffset={4}
           arrowPadding={TOOLTIP_ARROW_PADDING}
           avoidCollisions={false}

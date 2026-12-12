@@ -142,6 +142,22 @@
       },
       "status": "IN_PROGRESS",
       "evidenceNotes": "ALL 1489 stream 498; Top Cricket(20)..Badminton(7); band Categories from A to Z ~#ebf2f8; Athletics(17) Bandy(1) Basketball 3x3(2) SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.7",
+      "received": "2026-12-12",
+      "viewport": "1920x1080",
+      "region": "left-sidebar-live-stream-tooltip",
+      "file": "p8-07-live-stream-header-tooltip.png",
+      "componentTargets": [
+        "src/components/layout/left-sidebar-live-menu-header.tsx",
+        "src/data/en/sports-menu-live-meta.json",
+        "src/components/a11y/sb-tooltip.tsx",
+        "src/app/globals.css",
+        "src/styles/tokens.css"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "ALL 1562 stream 523; hover tooltip on stream control — Show only events with a live stream; bubble above arrow down (top side); P8.4 chrome SCREENSHOT_DERIVED."
     }
   ],
   "entrySchema": {

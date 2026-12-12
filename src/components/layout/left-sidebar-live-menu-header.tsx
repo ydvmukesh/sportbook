@@ -1,5 +1,6 @@
 "use client";
 
+import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
@@ -35,7 +36,7 @@ function GlobeIcon() {
 
 const liveSubtabClass = cn(
   "inline-flex cursor-pointer items-center gap-1 rounded-sm border-0 bg-transparent",
-  "p-1 px-0 text-xs font-semibold text-nav-mid",
+  "p-1 px-0 text-sm font-semibold text-nav-mid",
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid",
 );
 
@@ -44,6 +45,7 @@ export function LeftSidebarLiveMenuHeader({
 }: LeftSidebarLiveMenuHeaderProps) {
   const { liveCoverage, setLiveCoverage } = useSportsNav();
   const { allCount, streamCount } = liveMeta;
+  const streamTooltip = t(locale, "sidebar.liveStreamOnly");
 
   return (
     <div
@@ -65,19 +67,25 @@ export function LeftSidebarLiveMenuHeader({
           </button>
         </li>
         <li>
-          <button
-            type="button"
-            className={cn(
-              liveSubtabClass,
-              "text-nav-toggle-text font-normal",
-              liveCoverage === "stream" && "font-semibold text-nav-mid",
-            )}
-            aria-label={t(locale, "sidebar.liveStreamOnly")}
-            onClick={() => setLiveCoverage("stream")}
+          <SbTooltip
+            content={streamTooltip}
+            side="top"
+            align="center"
           >
-            <StreamIcon />
-            <span>{streamCount}</span>
-          </button>
+            <button
+              type="button"
+              className={cn(
+                liveSubtabClass,
+                "text-nav-toggle-text font-normal hover:text-nav-mid",
+                liveCoverage === "stream" && "font-semibold text-nav-mid",
+              )}
+              aria-label={streamTooltip}
+              onClick={() => setLiveCoverage("stream")}
+            >
+              <StreamIcon />
+              <span>{streamCount}</span>
+            </button>
+          </SbTooltip>
         </li>
       </ul>
       <button

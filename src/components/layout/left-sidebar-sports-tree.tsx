@@ -17,7 +17,7 @@ function SportRowAngleIcon({ expanded }: { expanded: boolean }) {
   return (
     <svg
       viewBox="0 0 32 19"
-      className={`h-2 w-3 shrink-0 text-nav-mid transition-transform ${expanded ? "rotate-180" : ""}`}
+      className={`h-2 w-2.5 shrink-0 text-text-primary transition-transform ${expanded ? "rotate-180" : ""}`}
       aria-hidden
     >
       <path
@@ -47,11 +47,11 @@ function SportMenuRow({
 
   return (
     <li data-sport-id={item.id}>
-      <div className="flex min-h-10 items-stretch border-b border-border-list">
+      <div className="flex min-h-7 items-stretch border-b border-border-list">
         <button
           type="button"
           className={cn(
-            "flex min-w-0 flex-1 cursor-pointer items-center gap-2 border-0 py-2.5 px-3 text-left text-sm text-text-primary",
+            "flex min-w-0 flex-1 cursor-pointer items-center gap-2 border-0 py-1.5 px-2 text-left text-md text-text-primary",
             selected
               ? "bg-sidebar-row-active"
               : "bg-sidebar-surface hover:bg-sidebar-row-hover",
@@ -154,7 +154,10 @@ export function LeftSidebarSportsTree({
     >
       <div className="pb-1">
         <p
-          className="m-0 px-3 pt-2 pb-1 text-xs font-normal text-nav-mid/70"
+          className={cn(
+            "m-0 bg-sidebar-menu-section-band px-3 pt-2 pb-1",
+            "text-md font-normal text-sidebar-menu-section-label",
+          )}
           data-ui="sports-menu-section-top"
         >
           {t(locale, "sidebar.sportsMenuTop")}
@@ -169,7 +172,7 @@ export function LeftSidebarSportsTree({
         <p
           className={cn(
             "m-0 border-y border-border-list bg-sidebar-menu-section-band",
-            "px-3 py-1.5 text-xs font-normal text-nav-mid/70",
+            "px-3 py-1.5 text-md font-normal text-sidebar-menu-section-label",
           )}
           data-ui="sports-menu-section-atoz"
         >

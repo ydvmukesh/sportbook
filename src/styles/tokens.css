@@ -19,8 +19,9 @@
   --color-sidebar-surface: #ffffff;
   --color-sidebar-row-hover: #f3f8fc;
   --color-sidebar-row-active: #d4dee8;
-  /* P8.6 — sports menu “Categories from A to Z” band SCREENSHOT_DERIVED ~#ebf2f8 */
-  --color-sidebar-menu-section-band: #ebf2f8;
+  /* P8.6+ — sports menu Top + A–Z band (user #f3f8fc) */
+  --color-sidebar-menu-section-band: #f3f8fc;
+  --color-sidebar-menu-section-label: #224f7c;
 
   /* INSPECTED — sidebar tooltip (user main spec t47u + P8.4) */
   --color-tooltip-bg: #f3f8fc;
