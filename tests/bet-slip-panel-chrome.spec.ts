@@ -15,7 +15,7 @@ test("P4.4 empty bet slip shows YOUR BETS, settings, and reference copy", async 
   const panel = page.locator('[data-region="bet-slip-panel"]');
   await expect(panel).toBeVisible();
 
-  await expect(panel.getByText("Your bets")).toBeVisible();
+  await expect(panel.getByText("YOUR BETS")).toBeVisible();
   await expect(panel.getByRole("button", { name: "Settings" })).toBeVisible();
   await expect(panel).toContainText("Your bet slip is empty");
   await expect(panel).toContainText("press the odds to add it to your bet slip");

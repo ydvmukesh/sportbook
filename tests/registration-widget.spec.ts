@@ -19,8 +19,8 @@ test("P4.1 registration exposes only One-click and By phone tabs", async ({ page
 
   const tabs = tablist.getByRole("tab");
   await expect(tabs).toHaveCount(2);
-  await expect(tabs.nth(0)).toHaveAccessibleName("By phone");
-  await expect(tabs.nth(1)).toHaveAccessibleName("One-click");
+  await expect(tabs.nth(0)).toHaveAccessibleName("One-click");
+  await expect(tabs.nth(1)).toHaveAccessibleName("By phone");
   await expect(page.getByRole("tab", { name: "By email" })).toHaveCount(0);
 
   await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");

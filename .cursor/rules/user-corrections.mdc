@@ -1,0 +1,28 @@
+---
+description: Sportbook user corrections — locked P8 decisions, tokens, sidebar/right-rail behavior (do not re-ask user)
+alwaysApply: true
+---
+
+# User corrections (sportbook)
+
+**Full detail:** [`references/USER-CORRECTIONS.md`](references/USER-CORRECTIONS.md) — update when user approves new fixes.
+
+## Before UI work
+
+1. Read `USER-CORRECTIONS.md` + latest [`references/user-intake/manifest.json`](references/user-intake/manifest.json).
+2. P8 workflow: new screenshot = **Turn A only** (diff + assets, no code) until user writes **`go`**.
+3. Tokens: `--color-*` / `@theme` utilities — **no** `--sb-` prefix, **no** raw hex in TSX.
+
+## Must preserve (common regressions)
+
+| Area | Lock |
+|------|------|
+| Collapse L+R | `bg-nav-toggle-bg` → hover `bg-nav-toggle-hover` + `text-text-on-nav`; not `bg-white/5` |
+| Sidebar list hover | `hover:bg-sidebar-row-active` (`#d4dee8`) on sport rows |
+| Stats/Results | Only `sports-menu-bottom-actions` — **no** default subLinks on every chevron |
+| Menu bands | Top / A–Z / 1xPlay + `additionalSections` — band `#f3f8fc`, label `#224f7c` |
+| Stream tooltip | `side="top"`, `align="start"`, `alignOffset={8}`; tooltip tokens in `tokens.css` |
+| Registration | Default **One-click**; tab order One-click → By phone; `bg-registration-panel`; solid navy bonus ribbon |
+| Colors | User-inspected hex in `tokens.css` wins; screenshots beat live site |
+
+Do **not** ask the user to repeat these unless they explicitly override in the current message.

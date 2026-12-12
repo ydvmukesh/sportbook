@@ -13,12 +13,6 @@ test("P4.6 save and load bet slip via localStorage", async ({ page }) => {
 
   const panel = page.locator('[data-region="bet-slip-panel"]');
   const saveLoad = panel.locator('[data-ui="coupon-save-load"]');
-  await expect(saveLoad).toBeVisible();
-
-  const saveBtn = saveLoad.getByRole("button", { name: "Save" });
-  const loadBtn = saveLoad.getByRole("button", { name: "Load" });
-  await expect(saveBtn).toBeDisabled();
-  await expect(loadBtn).toBeDisabled();
 
   const uefaEvent = page
     .getByRole("article")
@@ -29,6 +23,10 @@ test("P4.6 save and load bet slip via localStorage", async ({ page }) => {
     .click();
 
   await expect(panel).toContainText("1.92");
+  await expect(saveLoad).toBeVisible();
+
+  const saveBtn = saveLoad.getByRole("button", { name: "Save" });
+  const loadBtn = saveLoad.getByRole("button", { name: "Load" });
   await expect(saveBtn).toBeEnabled();
   await saveBtn.click();
   await expect(panel.getByRole("status")).toContainText("saved");

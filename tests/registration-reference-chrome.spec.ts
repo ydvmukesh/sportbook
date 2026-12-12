@@ -28,6 +28,8 @@ test("P4.3b One-click tab shows promo, REGISTER, and bonus ribbon", async ({ pag
 test("P4.3b phone tab keeps mega field without one-click promo", async ({ page }) => {
   await page.goto("/");
 
+  await page.getByRole("tab", { name: "By phone" }).click();
+
   await expect(page.locator('[data-region="registration-phone-mega"]')).toBeVisible();
   await expect(page.getByPlaceholder("Promo code (if you have one)")).toHaveCount(0);
 });

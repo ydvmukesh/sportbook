@@ -1,6 +1,18 @@
 {
   "slides": [
     {
+      "id": "agra-district-women-live",
+      "eventId": "right-rail-fav-agra-district",
+      "homeNameKey": "rightRail.favoriteBet.agraChampTitle",
+      "awayNameKey": "rightRail.favoriteBet.agraChampTitle",
+      "statusKey": "rightRail.favoriteBet.liveBadge",
+      "detailKey": "rightRail.favoriteBet.agraMatchLine",
+      "marketLabelKey": "rightRail.favoriteBet.market1x2W1",
+      "outcomeLabelKey": "outcome.w1",
+      "odds": 1.55,
+      "isLive": true
+    },
+    {
       "id": "sa-bangladesh-live",
       "eventId": "right-rail-fav-sa-bd",
       "homeNameKey": "team.southAfrica",
@@ -23,18 +35,6 @@
       "outcomeLabelKey": "outcome.w1",
       "odds": 2.1,
       "isLive": false
-    },
-    {
-      "id": "lakers-celtics",
-      "eventId": "right-rail-fav-nba",
-      "homeNameKey": "team.lakers",
-      "awayNameKey": "team.celtics",
-      "statusKey": "rightRail.favoriteBet.liveBadge",
-      "detailKey": "rightRail.favoriteBet.nbaDetail",
-      "marketLabelKey": "rightRail.favoriteBet.market1x2W1",
-      "outcomeLabelKey": "outcome.w1",
-      "odds": 1.72,
-      "isLive": true
     }
   ]
 }

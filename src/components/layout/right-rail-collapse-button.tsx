@@ -12,8 +12,8 @@ type RightRailCollapseButtonProps = {
 };
 
 const toggleBase = cn(
-  "flex cursor-pointer items-center justify-center gap-2 rounded-sm border-0",
-  "bg-nav-toggle-bg p-2 px-3 text-sm leading-base text-nav-toggle-text",
+  "flex min-h-8 cursor-pointer items-center justify-center gap-2 rounded-lg border-0",
+  "bg-nav-toggle-bg p-2 px-3 text-sm font-medium leading-base text-text-on-nav",
   "hover:bg-nav-toggle-hover hover:text-text-on-nav focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-nav",
 );
 

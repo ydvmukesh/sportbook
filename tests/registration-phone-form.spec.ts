@@ -9,6 +9,7 @@ test.beforeEach(({}, testInfo) => {
 
 test("P4.3 By phone tab shows compact phone mega + SMS select", async ({ page }) => {
   await page.goto("/");
+  await page.getByRole("tab", { name: "By phone" }).click();
 
   const phoneMega = page.locator('[data-region="registration-phone-mega"]');
   await expect(phoneMega).toBeVisible();

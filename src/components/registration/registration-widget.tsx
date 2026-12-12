@@ -14,15 +14,19 @@ type RegistrationWidgetProps = {
   locale: Locale;
 };
 
-const TABS: RegistrationTab[] = ["phone", "oneClick"];
+/** Reference tab order: One-click first. */
+const TABS: RegistrationTab[] = ["oneClick", "phone"];
 
 const TAB_ICONS: Record<RegistrationTab, string> = {
   phone: "/assets/ui/icon-phone-reg.svg",
   oneClick: "/assets/ui/icon-fast-reg.svg",
 };
 
+const legalLinkClass =
+  "text-nav-mid underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid";
+
 export function RegistrationWidget({ locale }: RegistrationWidgetProps) {
-  const [tab, setTab] = useState<RegistrationTab>("phone");
+  const [tab, setTab] = useState<RegistrationTab>("oneClick");
   const [submitted, setSubmitted] = useState(false);
 
   function handleSubmit(event: React.FormEvent) {
@@ -34,11 +38,11 @@ export function RegistrationWidget({ locale }: RegistrationWidgetProps) {
     <section
       data-region="registration-widget"
       aria-labelledby="sb-registration-heading"
-      className="flex flex-col rounded-md bg-sidebar-surface p-2 text-text-primary"
+      className="flex flex-col overflow-hidden rounded-md bg-registration-panel p-2 text-text-primary"
     >
       <h2
         id="sb-registration-heading"
-        className="mb-2 text-sm font-semibold tracking-wide text-nav-mid uppercase"
+        className="mb-2 text-center text-md font-bold tracking-wide text-nav-mid uppercase"
       >
         {t(locale, "shell.registration")}
       </h2>
@@ -63,9 +67,11 @@ export function RegistrationWidget({ locale }: RegistrationWidgetProps) {
               }}
               className={cn(
                 "flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-sm border-0",
-                "p-2 px-2 text-sm font-medium bg-surface-main text-text-muted",
+                "p-2 px-2 text-sm font-medium",
                 "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
-                active && "bg-nav-mid text-text-on-nav [&_img]:brightness-[1.4]",
+                active
+                  ? "bg-nav-toggle-bg text-text-on-nav [&_img]:brightness-[1.4]"
+                  : "bg-sidebar-surface text-nav-mid",
               )}
             >
               <Image
@@ -73,7 +79,7 @@ export function RegistrationWidget({ locale }: RegistrationWidgetProps) {
                 alt=""
                 width={11}
                 height={15}
-                className="shrink-0 opacity-85"
+                className={cn("shrink-0", active ? "opacity-100" : "opacity-85")}
                 aria-hidden
               />
               <span>{t(locale, `registration.tab.${id}`)}</span>
@@ -117,17 +123,25 @@ export function RegistrationWidget({ locale }: RegistrationWidgetProps) {
               {t(locale, "registration.mockSuccess")}
             </p>
           ) : null}
-          <p className="m-0 text-2xs leading-[1.35] text-text-muted">
-            {t(locale, "registration.legalMock")}
+          <p className="m-0 text-center text-2xs leading-[1.35] text-text-muted">
+            {t(locale, "registration.legalIntro")}{" "}
+            <a href="#" className={legalLinkClass}>
+              {t(locale, "registration.termsLink")}
+            </a>{" "}
+            {t(locale, "registration.legalAnd")}{" "}
+            <a href="#" className={legalLinkClass}>
+              {t(locale, "registration.privacyLink")}
+            </a>{" "}
+            {t(locale, "registration.legalOutro")}
           </p>
         </form>
       </div>
       <p
         data-region="registration-bonus-ribbon"
         className={cn(
-          "-mx-2 -mb-2 mt-2 rounded-b-md px-2 py-2 text-center",
-          "text-xs font-semibold tracking-wide text-white uppercase",
-          "bg-gradient-to-b from-[#3d8fd4] to-[#2f6a9e]",
+          "mt-2 py-2 text-center",
+          "text-xs font-semibold tracking-wide text-text-on-nav uppercase",
+          "bg-nav-toggle-bg",
         )}
       >
         {t(locale, "registration.firstDepositBonus")}

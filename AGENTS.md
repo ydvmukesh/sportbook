@@ -681,6 +681,7 @@ _Last technical run: 2026-12-11, local `D:\Work\office\sportbook`. **Visual acce
 | 2026-12-11 | **Inspected hex** — semantic colors in `tokens.css` overridden from reference DevTools (body, sidebar, odds, CTA) |
 | 2026-12-11 | **P4.6** Save/Load coupon → `localStorage` key `sportbook:coupon:v1` |
 | 2026-12-11 | **P8 Cursor rule** — [`.cursor/rules/visual-refinement.mdc`](.cursor/rules/visual-refinement.mdc) `alwaysApply: true`; AGENTS remains roadmap SoT |
+| 2026-12-12 | **User corrections registry** — [`references/USER-CORRECTIONS.md`](references/USER-CORRECTIONS.md) + [`.cursor/rules/user-corrections.mdc`](.cursor/rules/user-corrections.mdc) `alwaysApply`; P8 sidebar/right-rail/token locks so user need not repeat manually |
 
 ---
 

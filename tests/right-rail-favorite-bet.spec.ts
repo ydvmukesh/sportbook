@@ -13,12 +13,12 @@ test("P4.5 Bet on the favorite widget with carousel and add to slip", async ({ p
   const widget = page.locator('[data-region="right-rail-favorite-bet"]');
   await expect(widget).toBeVisible();
   await expect(widget.getByRole("heading", { name: "Bet on the favorite!" })).toBeVisible();
-  await expect(widget).toContainText("South Africa");
+  await expect(widget).toContainText("Agra District Wo");
   await expect(widget).toContainText("LIVE");
   await expect(widget.getByRole("button", { name: "Add to bet slip" })).toBeVisible();
 
   await widget.getByRole("button", { name: "Next suggestion" }).click();
-  await expect(widget).toContainText("England");
+  await expect(widget).toContainText("South Africa");
 
   await widget.getByRole("button", { name: "Add to bet slip" }).click();
 

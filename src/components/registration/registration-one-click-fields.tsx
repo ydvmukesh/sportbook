@@ -11,7 +11,7 @@ type RegistrationOneClickFieldsProps = {
 };
 
 const selectClass = cn(
-  "w-full cursor-pointer appearance-none rounded-md border border-border-subtle",
+  "w-full cursor-pointer appearance-none rounded-md border border-border-list",
   "bg-surface-main py-2 pr-7 pl-2 text-sm text-text-primary",
   "focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent-cta",
 );
@@ -28,9 +28,7 @@ export function RegistrationOneClickFields({ locale }: RegistrationOneClickField
   return (
     <div className="flex flex-col gap-2" data-region="registration-one-click-fields">
       <label className="flex flex-col gap-1" htmlFor={countryId}>
-        <span className="text-xs text-text-muted">
-          {t(locale, "registration.country")}
-        </span>
+        <span className="sr-only">{t(locale, "registration.country")}</span>
         <span className="relative flex items-center">
           <Image
             src="/assets/ui/flag-in.svg"
@@ -49,9 +47,7 @@ export function RegistrationOneClickFields({ locale }: RegistrationOneClickField
         </span>
       </label>
       <label className="flex flex-col gap-1" htmlFor={currencyId}>
-        <span className="text-xs text-text-muted">
-          {t(locale, "registration.currency")}
-        </span>
+        <span className="sr-only">{t(locale, "registration.currency")}</span>
         <span className="relative flex items-center">
           <span className={caretClass} aria-hidden>
             <Image src="/assets/ui/nav-angle.svg" alt="" width={10} height={6} />
@@ -62,16 +58,15 @@ export function RegistrationOneClickFields({ locale }: RegistrationOneClickField
         </span>
       </label>
       <label className="flex flex-col gap-1" htmlFor={promoId}>
-        <span className="text-xs text-text-muted">
-          {t(locale, "registration.promoCode")}
-        </span>
+        <span className="sr-only">{t(locale, "registration.promoCode")}</span>
         <input
           id={promoId}
           type="text"
           name="promoCode"
           autoComplete="off"
+          placeholder={t(locale, "registration.promoCode")}
           className={cn(
-            "w-full rounded-md border border-border-subtle bg-surface-main",
+            "w-full rounded-md border border-border-list bg-surface-main",
             "p-2 px-2 text-sm text-text-primary",
             "focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent-cta",
           )}

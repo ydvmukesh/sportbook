@@ -6,7 +6,7 @@
     "dpr": 1,
     "playwrightProject": "desktop-reference"
   },
-  "nextId": "P8.7",
+  "nextId": "P8.9",
   "entries": [
     {
       "id": "P8.0",
@@ -158,6 +158,31 @@
       ],
       "status": "IN_PROGRESS",
       "evidenceNotes": "ALL 1562 stream 523; hover tooltip on stream control — Show only events with a live stream; bubble above arrow down (top side); P8.4 chrome SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.8",
+      "received": "2026-12-12",
+      "viewport": "1920x1080",
+      "region": "right-rail-full",
+      "file": "p8-08-right-rail-full.png",
+      "componentTargets": [
+        "src/components/layout/right-rail.tsx",
+        "src/components/layout/right-rail-collapse-button.tsx",
+        "src/components/registration/registration-widget.tsx",
+        "src/components/registration/registration-one-click-fields.tsx",
+        "src/components/bet-slip/bet-slip-panel.tsx",
+        "src/components/bet-slip/bet-slip-save-load.tsx",
+        "src/components/layout/right-rail-favorite-bet-widget.tsx",
+        "src/data/en/right-rail-favorite-bets.json",
+        "src/messages/en.json",
+        "src/styles/tokens.css"
+      ],
+      "compareTarget": {
+        "dataSb": "right-rail",
+        "regressionCeiling": 0.75
+      },
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "Collapse #205583; registration One-click; coupon segmented tabs; YOUR BETS + empty copy; favorite bet 1/3 Agra cricket LIVE SCREENSHOT_DERIVED."
     }
   ],
   "entrySchema": {

@@ -14,12 +14,14 @@ type BetSlipPanelProps = {
 
 type CouponTab = "slip" | "myBets";
 
-const couponTabBase = cn(
-  "flex-1 cursor-pointer border-0 border-b-[3px] border-transparent py-2.5 px-2",
-  "text-sm font-medium bg-nav-control text-[rgb(200_216_232/0.85)]",
-  "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-cta",
-);
+const COUPON_TABS: CouponTab[] = ["slip", "myBets"];
 
+const tabLabelKey: Record<CouponTab, string> = {
+  slip: "shell.betSlip",
+  myBets: "shell.myBets",
+};
+
+/** P8.8 — reference segmented tabs (mirrors registration chrome). */
 export function BetSlipPanel({ locale }: BetSlipPanelProps) {
   const [couponTab, setCouponTab] = useState<CouponTab>("slip");
   const { selections, removeSelection, clearAll, totalOdds } = useBetSlip();
@@ -29,44 +31,41 @@ export function BetSlipPanel({ locale }: BetSlipPanelProps) {
       data-region="bet-slip-panel"
       aria-label={t(locale, "shell.betSlip")}
       className={cn(
-        "flex min-h-48 flex-1 flex-col overflow-hidden rounded-md bg-sidebar-surface p-0 text-text-primary",
+        "flex shrink-0 flex-col overflow-hidden rounded-md bg-registration-panel",
+        "p-0 text-text-primary",
       )}
     >
       <div
         role="tablist"
         aria-label={t(locale, "betSlip.tabsLabel")}
-        className="m-0 flex shrink-0 gap-0 bg-nav-mid p-0"
+        className="shrink-0"
       >
-        <button
-          type="button"
-          role="tab"
-          id="sb-coupon-tab-slip"
-          aria-selected={couponTab === "slip"}
-          aria-controls="sb-coupon-panel-slip"
-          onClick={() => setCouponTab("slip")}
-          className={cn(
-            couponTabBase,
-            couponTab === "slip" &&
-              "border-b-[#5ba3e0] bg-sidebar-surface text-text-primary",
-          )}
-        >
-          {t(locale, "shell.betSlip")}
-        </button>
-        <button
-          type="button"
-          role="tab"
-          id="sb-coupon-tab-my-bets"
-          aria-selected={couponTab === "myBets"}
-          aria-controls="sb-coupon-panel-my-bets"
-          onClick={() => setCouponTab("myBets")}
-          className={cn(
-            couponTabBase,
-            couponTab === "myBets" &&
-              "border-b-[#5ba3e0] bg-sidebar-surface text-text-primary",
-          )}
-        >
-          {t(locale, "shell.myBets")}
-        </button>
+        <div className="flex gap-1 rounded-md bg-champ-head p-[3px]">
+          {COUPON_TABS.map((id) => {
+            const active = couponTab === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                id={`sb-coupon-tab-${id === "slip" ? "slip" : "my-bets"}`}
+                aria-selected={active}
+                aria-controls={`sb-coupon-panel-${id === "slip" ? "slip" : "my-bets"}`}
+                onClick={() => setCouponTab(id)}
+                className={cn(
+                  "flex flex-1 cursor-pointer items-center justify-center rounded-sm border-0",
+                  "p-2 px-2 text-sm font-medium",
+                  "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
+                  active
+                    ? "bg-nav-toggle-bg text-text-on-nav"
+                    : "bg-nav-control text-text-on-nav/90",
+                )}
+              >
+                {t(locale, tabLabelKey[id])}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {couponTab === "slip" ? (
@@ -74,11 +73,11 @@ export function BetSlipPanel({ locale }: BetSlipPanelProps) {
           role="tabpanel"
           id="sb-coupon-panel-slip"
           aria-labelledby="sb-coupon-tab-slip"
-          className="flex min-h-0 flex-1 flex-col p-2"
+          className="flex flex-col"
         >
-          <div className="flex min-h-40 flex-1 flex-col rounded-md bg-surface-main p-2">
+          <div className="flex flex-col rounded-md bg-surface-main p-2">
             <div className="mb-2 flex items-center justify-between gap-2">
-              <span className="text-xs font-semibold tracking-wide text-nav-control uppercase">
+              <span className="text-xs font-semibold tracking-wide text-nav-mid uppercase">
                 {t(locale, "shell.betSlipEmpty")}
               </span>
               <div className="flex items-center gap-1.5">
@@ -111,15 +110,17 @@ export function BetSlipPanel({ locale }: BetSlipPanelProps) {
               </div>
             </div>
 
-            <BetSlipSaveLoad locale={locale} />
+            {selections.length > 0 ? (
+              <BetSlipSaveLoad locale={locale} />
+            ) : null}
 
             {selections.length === 0 ? (
-              <p className="my-auto px-1 py-2 text-center text-xs leading-[1.45] text-text-muted">
+              <p className="m-0 px-1 py-3 text-center text-xs leading-[1.45] text-nav-mid">
                 {t(locale, "betSlip.emptyReference")}
               </p>
             ) : (
-              <div className="flex min-h-0 flex-1 flex-col gap-2">
-                <ul className="flex flex-col gap-2 overflow-y-auto">
+              <div className="flex flex-col gap-2">
+                <ul className="flex max-h-48 flex-col gap-2 overflow-y-auto">
                   {selections.map((sel) => (
                     <li
                       key={sel.id}
@@ -142,7 +143,7 @@ export function BetSlipPanel({ locale }: BetSlipPanelProps) {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-auto border-t border-border-subtle pt-2">
+                <div className="border-t border-border-subtle pt-2">
                   <p className="mb-2 flex justify-between text-xs text-text-muted">
                     <span>{t(locale, "betSlip.totalOdds")}</span>
                     <span className="font-semibold text-text-primary">
@@ -168,10 +169,10 @@ export function BetSlipPanel({ locale }: BetSlipPanelProps) {
           role="tabpanel"
           id="sb-coupon-panel-my-bets"
           aria-labelledby="sb-coupon-tab-my-bets"
-          className="flex min-h-0 flex-1 flex-col p-2"
+          className="flex flex-col p-2"
         >
-          <div className="flex min-h-40 flex-1 flex-col rounded-md bg-surface-main p-2">
-            <p className="my-auto px-1 py-2 text-center text-xs leading-[1.45] text-text-muted">
+          <div className="flex min-h-24 flex-col rounded-md bg-surface-main p-2">
+            <p className="m-0 px-1 py-3 text-center text-xs leading-[1.45] text-nav-mid">
               {t(locale, "betSlip.myBetsEmpty")}
             </p>
           </div>

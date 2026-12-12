@@ -41,13 +41,13 @@ export function RightRail({
       className={cn(
         layoutColumnRight,
         "min-h-0 shrink-0 self-stretch",
-        "w-full max-w-right-rail bg-nav-mid text-text-on-nav",
+        "w-full max-w-right-rail  text-text-on-nav",
         "data-[collapsed=true]:w-mobile-icon-rail data-[collapsed=true]:max-w-mobile-icon-rail",
       )}
     >
       <div
         data-region="right-rail-inner"
-        className="flex min-h-0 flex-1 flex-col p-1 px-2 pb-2"
+        className="flex min-h-0 flex-1 flex-col"
       >
         <div
           data-region="right-rail-panel"

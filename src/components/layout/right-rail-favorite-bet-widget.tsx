@@ -72,7 +72,7 @@ export function RightRailFavoriteBetWidget({
     <section
       data-region="right-rail-favorite-bet"
       aria-labelledby="sb-favorite-bet-heading"
-      className="shrink-0 rounded-md bg-sidebar-surface p-2"
+      className="shrink-0 rounded-md bg-registration-panel p-2"
     >
       <header className="mb-2 flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-1.5">
@@ -125,8 +125,10 @@ export function RightRailFavoriteBetWidget({
       </header>
       <article className="rounded-md border border-border-subtle bg-surface-main p-2">
         <div className="mb-1 flex items-start justify-between gap-2">
-          <p className="m-0 text-sm font-semibold leading-tight text-text-primary">
-            {t(locale, slide.homeNameKey)} — {t(locale, slide.awayNameKey)}
+          <p className="m-0 truncate text-sm font-semibold leading-tight text-text-primary">
+            {slide.homeNameKey === slide.awayNameKey
+              ? t(locale, slide.homeNameKey)
+              : `${t(locale, slide.homeNameKey)} — ${t(locale, slide.awayNameKey)}`}
           </p>
           {slide.isLive ? (
             <span className="shrink-0 rounded-sm bg-accent-cta px-1.5 py-0.5 text-2xs font-bold tracking-wide text-white">

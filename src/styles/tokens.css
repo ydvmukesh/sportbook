@@ -17,6 +17,8 @@
   --color-sidebar-tab-hover: #246094; /* INSPECTED — LIVE/SPORTS tab hover (P8 user) */
 
   --color-sidebar-surface: #ffffff;
+  /* P8 right rail — registration card (SCREENSHOT_DERIVED ~#e9edf2) */
+  --color-registration-panel: #e9eef2;
   --color-sidebar-row-hover: #f3f8fc;
   --color-sidebar-row-active: #d4dee8;
   /* P8.6+ — sports menu Top + A–Z band (user #f3f8fc) */

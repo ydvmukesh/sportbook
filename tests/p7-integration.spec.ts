@@ -39,7 +39,6 @@ test.describe("P7 integration — desktop shell @ desktop-reference", () => {
     await expect(
       page.locator('[data-region="right-rail-mobile-app"]'),
     ).toBeVisible();
-    await expect(page.locator('[data-ui="coupon-save-load"]')).toBeVisible();
   });
 
   test("odds, express bundle, and coupon save/load share bet slip state", async ({
