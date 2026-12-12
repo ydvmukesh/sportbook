@@ -94,7 +94,7 @@ function SportMenuRow({
             labelTone,
             selected
               ? "bg-sidebar-row-active"
-              : "bg-sidebar-surface hover:bg-sidebar-row-hover",
+              : "bg-sidebar-surface hover:bg-sidebar-row-active",
             "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid",
           )}
           aria-current={selected ? "page" : undefined}
@@ -119,9 +119,9 @@ function SportMenuRow({
             type="button"
             className={cn(
               "flex w-8 shrink-0 cursor-pointer items-center justify-center border-0 border-l border-border-list",
-              "bg-sidebar-surface hover:bg-sidebar-row-hover",
+              "bg-sidebar-surface hover:bg-sidebar-row-active",
               rowTone === "play1x"
-                ? "text-sidebar-menu-section-label hover:opacity-90"
+                ? "text-sidebar-menu-section-label"
                 : "text-nav-mid hover:text-text-primary",
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid",
             )}

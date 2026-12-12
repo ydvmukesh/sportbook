@@ -103,7 +103,7 @@ export function LeftSidebarShell({
           data-region="left-sidebar-panel"
         >
           <div
-            className="flex min-h-9 shrink-0 items-center"
+            className="flex min-h-9 shrink-0 items-center mb-1.5"
             data-region="left-sidebar-toolbar"
           >
             <LeftSidebarCollapseButton

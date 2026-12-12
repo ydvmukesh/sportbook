@@ -44,7 +44,7 @@ export function LeftSidebarSectionToggle({
       <button
         type="button"
         className={cn(
-          "flex w-7 shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent",
+          "flex w-8 shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent",
           "text-text-on-nav hover:bg-black/10",
           "focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-text-on-nav",
         )}

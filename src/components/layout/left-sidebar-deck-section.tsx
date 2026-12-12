@@ -57,7 +57,7 @@ export function LeftSidebarDeckSection({
           type="button"
           className={cn(
             "flex min-w-0 flex-1 cursor-pointer items-center gap-2 border-0 bg-transparent",
-            "min-h-9 p-2 px-3 text-left text-md font-normal text-text-on-nav",
+            "min-h-8 p-2 text-left text-md font-normal text-text-on-nav",
             "hover:bg-black/10 focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-text-on-nav",
           )}
           aria-expanded={expanded}
