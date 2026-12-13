@@ -6,7 +6,7 @@
     "dpr": 1,
     "playwrightProject": "desktop-reference"
   },
-  "nextId": "P8.10",
+  "nextId": "P8.11",
   "entries": [
     {
       "id": "P8.0",
@@ -199,6 +199,18 @@
       ],
       "status": "IN_PROGRESS",
       "evidenceNotes": "Open country list; search trigger; list text #276aa5 text-md; row hover bg-nav-mid; scrollable list SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.10",
+      "received": "2026-12-13",
+      "viewport": "1920x1080",
+      "region": "registration-legal-bonus",
+      "file": "p8-10-registration-legal-bonus.png",
+      "componentTargets": [
+        "src/components/registration/registration-widget.tsx"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "Legal band #e9eef2 bg; text #7599b8 text-2xs; links #3da5ff underline; bonus ribbon #205583 h-32px white bold uppercase text-sm."
     }
   ],
   "entrySchema": {

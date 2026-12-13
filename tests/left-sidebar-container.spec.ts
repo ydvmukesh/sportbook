@@ -57,11 +57,11 @@ test("P3.1 left sidebar container contract", async ({ page }, testInfo) => {
   expect(metrics!.topDeltaVsMain).toBe(0);
   expect(metrics!.gapToMain).toBeGreaterThanOrEqual(10);
   expect(metrics!.gapToMain).toBeLessThanOrEqual(14);
-  expect(metrics!.asideBg).toBe("rgb(39, 106, 165)");
+  expect(metrics!.asideBg).toBe("rgb(26, 67, 113)"); /* --color-sidebar-column #1a4371 */
   expect(metrics!.borderTopWidth).toBe("0px");
   expect(metrics!.paddingTop).toBe("4px");
-  expect(metrics!.paddingLeft).toBe("8px");
-  expect(metrics!.paddingRight).toBe("8px");
+  expect(metrics!.paddingLeft).toBe("0px");
+  expect(metrics!.paddingRight).toBe("0px");
   expect(metrics!.paddingBottom).toBe("8px");
   expect(metrics!.mobileLeftDisplayed).toBe(false);
 

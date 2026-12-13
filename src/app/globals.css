@@ -1,13 +1,20 @@
 @import "tailwindcss";
 /* @import "../styles/reference-palette.css"; */
+@import "../styles/primitives.css";
 @import "../styles/tokens.css";
 
 @theme inline {
   --color-nav-deep: var(--color-nav-deep);
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-emphasis: var(--color-primary-emphasis);
+  --color-button-primary-hover: var(--color-button-primary-hover);
+  --color-button-secondary-hover: var(--color-button-secondary-hover);
   --color-nav-mid: var(--color-nav-mid);
   --color-nav-control: var(--color-nav-control);
   --color-nav-toggle-bg: var(--color-nav-toggle-bg);
   --color-nav-toggle-text: var(--color-nav-toggle-text);
+  --color-nav-toggle-text-hover: var(--color-nav-toggle-text-hover);
   --color-nav-toggle-hover: var(--color-nav-toggle-hover);
   --color-sidebar-column: var(--color-sidebar-column);
   --color-sidebar-deck-row: var(--color-sidebar-deck-row);
@@ -50,6 +57,10 @@
   --color-registration-submit-hover: var(--color-registration-submit-hover);
   --color-registration-legal-text: var(--color-registration-legal-text);
   --color-registration-legal-link: var(--color-registration-legal-link);
+  --color-express-toolbar: var(--color-express-toolbar);
+  --color-express-surface: var(--color-express-surface);
+  --color-express-band: var(--color-express-band);
+  --color-odds-cell-border: var(--color-odds-cell-border);
   --color-live: var(--color-live);
   --color-champ-head: var(--color-champ-head);
   --color-odds-value: var(--color-odds-value);
@@ -98,6 +109,9 @@
   --width-odds-cell: var(--layout-odds-cell-width);
   --width-odds-cell-compact: var(--layout-odds-cell-width-compact);
   --width-odds-more: var(--layout-odds-more-width);
+  --height-control: var(--layout-control-height);
+  --min-height-control: var(--layout-control-height);
+  --max-height-control: var(--layout-control-height);
 }
 
 /* Tooltip chrome — user spec (t47u / t67u); tokens in tokens.css */
@@ -186,6 +200,32 @@ body {
   font-size: var(--font-size-base);
   line-height: var(--line-height-base);
   font-weight: var(--font-weight-regular);
+}
+
+/* SbLoadingDots — 3-dot wave (SbButton `loading`, inline status) */
+@keyframes sb-loading-dot-wave {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+[data-ui="sb-loading-dots"] .sb-loading-dot {
+  animation: sb-loading-dot-wave 0.9s ease-in-out infinite;
+}
+
+[data-ui="sb-loading-dots"] .sb-loading-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+[data-ui="sb-loading-dots"] .sb-loading-dot:nth-child(3) {
+  animation-delay: 0.3s;
 }
 
 @media (prefers-reduced-motion: reduce) {

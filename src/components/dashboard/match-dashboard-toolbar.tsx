@@ -23,7 +23,7 @@ const SPORT_KEYS = [
 export function MatchDashboardToolbar({ locale }: { locale: Locale }) {
   return (
     <div data-ui="match-dashboard-toolbar">
-      <div className="flex min-h-9 items-center gap-2 bg-[#163a5e] px-2 text-text-on-nav">
+      <div className="flex min-h-9 items-center gap-2 bg-express-toolbar px-2 text-text-on-nav">
         <nav
           className="flex items-center gap-1 text-xs opacity-90"
           aria-label={t(locale, "matchDashboard.breadcrumbs")}

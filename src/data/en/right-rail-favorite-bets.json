@@ -1,15 +1,15 @@
 {
   "slides": [
     {
-      "id": "agra-district-women-live",
-      "eventId": "right-rail-fav-agra-district",
-      "homeNameKey": "rightRail.favoriteBet.agraChampTitle",
-      "awayNameKey": "rightRail.favoriteBet.agraChampTitle",
+      "id": "desert-vipers-gulf-giants",
+      "eventId": "right-rail-fav-dv-gg",
+      "homeNameKey": "team.desertVipers",
+      "awayNameKey": "team.gulfGiants",
       "statusKey": "rightRail.favoriteBet.liveBadge",
-      "detailKey": "rightRail.favoriteBet.agraMatchLine",
+      "detailKey": "rightRail.favoriteBet.desertVipersDetail",
       "marketLabelKey": "rightRail.favoriteBet.market1x2W1",
       "outcomeLabelKey": "outcome.w1",
-      "odds": 1.55,
+      "odds": 1.65,
       "isLive": true
     },
     {

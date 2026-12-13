@@ -77,7 +77,7 @@ export function LeftSidebarCollapseButton({
         className={cn(
           "flex w-full cursor-pointer items-center justify-center gap-2 rounded-sm border-0",
           "min-h-8 rounded-lg bg-nav-toggle-bg p-2 px-3 text-sm font-medium leading-base text-nav-toggle-text",
-          "hover:bg-nav-toggle-hover hover:text-text-on-nav focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-nav",
+          "hover:bg-primary-emphasis hover:text-text-on-nav focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-nav",
         )}
         aria-label={label}
         aria-expanded={!collapsed}

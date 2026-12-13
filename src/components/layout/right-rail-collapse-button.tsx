@@ -14,8 +14,8 @@ type RightRailCollapseButtonProps = {
 /** Match left `LeftSidebarCollapseButton` — USER-CORRECTIONS collapse lock. */
 const toggleBase = cn(
   "flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border-0",
-  "min-h-8 bg-nav-toggle-bg p-2 px-3 text-sm font-medium leading-base text-nav-toggle-text",
-  "hover:bg-nav-toggle-hover hover:text-text-on-nav focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-nav",
+  "h-control min-h-control bg-primary-hover p-2 px-3 text-sm font-medium leading-base text-nav-toggle-text",
+  "hover:bg-primary-emphasis hover:text-text-on-nav focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-nav",
 );
 
 function ChevronDoubleLeftIcon() {

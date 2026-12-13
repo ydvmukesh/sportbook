@@ -4,7 +4,7 @@ import { BetSlipPanel } from "@/components/bet-slip/bet-slip-panel";
 import { RegistrationWidget } from "@/components/registration/registration-widget";
 import { RightRailCollapsedEdge } from "@/components/layout/right-rail-collapsed-edge";
 import { RightRailCollapseButton } from "@/components/layout/right-rail-collapse-button";
-import { RightRailFavoriteBetWidget } from "@/components/layout/right-rail-favorite-bet-widget";
+import { RightRailRegistrationFooter } from "@/components/layout/right-rail-registration-footer";
 import { RightRailMobileAppWidget } from "@/components/layout/right-rail-mobile-app-widget";
 import { useRightRail } from "@/components/layout/right-rail-provider";
 import { layoutColumnRight } from "@/lib/betting-layout-classes";
@@ -67,17 +67,21 @@ export function RightRail({
               collapsed && "hidden",
             )}
           >
-            <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto">
-              <RegistrationWidget locale={locale} />
-              <BetSlipPanel locale={locale} />
-              <RightRailFavoriteBetWidget
-                locale={locale}
-                feed={rightRailFavoriteBets}
-              />
-              <RightRailMobileAppWidget
-                locale={locale}
-                feed={rightRailMobileAppPromo}
-              />
+            <div className="flex min-h-0 flex-1 flex-col">
+              <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto">
+                <RegistrationWidget locale={locale} />
+                <BetSlipPanel
+                  locale={locale}
+                  favoriteBetsFeed={rightRailFavoriteBets}
+                />
+                <RightRailMobileAppWidget
+                  locale={locale}
+                  feed={rightRailMobileAppPromo}
+                />
+              </div>
+              <div className="shrink-0 px-2 pb-2 pt-1">
+                <RightRailRegistrationFooter locale={locale} />
+              </div>
             </div>
           </div>
         </div>

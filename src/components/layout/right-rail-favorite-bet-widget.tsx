@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
+import { SbButton } from "@/components/ui/sb-button";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale, RightRailFavoriteBetsFeed } from "@/types/sportbook";
@@ -10,6 +11,8 @@ import { useCallback, useState } from "react";
 type RightRailFavoriteBetWidgetProps = {
   locale: Locale;
   feed: RightRailFavoriteBetsFeed;
+  /** Inside bet slip empty state — tighter chrome, no outer card. */
+  embedded?: boolean;
 };
 
 function StepAngleLeft() {
@@ -38,6 +41,7 @@ function StepAngleRight() {
 export function RightRailFavoriteBetWidget({
   locale,
   feed,
+  embedded = false,
 }: RightRailFavoriteBetWidgetProps) {
   const { addSelection } = useBetSlip();
   const slideCount = feed.slides.length;
@@ -72,7 +76,10 @@ export function RightRailFavoriteBetWidget({
     <section
       data-region="right-rail-favorite-bet"
       aria-labelledby="sb-favorite-bet-heading"
-      className="shrink-0 rounded-md bg-registration-panel p-2"
+      className={cn(
+        "shrink-0",
+        embedded ? "bg-transparent p-0 pt-1" : "rounded-md bg-surface-main p-2",
+      )}
     >
       <header className="mb-2 flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-1.5">
@@ -147,17 +154,14 @@ export function RightRailFavoriteBetWidget({
             {t(locale, slide.marketLabelKey)}
           </span>
         </div>
-        <button
+        <SbButton
           type="button"
-          className={cn(
-            "w-full cursor-pointer rounded-md border-0 px-2 py-[9px]",
-            "text-sm font-medium text-white bg-nav-control hover:bg-nav-mid",
-            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cta",
-          )}
+          variant="primary"
+          className="w-full rounded-md text-sm"
           onClick={handleAddToBetSlip}
         >
           {t(locale, "rightRail.favoriteBet.addToBetSlip")}
-        </button>
+        </SbButton>
       </article>
     </section>
   );

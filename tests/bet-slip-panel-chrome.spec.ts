@@ -21,6 +21,16 @@ test("P4.4 empty bet slip shows YOUR BETS, settings, and reference copy", async 
   await expect(panel).toContainText("press the odds to add it to your bet slip");
 });
 
+test("P4.4 Bet slip tab shows tooltip on focus", async ({ page }) => {
+  await page.goto("/");
+
+  const betSlipTab = page.getByRole("tab", { name: "Bet slip" });
+  await betSlipTab.focus();
+
+  const tooltip = page.getByRole("tooltip", { name: "Bet slip" });
+  await expect(tooltip).toBeVisible({ timeout: 3000 });
+});
+
 test("P4.4 My bets tab switches panel", async ({ page }) => {
   await page.goto("/");
 

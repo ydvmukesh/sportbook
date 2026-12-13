@@ -1,6 +1,6 @@
 "use client";
 
-import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { SbSegmentedTabs } from "@/components/ui/sb-segmented-tabs";
 import {
   type SidebarSportsMenuMode,
   useSportsNav,
@@ -8,7 +8,6 @@ import {
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
-import type { ReactNode } from "react";
 
 type LeftSidebarSportsMenuTabsProps = {
   locale: Locale;
@@ -33,76 +32,36 @@ function LiveSignalIcon({ active }: { active: boolean }) {
   );
 }
 
-function SportsMenuTab({
-  locale,
-  mode,
-  active,
-  onSelect,
-  children,
-}: {
-  locale: Locale;
-  mode: SidebarSportsMenuMode;
-  active: boolean;
-  onSelect: (mode: SidebarSportsMenuMode) => void;
-  children: ReactNode;
-}) {
-  const tabLabel = mode === "live" ? t(locale, "nav.live") : t(locale, "nav.sports");
-
-  return (
-    <label className="group flex min-w-0 flex-1 cursor-pointer" aria-label={tabLabel}>
-      <input
-        type="radio"
-        name="sport_menu_active_tab"
-        className="sr-only"
-        checked={active}
-        onChange={() => onSelect(mode)}
-      />
-      <SbTooltip content={tabLabel}  align="center">
-        <span
-          className={cn(
-            "flex w-full items-center justify-center gap-2 border-b-2 px-3 py-2 text-md uppercase tracking-wide",
-            "hover:bg-sidebar-tab-hover",
-            active
-              ? "border-b-accent-cta bg-sidebar-tab-live text-text-on-nav"
-              : "border-b-transparent bg-sidebar-tab-sports-idle text-nav-toggle-text",
-          )}
-        >
-          {children}
-        </span>
-      </SbTooltip>
-    </label>
-  );
-}
-
 export function LeftSidebarSportsMenuTabs({
   locale,
 }: LeftSidebarSportsMenuTabsProps) {
   const { menuMode, setMenuMode } = useSportsNav();
 
   return (
-    <div
-      className="grid shrink-0 grid-cols-2 gap-0 overflow-hidden rounded-t-xl bg-sidebar-deck-row"
+    <SbSegmentedTabs
       data-region="left-sidebar-sports-menu-tabs"
-      role="tablist"
-      aria-label={t(locale, "sidebar.sportsMenuTabs")}
-    >
-      <SportsMenuTab
-        locale={locale}
-        mode="live"
-        active={menuMode === "live"}
-        onSelect={setMenuMode}
-      >
-        <LiveSignalIcon active={menuMode === "live"} />
-        <span>{t(locale, "nav.live")}</span>
-      </SportsMenuTab>
-      <SportsMenuTab
-        locale={locale}
-        mode="sports"
-        active={menuMode === "sports"}
-        onSelect={setMenuMode}
-      >
-        <span>{t(locale, "nav.sports")}</span>
-      </SportsMenuTab>
-    </div>
+      layout="flush"
+      ariaLabel={t(locale, "sidebar.sportsMenuTabs")}
+      className="shrink-0"
+      value={menuMode}
+      onValueChange={(id) => setMenuMode(id as SidebarSportsMenuMode)}
+      items={[
+        {
+          id: "live",
+          tooltip: t(locale, "sidebar.liveTabTooltip"),
+          label: (
+            <>
+              <LiveSignalIcon active={menuMode === "live"} />
+              <span>{t(locale, "nav.live")}</span>
+            </>
+          ),
+        },
+        {
+          id: "sports",
+          tooltip: t(locale, "sidebar.sportsTabTooltip"),
+          label: <span>{t(locale, "nav.sports")}</span>,
+        },
+      ]}
+    />
   );
 }

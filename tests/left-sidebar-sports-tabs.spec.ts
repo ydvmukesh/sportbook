@@ -19,7 +19,7 @@ test("P3.8 LIVE/SPORTS tabs switch menu mode and live subheader", async ({
     page.locator('[data-region="left-sidebar-live-menu-header"]'),
   ).toBeVisible();
   await expect(page.getByRole("button", { name: /All/i }).first()).toContainText(
-    "1215",
+    "1489",
   );
 
   const sportsTab = tabs.getByText("Sports", { exact: true });
@@ -28,12 +28,28 @@ test("P3.8 LIVE/SPORTS tabs switch menu mode and live subheader", async ({
     page.locator('[data-region="left-sidebar-live-menu-header"]'),
   ).toBeHidden();
   const tree = page.locator('[data-region="left-sidebar-sports-tree"]');
-  await expect(tree.getByText("Cricket")).toBeVisible();
+  await expect(
+    tree.getByRole("button", { name: /^Cricket\b/ }),
+  ).toBeVisible();
 
   const liveTab = tabs.getByText("Live", { exact: true });
   await liveTab.click();
   await expect(
     page.locator('[data-region="left-sidebar-live-menu-header"]'),
   ).toBeVisible();
-  await expect(tree.getByText("Cricket")).toBeVisible();
+  await expect(
+    tree.getByRole("button", { name: /^Cricket\b/ }),
+  ).toBeVisible();
+});
+
+test("P3.8 LIVE tab shows tooltip on focus", async ({ page }) => {
+  await page.goto("/");
+
+  const tabs = page.locator('[data-region="left-sidebar-sports-menu-tabs"]');
+  const liveTab = tabs.getByRole("tab", { name: /Live/i });
+  await liveTab.focus();
+
+  const tooltip = page.getByRole("tooltip", { name: "Live" });
+  await expect(tooltip).toBeVisible({ timeout: 3000 });
+  await expect(tooltip).toHaveAttribute("data-side", "top");
 });

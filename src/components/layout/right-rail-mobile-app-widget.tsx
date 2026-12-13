@@ -50,7 +50,7 @@ export function RightRailMobileAppWidget({
       aria-labelledby="sb-mobile-app-heading"
       className="flex flex-col overflow-hidden rounded-md bg-surface-main text-text-primary"
     >
-      <header className="flex items-stretch gap-1 bg-nav-mid p-1">
+      <header className="flex items-stretch gap-1 bg-primary p-1">
         <MobileAppTabList
           locale={locale}
           platform={platform}
@@ -173,10 +173,11 @@ function MobileAppTabList({
             role="tab"
             aria-selected={selected}
             className={cn(
-              "flex min-h-7 flex-1 cursor-pointer items-center justify-center gap-1 rounded-sm border-0",
+              "flex h-control min-h-control flex-1 cursor-pointer items-center justify-center gap-1 rounded-sm border-0",
               "bg-transparent text-text-on-nav text-xs",
+              "hover:bg-primary-emphasis",
               "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
-              selected && "bg-nav-mid text-white",
+              selected && "bg-primary-hover text-white",
             )}
             onClick={() => onPlatformChange(tab.id)}
           >

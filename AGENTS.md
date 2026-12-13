@@ -243,15 +243,18 @@ Values below are **not** final theme tokens until P1.3–P1.5 are accepted.
 - **Do not** reintroduce legacy `.sb-*` layout rules in `globals.css`.
 - Keep **`data-ui` / `data-layout-column` / `data-region` / `data-left-collapsed` / `data-right-collapsed`** for tests and layout sync ([`betting-layout-classes.ts`](src/lib/betting-layout-classes.ts) for grid).
 
-### Two-layer color theme (2026-12-11)
+### Design tokens — primitives + semantic + Tailwind (2026-12-13)
 
 | Layer | File | Rule |
 |-------|------|------|
-| Reference palette | [`reference-palette.css`](src/styles/reference-palette.css) | Live-site HSL triplets (`--primary-*`, `--gray-*`, `--accent-*`, …). **Do not** hand-tune during P8 UI tasks. |
-| Semantic map | [`tokens.css`](src/styles/tokens.css) | `--color-*`, `--layout-*`, `--space-*`, etc. **Inspected DevTools hex wins** over palette ladder (stamp `INSPECTED` in file); remaining slots may still `hsl(var(--reference-key))`. |
-| Tailwind | [`globals.css`](src/app/globals.css) | `@theme inline` maps semantic tokens to utilities (`bg-page`, `text-text-primary`, …). Components **never** use raw `--primary-10-bg` class names. |
+| Reference archive | [`reference-palette.css`](src/styles/reference-palette.css) | Live-site HSL triplets — **read-only archive**; **not** imported at runtime. |
+| **Primitives** | [`primitives.css`](src/styles/primitives.css) | `--palette-*` — each raw color **once**; `[data-theme="default"]` on `<html>`; future themes override primitives only. |
+| **Semantic** | [`tokens.css`](src/styles/tokens.css) | `--color-*`, `--layout-*`, `--space-*` → `var(--palette-*)` where applicable; **INSPECTED** provenance in comments. **No** `hsl(var(--gray-*))` refs. |
+| **Tailwind** | [`globals.css`](src/app/globals.css) | `@theme inline` maps semantic tokens to utilities (`bg-page`, `text-nav-mid`, …). Components use utilities, not `--primary-10-bg`. |
 
-Import order: `reference-palette.css` → `tokens.css` (after `tailwindcss` in `globals.css`).
+Import order (after `tailwindcss`): `primitives.css` → `tokens.css`.
+
+Validation: `npm run check:css-vars` (no legacy palette refs in `tokens.css`); optional `npm run test:token-baseline` (computed anchor JSON).
 
 - **Next.js App Router** — Server Components by default; **client islands** for bet slip, odds clicks, registration form, express-day actions, sports filter, hero carousel (`BetSlipProvider`, `OddsCell`, `RegistrationWidget`, `ExpressDaySection`, `SportsNavProvider`, `HeroCarousel`).
 - **Data** — Locale-ready JSON under `src/data/{locale}/`. User-facing strings in `src/messages/{locale}.json` via `src/lib/i18n.ts`. No hardcoded user-facing copy in JSX long-term (known exceptions under known issues).

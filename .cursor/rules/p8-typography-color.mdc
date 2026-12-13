@@ -23,21 +23,30 @@ If the user message includes hex, “font size md”, “#276aa5”, etc. **befo
 - Turn B **must** implement row 0 before other stylistic guesses.
 - Map hex → existing utilities (no raw hex in TSX).
 
-## Size map (`tokens.css` → Tailwind)
+## Reference font scale (user lock — map to existing `@theme`)
+
+Screenshot / user evidence uses **only these sizes** for body and controls unless intake proves otherwise:
 
 | px | Utility |
 |----|---------|
+| 16 | `text-base`, `text-lg` (`body`) |
 | 14 | `text-md` |
 | 12 | `text-sm` |
-| 11 | `text-xs` |
 | 10 | `text-2xs` |
-| 16 | `text-lg` (body default) |
+
+Do **not** change `tokens.css` font steps or add new px sizes without user `go`. Other utilities (e.g. `text-xs`) stay as defined in the repo; pick the closest row in Turn A diff.
+
+## Control height (user lock — 32px)
+
+**Buttons, tabs, text inputs** in P8 scope: target **32px** total height (border-box). Turn A includes height CDP vs ref. Turn B: `h-control` / `min-h-control` (or `h-8` / `min-h-8`) — avoid padding that breaks 32px without a diff row.
 
 ## Common color map (INSPECTED)
 
 | Hex | Utility |
 |-----|---------|
-| `#276aa5` | `text-nav-mid`, `bg-nav-mid` |
+| `#276aa5` | **primary** — `text-primary`, `bg-primary`, `text-nav-mid`, `bg-nav-mid` |
+| `#205583` | **primary muted** — `bg-primary-hover`, inactive tab, collapse idle |
+| `#2c77ba` | **primary emphasis** — `hover:bg-primary-emphasis`, collapse/tab hover |
 | `#1d4268` | `text-text-primary` |
 | `#d4dee8` | `bg-sidebar-row-active`, `bg-champ-head` |
 | `#f3f8fc` | `bg-sidebar-menu-section-band` |

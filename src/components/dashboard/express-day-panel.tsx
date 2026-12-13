@@ -49,7 +49,7 @@ export function ExpressDayPanelCard({ locale, panel }: ExpressDayPanelCardProps)
       data-ui="express-panel"
       data-kind={panel.kind}
     >
-      <header className="grid min-h-9 grid-cols-[auto_1fr_auto] items-center gap-2 bg-[#163a5e] px-2 py-1 text-text-on-nav">
+      <header className="grid min-h-9 grid-cols-[auto_1fr_auto] items-center gap-2 bg-express-toolbar px-2 py-1 text-text-on-nav">
         <div className="flex items-center gap-0.5" data-ui="express-stepper">
           <button
             type="button"
@@ -103,14 +103,14 @@ export function ExpressDayPanelCard({ locale, panel }: ExpressDayPanelCardProps)
           />
         </button>
       </header>
-      <ul className="m-0 flex flex-1 list-none flex-col gap-px bg-[#e8eef3] p-1">
+      <ul className="m-0 flex flex-1 list-none flex-col gap-px bg-express-surface p-1">
         {panel.legs.map((leg) => (
           <li
             key={`${leg.eventId}-${leg.outcomeId}`}
             className="flex flex-col gap-0.5 rounded-sm bg-surface-main px-2 py-1 text-xs"
           >
             <div className="grid grid-cols-[52px_1fr_auto] items-start gap-2">
-              <div className="flex flex-col text-2xs leading-[1.25] text-[#276aa5]">
+              <div className="flex flex-col text-2xs leading-[1.25] text-nav-mid">
                 <span>{leg.dateLine1}</span>
                 <span>{leg.dateLine2}</span>
               </div>
@@ -145,13 +145,13 @@ export function ExpressDayPanelCard({ locale, panel }: ExpressDayPanelCardProps)
               <span
                 className={cn(
                   "shrink-0 min-w-[52px] rounded-sm px-2 py-1.5 text-center",
-                  "text-xs font-semibold tabular-nums bg-[#e8eef3]",
+                  "text-xs font-semibold tabular-nums bg-express-surface",
                 )}
               >
                 {leg.odds.toFixed(3)}
               </span>
             </div>
-            <div className="flex items-center justify-between gap-2 text-2xs text-[#276aa5]">
+            <div className="flex items-center justify-between gap-2 text-2xs text-nav-mid">
               <div className="flex min-w-0 items-center gap-1">
                 <Image
                   src={leg.sportIconSrc}
@@ -170,14 +170,14 @@ export function ExpressDayPanelCard({ locale, panel }: ExpressDayPanelCardProps)
           </li>
         ))}
       </ul>
-      <div className="flex flex-col gap-px bg-[#e8eef3] p-1">
+      <div className="flex flex-col gap-px bg-express-surface p-1">
         {panel.bonusMultiplier != null ? (
-          <div className="flex items-center justify-between rounded-sm bg-[#dce8f2] px-2 py-2 text-xs text-text-primary">
+          <div className="flex items-center justify-between rounded-sm bg-express-band px-2 py-2 text-xs text-text-primary">
             <span>{t(locale, "expressDay.bonusFrom")}</span>
             <span className="font-bold tabular-nums">{panel.bonusMultiplier.toFixed(1)}</span>
           </div>
         ) : null}
-        <div className="flex items-center justify-between rounded-sm bg-[#dce8f2] px-2 py-2 text-xs text-text-primary">
+        <div className="flex items-center justify-between rounded-sm bg-express-band px-2 py-2 text-xs text-text-primary">
           <span>{t(locale, "expressDay.overallOdds")}</span>
           <span className="font-bold tabular-nums">{panel.combinedOdds.toFixed(3)}</span>
         </div>

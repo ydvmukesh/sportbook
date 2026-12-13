@@ -42,7 +42,7 @@ export function RightRailCollapsedEdge({ locale }: RightRailCollapsedEdgeProps) 
         aria-label={t(locale, "mobile.openBetSlip")}
         className={cn(
           edgeStripBase,
-          "min-h-20 text-text-on-nav bg-nav-control hover:bg-nav-mid hover:brightness-[1.08]",
+          "min-h-20 text-text-on-nav bg-primary hover:bg-primary-hover",
         )}
         onClick={() => expand()}
       >

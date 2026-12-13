@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`h-full ${roboto.variable}`}>
+    <html lang="en" data-theme="default" className={`h-full ${roboto.variable}`}>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );

@@ -1,98 +1,99 @@
 :root {
   /*
-   * INSPECTED 2026-12-11 — reference site DevTools hex (semantic layer).
-   * Semantic tokens; Tailwind maps these in globals.css @theme (bg-page, text-sm, etc.).
+   * Layer 2 — semantic tokens (no Tailwind, no components).
+   * Flow: primitives.css (--palette-* hex) → leaders + aliases here → globals.css @theme (utilities).
+   * Same hex: one leader → var(--color-leader); @theme keeps separate utility names (bg-champ-head, etc.).
+   * bg-page uses @theme --color-page → --color-page-bg. INSPECTED notes on leaders where applicable.
    */
 
-  --color-page-bg: #1c4268;
-  --color-gutter: #1c4268;
-  --color-nav-deep: #1c4268;
-
-  --color-nav-mid: #276aa5;
-  /* P8.2 intake — left column shell + deck bands */
-  --color-sidebar-column: #1a4371;
-  --color-sidebar-deck-row: #3571ab;
-  --color-sidebar-tab-live: #2a5a8a;
-  --color-sidebar-tab-sports-idle: #244d75;
-  --color-sidebar-tab-hover: #246094; /* INSPECTED — LIVE/SPORTS tab hover (P8 user) */
-
-  --color-sidebar-surface: #ffffff;
-  /* P8 right rail — registration card (SCREENSHOT_DERIVED ~#e9edf2) */
-  --color-registration-panel: #e9eef2;
-  --color-sidebar-row-hover: #f3f8fc;
-  --color-sidebar-row-active: #d4dee8;
-  /* P8.6+ — sports menu Top + A–Z band (user #f3f8fc) */
-  --color-sidebar-menu-section-band: #f3f8fc;
-  --color-sidebar-menu-section-label: #224f7c;
-  /* Expanded sport row — Statistics / Results (user INSPECTED) */
-  --color-sidebar-sport-sublink-text: #276aa5;
-  --color-sidebar-sport-sublink-bg: #d4dee8;
-  --color-sidebar-sport-sublink-bg-hover: #dee6ed;
+  /* —— Color leaders (1:1 → primitives) —— */
+  --color-page-bg: var(--palette-navy-page);
+  --color-primary: var(--palette-primary);
+  --color-primary-hover: var(--palette-primary-hover);
+  --color-primary-emphasis: var(--palette-primary-emphasis);
+  --color-button-primary-hover: var(--palette-primary-button-hover);
+  --color-button-secondary-hover: var(--palette-reg-submit-hover); /* #92c738 — user secondary button */
+  --color-nav-mid: var(--color-primary);
+  --color-sidebar-column: var(--palette-navy-sidebar);
+  --color-sidebar-deck-row: var(--color-primary);
+  --color-sidebar-tab-live: var(--color-primary);
+  --color-sidebar-tab-sports-idle: var(--color-primary-hover);
+  --color-sidebar-tab-hover: var(--color-primary-emphasis);
+  --color-sidebar-menu-section-band: var(--palette-mist-band);
+  --color-sidebar-row-active: var(--palette-row-active);
+  --color-sidebar-menu-section-label: var(--palette-label-navy);
+  --color-sidebar-sport-sublink-bg-hover: var(--palette-sublink-hover);
   --padding-sidebar-sport-sublink: 0.25rem;
+  --color-tooltip-border: var(--palette-tooltip-border);
+  --color-nav-toggle-bg: var(--color-primary-hover);
+  --color-nav-toggle-text: var(--palette-toggle-text); /* INSPECTED — collapse block label (P8.3 user) */
+  --color-nav-toggle-text-hover: var(--palette-toggle-text-hover);
+  --color-nav-toggle-hover: var(--color-primary-emphasis);
+  --color-surface-main: var(--palette-white);
+  --color-surface-panel: var(--palette-surface-panel);
+  --color-surface-odds-hover: var(--palette-odds-hover);
+  --color-text-primary: var(--palette-navy-text);
+  --color-text-muted: var(--palette-muted-text);
+  --color-border-subtle: var(--palette-border-subtle);
+  --color-border-list: var(--palette-list-surface);
+  --color-deck-match-border: var(--palette-deck-border);
+  --color-deck-match-link-active: var(--palette-link-active);
+  --color-market-toggle-hover: var(--palette-market-hover);
+  --color-accent-cta: var(--palette-cta);
+  --color-accent-cta-hover: var(--palette-cta-hover);
+  --color-registration-submit-hover: var(--palette-reg-submit-hover);
+  --color-registration-legal-text: var(--palette-reg-legal);
+  --color-registration-legal-link: var(--palette-reg-link);
+  --color-live: var(--palette-live-bad);
+  --color-express-toolbar: var(--palette-express-toolbar);
+  --color-express-surface: var(--palette-express-surface);
+  --color-express-band: var(--palette-express-band);
+  --color-odds-cell-border: var(--palette-odds-border);
 
-  /* INSPECTED — sidebar tooltip (user main spec t47u + P8.4) */
-  --color-tooltip-bg: #f3f8fc;
-  --color-tooltip-border: #c0d0de;
-  --color-tooltip-text: #276aa5;
+  /* —— Color aliases (same value as leader today; @theme utility names unchanged) —— */
+  /* page navy */
+  --color-gutter: var(--color-page-bg);
+  --color-nav-deep: var(--color-page-bg);
+  /* nav blue */
+  --color-nav-control: var(--color-nav-mid);
+  --color-sidebar-sport-sublink-text: var(--color-nav-mid);
+  --color-tooltip-text: var(--color-nav-mid);
+  --color-scroll-select-thumb: var(--color-nav-mid);
+  /* mist band */
+  --color-sidebar-row-hover: var(--color-sidebar-menu-section-band);
+  --color-tooltip-bg: var(--color-sidebar-menu-section-band);
+  --color-deck-match-link-hover: var(--color-sidebar-menu-section-band);
+  /* row active */
+  --color-sidebar-sport-sublink-bg: var(--color-sidebar-row-active);
+  --color-dropdown-row-border: var(--color-sidebar-row-active);
+  --color-market-toggle-bg: var(--color-sidebar-row-active);
+  --color-champ-head: var(--color-sidebar-row-active);
+  /* white */
+  --color-sidebar-surface: var(--color-surface-main);
+  --color-text-on-nav: var(--color-surface-main);
+  /* list surface */
+  --color-registration-panel: var(--color-border-list);
+  --color-surface-odds: var(--color-border-list);
+  --color-scroll-select-track: var(--color-border-list);
+  /* label navy */
+  --color-odds-value: var(--color-sidebar-menu-section-label);
+  /* link active */
+  --color-market-toggle-active: var(--color-deck-match-link-active);
+
   --font-size-tooltip: 0.6875rem;
   --line-height-tooltip: 0.8125rem;
   --font-weight-tooltip: 400;
   --border-radius: 4px;
   --border-radius-tooltip: 8px;
   --padding-tooltip: 0.5rem;
-  --shadow-tooltip: 0 0 0.3125rem #1d426833;
+  --shadow-tooltip: 0 0 0.3125rem var(--palette-shadow-tooltip);
   --tooltip-arrow-size: 0.5rem;
   --tooltip-arrow-overlap: 0.25rem;
-  /* Radix arrow wrapper flush to bubble edge (reference Maximize / stream) */
   --tooltip-arrow-position-bottom: 7.5px;
   --tooltip-arrow-position-top: 1.5px;
-  /* Arrow inset from content edge (user t64u) */
   --tooltip-arrow-padding: 5;
 
-  --color-nav-control: #276aa5;
-  --color-nav-toggle-bg: #205583;
-  --color-nav-toggle-text: #a1bcd4; /* INSPECTED — collapse block label (P8.3 user) */
-  --color-nav-toggle-hover: #2c77ba; /* INSPECTED — collapse block hover (P8.3 user) */
-
-  --color-surface-main: #ffffff;
-  --color-surface-panel: hsl(var(--gray-20-bg));
-  --color-surface-odds: #e9eef2;
-  --color-surface-odds-hover: #dde5ec;
-
-  --color-text-primary: #1d4268;
-  --color-text-on-nav: #ffffff;
-  --color-text-muted: hsl(var(--gray-100-clr-decent));
-
-  --color-border-subtle: hsl(var(--gray--5-sep-alt));
-  --color-border-list: #e9eef2;
-  /* P8.9 — registration country dropdown scrollbar (SCREENSHOT_DERIVED) */
-  --color-scroll-select-track: #e9eef2;
-  --color-scroll-select-thumb: #276aa5;
-  /* P8.9 — list dividers = row hover/selected band (#d4dee8) */
-  --color-dropdown-row-border: #d4dee8;
-  /* INSPECTED — sidebar deck match card / market toggles (P8 user) */
-  --color-deck-match-border: #e8eef2;
-  /* INSPECTED — deck match card link row (P8 user) */
-  --color-deck-match-link-hover: #f3f8fc;
-  --color-deck-match-link-active: #dbefff;
-  --color-market-toggle-bg: #d4dee8;
-  --color-market-toggle-hover: #b8deff;
-  --color-market-toggle-active: #dbefff;
-  --color-champ-head: #d4dee8;
-  --color-odds-value: #224f7c;
-
   --border-width: 1px;
-
-  --color-accent-cta: #7eac2f;
-  --color-accent-cta-hover: #6f9829;
-  /* INSPECTED — registration REGISTER button hover (P8 user) */
-  --color-registration-submit-hover: #93c738;
-  /* INSPECTED — registration legal disclaimer body (P8 user) */
-  --color-registration-legal-text: #7599b8;
-  /* INSPECTED — registration legal links (P8 user) */
-  --color-registration-legal-link: #3da5ff;
-
-  --color-live: hsl(var(--bad-0-bg));
 
   --font-family-base: var(--font-roboto), "Roboto", sans-serif;
   --font-size-base: 16px;
@@ -126,6 +127,7 @@
   --layout-match-action-width: 44px;
   --layout-match-controls-width: 28px;
   --layout-express-panel-min-height: 200px;
+  --layout-control-height: 32px; /* user lock — buttons, tabs, text inputs (border-box) */
 
   --space-0: 0px;
   --space-1: 4px;
@@ -151,14 +153,14 @@
   --viewport-mobile-file-width: 728px;
   --viewport-mobile-file-height-scale: 1.867;
 
-  --hero-from: #183269;
-  --hero-to: #0f2447;
-  --hero-live-from: hsl(var(--bad-0-bg));
-  --hero-live-to: #b71c1c;
+  --hero-from: var(--palette-hero-from);
+  --hero-to: var(--palette-hero-to);
+  --hero-live-from: var(--palette-live-bad);
+  --hero-live-to: var(--palette-hero-live-to);
 
-  --game-crash: #ff7043;
-  --game-crystal: #26c6da;
-  --game-hot: #ef5350;
-  --game-slots: #ab47bc;
-  --game-roulette: #66bb6a;
+  --game-crash: var(--palette-game-crash);
+  --game-crystal: var(--palette-game-crystal);
+  --game-hot: var(--palette-game-hot);
+  --game-slots: var(--palette-game-slots);
+  --game-roulette: var(--palette-game-roulette);
 }

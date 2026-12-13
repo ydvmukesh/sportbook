@@ -36,3 +36,55 @@ test("P4.3 One-click tab shows country and currency selects", async ({ page }) =
   await expect(oneClick.locator('[data-ui="sb-scroll-select"][data-name="currency"]')).toBeVisible();
   await expect(page.locator('[data-region="registration-phone-mega"]')).toHaveCount(0);
 });
+
+function expectBoxInsideViewport(
+  box: { x: number; y: number; width: number; height: number } | null,
+  viewportHeight: number,
+) {
+  expect(box).not.toBeNull();
+  expect(box!.height).toBeGreaterThan(0);
+  expect(box!.y).toBeGreaterThanOrEqual(-1);
+  expect(box!.y + box!.height).toBeLessThanOrEqual(viewportHeight + 1);
+}
+
+test("SbScrollSelect currency listbox stays within viewport", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("tab", { name: "One-click" }).click();
+
+  const currency = page.locator(
+    '[data-ui="sb-scroll-select"][data-name="currency"]',
+  );
+  await currency.locator('[data-ui="sb-scroll-select-caret"]').click();
+
+  const list = page.locator('[data-ui="sb-scroll-select-list"]');
+  await expect(list).toBeVisible();
+
+  const vp = page.viewportSize();
+  expect(vp).not.toBeNull();
+  expectBoxInsideViewport(await list.boundingBox(), vp!.height);
+});
+
+test("SbScrollSelect country listbox visible after right-rail scroll", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("tab", { name: "One-click" }).click();
+
+  const flyout = page.locator('[data-region="right-rail-flyout"]');
+  await expect(flyout).toBeVisible();
+  await flyout.evaluate((el) => {
+    el.scrollTop = Math.max(0, el.scrollHeight - el.clientHeight - 40);
+  });
+
+  const country = page.locator(
+    '[data-ui="sb-scroll-select"][data-name="country"]',
+  );
+  await country.locator('[data-ui="sb-scroll-select-caret"]').click();
+
+  const panel = page.locator('[data-ui="sb-scroll-select-panel"]');
+  await expect(panel).toBeVisible();
+
+  const vp = page.viewportSize();
+  expect(vp).not.toBeNull();
+  expectBoxInsideViewport(await panel.boundingBox(), vp!.height);
+});

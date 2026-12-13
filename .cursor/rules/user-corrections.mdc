@@ -17,16 +17,21 @@ alwaysApply: true
 
 | Area | Lock |
 |------|------|
-| Collapse L+R | `bg-nav-toggle-bg` → hover `bg-nav-toggle-hover` + `text-text-on-nav`; not `bg-white/5` |
+| Collapse L+R | `bg-primary-hover` / `bg-nav-toggle-bg` → hover `bg-primary-emphasis` + `text-text-on-nav`; not `bg-white/5` |
 | Sidebar list hover | `hover:bg-sidebar-row-active` (`#d4dee8`) on sport rows |
 | Stats/Results | Only `sports-menu-bottom-actions` — **no** default subLinks on every chevron |
 | Menu bands | Top / A–Z / 1xPlay + `additionalSections` — band `#f3f8fc`, label `#224f7c` |
 | Stream tooltip | `side="top"`, `align="start"`, `alignOffset={8}`; tooltip tokens in `tokens.css` |
-| Registration tabs | Active `bg-nav-mid` + white; inactive `bg-sidebar-row-active` + `text-nav-mid`; hover `bg-nav-mid`; `text-md` labels |
+| Segmented tabs | `SbSegmentedTabs`: `inset` hover `primary/80`; `flush` hover `primary-emphasis` + `text-nav-toggle-text-hover` `#95aec4` (USER-CORRECTIONS). |
+| Action buttons | `SbButton` / `sbButtonClass`: `primary` / `secondary` — heights `h-control` max 32px (USER-CORRECTIONS). |
 | Registration fields | `text-md` + `text-nav-mid` (triggers, promo, dropdown list); not `text-sm`/`text-primary` without CDP |
 | Registration | Default **One-click**; tab order One-click → By phone; **no** outer `bg-registration-panel` on widget |
 | Right rail shells | **No** extra wrapper `bg-registration-panel` / padding on flyout — **do not restore** from intake |
 | P8 process | New image = Turn A + font/color diff; `go` = Turn B; see `P8-CHAT-PROMPT.md` + `p8-typography-color.mdc` |
+| **User screenshots** | Intake PNG = truth for that task (over live site); one region at a time; Turn A before code |
+| **Font scale** | Ref UI: **16 / 14 / 12 / 10 px** → `text-base`/`text-lg`, `text-md`, `text-sm`, `text-2xs`; keep `tokens.css` scale unless `go` + diff |
+| **Control height** | **Buttons, tabs, inputs** → **32px** → `h-control` / `min-h-control` or `h-8` / `min-h-8` |
+| **Primary scale** | **`#276aa5`** active; **`#205583`** muted (`bg-primary-hover`); **`#2c77ba`** emphasis hover (`hover:bg-primary-emphasis`); inactive tab text `#a1bcd4` (`text-nav-toggle-text`) |
 | Colors | User-inspected hex in `tokens.css` wins; chat INSPECTED beats guessing |
 
 Do **not** ask the user to repeat these unless they explicitly override in the current message.

@@ -5,10 +5,12 @@ import {
   useCallback,
   useEffect,
   useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
+import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
@@ -28,6 +30,21 @@ type SbScrollSelectProps = {
   searchable?: boolean;
   showFlag?: boolean;
   className?: string;
+};
+
+const PANEL_GAP = 4;
+const MAX_LIST_PX = 208;
+const MIN_LIST_PX = 120;
+const VIEWPORT_PAD = 8;
+
+type ListPlacement = "bottom" | "top";
+
+type ListPanelCoords = {
+  placement: ListPlacement;
+  top: number;
+  left: number;
+  width: number;
+  listMaxHeight: number;
 };
 
 function SelectCaret({ open }: { open: boolean }) {
@@ -103,8 +120,52 @@ function FlagBadge({ src, label }: { src?: string; label: string }) {
   );
 }
 
+function getScrollParents(el: HTMLElement | null): HTMLElement[] {
+  const parents: HTMLElement[] = [];
+  let node = el?.parentElement ?? null;
+  while (node) {
+    const { overflow, overflowY } = getComputedStyle(node);
+    const scrollable = /(auto|scroll|overlay)/.test(overflow + overflowY);
+    if (scrollable) parents.push(node);
+    node = node.parentElement;
+  }
+  return parents;
+}
+
+function measureListPanel(trigger: HTMLElement): ListPanelCoords {
+  const rect = trigger.getBoundingClientRect();
+  const viewportH = window.innerHeight;
+  const spaceBelow = viewportH - rect.bottom - VIEWPORT_PAD;
+  const spaceAbove = rect.top - VIEWPORT_PAD;
+
+  let placement: ListPlacement = "bottom";
+  if (spaceBelow < MIN_LIST_PX && spaceAbove > spaceBelow) {
+    placement = "top";
+  }
+
+  const sideSpace = placement === "bottom" ? spaceBelow : spaceAbove;
+  const listMaxHeight = Math.min(
+    MAX_LIST_PX,
+    Math.max(MIN_LIST_PX, sideSpace - PANEL_GAP),
+  );
+
+  const left = rect.left;
+  const width = rect.width;
+  let top =
+    placement === "bottom"
+      ? rect.bottom + PANEL_GAP
+      : rect.top - PANEL_GAP - listMaxHeight;
+
+  top = Math.max(
+    VIEWPORT_PAD,
+    Math.min(top, viewportH - VIEWPORT_PAD - listMaxHeight),
+  );
+
+  return { placement, top, left, width, listMaxHeight };
+}
+
 /**
- * Reusable closed trigger + scrollable list (reference registration country dropdown).
+ * Registration country/currency — caret toggle; list portals with viewport flip.
  */
 export function SbScrollSelect({
   locale,
@@ -118,10 +179,13 @@ export function SbScrollSelect({
 }: SbScrollSelectProps) {
   const listId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const [open, setOpen] = useState(false);
   const [selectedId, setSelectedId] = useState(defaultOptionId);
   const [query, setQuery] = useState("");
+  const [listPanel, setListPanel] = useState<ListPanelCoords | null>(null);
 
   const selected = options.find((o) => o.id === selectedId) ?? options[0];
 
@@ -147,24 +211,59 @@ export function SbScrollSelect({
   const close = useCallback(() => {
     setOpen(false);
     setQuery("");
+    setListPanel(null);
   }, []);
+
+  const updatePosition = useCallback(() => {
+    const trigger = rootRef.current;
+    if (!trigger || !open) return;
+    setListPanel(measureListPanel(trigger));
+  }, [open]);
+
+  useLayoutEffect(() => {
+    if (!open) return;
+    updatePosition();
+  }, [open, updatePosition, filtered.length]);
+
+  useEffect(() => {
+    if (!open) return;
+    updatePosition();
+    window.addEventListener("resize", updatePosition);
+    window.addEventListener("scroll", updatePosition, true);
+    const scrollParents = getScrollParents(rootRef.current);
+    for (const parent of scrollParents) {
+      parent.addEventListener("scroll", updatePosition, { passive: true });
+    }
+    return () => {
+      window.removeEventListener("resize", updatePosition);
+      window.removeEventListener("scroll", updatePosition, true);
+      for (const parent of scrollParents) {
+        parent.removeEventListener("scroll", updatePosition);
+      }
+    };
+  }, [open, updatePosition]);
 
   useEffect(() => {
     if (!open) return;
     function onPointerDown(event: MouseEvent) {
-      if (!rootRef.current?.contains(event.target as Node)) {
-        close();
+      const target = event.target as Node;
+      if (
+        rootRef.current?.contains(target) ||
+        panelRef.current?.contains(target)
+      ) {
+        return;
       }
+      close();
     }
     document.addEventListener("mousedown", onPointerDown);
     return () => document.removeEventListener("mousedown", onPointerDown);
   }, [open, close]);
 
   useEffect(() => {
-    if (open && searchable) {
+    if (open) {
       searchRef.current?.focus();
     }
-  }, [open, searchable]);
+  }, [open]);
 
   function selectOption(id: string) {
     setSelectedId(id);
@@ -191,12 +290,94 @@ export function SbScrollSelect({
     showFlag ? "pl-9" : "pl-3",
   );
 
+  const triggerOpen = cn(
+    fieldBorder,
+    "relative flex w-full items-center rounded-lg",
+    showFlag ? "pl-9 pr-9" : "px-3 pr-9",
+  );
+
+  const listContent = (
+    <ul
+      ref={listRef}
+      id={listId}
+      role="listbox"
+      data-ui="sb-scroll-select-list"
+      aria-label={ariaLabel}
+      style={
+        listPanel ? { maxHeight: `${listPanel.listMaxHeight}px` } : undefined
+      }
+      className={cn(
+        "w-full overflow-y-auto bg-surface-main py-0",
+        "divide-y divide-dropdown-row-border",
+        !listPanel && "max-h-52",
+      )}
+    >
+      {filtered.length === 0 ? (
+        <li className="px-3 py-2 text-sm text-text-muted">—</li>
+      ) : (
+        filtered.map((option) => {
+          const label = t(locale, option.labelKey);
+          const isSelected = option.id === selectedId;
+          return (
+            <li key={option.id} role="presentation">
+              <button
+                type="button"
+                role="option"
+                aria-selected={isSelected}
+                onClick={() => selectOption(option.id)}
+                className={cn(
+                  "flex w-full cursor-pointer items-center gap-2.5 rounded-none border-0",
+                  "px-2.5 py-1.5 text-left text-md text-nav-mid",
+                  "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-cta",
+                  isSelected
+                    ? "bg-sidebar-row-active"
+                    : "bg-surface-main hover:bg-sidebar-row-active",
+                )}
+              >
+                {showFlag ? (
+                  <FlagBadge src={option.flagSrc} label={label} />
+                ) : null}
+                <span className="min-w-0 truncate">{label}</span>
+              </button>
+            </li>
+          );
+        })
+      )}
+    </ul>
+  );
+
+  const listPortal =
+    open && listPanel && typeof document !== "undefined"
+      ? createPortal(
+          <div
+            ref={panelRef}
+            data-ui="sb-scroll-select-panel"
+            data-placement={listPanel.placement}
+            className={cn(
+              "fixed z-[55] overflow-hidden rounded-lg border border-dropdown-row-border",
+              "bg-surface-main shadow-sm",
+              listPanel.placement === "bottom" && "rounded-t-none border-t-0",
+              listPanel.placement === "top" && "rounded-b-none border-b-0",
+            )}
+            style={{
+              top: listPanel.top,
+              left: listPanel.left,
+              width: listPanel.width,
+            }}
+          >
+            {listContent}
+          </div>,
+          document.body,
+        )
+      : null;
+
   return (
     <div
       ref={rootRef}
       data-ui="sb-scroll-select"
       data-name={name}
       data-open={open ? "true" : "false"}
+      data-placement={listPanel?.placement}
       className={cn("relative", className)}
     >
       <input type="hidden" name={name} value={selected?.id ?? ""} />
@@ -207,6 +388,7 @@ export function SbScrollSelect({
           role="combobox"
           aria-label={ariaLabel}
           aria-expanded={false}
+          aria-haspopup="listbox"
           aria-controls={listId}
         >
           {showFlag && selected ? (
@@ -230,92 +412,46 @@ export function SbScrollSelect({
       ) : (
         <div
           className={cn(
-            fieldBorder,
-            "overflow-hidden rounded-lg shadow-sm",
+            triggerOpen,
+            listPanel?.placement === "bottom" && "rounded-b-none border-b-0",
+            listPanel?.placement === "top" && "rounded-t-none border-t-0",
           )}
         >
-          <div
-            className={cn(
-              "relative flex w-full items-center",
-              showFlag ? "pl-9 pr-9" : "px-3 pr-9",
-            )}
-          >
-            {showFlag && selected ? (
-              <span className="pointer-events-none absolute left-2.5 top-1/2 z-[1] -translate-y-1/2">
-                <FlagBadge
-                  src={selected.flagSrc}
-                  label={t(locale, selected.labelKey)}
-                />
-              </span>
-            ) : null}
-            <input
-              ref={searchRef}
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={selected ? t(locale, selected.labelKey) : ""}
-              aria-label={ariaLabel}
-              aria-expanded
-              aria-controls={listId}
-              aria-autocomplete="list"
-              role="combobox"
-              className={cn(
-                "w-full border-0 bg-transparent py-2 text-md text-nav-mid outline-none placeholder:text-nav-mid",
-                showFlag && "pl-7",
-              )}
-            />
-            <CaretToggle
-              open
-              listId={listId}
-              popupLabel={ariaLabel}
-              onToggle={toggleOpen}
-            />
-          </div>
-
-          <ul
-            id={listId}
-            role="listbox"
-            data-ui="sb-scroll-select-list"
+          {showFlag && selected ? (
+            <span className="pointer-events-none absolute left-2.5 top-1/2 z-[1] -translate-y-1/2">
+              <FlagBadge
+                src={selected.flagSrc}
+                label={t(locale, selected.labelKey)}
+              />
+            </span>
+          ) : null}
+          <input
+            ref={searchRef}
+            type="text"
+            value={query}
+            readOnly={!searchable}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={selected ? t(locale, selected.labelKey) : ""}
             aria-label={ariaLabel}
+            aria-expanded
+            aria-controls={listId}
+            aria-autocomplete="list"
+            role="combobox"
             className={cn(
-              "max-h-52 w-full overflow-y-auto border-t border-dropdown-row-border bg-surface-main py-0",
-              "divide-y divide-dropdown-row-border",
+              "w-full border-0 bg-transparent py-2 text-md text-nav-mid outline-none placeholder:text-nav-mid",
+              showFlag && "pl-7",
             )}
-          >
-            {filtered.length === 0 ? (
-              <li className="px-3 py-2 text-sm text-text-muted">—</li>
-            ) : (
-              filtered.map((option) => {
-                const label = t(locale, option.labelKey);
-                const isSelected = option.id === selectedId;
-                return (
-                  <li key={option.id} role="presentation">
-                    <button
-                      type="button"
-                      role="option"
-                      aria-selected={isSelected}
-                      onClick={() => selectOption(option.id)}
-                      className={cn(
-                        "flex w-full cursor-pointer items-center gap-2.5 rounded-none border-0",
-                        "px-2.5 py-1.5 text-left text-md text-nav-mid",
-                        "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-cta",
-                        isSelected
-                          ? "bg-sidebar-row-active"
-                          : "bg-surface-main hover:bg-sidebar-row-active",
-                      )}
-                    >
-                      {showFlag ? (
-                        <FlagBadge src={option.flagSrc} label={label} />
-                      ) : null}
-                      <span className="min-w-0 truncate">{label}</span>
-                    </button>
-                  </li>
-                );
-              })
-            )}
-          </ul>
+          />
+          <CaretToggle
+            open
+            listId={listId}
+            popupLabel={ariaLabel}
+            onToggle={toggleOpen}
+          />
         </div>
       )}
+
+      {listPortal}
     </div>
   );
 }

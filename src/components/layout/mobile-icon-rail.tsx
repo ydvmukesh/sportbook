@@ -49,7 +49,7 @@ export function MobileIconRail({ locale, items }: MobileIconRailProps) {
                     onClick={() => setSelectedSportId(item.id)}
                     className={cn(
                       "flex w-full cursor-pointer items-center justify-center border-0 bg-transparent py-2",
-                      "hover:bg-nav-control focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-text-on-nav",
+                      "hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-text-on-nav",
                       selected &&
                         "bg-nav-control shadow-[inset_3px_0_0_0_var(--color-accent-cta)]",
                     )}

@@ -15,6 +15,7 @@
     "test:p8-intake": "playwright test tests/reference-compare/user-intake-crop.spec.ts --project=desktop-reference",
     "verify": "npm run check && npm run test:integration && npm run test:reference-compare",
     "check:css-vars": "node scripts/check-css-vars.mjs",
+    "test:token-baseline": "node scripts/token-computed-baseline.mjs",
     "check": "npm run check:css-vars && npm run lint && npm run typecheck && npm run build"
   },
   "dependencies": {

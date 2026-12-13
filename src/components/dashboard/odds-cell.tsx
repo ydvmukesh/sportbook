@@ -47,7 +47,7 @@ export function OddsCell({
         })
       }
       className={cn(
-        "flex cursor-pointer items-center justify-center border border-[rgb(197_213_229)] px-1",
+        "flex cursor-pointer items-center justify-center border border-odds-cell-border px-1",
         "text-2xs font-semibold text-odds-value tabular-nums",
         "h-odds-cell rounded-sm bg-surface-odds",
         compact ? "min-w-odds-cell-compact" : "min-w-odds-cell",
