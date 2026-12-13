@@ -1,6 +1,6 @@
 # P8 image-to-code — Cursor chat prompts (anti-rework)
 
-**Read first:** [`USER-CORRECTIONS.md`](USER-CORRECTIONS.md) · [`.cursor/rules/p8-typography-color.mdc`](../.cursor/rules/p8-typography-color.mdc) · [`.cursor/rules/visual-refinement.mdc`](../.cursor/rules/visual-refinement.mdc)
+**Read first:** [`USER-CORRECTIONS.md`](USER-CORRECTIONS.md) · [`.agents/rules/p8-typography-color.md`](../.agents/rules/p8-typography-color.md) · [`.agents/rules/visual-refinement.md`](../.agents/rules/visual-refinement.md) · [IDE-AGENT-SETUP.md](IDE-AGENT-SETUP.md) (Cursor: `.cursor/rules/*.mdc`)
 
 **Desktop:** 1920×1080, DPR 1. **Screenshot beats live site.** **User chat specs (INSPECTED) beat re-restoring from an old intake PNG.**
 

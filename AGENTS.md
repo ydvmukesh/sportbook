@@ -426,11 +426,13 @@ Statuses: `NOT_STARTED` | `PLANNED` | `APPROVED` | `IN_PROGRESS` | `PARTIAL` | `
 
 **Defaults (locked 2026-12-11):** desktop compare **1920×1080**, DPR **1** (`desktop-reference`); every shared image archived under [`references/user-intake/`](references/user-intake/) + [`manifest.json`](references/user-intake/manifest.json).
 
-**Anti-rework prompts:** [`references/P8-CHAT-PROMPT.md`](references/P8-CHAT-PROMPT.md) · rules [`.cursor/rules/p8-chat-prompt.mdc`](.cursor/rules/p8-chat-prompt.mdc), [`.cursor/rules/p8-typography-color.mdc`](.cursor/rules/p8-typography-color.mdc) (Turn A font/color CDP diff before `go`).
+**Anti-rework prompts:** [`references/P8-CHAT-PROMPT.md`](references/P8-CHAT-PROMPT.md) · [`references/IDE-AGENT-SETUP.md`](references/IDE-AGENT-SETUP.md) (Cursor + Antigravity paths).
 
-### Cursor agent rule (permanent screenshot behavior)
+**IDE rules (same P8 gates):** Antigravity [`.agents/rules/`](.agents/rules/) (`trigger: always_on`) + skill [`.agents/skills/p8-visual-refinement/SKILL.md`](.agents/skills/p8-visual-refinement/SKILL.md); Cursor [`.cursor/rules/*.mdc`](.cursor/rules/) (`alwaysApply: true`). Turn A font/color CDP diff before `go`.
 
-Permanent screenshot-driven refinement: [`.cursor/rules/visual-refinement.mdc`](.cursor/rules/visual-refinement.mdc) (`alwaysApply: true`). **P8 micro-task IDs, intake manifest, npm gates, and ACCEPTED status remain in this section** — the rule defines Plan/Agent behavior only and does not replace the roadmap registry.
+### Agent screenshot rule (Cursor + Antigravity)
+
+Permanent screenshot-driven refinement: [`.agents/rules/visual-refinement.md`](.agents/rules/visual-refinement.md) / [`.cursor/rules/visual-refinement.mdc`](.cursor/rules/visual-refinement.mdc). **P8 micro-task IDs, intake manifest, npm gates, and ACCEPTED status remain in this section** — IDE rules define behavior only and do not replace the roadmap registry.
 
 ### When the user sends an image (or “ye match karo” / “next screen” / “P8” with little else)
 
