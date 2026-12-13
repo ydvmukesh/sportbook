@@ -37,7 +37,7 @@ export function RightRail({
       data-ui="right-rail"
       data-layout-column="right"
       data-collapsed={collapsed ? "true" : "false"}
-      aria-label={t(locale, "nav.rightPanel")}
+      aria-label={t(locale, "nav.normal.rightPanel")}
       className={cn(
         layoutColumnRight,
         "min-h-0 shrink-0 self-stretch",
@@ -70,17 +70,24 @@ export function RightRail({
             <div className="flex min-h-0 flex-1 flex-col">
               <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto">
                 <RegistrationWidget locale={locale} />
-                <BetSlipPanel
-                  locale={locale}
-                  favoriteBetsFeed={rightRailFavoriteBets}
-                />
+                <div
+                  data-region="right-rail-bet-slip-band"
+                  className="flex flex-col gap-1"
+                >
+                  <BetSlipPanel
+                    locale={locale}
+                    favoriteBetsFeed={rightRailFavoriteBets}
+                  />
+                  <div className="shrink-0 px-2 pb-1">
+                    <RightRailRegistrationFooter locale={locale} />
+                  </div>
+                </div>
+              </div>
+              <div className="shrink-0 px-2 pb-2">
                 <RightRailMobileAppWidget
                   locale={locale}
                   feed={rightRailMobileAppPromo}
                 />
-              </div>
-              <div className="shrink-0 px-2 pb-2 pt-1">
-                <RightRailRegistrationFooter locale={locale} />
               </div>
             </div>
           </div>

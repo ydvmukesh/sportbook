@@ -2,25 +2,25 @@
   "heroes": [
     {
       "id": "hero-partner",
-      "titleKey": "hero.partner.title",
-      "subtitleKey": "hero.partner.subtitle",
-      "ctaKey": "hero.cta.explore",
+      "titleKey": "hero.normal.partner.title",
+      "subtitleKey": "hero.normal.partner.subtitle",
+      "ctaKey": "hero.normal.cta.explore",
       "variant": "brand",
       "imageSrc": "/assets/promo/hero-serie-a-1440x248.webp"
     },
     {
       "id": "hero-live-boost",
-      "titleKey": "hero.liveBoost.title",
-      "subtitleKey": "hero.liveBoost.subtitle",
-      "ctaKey": "hero.cta.liveNow",
+      "titleKey": "hero.normal.liveBoost.title",
+      "subtitleKey": "hero.normal.liveBoost.subtitle",
+      "ctaKey": "hero.normal.cta.liveNow",
       "variant": "live"
     }
   ],
   "games": [
-    { "id": "game-crash", "labelKey": "games.crash", "variant": "crash" },
-    { "id": "game-crystal", "labelKey": "games.crystal", "variant": "crystal" },
-    { "id": "game-hot", "labelKey": "games.hot", "variant": "hot" },
-    { "id": "game-slots", "labelKey": "games.slots", "variant": "slots" },
-    { "id": "game-roulette", "labelKey": "games.roulette", "variant": "roulette" }
+    { "id": "game-crash", "labelKey": "games.normal.crash", "variant": "crash" },
+    { "id": "game-crystal", "labelKey": "games.normal.crystal", "variant": "crystal" },
+    { "id": "game-hot", "labelKey": "games.normal.hot", "variant": "hot" },
+    { "id": "game-slots", "labelKey": "games.normal.slots", "variant": "slots" },
+    { "id": "game-roulette", "labelKey": "games.normal.roulette", "variant": "roulette" }
   ]
 }

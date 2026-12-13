@@ -1,14 +1,14 @@
 {
   "items": [
-    { "id": "top-ucl", "nameKey": "champ.uefaChampionsLeague", "countryCode": "eu" },
-    { "id": "top-uel", "nameKey": "champ.uefaEuropaLeague", "countryCode": "eu" },
-    { "id": "top-epl", "nameKey": "champ.premierLeague", "countryCode": "gb" },
-    { "id": "top-bundesliga", "nameKey": "champ.bundesliga", "countryCode": "de" },
-    { "id": "top-laliga", "nameKey": "champ.laLiga", "countryCode": "es" },
-    { "id": "top-seriea", "nameKey": "champ.serieA", "countryCode": "it" },
-    { "id": "top-ligue1", "nameKey": "champ.ligue1", "countryCode": "fr" },
-    { "id": "top-mls", "nameKey": "champ.mls", "countryCode": "us" },
-    { "id": "top-nhl", "nameKey": "champ.nhl", "countryCode": "us" },
-    { "id": "top-nba", "nameKey": "champ.nba", "countryCode": "us" }
+    { "id": "top-ucl", "nameKey": "champ.normal.uefaChampionsLeague", "countryCode": "eu" },
+    { "id": "top-uel", "nameKey": "champ.normal.uefaEuropaLeague", "countryCode": "eu" },
+    { "id": "top-epl", "nameKey": "champ.normal.premierLeague", "countryCode": "gb" },
+    { "id": "top-bundesliga", "nameKey": "champ.normal.bundesliga", "countryCode": "de" },
+    { "id": "top-laliga", "nameKey": "champ.normal.laLiga", "countryCode": "es" },
+    { "id": "top-seriea", "nameKey": "champ.normal.serieA", "countryCode": "it" },
+    { "id": "top-ligue1", "nameKey": "champ.normal.ligue1", "countryCode": "fr" },
+    { "id": "top-mls", "nameKey": "champ.normal.mls", "countryCode": "us" },
+    { "id": "top-nhl", "nameKey": "champ.normal.nhl", "countryCode": "us" },
+    { "id": "top-nba", "nameKey": "champ.normal.nba", "countryCode": "us" }
   ]
 }

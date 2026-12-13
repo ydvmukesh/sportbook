@@ -92,7 +92,7 @@
 | Action buttons | [`SbButton`](../src/components/ui/sb-button.tsx) `variant="primary"` / `secondary` (see hex above). Renders `<button>` or `<a href>`; link supports `target`, `rel` (`_blank` adds `noopener noreferrer`). |
 | Bonus ribbon | **BONUS ON YOUR 1ST DEPOSIT** — `SbButton` `variant="primary"` + `href` (clickable; no `pointer-events-none`). |
 | Tab strip | Shared [`SbSegmentedTabs`](../src/components/ui/sb-segmented-tabs.tsx): **active** `bg-primary`; **inactive** `inset` → `bg-sidebar-row-active` + `text-nav-mid`, hover `bg-primary/80`; **inactive** `flush` (LIVE/SPORTS) → `bg-primary-hover` + `text-nav-toggle-text`, hover `bg-primary-emphasis` + `text-nav-toggle-text-hover` (`#95aec4`). Optional `item.tooltip` on inset + flush (reg, bet slip, LIVE/SPORTS). |
-| Bet slip (P8.8) | Same `SbSegmentedTabs` as registration + LIVE/SPORTS; shell `bg-surface-main`; **Bet on the favorite** embedded when slip empty; sticky footer `right-rail-registration-cta` (`SbButton` secondary). |
+| Bet slip (P8.8 / P8.11) | `data-region="right-rail-bet-slip-band"` wraps panel + `right-rail-registration-cta`; favorite embedded when empty; flat inner slip (no nested card); mobile app below flyout scroll. Intake compare `p8-11-right-rail-bet-slip-band.png`. |
 | Mobile app promo | Header `bg-primary`; platform tab **selected** `bg-primary-hover`; tab hover `bg-primary-emphasis`. |
 | Favorite bet CTA | `SbButton` `primary`; widget shell `bg-surface-main`. |
 | Collapsed edge | Bet slip strip `bg-primary` + `hover:bg-primary-hover` (registration strip stays CTA green). |

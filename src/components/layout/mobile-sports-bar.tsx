@@ -15,7 +15,7 @@ export function MobileSportsBar({ locale, items }: MobileSportsBarProps) {
   return (
     <div className="border-b border-border-subtle bg-nav-mid md:hidden">
       <nav
-        aria-label={t(locale, "nav.sportsMobile")}
+        aria-label={t(locale, "nav.normal.sportsMobile")}
         className="flex gap-1 overflow-x-auto px-2 py-2"
       >
         {items.map((item) => {

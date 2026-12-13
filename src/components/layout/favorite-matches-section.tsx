@@ -53,7 +53,7 @@ export function FavoriteMatchesSection({
     <LeftSidebarDeckSection
       locale={locale}
       region="left-sidebar-favorites"
-      titleMessageKey="sidebar.favoriteMatches"
+      titleMessageKey="sidebar.normal.favoriteMatches"
       icon={<StarIcon />}
       stacked={stacked}
     >
@@ -76,9 +76,9 @@ export function FavoriteMatchesSection({
         </ul>
       ) : (
         <p className="m-0 rounded-sm bg-sidebar-surface p-3 px-2 text-center text-xs leading-[1.35] text-nav-mid">
-          {t(locale, "sidebar.favoritesEmptyPress")}{" "}
+          {t(locale, "sidebar.normal.favoritesEmptyPress")}{" "}
           <FavoriteHintStarIcon />{" "}
-          {t(locale, "sidebar.favoritesEmptySuffix")}
+          {t(locale, "sidebar.normal.favoritesEmptySuffix")}
         </p>
       )}
     </LeftSidebarDeckSection>

@@ -28,18 +28,18 @@ export function BetSlipSaveLoad({ locale }: BetSlipSaveLoadProps) {
 
   function onSave() {
     if (!saveSlipToStorage()) {
-      setStatusKey("betSlip.saveNothing");
+      setStatusKey("betSlip.normal.saveNothing");
       return;
     }
-    setStatusKey("betSlip.saved");
+    setStatusKey("betSlip.normal.saved");
   }
 
   function onLoad() {
     if (!loadSlipFromStorage()) {
-      setStatusKey("betSlip.loadMissing");
+      setStatusKey("betSlip.normal.loadMissing");
       return;
     }
-    setStatusKey("betSlip.loaded");
+    setStatusKey("betSlip.normal.loaded");
   }
 
   const canLoad = Boolean(savedSnapshot?.selections.length);
@@ -56,7 +56,7 @@ export function BetSlipSaveLoad({ locale }: BetSlipSaveLoadProps) {
           onClick={onSave}
           disabled={selections.length === 0}
         >
-          {t(locale, "betSlip.save")}
+          {t(locale, "betSlip.normal.save")}
         </button>
         <button
           type="button"
@@ -64,7 +64,7 @@ export function BetSlipSaveLoad({ locale }: BetSlipSaveLoadProps) {
           onClick={onLoad}
           disabled={!canLoad}
         >
-          {t(locale, "betSlip.load")}
+          {t(locale, "betSlip.normal.load")}
         </button>
       </div>
       {statusKey ? (

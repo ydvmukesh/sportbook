@@ -28,7 +28,7 @@ export function OddsCell({
   const home = t(locale, homeNameKey);
   const away = t(locale, awayNameKey);
   const outcomeLabel = t(locale, outcome.labelKey);
-  const ariaLabel = `${home} ${t(locale, "match.vs")} ${away}, ${outcomeLabel}`;
+  const ariaLabel = `${home} ${t(locale, "match.normal.vs")} ${away}, ${outcomeLabel}`;
 
   return (
     <button

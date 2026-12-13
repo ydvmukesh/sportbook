@@ -56,7 +56,7 @@ export function ExpressDayPanelCard({ locale, panel }: ExpressDayPanelCardProps)
             className={stepperBtnClass}
             onClick={goPrevious}
             disabled={stepIndex <= 1}
-            aria-label={t(locale, "expressDay.stepperPrevious")}
+            aria-label={t(locale, "expressDay.normal.stepperPrevious")}
           >
             <Image
               src="/assets/ui/express-angle-left.svg"
@@ -75,7 +75,7 @@ export function ExpressDayPanelCard({ locale, panel }: ExpressDayPanelCardProps)
             className={stepperBtnClass}
             onClick={goNext}
             disabled={stepIndex >= panel.stepperTotal}
-            aria-label={t(locale, "expressDay.stepperNext")}
+            aria-label={t(locale, "expressDay.normal.stepperNext")}
           >
             <Image
               src="/assets/ui/express-angle-right.svg"
@@ -92,7 +92,7 @@ export function ExpressDayPanelCard({ locale, panel }: ExpressDayPanelCardProps)
         <button
           type="button"
           className="inline-flex cursor-pointer border-0 bg-transparent p-1 opacity-85 [filter:brightness(0)_invert(1)]"
-          aria-label={t(locale, "expressDay.dismissPanel")}
+          aria-label={t(locale, "expressDay.normal.dismissPanel")}
         >
           <Image
             src="/assets/ui/express-times.svg"
@@ -173,12 +173,12 @@ export function ExpressDayPanelCard({ locale, panel }: ExpressDayPanelCardProps)
       <div className="flex flex-col gap-px bg-express-surface p-1">
         {panel.bonusMultiplier != null ? (
           <div className="flex items-center justify-between rounded-sm bg-express-band px-2 py-2 text-xs text-text-primary">
-            <span>{t(locale, "expressDay.bonusFrom")}</span>
+            <span>{t(locale, "expressDay.normal.bonusFrom")}</span>
             <span className="font-bold tabular-nums">{panel.bonusMultiplier.toFixed(1)}</span>
           </div>
         ) : null}
         <div className="flex items-center justify-between rounded-sm bg-express-band px-2 py-2 text-xs text-text-primary">
-          <span>{t(locale, "expressDay.overallOdds")}</span>
+          <span>{t(locale, "expressDay.normal.overallOdds")}</span>
           <span className="font-bold tabular-nums">{panel.combinedOdds.toFixed(3)}</span>
         </div>
       </div>
@@ -193,7 +193,7 @@ export function ExpressDayPanelCard({ locale, panel }: ExpressDayPanelCardProps)
             "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cta",
           )}
         >
-          {t(locale, "expressDay.addToBetSlip")}
+          {t(locale, "expressDay.normal.addToBetSlip")}
         </button>
       </footer>
     </article>

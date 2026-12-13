@@ -28,7 +28,7 @@ export function FilteredBettingDashboard({
         aria-live="polite"
         className="rounded bg-surface-main p-6 text-center text-sm text-text-muted shadow-sm"
       >
-        {t(locale, "sports.noEvents")}
+        {t(locale, "sports.normal.noEvents")}
       </section>
     );
   }

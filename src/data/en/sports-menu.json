@@ -2,55 +2,55 @@
   "railShortcuts": [
     {
       "id": "live",
-      "labelKey": "nav.live",
+      "labelKey": "nav.normal.live",
       "iconToken": "live",
       "eventCount": 12
     },
     {
       "id": "cricket",
-      "labelKey": "sports.cricket",
+      "labelKey": "sports.normal.cricket",
       "iconToken": "sports:66",
       "eventCount": 20
     },
     {
       "id": "football",
-      "labelKey": "sports.football",
+      "labelKey": "sports.normal.football",
       "iconToken": "sports:1",
       "eventCount": 313
     },
     {
       "id": "tennis",
-      "labelKey": "sports.tennis",
+      "labelKey": "sports.normal.tennis",
       "iconToken": "sports:3",
       "eventCount": 17
     },
     {
       "id": "basketball",
-      "labelKey": "sports.basketball",
+      "labelKey": "sports.normal.basketball",
       "iconToken": "sports:2",
       "eventCount": 90
     },
     {
       "id": "volleyball",
-      "labelKey": "sports.volleyball",
+      "labelKey": "sports.normal.volleyball",
       "iconToken": "sports:6",
       "eventCount": 63
     },
     {
       "id": "table-tennis",
-      "labelKey": "sports.tableTennis",
+      "labelKey": "sports.normal.tableTennis",
       "iconToken": "sports:10",
       "eventCount": 40
     },
     {
       "id": "ice-hockey",
-      "labelKey": "sports.iceHockey",
+      "labelKey": "sports.normal.iceHockey",
       "iconToken": "sports:4",
       "eventCount": 39
     },
     {
       "id": "horse-racing",
-      "labelKey": "sports.horseRacing",
+      "labelKey": "sports.normal.horseRacing",
       "iconToken": "sports:44",
       "eventCount": 7
     }
@@ -58,61 +58,61 @@
   "top": [
     {
       "id": "cricket",
-      "labelKey": "sports.cricket",
+      "labelKey": "sports.normal.cricket",
       "iconToken": "sports:66",
       "eventCount": 20
     },
     {
       "id": "football",
-      "labelKey": "sports.football",
+      "labelKey": "sports.normal.football",
       "iconToken": "sports:1",
       "eventCount": 313
     },
     {
       "id": "tennis",
-      "labelKey": "sports.tennis",
+      "labelKey": "sports.normal.tennis",
       "iconToken": "sports:3",
       "eventCount": 17
     },
     {
       "id": "basketball",
-      "labelKey": "sports.basketball",
+      "labelKey": "sports.normal.basketball",
       "iconToken": "sports:2",
       "eventCount": 90
     },
     {
       "id": "volleyball",
-      "labelKey": "sports.volleyball",
+      "labelKey": "sports.normal.volleyball",
       "iconToken": "sports:6",
       "eventCount": 63
     },
     {
       "id": "table-tennis",
-      "labelKey": "sports.tableTennis",
+      "labelKey": "sports.normal.tableTennis",
       "iconToken": "sports:10",
       "eventCount": 40
     },
     {
       "id": "ice-hockey",
-      "labelKey": "sports.iceHockey",
+      "labelKey": "sports.normal.iceHockey",
       "iconToken": "sports:4",
       "eventCount": 39
     },
     {
       "id": "horse-racing",
-      "labelKey": "sports.horseRacing",
+      "labelKey": "sports.normal.horseRacing",
       "iconToken": "sports:44",
       "eventCount": 7
     },
     {
       "id": "esports",
-      "labelKey": "sports.esports",
+      "labelKey": "sports.normal.esports",
       "iconToken": "sports:40",
       "eventCount": 13
     },
     {
       "id": "badminton",
-      "labelKey": "sports.badminton",
+      "labelKey": "sports.normal.badminton",
       "iconToken": "sports:16",
       "eventCount": 7
     }
@@ -120,19 +120,19 @@
   "categoriesAz": [
     {
       "id": "athletics",
-      "labelKey": "sports.athletics",
+      "labelKey": "sports.normal.athletics",
       "iconToken": "sports:29",
       "eventCount": 17
     },
     {
       "id": "bandy",
-      "labelKey": "sports.bandy",
+      "labelKey": "sports.normal.bandy",
       "iconToken": "sports:4",
       "eventCount": 1
     },
     {
       "id": "basketball-3x3",
-      "labelKey": "sports.basketball3x3",
+      "labelKey": "sports.normal.basketball3x3",
       "iconToken": "sports:2",
       "eventCount": 2
     }
@@ -140,37 +140,37 @@
   "play1x": [
     {
       "id": "baccarat",
-      "labelKey": "play1x.baccarat",
+      "labelKey": "play1x.normal.baccarat",
       "iconToken": "sports:236",
       "eventCount": 5
     },
     {
       "id": "battleships",
-      "labelKey": "play1x.battleships",
+      "labelKey": "play1x.normal.battleships",
       "iconToken": "sports:243",
       "eventCount": 2
     },
     {
       "id": "card-basketball",
-      "labelKey": "play1x.cardBasketball",
+      "labelKey": "play1x.normal.cardBasketball",
       "iconToken": "sports:311",
       "eventCount": 3
     },
     {
       "id": "card-cricket",
-      "labelKey": "play1x.cardCricket",
+      "labelKey": "play1x.normal.cardCricket",
       "iconToken": "sports:210",
       "eventCount": 4
     },
     {
       "id": "card-football",
-      "labelKey": "play1x.cardFootball",
+      "labelKey": "play1x.normal.cardFootball",
       "iconToken": "sports:320",
       "eventCount": 3
     },
     {
       "id": "crosses-and-noughts",
-      "labelKey": "play1x.crossesAndNoughts",
+      "labelKey": "play1x.normal.crossesAndNoughts",
       "iconToken": "sports:287",
       "eventCount": 3
     }
@@ -178,11 +178,11 @@
   "additionalSections": [
     {
       "id": "alternative-sports",
-      "titleKey": "sidebar.sportsMenuAlternativeSports",
+      "titleKey": "sidebar.normal.sportsMenuAlternativeSports",
       "items": [
         {
           "id": "alt-football",
-          "labelKey": "sports.football",
+          "labelKey": "sports.normal.football",
           "iconToken": "sports:1",
           "eventCount": 4
         }
@@ -190,23 +190,23 @@
     },
     {
       "id": "esports-streams",
-      "titleKey": "sidebar.sportsMenuEsportsStreams",
+      "titleKey": "sidebar.normal.sportsMenuEsportsStreams",
       "items": [
         {
           "id": "esports-ski-jumping",
-          "labelKey": "sports.esportsSkiJumping",
+          "labelKey": "sports.normal.esportsSkiJumping",
           "iconToken": "sports:327",
           "eventCount": 2
         },
         {
           "id": "esports-streams-football",
-          "labelKey": "sports.football",
+          "labelKey": "sports.normal.football",
           "iconToken": "sports:1",
           "eventCount": 18
         },
         {
           "id": "esports-streams-basketball",
-          "labelKey": "sports.basketball",
+          "labelKey": "sports.normal.basketball",
           "iconToken": "sports:2",
           "eventCount": 9
         }
@@ -214,17 +214,17 @@
     },
     {
       "id": "marble-live",
-      "titleKey": "sidebar.sportsMenuMarbleLive",
+      "titleKey": "sidebar.normal.sportsMenuMarbleLive",
       "items": [
         {
           "id": "marble-football",
-          "labelKey": "sports.marbleFootball",
+          "labelKey": "sports.normal.marbleFootball",
           "iconToken": "sports:40",
           "eventCount": 1
         },
         {
           "id": "marble-golf",
-          "labelKey": "sports.marbleGolf",
+          "labelKey": "sports.normal.marbleGolf",
           "iconToken": "sports:40",
           "eventCount": 1
         }
@@ -232,29 +232,29 @@
     },
     {
       "id": "esports-live",
-      "titleKey": "sidebar.sportsMenuEsportsLive",
+      "titleKey": "sidebar.normal.sportsMenuEsportsLive",
       "items": [
         {
           "id": "world-of-warcraft",
-          "labelKey": "sports.worldOfWarcraft",
+          "labelKey": "sports.normal.worldOfWarcraft",
           "iconToken": "sports:310",
           "eventCount": 2
         },
         {
           "id": "cuphead",
-          "labelKey": "sports.cuphead",
+          "labelKey": "sports.normal.cuphead",
           "iconToken": "sports:313",
           "eventCount": 1
         },
         {
           "id": "esports-quidditch",
-          "labelKey": "sports.esportsQuidditch",
+          "labelKey": "sports.normal.esportsQuidditch",
           "iconToken": "sports:317",
           "eventCount": 2
         },
         {
           "id": "esports-ski-jumping-live",
-          "labelKey": "sports.esportsSkiJumping",
+          "labelKey": "sports.normal.esportsSkiJumping",
           "iconToken": "sports:327",
           "eventCount": 4
         }

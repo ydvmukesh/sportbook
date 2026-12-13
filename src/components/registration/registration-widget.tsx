@@ -46,11 +46,11 @@ export function RegistrationWidget({ locale }: RegistrationWidgetProps) {
         id="sb-registration-heading"
         className="mb-2 px-2 pt-2 text-center text-md font-bold tracking-wide text-nav-mid uppercase"
       >
-        {t(locale, "shell.registration")}
+        {t(locale, "shell.normal.registration")}
       </h2>
       <SbSegmentedTabs
         className="mb-2 px-2"
-        ariaLabel={t(locale, "registration.tabsLabel")}
+        ariaLabel={t(locale, "signup.normal.tabsLabel")}
         value={tab}
         onValueChange={(id) => {
           setTab(id as RegistrationTab);
@@ -60,7 +60,7 @@ export function RegistrationWidget({ locale }: RegistrationWidgetProps) {
           id,
           tabId: `sb-registration-tab-${id}`,
           panelId: `sb-registration-panel-${id}`,
-          tooltip: t(locale, `registration.tab.${id}`),
+          tooltip: t(locale, `signup.normal.tab.${id}`),
           label: (
             <>
               <Image
@@ -71,7 +71,7 @@ export function RegistrationWidget({ locale }: RegistrationWidgetProps) {
                 className="shrink-0"
                 aria-hidden
               />
-              <span>{t(locale, `registration.tab.${id}`)}</span>
+              <span>{t(locale, `signup.normal.tab.${id}`)}</span>
             </>
           ),
         }))}
@@ -84,10 +84,10 @@ export function RegistrationWidget({ locale }: RegistrationWidgetProps) {
         {tab === "phone" ? (
           <header className="mb-2 px-2">
             <p className="mb-1 text-sm font-semibold">
-              {t(locale, "registration.tab.phone")}
+              {t(locale, "signup.normal.tab.phone")}
             </p>
             <p className="m-0 text-xs leading-[1.35] text-text-muted">
-              {t(locale, "registration.phoneHint")}
+              {t(locale, "signup.normal.phoneHint")}
             </p>
           </header>
         ) : null}
@@ -102,11 +102,11 @@ export function RegistrationWidget({ locale }: RegistrationWidgetProps) {
             variant="secondary"
             className="mt-1 flex w-full tracking-wide uppercase rounded-md"
           >
-            {t(locale, "registration.submitRegister")}
+            {t(locale, "signup.normal.submitRegister")}
           </SbButton>
           {submitted ? (
             <p role="status" className="m-0 text-center text-xs text-accent-cta">
-              {t(locale, "registration.mockSuccess")}
+              {t(locale, "signup.success.mockSuccess")}
             </p>
           ) : null}
         </form>
@@ -118,15 +118,15 @@ export function RegistrationWidget({ locale }: RegistrationWidgetProps) {
           "bg-registration-panel text-registration-legal-text",
         )}
       >
-        {t(locale, "registration.legalIntro")}{" "}
+        {t(locale, "signup.normal.legalIntro")}{" "}
         <a href="#" className={legalLinkClass}>
-          {t(locale, "registration.termsLink")}
+          {t(locale, "signup.normal.termsLink")}
         </a>{" "}
-        {t(locale, "registration.legalAnd")}{" "}
+        {t(locale, "signup.normal.legalAnd")}{" "}
         <a href="#" className={legalLinkClass}>
-          {t(locale, "registration.privacyLink")}
+          {t(locale, "signup.normal.privacyLink")}
         </a>{" "}
-        {t(locale, "registration.legalOutro")}
+        {t(locale, "signup.normal.legalOutro")}
       </p>
       <SbButton
         href="/"
@@ -134,7 +134,7 @@ export function RegistrationWidget({ locale }: RegistrationWidgetProps) {
         data-region="registration-bonus-ribbon"
         className="m-0 w-full rounded-none text-sm font-bold tracking-wide uppercase"
       >
-        {t(locale, "registration.firstDepositBonus")}
+        {t(locale, "signup.normal.firstDepositBonus")}
       </SbButton>
     </section>
   );

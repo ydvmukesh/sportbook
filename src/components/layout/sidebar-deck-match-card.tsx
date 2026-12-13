@@ -100,7 +100,7 @@ export function SidebarDeckMatchCard({
       : []);
   const href = deckMatchHref(match);
   const isActive = match.active === true;
-  const eventLabel = `${home} ${t(locale, "match.vs")} ${away}`;
+  const eventLabel = `${home} ${t(locale, "match.normal.vs")} ${away}`;
 
   return (
     <article
@@ -124,21 +124,21 @@ export function SidebarDeckMatchCard({
           <p className="m-0 block min-w-0 flex-1 truncate text-sm text-nav-mid">
             {t(locale, match.headerKey)}
           </p>
-          <SbTooltip content={t(locale, "match.stream")} side="top" align="end">
+          <SbTooltip content={t(locale, "match.normal.stream")} side="top" align="end">
             <button
               type="button"
               className="pointer-events-auto shrink-0 cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid"
-              aria-label={t(locale, "match.stream")}
+              aria-label={t(locale, "match.normal.stream")}
             >
               <StreamPlayIcon />
             </button>
           </SbTooltip>
           {showFavoriteStar ? (
-            <SbTooltip content={t(locale, "sidebar.addToFavorites")} side="top" align="end">
+            <SbTooltip content={t(locale, "sidebar.normal.addToFavorites")} side="top" align="end">
               <button
                 type="button"
                 className="pointer-events-auto shrink-0 cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid"
-                aria-label={t(locale, "sidebar.addToFavorites")}
+                aria-label={t(locale, "sidebar.normal.addToFavorites")}
               >
                 <HollowStarIcon />
               </button>
@@ -189,7 +189,7 @@ export function SidebarDeckMatchCard({
               setDetailedOpen((open) => !open);
             }}
           >
-            {t(locale, "sidebar.topGamesDetailedScore")}
+            {t(locale, "sidebar.normal.topGamesDetailedScore")}
             <ChevronDownSmall expanded={detailedOpen} />
           </button>
           {detailedOpen ? (
@@ -229,7 +229,7 @@ export function SidebarDeckMatchCard({
                 isSelected && "bg-market-toggle-active",
               )}
               aria-pressed={isSelected}
-              aria-label={`${home} ${t(locale, "match.vs")} ${away}, ${label}`}
+              aria-label={`${home} ${t(locale, "match.normal.vs")} ${away}, ${label}`}
               onClick={() =>
                 addSelection({
                   id: selectionId,

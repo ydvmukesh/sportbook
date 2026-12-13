@@ -80,11 +80,11 @@ export function TopGamesSection({ locale, feed, stacked }: TopGamesSectionProps)
         className="flex shrink-0 items-center gap-0.5 px-1"
         data-region="left-sidebar-top-games-stepper"
       >
-        <SbTooltip content={t(locale, "sidebar.topGamesPrevious")} side="top" align="end">
+        <SbTooltip content={t(locale, "sidebar.normal.topGamesPrevious")} side="top" align="end">
           <button
             type="button"
             className={stepperBtnClass}
-            aria-label={t(locale, "sidebar.topGamesPrevious")}
+            aria-label={t(locale, "sidebar.normal.topGamesPrevious")}
             onClick={goPrev}
           >
             <StepAngleLeft />
@@ -93,11 +93,11 @@ export function TopGamesSection({ locale, feed, stacked }: TopGamesSectionProps)
         <span className="min-w-10 text-center text-xs text-text-on-nav tabular-nums">
           {safeIndex + 1} / {slideCount}
         </span>
-        <SbTooltip content={t(locale, "sidebar.topGamesNext")} side="top" align="end">
+        <SbTooltip content={t(locale, "sidebar.normal.topGamesNext")} side="top" align="end">
           <button
             type="button"
             className={stepperBtnClass}
-            aria-label={t(locale, "sidebar.topGamesNext")}
+            aria-label={t(locale, "sidebar.normal.topGamesNext")}
             onClick={goNext}
           >
             <StepAngleRight />
@@ -110,7 +110,7 @@ export function TopGamesSection({ locale, feed, stacked }: TopGamesSectionProps)
     <LeftSidebarDeckSection
       locale={locale}
       region="left-sidebar-top-games"
-      titleMessageKey="sidebar.topGames"
+      titleMessageKey="sidebar.normal.topGames"
       icon={<AwardTopGamesIcon />}
       trailing={stepper}
       defaultExpanded

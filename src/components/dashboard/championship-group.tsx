@@ -10,13 +10,13 @@ type ChampionshipGroupProps = {
 };
 
 const MARKET_HEAD_LABEL_KEYS = [
-  "outcome.market1",
-  "outcome.marketX",
-  "outcome.market2",
-  "outcome.market1x",
-  "outcome.market12",
-  "outcome.market2x",
-  "outcome.marketMore",
+  "outcome.normal.market1",
+  "outcome.normal.marketX",
+  "outcome.normal.market2",
+  "outcome.normal.market1x",
+  "outcome.normal.market12",
+  "outcome.normal.market2x",
+  "outcome.normal.marketMore",
 ] as const;
 
 export function ChampionshipGroup({
@@ -29,7 +29,7 @@ export function ChampionshipGroup({
   );
   const headKeys = extendedMarkets
     ? MARKET_HEAD_LABEL_KEYS
-    : (["outcome.market1", "outcome.marketX", "outcome.market2"] as const);
+    : (["outcome.normal.market1", "outcome.normal.marketX", "outcome.normal.market2"] as const);
 
   return (
     <section
@@ -61,7 +61,7 @@ export function ChampionshipGroup({
         </div>
         {championship.isLive ? (
           <span className="text-2xs font-bold tracking-[0.04em] text-live uppercase">
-            {t(locale, "section.live")}
+            {t(locale, "section.normal.live")}
           </span>
         ) : null}
       </header>
@@ -79,7 +79,7 @@ export function ChampionshipGroup({
         <span className="min-w-0" />
         {headKeys.map((key) => (
           <span key={key} className="text-center">
-            {key === "outcome.marketMore" ? "+5" : t(locale, key)}
+            {key === "outcome.normal.marketMore" ? "+5" : t(locale, key)}
           </span>
         ))}
       </div>

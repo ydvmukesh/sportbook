@@ -15,6 +15,7 @@ type UserIntakeEntry = {
   compareTarget?: {
     dataSb?: string;
     dataLayout?: string;
+    dataRegion?: string;
     regressionCeiling?: number;
   };
 };
@@ -42,7 +43,7 @@ function loadComparableEntries(): UserIntakeEntry[] {
   return manifest.entries.filter((entry) => {
     if (!entry.file) return false;
     const target = entry.compareTarget;
-    if (!target?.dataSb && !target?.dataLayout) return false;
+    if (!target?.dataSb && !target?.dataLayout && !target?.dataRegion) return false;
     const intakePath = path.join(process.cwd(), "references/user-intake", entry.file);
     return fs.existsSync(intakePath);
   });
@@ -84,10 +85,16 @@ test.describe("P8 user intake crop", () => {
       }
 
       await page.goto("/");
-      const selector = entry.compareTarget?.dataSb
-        ? `[data-ui="${entry.compareTarget.dataSb}"]`
-        : `[data-layout="${entry.compareTarget?.dataLayout}"]`;
+      const target = entry.compareTarget;
+      const selector = target?.dataSb
+        ? `[data-ui="${target.dataSb}"]`
+        : target?.dataRegion
+          ? `[data-region="${target.dataRegion}"]`
+          : `[data-layout="${target?.dataLayout}"]`;
       const element = page.locator(selector).first();
+      if (entry.id === "P8.11") {
+        await element.scrollIntoViewIfNeeded();
+      }
       await expect(element).toBeVisible();
 
       const elementShot = await element.screenshot();

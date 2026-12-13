@@ -25,7 +25,7 @@ export function SheetOverlay({
     <div className="fixed inset-0 z-50 flex flex-col justify-end lg:hidden">
       <button
         type="button"
-        aria-label={t(locale, "mobile.close")}
+        aria-label={t(locale, "mobile.normal.close")}
         className="absolute inset-0 bg-black/50"
         onClick={onClose}
       />
@@ -99,7 +99,7 @@ export function BottomSheet({
           onClick={onClose}
           className="rounded px-2 py-1 text-sm text-text-muted hover:bg-surface-main"
         >
-          {t(locale, "mobile.close")}
+          {t(locale, "mobile.normal.close")}
         </button>
       </div>
       <div className="min-h-0 overflow-y-auto [&_section]:shadow-none">{children}</div>

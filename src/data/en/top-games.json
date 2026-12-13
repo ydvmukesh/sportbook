@@ -2,64 +2,64 @@
   "slides": [
     {
       "id": "top-game-baroda-corporate",
-      "headerKey": "champ.barodaCorporate",
-      "metaKey": "match.meta.barodaLive",
-      "homeNameKey": "team.chemoilAdvance",
-      "awayNameKey": "team.supernovaVadodara",
+      "headerKey": "champ.normal.barodaCorporate",
+      "metaKey": "match.normal.meta.barodaLive",
+      "homeNameKey": "team.normal.chemoilAdvance",
+      "awayNameKey": "team.normal.supernovaVadodara",
       "homeScore": "146",
       "awayScore": "58/2 (6.0)",
       "detailedScoreLines": ["101/8 (18.1)", "0"],
       "outcomes": [
-        { "id": "w1", "labelKey": "outcome.w1", "odds": 3.325 },
-        { "id": "x", "labelKey": "outcome.x", "odds": 25 },
-        { "id": "w2", "labelKey": "outcome.w2", "odds": 1.28 }
+        { "id": "w1", "labelKey": "outcome.normal.w1", "odds": 3.325 },
+        { "id": "x", "labelKey": "outcome.normal.x", "odds": 25 },
+        { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 1.28 }
       ]
     },
     {
       "id": "top-game-wi-pak-women",
-      "headerKey": "match.wiVsPakWomen",
-      "metaKey": "match.meta.wiPakWomenT20",
-      "homeNameKey": "team.westIndiesWomen",
-      "awayNameKey": "team.pakistanWomen",
+      "headerKey": "match.normal.wiVsPakWomen",
+      "metaKey": "match.normal.meta.wiPakWomenT20",
+      "homeNameKey": "team.normal.westIndiesWomen",
+      "awayNameKey": "team.normal.pakistanWomen",
       "outcomes": [
-        { "id": "w1", "labelKey": "outcome.w1", "odds": 1.342 },
-        { "id": "x", "labelKey": "outcome.x", "odds": 25 },
-        { "id": "w2", "labelKey": "outcome.w2", "odds": 3.33 }
+        { "id": "w1", "labelKey": "outcome.normal.w1", "odds": 1.342 },
+        { "id": "x", "labelKey": "outcome.normal.x", "odds": 25 },
+        { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 3.33 }
       ]
     },
     {
       "id": "top-game-cooch-behar",
-      "headerKey": "champ.coochBeharU19",
-      "metaKey": "match.meta.coochBeharTest",
-      "homeNameKey": "team.sikkimU19",
-      "awayNameKey": "team.nagalandU19",
+      "headerKey": "champ.normal.coochBeharU19",
+      "metaKey": "match.normal.meta.coochBeharTest",
+      "homeNameKey": "team.normal.sikkimU19",
+      "awayNameKey": "team.normal.nagalandU19",
       "outcomes": [
-        { "id": "w1", "labelKey": "outcome.w1", "odds": 7.49 },
-        { "id": "w2", "labelKey": "outcome.w2", "odds": 1.088 }
+        { "id": "w1", "labelKey": "outcome.normal.w1", "odds": 7.49 },
+        { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 1.088 }
       ]
     },
     {
       "id": "top-game-state-a-1",
-      "headerKey": "champ.stateATrophyU23",
-      "metaKey": "match.meta.stateAT20",
-      "homeNameKey": "team.biharU23",
-      "awayNameKey": "team.nagalandU23",
+      "headerKey": "champ.normal.stateATrophyU23",
+      "metaKey": "match.normal.meta.stateAT20",
+      "homeNameKey": "team.normal.biharU23",
+      "awayNameKey": "team.normal.nagalandU23",
       "outcomes": [
-        { "id": "w1", "labelKey": "outcome.w1", "odds": 1.182 },
-        { "id": "x", "labelKey": "outcome.x", "odds": 25 },
-        { "id": "w2", "labelKey": "outcome.w2", "odds": 4.27 }
+        { "id": "w1", "labelKey": "outcome.normal.w1", "odds": 1.182 },
+        { "id": "x", "labelKey": "outcome.normal.x", "odds": 25 },
+        { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 4.27 }
       ]
     },
     {
       "id": "top-game-state-a-2",
-      "headerKey": "champ.stateATrophyU23",
-      "metaKey": "match.meta.stateAT20",
-      "homeNameKey": "team.saurashtraU23",
-      "awayNameKey": "team.jharkhandU23",
+      "headerKey": "champ.normal.stateATrophyU23",
+      "metaKey": "match.normal.meta.stateAT20",
+      "homeNameKey": "team.normal.saurashtraU23",
+      "awayNameKey": "team.normal.jharkhandU23",
       "outcomes": [
-        { "id": "w1", "labelKey": "outcome.w1", "odds": 1.604 },
-        { "id": "x", "labelKey": "outcome.x", "odds": 25 },
-        { "id": "w2", "labelKey": "outcome.w2", "odds": 2.309 }
+        { "id": "w1", "labelKey": "outcome.normal.w1", "odds": 1.604 },
+        { "id": "x", "labelKey": "outcome.normal.x", "odds": 25 },
+        { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 2.309 }
       ]
     }
   ]

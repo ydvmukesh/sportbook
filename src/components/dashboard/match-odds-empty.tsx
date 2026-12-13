@@ -20,7 +20,7 @@ export function MatchOddsEmpty({ locale, compact = false }: MatchOddsEmptyProps)
       data-empty="true"
       aria-hidden
     >
-      {t(locale, "match.oddsEmpty")}
+      {t(locale, "match.normal.oddsEmpty")}
     </span>
   );
 }

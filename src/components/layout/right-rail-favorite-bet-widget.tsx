@@ -81,7 +81,12 @@ export function RightRailFavoriteBetWidget({
         embedded ? "bg-transparent p-0 pt-1" : "rounded-md bg-surface-main p-2",
       )}
     >
-      <header className="mb-2 flex items-center justify-between gap-2">
+      <header
+        className={cn(
+          "flex items-center justify-between gap-2",
+          embedded ? "mb-1" : "mb-2",
+        )}
+      >
         <div className="flex min-w-0 items-center gap-1.5">
           <Image
             src="/assets/ui/icon-coupon-champ.svg"
@@ -94,11 +99,16 @@ export function RightRailFavoriteBetWidget({
             id="sb-favorite-bet-heading"
             className="m-0 text-sm font-semibold text-nav-mid"
           >
-            {t(locale, "rightRail.favoriteBet.title")}
+            {t(locale, "rightRail.normal.favoriteBet.title")}
           </h3>
         </div>
         {slideCount > 1 ? (
-          <div className="flex shrink-0 items-center gap-1 rounded-sm bg-surface-panel p-0.5 px-1">
+          <div
+            className={cn(
+              "flex shrink-0 items-center gap-0.5 p-0.5",
+              embedded ? "bg-transparent" : "rounded-sm bg-surface-panel px-1",
+            )}
+          >
             <button
               type="button"
               className={cn(
@@ -106,7 +116,7 @@ export function RightRailFavoriteBetWidget({
                 "text-nav-control hover:text-nav-mid",
                 "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
               )}
-              aria-label={t(locale, "rightRail.favoriteBet.previous")}
+              aria-label={t(locale, "rightRail.normal.favoriteBet.previous")}
               onClick={goPrev}
             >
               <StepAngleLeft />
@@ -122,7 +132,7 @@ export function RightRailFavoriteBetWidget({
                 "text-nav-control hover:text-nav-mid",
                 "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
               )}
-              aria-label={t(locale, "rightRail.favoriteBet.next")}
+              aria-label={t(locale, "rightRail.normal.favoriteBet.next")}
               onClick={goNext}
             >
               <StepAngleRight />
@@ -160,7 +170,7 @@ export function RightRailFavoriteBetWidget({
           className="w-full rounded-md text-sm"
           onClick={handleAddToBetSlip}
         >
-          {t(locale, "rightRail.favoriteBet.addToBetSlip")}
+          {t(locale, "rightRail.normal.favoriteBet.addToBetSlip")}
         </SbButton>
       </article>
     </section>

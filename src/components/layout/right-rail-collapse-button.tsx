@@ -56,7 +56,7 @@ export function RightRailCollapseButton({
 }: RightRailCollapseButtonProps) {
   const { toggleCollapsed, expand } = useRightRail();
 
-  const collapseExpandLabel = t(locale, "shell.collapseSidebarToggle");
+  const collapseExpandLabel = t(locale, "shell.normal.collapseSidebarToggle");
 
   if (collapsed) {
     return (
@@ -77,7 +77,7 @@ export function RightRailCollapseButton({
     );
   }
 
-  const label = t(locale, "shell.collapseBlock");
+  const label = t(locale, "shell.normal.collapseBlock");
 
   return (
     <button

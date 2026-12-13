@@ -30,7 +30,7 @@ export function EventMarketsRow({ locale, event }: EventMarketsRowProps) {
           : "grid-cols-[repeat(3,var(--layout-odds-cell-width))]",
       )}
       role="group"
-      aria-label={t(locale, "match.mainMarket")}
+      aria-label={t(locale, "match.normal.mainMarket")}
       data-ui="match-markets-row"
       data-extended={extended ? "true" : "false"}
     >

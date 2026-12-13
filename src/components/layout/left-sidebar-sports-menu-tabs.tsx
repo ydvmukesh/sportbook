@@ -41,25 +41,25 @@ export function LeftSidebarSportsMenuTabs({
     <SbSegmentedTabs
       data-region="left-sidebar-sports-menu-tabs"
       layout="flush"
-      ariaLabel={t(locale, "sidebar.sportsMenuTabs")}
+      ariaLabel={t(locale, "sidebar.normal.sportsMenuTabs")}
       className="shrink-0"
       value={menuMode}
       onValueChange={(id) => setMenuMode(id as SidebarSportsMenuMode)}
       items={[
         {
           id: "live",
-          tooltip: t(locale, "sidebar.liveTabTooltip"),
+          tooltip: t(locale, "sidebar.normal.liveTabTooltip"),
           label: (
             <>
               <LiveSignalIcon active={menuMode === "live"} />
-              <span>{t(locale, "nav.live")}</span>
+              <span>{t(locale, "nav.normal.live")}</span>
             </>
           ),
         },
         {
           id: "sports",
-          tooltip: t(locale, "sidebar.sportsTabTooltip"),
-          label: <span>{t(locale, "nav.sports")}</span>,
+          tooltip: t(locale, "sidebar.normal.sportsTabTooltip"),
+          label: <span>{t(locale, "nav.normal.sports")}</span>,
         },
       ]}
     />

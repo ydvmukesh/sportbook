@@ -80,8 +80,8 @@ function SportMenuRow({
   const panelId = useId();
   const [expanded, setExpanded] = useState(false);
   const maximizeLabel = expanded
-    ? t(locale, "sidebar.collapseSection")
-    : t(locale, "sidebar.expandSection");
+    ? t(locale, "sidebar.normal.collapseSection")
+    : t(locale, "sidebar.normal.expandSection");
   const subLinks = item.subLinks;
 
   return (
@@ -258,14 +258,14 @@ export function LeftSidebarSportsTree({
   return (
     <nav
       data-region="left-sidebar-sports-tree"
-      aria-label={t(locale, "nav.sports")}
+      aria-label={t(locale, "nav.normal.sports")}
       className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto bg-sidebar-surface"
     >
       <div className="pb-1">
         <SportsMenuBand
           locale={locale}
           sectionId="top"
-          titleKey="sidebar.sportsMenuTop"
+          titleKey="sidebar.normal.sportsMenuTop"
           items={menu.top}
           selectedSportId={selectedSportId}
           onSelectSport={setSelectedSportId}
@@ -275,7 +275,7 @@ export function LeftSidebarSportsTree({
         <SportsMenuBand
           locale={locale}
           sectionId="categories-az"
-          titleKey="sidebar.sportsMenuCategoriesAtoZ"
+          titleKey="sidebar.normal.sportsMenuCategoriesAtoZ"
           items={menu.categoriesAz}
           selectedSportId={selectedSportId}
           onSelectSport={setSelectedSportId}
@@ -285,7 +285,7 @@ export function LeftSidebarSportsTree({
           <SportsMenuBand
             locale={locale}
             sectionId="play1x"
-            titleKey="sidebar.sportsMenu1xPlay"
+            titleKey="sidebar.normal.sportsMenu1xPlay"
             items={menu.play1x}
             selectedSportId={selectedSportId}
             onSelectSport={setSelectedSportId}

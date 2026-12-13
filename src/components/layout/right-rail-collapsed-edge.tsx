@@ -35,18 +35,18 @@ export function RightRailCollapsedEdge({ locale }: RightRailCollapsedEdgeProps) 
         )}
         onClick={() => expand()}
       >
-        {t(locale, "shell.registration")}
+        {t(locale, "shell.normal.registration")}
       </button>
       <button
         type="button"
-        aria-label={t(locale, "mobile.openBetSlip")}
+        aria-label={t(locale, "mobile.normal.openBetSlip")}
         className={cn(
           edgeStripBase,
           "min-h-20 text-text-on-nav bg-primary hover:bg-primary-hover",
         )}
         onClick={() => expand()}
       >
-        {t(locale, "shell.betSlip")}
+        {t(locale, "shell.normal.betSlip")}
         {selections.length > 0 ? (
           <span
             className="pointer-events-none absolute top-1 right-0.5 rounded-full bg-live px-1 text-[9px] leading-[1.3] text-white [writing-mode:horizontal-tb] rotate-180"

@@ -32,7 +32,7 @@ export function RegistrationPhoneMegaField({ locale }: RegistrationPhoneMegaFiel
             "flex shrink-0 cursor-pointer items-center gap-1 border-0 border-r border-border-subtle",
             "bg-surface-panel p-2 px-1.5 text-sm text-text-primary hover:bg-sidebar-row-hover",
           )}
-          aria-label={t(locale, "registration.phoneCountryIndia")}
+          aria-label={t(locale, "signup.normal.phoneCountryIndia")}
           aria-haspopup="listbox"
         >
           <Image
@@ -60,12 +60,12 @@ export function RegistrationPhoneMegaField({ locale }: RegistrationPhoneMegaFiel
           autoComplete="tel"
           required
           className="min-w-0 flex-1 border-0 bg-transparent p-2 px-2 text-sm focus-visible:outline-none"
-          placeholder={t(locale, "registration.phonePlaceholder")}
-          aria-label={t(locale, "registration.phone")}
+          placeholder={t(locale, "signup.normal.phonePlaceholder")}
+          aria-label={t(locale, "signup.normal.phone")}
         />
       </div>
       <label className="relative block" htmlFor={codeId}>
-        <span className="sr-only">{t(locale, "registration.codeDelivery")}</span>
+        <span className="sr-only">{t(locale, "signup.normal.codeDelivery")}</span>
         <span
           className="pointer-events-none absolute top-1/2 right-2.5 z-[1] flex -translate-y-1/2 opacity-65"
           aria-hidden
@@ -82,8 +82,8 @@ export function RegistrationPhoneMegaField({ locale }: RegistrationPhoneMegaFiel
             "focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent-cta",
           )}
         >
-          <option value="sms">{t(locale, "registration.codeSms")}</option>
-          <option value="voice">{t(locale, "registration.codeVoice")}</option>
+          <option value="sms">{t(locale, "signup.normal.codeSms")}</option>
+          <option value="voice">{t(locale, "signup.normal.codeVoice")}</option>
         </select>
       </label>
     </div>

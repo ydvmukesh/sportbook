@@ -51,7 +51,7 @@ export function TopCompetitionsSection({
     <LeftSidebarDeckSection
       locale={locale}
       region="left-sidebar-top-competitions"
-      titleMessageKey="sidebar.topCompetitions"
+      titleMessageKey="sidebar.normal.topCompetitions"
       icon={<TrophyChampIcon />}
       stacked={stacked}
     >

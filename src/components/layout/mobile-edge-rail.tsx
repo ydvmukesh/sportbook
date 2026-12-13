@@ -36,15 +36,15 @@ export function MobileEdgeRail({ locale }: MobileEdgeRailProps) {
           onClick={() => setRegOpen(true)}
           className="mx-auto flex min-h-[7rem] w-[calc(100%-0.5rem)] items-center justify-center rounded-sm bg-accent-cta px-1 py-2 text-center text-[10px] font-bold uppercase leading-tight tracking-wide text-white [writing-mode:vertical-rl] rotate-180"
         >
-          {t(locale, "shell.registration")}
+          {t(locale, "shell.normal.registration")}
         </button>
         <button
           type="button"
-          aria-label={t(locale, "mobile.openBetSlip")}
+          aria-label={t(locale, "mobile.normal.openBetSlip")}
           onClick={() => setSlipOpen(true)}
           className="relative mx-auto flex min-h-[5rem] flex-1 w-[calc(100%-0.5rem)] items-center justify-center rounded-sm bg-nav-mid px-1 py-2 text-center text-[10px] font-bold uppercase leading-tight tracking-wide text-text-on-nav [writing-mode:vertical-rl] rotate-180"
         >
-          {t(locale, "shell.betSlip")}
+          {t(locale, "shell.normal.betSlip")}
           {selections.length > 0 ? (
             <span className="absolute right-0.5 top-1 rounded-full bg-live px-1 text-[9px] text-white [writing-mode:horizontal-tb] rotate-180">
               {selections.length}
@@ -57,7 +57,7 @@ export function MobileEdgeRail({ locale }: MobileEdgeRailProps) {
         <SheetOverlay locale={locale} onClose={() => setRegOpen(false)}>
           <BottomSheet
             titleId={regTitleId}
-            title={t(locale, "shell.registration")}
+            title={t(locale, "shell.normal.registration")}
             onClose={() => setRegOpen(false)}
             locale={locale}
           >
@@ -70,7 +70,7 @@ export function MobileEdgeRail({ locale }: MobileEdgeRailProps) {
         <SheetOverlay locale={locale} onClose={() => setSlipOpen(false)}>
           <BottomSheet
             titleId={slipTitleId}
-            title={t(locale, "shell.betSlip")}
+            title={t(locale, "shell.normal.betSlip")}
             onClose={() => setSlipOpen(false)}
             locale={locale}
           >

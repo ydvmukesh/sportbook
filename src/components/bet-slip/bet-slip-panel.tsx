@@ -21,8 +21,8 @@ type CouponTab = "slip" | "myBets";
 const COUPON_TABS: CouponTab[] = ["slip", "myBets"];
 
 const tabLabelKey: Record<CouponTab, string> = {
-  slip: "shell.betSlip",
-  myBets: "shell.myBets",
+  slip: "shell.normal.betSlip",
+  myBets: "shell.normal.myBets",
 };
 
 /** P8.8 — reference segmented tabs (mirrors registration chrome). */
@@ -33,7 +33,7 @@ export function BetSlipPanel({ locale, favoriteBetsFeed }: BetSlipPanelProps) {
   return (
     <section
       data-region="bet-slip-panel"
-      aria-label={t(locale, "shell.betSlip")}
+      aria-label={t(locale, "shell.normal.betSlip")}
       className={cn(
         "flex shrink-0 flex-col overflow-hidden rounded-md bg-surface-main",
         "p-0 text-text-primary",
@@ -41,7 +41,7 @@ export function BetSlipPanel({ locale, favoriteBetsFeed }: BetSlipPanelProps) {
     >
       <SbSegmentedTabs
         className="shrink-0 px-2 pt-2"
-        ariaLabel={t(locale, "betSlip.tabsLabel")}
+        ariaLabel={t(locale, "betSlip.normal.tabsLabel")}
         value={couponTab}
         onValueChange={(id) => setCouponTab(id as CouponTab)}
         items={COUPON_TABS.map((id) => ({
@@ -58,12 +58,11 @@ export function BetSlipPanel({ locale, favoriteBetsFeed }: BetSlipPanelProps) {
           role="tabpanel"
           id="sb-coupon-panel-slip"
           aria-labelledby="sb-coupon-tab-slip"
-          className="flex flex-col px-2 pb-2"
+          className="flex flex-col gap-2 px-2 pb-2"
         >
-          <div className="flex flex-col rounded-md bg-surface-main p-2 pt-2">
-            <div className="mb-2 flex items-center justify-between gap-2">
+            <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-semibold tracking-wide text-nav-mid uppercase">
-                {t(locale, "shell.betSlipEmpty")}
+                {t(locale, "shell.normal.betSlipEmpty")}
               </span>
               <div className="flex items-center gap-1.5">
                 {selections.length > 0 ? (
@@ -72,7 +71,7 @@ export function BetSlipPanel({ locale, favoriteBetsFeed }: BetSlipPanelProps) {
                     onClick={clearAll}
                     className="cursor-pointer border-0 bg-transparent p-0 text-xs text-text-muted underline"
                   >
-                    {t(locale, "betSlip.clearAll")}
+                    {t(locale, "betSlip.normal.clearAll")}
                   </button>
                 ) : null}
                 <button
@@ -82,7 +81,7 @@ export function BetSlipPanel({ locale, favoriteBetsFeed }: BetSlipPanelProps) {
                     "bg-surface-panel p-1 hover:bg-sidebar-row-hover",
                     "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
                   )}
-                  aria-label={t(locale, "betSlip.settings")}
+                  aria-label={t(locale, "betSlip.normal.settings")}
                 >
                   <Image
                     src="/assets/ui/icon-settings.svg"
@@ -100,8 +99,8 @@ export function BetSlipPanel({ locale, favoriteBetsFeed }: BetSlipPanelProps) {
             ) : null}
 
             {selections.length === 0 ? (
-              <p className="m-0 px-1 py-3 text-center text-xs leading-[1.45] text-nav-mid">
-                {t(locale, "betSlip.emptyReference")}
+              <p className="m-0 py-2 text-center text-xs leading-[1.45] text-nav-mid">
+                {t(locale, "betSlip.normal.emptyReference")}
               </p>
             ) : null}
 
@@ -125,7 +124,7 @@ export function BetSlipPanel({ locale, favoriteBetsFeed }: BetSlipPanelProps) {
                         <SelectionSummary locale={locale} selection={sel} />
                         <button
                           type="button"
-                          aria-label={t(locale, "betSlip.removeSelection")}
+                          aria-label={t(locale, "betSlip.normal.removeSelection")}
                           onClick={() => removeSelection(sel.id)}
                           className="shrink-0 cursor-pointer border-0 bg-transparent px-1 text-base leading-none text-text-muted hover:text-live"
                         >
@@ -140,7 +139,7 @@ export function BetSlipPanel({ locale, favoriteBetsFeed }: BetSlipPanelProps) {
                 </ul>
                 <div className="border-t border-border-subtle pt-2">
                   <p className="mb-2 flex justify-between text-xs text-text-muted">
-                    <span>{t(locale, "betSlip.totalOdds")}</span>
+                    <span>{t(locale, "betSlip.normal.totalOdds")}</span>
                     <span className="font-semibold text-text-primary">
                       {totalOdds.toFixed(2)}
                     </span>
@@ -150,12 +149,11 @@ export function BetSlipPanel({ locale, favoriteBetsFeed }: BetSlipPanelProps) {
                     variant="secondary"
                     className="w-full rounded-md text-sm font-semibold"
                   >
-                    {t(locale, "betSlip.placeBet")}
+                    {t(locale, "betSlip.normal.placeBet")}
                   </SbButton>
                 </div>
               </div>
             ) : null}
-          </div>
         </div>
       ) : (
         <div
@@ -166,7 +164,7 @@ export function BetSlipPanel({ locale, favoriteBetsFeed }: BetSlipPanelProps) {
         >
           <div className="flex min-h-24 flex-col rounded-md bg-surface-main p-2">
             <p className="m-0 px-1 py-3 text-center text-xs leading-[1.45] text-nav-mid">
-              {t(locale, "betSlip.myBetsEmpty")}
+              {t(locale, "betSlip.normal.myBetsEmpty")}
             </p>
           </div>
         </div>

@@ -23,7 +23,7 @@ export function RegistrationOneClickFields({ locale }: RegistrationOneClickField
         name="country"
         options={registrationCountries}
         defaultOptionId="in"
-        ariaLabel={t(locale, "registration.country")}
+        ariaLabel={t(locale, "signup.normal.country")}
         searchable
         showFlag
       />
@@ -32,17 +32,17 @@ export function RegistrationOneClickFields({ locale }: RegistrationOneClickField
         name="currency"
         options={registrationCurrencies}
         defaultOptionId="eur"
-        ariaLabel={t(locale, "registration.currency")}
+        ariaLabel={t(locale, "signup.normal.currency")}
         searchable
       />
       <label className="flex flex-col gap-1" htmlFor={promoId}>
-        <span className="sr-only">{t(locale, "registration.promoCode")}</span>
+        <span className="sr-only">{t(locale, "signup.normal.promoCode")}</span>
         <input
           id={promoId}
           type="text"
           name="promoCode"
           autoComplete="off"
-          placeholder={t(locale, "registration.promoCode")}
+          placeholder={t(locale, "signup.normal.promoCode")}
           className={cn(
             "w-full rounded-lg border border-border-list bg-surface-main",
             "p-2 px-2 text-md text-nav-mid placeholder:text-nav-mid/60",

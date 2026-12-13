@@ -56,15 +56,15 @@ export function LeftSidebarCollapseButton({
   const showCollapseBlock = !collapsed;
 
   const label = showPinBlock
-    ? t(locale, "shell.pinBlock")
+    ? t(locale, "shell.normal.pinBlock")
     : showCollapseBlock
-      ? t(locale, "shell.collapseBlock")
-      : t(locale, "shell.expandBlock");
+      ? t(locale, "shell.normal.collapseBlock")
+      : t(locale, "shell.normal.expandBlock");
 
   const tooltipLabel = showRailOnly
-    ? t(locale, "shell.expandBlock")
+    ? t(locale, "shell.normal.expandBlock")
     : showPinBlock
-      ? t(locale, "shell.pinBlock")
+      ? t(locale, "shell.normal.pinBlock")
       : null;
 
   return (

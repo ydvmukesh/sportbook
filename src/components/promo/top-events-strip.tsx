@@ -41,7 +41,7 @@ export function TopEventsStrip({ locale, items }: TopEventsStripProps) {
 
   return (
     <section
-      aria-label={t(locale, "promo.stripLabel")}
+      aria-label={t(locale, "promo.normal.stripLabel")}
       className={cn(
         "mb-2 flex min-h-top-events items-stretch gap-2 rounded-md px-2 py-2 pl-3",
         "bg-[linear-gradient(180deg,#1a4a86_0%,#276aa5_48%,#2b7bb8_100%)]",
@@ -52,13 +52,13 @@ export function TopEventsStrip({ locale, items }: TopEventsStripProps) {
     >
       <div className="flex w-[5.5rem] shrink-0 flex-col justify-between pr-1">
         <p className="m-0 text-xs leading-[1.15] font-extrabold tracking-[0.04em] text-white uppercase">
-          {t(locale, "nav.topEvents")}
+          {t(locale, "nav.normal.topEvents")}
         </p>
         <div className="flex gap-0.5">
           <button
             type="button"
             className={scrollBtnClass}
-            aria-label={t(locale, "promo.scrollPrev")}
+            aria-label={t(locale, "promo.normal.scrollPrev")}
             onClick={() => scrollTrack(-1)}
           >
             ‹
@@ -66,7 +66,7 @@ export function TopEventsStrip({ locale, items }: TopEventsStripProps) {
           <button
             type="button"
             className={scrollBtnClass}
-            aria-label={t(locale, "promo.scrollNext")}
+            aria-label={t(locale, "promo.normal.scrollNext")}
             onClick={() => scrollTrack(1)}
           >
             ›

@@ -42,7 +42,7 @@ export function HeroCarousel({ locale, heroes }: HeroCarouselProps) {
 
   return (
     <section
-      aria-label={t(locale, "hero.regionLabel")}
+      aria-label={t(locale, "hero.normal.regionLabel")}
       className="relative h-hero min-h-hero"
       data-ui="main-hero-carousel"
       data-carousel-index={index}
@@ -53,7 +53,7 @@ export function HeroCarousel({ locale, heroes }: HeroCarouselProps) {
           <button
             type="button"
             className={cn(navBtnClass, "left-1")}
-            aria-label={t(locale, "hero.prev")}
+            aria-label={t(locale, "hero.normal.prev")}
             onClick={() => goTo(index - 1)}
           >
             ‹
@@ -61,7 +61,7 @@ export function HeroCarousel({ locale, heroes }: HeroCarouselProps) {
           <button
             type="button"
             className={cn(navBtnClass, "right-1")}
-            aria-label={t(locale, "hero.next")}
+            aria-label={t(locale, "hero.normal.next")}
             onClick={() => goTo(index + 1)}
           >
             ›
@@ -69,14 +69,14 @@ export function HeroCarousel({ locale, heroes }: HeroCarouselProps) {
           <div
             className="absolute inset-x-0 bottom-2 z-[2] flex flex-wrap items-center justify-center gap-1 px-6"
             role="tablist"
-            aria-label={t(locale, "hero.regionLabel")}
+            aria-label={t(locale, "hero.normal.regionLabel")}
           >
             {heroes.map((h, i) => (
               <button
                 key={h.id}
                 type="button"
                 role="tab"
-                aria-label={`${t(locale, "hero.goToSlide")} ${i + 1}`}
+                aria-label={`${t(locale, "hero.normal.goToSlide")} ${i + 1}`}
                 aria-selected={i === index}
                 onClick={() => goTo(i)}
                 className={cn(

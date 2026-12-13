@@ -17,7 +17,7 @@ export function EventRowControls({ locale }: EventRowControlsProps) {
         type="button"
         className="flex size-[22px] cursor-default items-center justify-center border-0 bg-surface-panel p-0 opacity-90 rounded-sm"
         tabIndex={-1}
-        aria-label={t(locale, "match.pin")}
+        aria-label={t(locale, "match.normal.pin")}
       >
         <Image
           src="/assets/ui/match-icon-pin.svg"
@@ -31,7 +31,7 @@ export function EventRowControls({ locale }: EventRowControlsProps) {
         type="button"
         className="flex size-[22px] cursor-default items-center justify-center border-0 bg-surface-panel p-0 opacity-90 rounded-sm"
         tabIndex={-1}
-        aria-label={t(locale, "match.favorite")}
+        aria-label={t(locale, "match.normal.favorite")}
       >
         <Image
           src="/assets/ui/match-icon-favorite.svg"

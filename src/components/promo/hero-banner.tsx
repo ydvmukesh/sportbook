@@ -53,7 +53,7 @@ export function HeroBannerSlide({ locale, hero }: HeroBannerSlideProps) {
     >
       <div className="relative z-[1] min-w-0 flex-1">
         <p className="text-xs font-bold leading-[1.2] tracking-[0.06em] uppercase opacity-92">
-          {t(locale, "hero.sponsoredLabel")}
+          {t(locale, "hero.normal.sponsoredLabel")}
         </p>
         <h2 className="mt-1 text-[clamp(1.125rem,1.6vw,1.5rem)] leading-[1.15] font-bold uppercase">
           {title}

@@ -2,48 +2,48 @@
   "items": [
     {
       "id": "rec-delhi-saudagran",
-      "headerKey": "champ.delhiSaudagranPremier",
-      "metaKey": "match.meta.delhiSaudagranLive",
-      "homeNameKey": "team.royalPalms",
-      "awayNameKey": "team.greenPark",
+      "headerKey": "champ.normal.delhiSaudagranPremier",
+      "metaKey": "match.normal.meta.delhiSaudagranLive",
+      "homeNameKey": "team.normal.royalPalms",
+      "awayNameKey": "team.normal.greenPark",
       "homeScore": "218",
       "awayScore": "60/4 (11.5)",
       "detailedScoreLines": ["218", "60/4 (11.5)"],
       "outcomes": [
-        { "id": "w1", "labelKey": "outcome.w1", "odds": 1.12 },
-        { "id": "x", "labelKey": "outcome.x", "odds": 25 },
-        { "id": "w2", "labelKey": "outcome.w2", "odds": 6.2 }
+        { "id": "w1", "labelKey": "outcome.normal.w1", "odds": 1.12 },
+        { "id": "x", "labelKey": "outcome.normal.x", "odds": 25 },
+        { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 6.2 }
       ]
     },
     {
       "id": "rec-baroda-corporate",
       "active": true,
-      "headerKey": "champ.barodaCorporate",
-      "metaKey": "match.meta.barodaLive",
-      "homeNameKey": "team.chemoilAdvance",
-      "awayNameKey": "team.supernovaVadodara",
+      "headerKey": "champ.normal.barodaCorporate",
+      "metaKey": "match.normal.meta.barodaLive",
+      "homeNameKey": "team.normal.chemoilAdvance",
+      "awayNameKey": "team.normal.supernovaVadodara",
       "homeScore": "146",
       "awayScore": "60/4 (11.5)",
       "detailedScoreLines": ["101/8 (18.1)", "0"],
       "outcomes": [
-        { "id": "w1", "labelKey": "outcome.w1", "odds": 3.325 },
-        { "id": "x", "labelKey": "outcome.x", "odds": 25 },
-        { "id": "w2", "labelKey": "outcome.w2", "odds": 1.28 }
+        { "id": "w1", "labelKey": "outcome.normal.w1", "odds": 3.325 },
+        { "id": "x", "labelKey": "outcome.normal.x", "odds": 25 },
+        { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 1.28 }
       ]
     },
     {
       "id": "rec-baroda-corporate-2",
-      "headerKey": "champ.barodaCorporate",
-      "metaKey": "match.meta.barodaLive",
-      "homeNameKey": "team.chemoilAdvance",
-      "awayNameKey": "team.supernovaVadodara",
+      "headerKey": "champ.normal.barodaCorporate",
+      "metaKey": "match.normal.meta.barodaLive",
+      "homeNameKey": "team.normal.chemoilAdvance",
+      "awayNameKey": "team.normal.supernovaVadodara",
       "homeScore": "146",
       "awayScore": "58/2 (6.0)",
       "detailedScoreLines": ["146", "58/2 (6.0)"],
       "outcomes": [
-        { "id": "w1", "labelKey": "outcome.w1", "odds": 4.69 },
-        { "id": "x", "labelKey": "outcome.x", "odds": 25 },
-        { "id": "w2", "labelKey": "outcome.w2", "odds": 1.15 }
+        { "id": "w1", "labelKey": "outcome.normal.w1", "odds": 4.69 },
+        { "id": "x", "labelKey": "outcome.normal.x", "odds": 25 },
+        { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 1.15 }
       ]
     }
   ]

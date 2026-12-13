@@ -36,8 +36,8 @@ export function LeftSidebarSectionToggle({
   onToggle,
 }: LeftSidebarSectionToggleProps) {
   const actionLabel = expanded
-    ? t(locale, "sidebar.collapseSection")
-    : t(locale, "sidebar.expandSection");
+    ? t(locale, "sidebar.normal.collapseSection")
+    : t(locale, "sidebar.normal.expandSection");
 
   return (
     <SbTooltip content={actionLabel}  align="end">

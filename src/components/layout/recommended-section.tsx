@@ -37,7 +37,7 @@ export function RecommendedSection({
     <LeftSidebarDeckSection
       locale={locale}
       region="left-sidebar-recommended"
-      titleMessageKey="sidebar.recommended"
+      titleMessageKey="sidebar.normal.recommended"
       icon={<ThumbsUpIcon />}
       stacked={stacked}
     >
@@ -58,7 +58,7 @@ export function RecommendedSection({
               "focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-text-primary",
             )}
           >
-            {t(locale, "sidebar.recommendedShowAll")}
+            {t(locale, "sidebar.normal.recommendedShowAll")}
           </button>
         </div>
       ) : null}

@@ -24,13 +24,13 @@ export function MobileHeaderActions({ locale }: MobileChromeProps) {
         onClick={() => setRegOpen(true)}
         className="hidden rounded bg-accent-cta px-2.5 py-1 text-xs font-semibold text-white md:inline-flex lg:hidden"
       >
-        {t(locale, "mobile.register")}
+        {t(locale, "mobile.normal.register")}
       </button>
       {regOpen ? (
         <SheetOverlay locale={locale} onClose={() => setRegOpen(false)}>
           <BottomSheet
             titleId={titleId}
-            title={t(locale, "shell.registration")}
+            title={t(locale, "shell.normal.registration")}
             onClose={() => setRegOpen(false)}
             locale={locale}
           >
@@ -53,11 +53,11 @@ export function MobileBottomBar({ locale }: MobileChromeProps) {
       <div className="fixed inset-x-0 bottom-0 z-40 hidden gap-2 border-t border-border-subtle bg-surface-main p-2 shadow-lg md:flex lg:hidden">
         <button
           type="button"
-          aria-label={t(locale, "mobile.openBetSlip")}
+          aria-label={t(locale, "mobile.normal.openBetSlip")}
           onClick={() => setSlipOpen(true)}
           className="flex flex-1 items-center justify-center gap-2 rounded bg-nav-deep px-3 py-2.5 text-sm font-semibold text-text-on-nav"
         >
-          {t(locale, "shell.betSlip")}
+          {t(locale, "shell.normal.betSlip")}
           {selections.length > 0 ? (
             <span className="rounded-full bg-live px-2 py-0.5 text-xs text-white">
               {selections.length}
@@ -69,7 +69,7 @@ export function MobileBottomBar({ locale }: MobileChromeProps) {
         <SheetOverlay locale={locale} onClose={() => setSlipOpen(false)}>
           <BottomSheet
             titleId={titleId}
-            title={t(locale, "shell.betSlip")}
+            title={t(locale, "shell.normal.betSlip")}
             onClose={() => setSlipOpen(false)}
             locale={locale}
           >

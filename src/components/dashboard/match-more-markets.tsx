@@ -13,7 +13,7 @@ export function MatchMoreMarkets({ locale, count }: MatchMoreMarketsProps) {
       type="button"
       data-ui="match-odds-more"
       tabIndex={-1}
-      aria-label={t(locale, "match.moreMarkets")}
+      aria-label={t(locale, "match.normal.moreMarkets")}
       className={cn(
         "flex min-w-odds-more cursor-default items-center justify-center",
         "h-odds-cell border-0 bg-transparent p-0",

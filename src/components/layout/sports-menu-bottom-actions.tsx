@@ -5,8 +5,8 @@ import { t } from "@/lib/i18n";
 import type { Locale, SportMenuSubLink } from "@/types/sportbook";
 
 const DEFAULT_LINKS: SportMenuSubLink[] = [
-  { id: "statistics", labelKey: "sidebar.sportMenuStatistics", href: "/en/statistic" },
-  { id: "results", labelKey: "sidebar.sportMenuResults", href: "/en/results" },
+  { id: "statistics", labelKey: "sidebar.normal.sportMenuStatistics", href: "/en/statistic" },
+  { id: "results", labelKey: "sidebar.normal.sportMenuResults", href: "/en/results" },
 ];
 
 const actionClass = cn(

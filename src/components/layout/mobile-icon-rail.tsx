@@ -31,7 +31,7 @@ export function MobileIconRail({ locale, items }: MobileIconRailProps) {
       )}
     >
       <nav
-        aria-label={t(locale, "mobile.iconRailLabel")}
+        aria-label={t(locale, "mobile.normal.iconRailLabel")}
         className="flex min-h-0 flex-1 flex-col"
       >
         <ul className="m-0 flex list-none flex-col gap-1 overflow-y-auto py-1">

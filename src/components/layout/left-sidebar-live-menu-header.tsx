@@ -45,7 +45,7 @@ export function LeftSidebarLiveMenuHeader({
 }: LeftSidebarLiveMenuHeaderProps) {
   const { liveCoverage, setLiveCoverage } = useSportsNav();
   const { allCount, streamCount } = liveMeta;
-  const streamTooltip = t(locale, "sidebar.liveStreamOnly");
+  const streamTooltip = t(locale, "sidebar.normal.liveStreamOnly");
 
   return (
     <div
@@ -62,7 +62,7 @@ export function LeftSidebarLiveMenuHeader({
             )}
             onClick={() => setLiveCoverage("all")}
           >
-            <span className="uppercase tracking-wide">{t(locale, "sidebar.liveAll")}</span>
+            <span className="uppercase tracking-wide">{t(locale, "sidebar.normal.liveAll")}</span>
             <span>{allCount}</span>
           </button>
         </li>
@@ -91,7 +91,7 @@ export function LeftSidebarLiveMenuHeader({
       <button
         type="button"
         className="cursor-pointer border-0 bg-transparent p-1 text-nav-mid hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid"
-        aria-label={t(locale, "sidebar.liveRegions")}
+        aria-label={t(locale, "sidebar.normal.liveRegions")}
       >
         <GlobeIcon />
       </button>

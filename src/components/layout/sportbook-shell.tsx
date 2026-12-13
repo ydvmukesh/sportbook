@@ -53,7 +53,7 @@ export function SportbookShell({ data }: SportbookShellProps) {
               <SiteChrome>
                 <header className="flex items-center justify-between gap-2 bg-nav-deep px-4 py-2 text-sm text-text-on-nav">
                   <div className="min-w-0">
-                    <span className="font-semibold">{t(locale, "app.brand")}</span>
+                    <span className="font-semibold">{t(locale, "app.normal.brand")}</span>
                   </div>
                   <MobileHeaderActions locale={locale} />
                 </header>

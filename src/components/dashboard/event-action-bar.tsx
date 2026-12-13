@@ -27,14 +27,14 @@ export function EventActionBar({
   const showStreamGroup = Boolean(streamAvailable && isLive);
 
   const streamActions: ActionIcon[] = [
-    { src: "/assets/ui/match-icon-stream.svg", labelKey: "match.stream", accent: true },
-    { src: "/assets/ui/match-icon-field-zone.svg", labelKey: "match.fieldZone" },
+    { src: "/assets/ui/match-icon-stream.svg", labelKey: "match.normal.stream", accent: true },
+    { src: "/assets/ui/match-icon-field-zone.svg", labelKey: "match.normal.fieldZone" },
   ];
 
   const insightActions: ActionIcon[] = [
-    { src: "/assets/ui/match-icon-stats.svg", labelKey: "match.stats" },
-    { src: "/assets/ui/match-icon-coef-graph.svg", labelKey: "match.coefGraph" },
-    { src: "/assets/ui/match-icon-tour-table.svg", labelKey: "match.tourTable" },
+    { src: "/assets/ui/match-icon-stats.svg", labelKey: "match.normal.stats" },
+    { src: "/assets/ui/match-icon-coef-graph.svg", labelKey: "match.normal.coefGraph" },
+    { src: "/assets/ui/match-icon-tour-table.svg", labelKey: "match.normal.tourTable" },
   ];
 
   return (

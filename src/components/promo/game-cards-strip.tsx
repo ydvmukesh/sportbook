@@ -25,7 +25,7 @@ export function GameCardsStrip({ locale, games }: GameCardsStripProps) {
 
   return (
     <section
-      aria-label={t(locale, "games.stripLabel")}
+      aria-label={t(locale, "games.normal.stripLabel")}
       data-region="main-game-strip"
     >
       <ul className="m-0 flex list-none gap-1 overflow-x-auto p-0 [scrollbar-width:thin]">

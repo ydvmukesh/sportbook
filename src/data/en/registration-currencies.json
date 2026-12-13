@@ -1,5 +1,5 @@
 [
-  { "id": "inr", "labelKey": "registration.currencyInr" },
-  { "id": "usd", "labelKey": "registration.currencies.usd" },
-  { "id": "eur", "labelKey": "registration.currencies.eur" }
+  { "id": "inr", "labelKey": "signup.normal.currencyInr" },
+  { "id": "usd", "labelKey": "signup.normal.currencies.usd" },
+  { "id": "eur", "labelKey": "signup.normal.currencies.eur" }
 ]

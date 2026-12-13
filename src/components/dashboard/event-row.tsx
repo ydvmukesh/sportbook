@@ -43,7 +43,7 @@ export function EventRow({ locale, event }: EventRowProps) {
           <div className={teamLineClass}>
             {event.isLive ? (
               <span className="text-xs font-semibold text-live tabular-nums">
-                {event.liveMinute != null ? `${event.liveMinute}'` : t(locale, "section.live")}
+                {event.liveMinute != null ? `${event.liveMinute}'` : t(locale, "section.normal.live")}
               </span>
             ) : (
               <span className="text-xs text-text-muted tabular-nums">

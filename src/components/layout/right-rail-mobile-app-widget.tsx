@@ -20,8 +20,8 @@ type RightRailMobileAppWidgetProps = {
 };
 
 const PLATFORM_TABS: { id: MobileAppPlatformId; labelKey: string }[] = [
-  { id: "android", labelKey: "rightRail.mobileApp.androidTab" },
-  { id: "ios", labelKey: "rightRail.mobileApp.iosTab" },
+  { id: "android", labelKey: "rightRail.normal.mobileApp.androidTab" },
+  { id: "ios", labelKey: "rightRail.normal.mobileApp.iosTab" },
 ];
 
 /** P4.7 — reference download-apps-widget (Android / iOS tabs, QR, mock download). */
@@ -63,7 +63,7 @@ export function RightRailMobileAppWidget({
             "bg-sidebar-surface hover:opacity-90",
             "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
           )}
-          aria-label={t(locale, "rightRail.mobileApp.close")}
+          aria-label={t(locale, "rightRail.normal.mobileApp.close")}
           onClick={handleClose}
         >
           <Image
@@ -79,7 +79,7 @@ export function RightRailMobileAppWidget({
         <button
           type="button"
           className="relative shrink-0 cursor-pointer border-0 bg-transparent p-0"
-          aria-label={t(locale, "rightRail.mobileApp.qrHint")}
+          aria-label={t(locale, "rightRail.normal.mobileApp.qrHint")}
         >
           <Image
             src={feed.phoneIllustrationSrc}
@@ -108,13 +108,13 @@ export function RightRailMobileAppWidget({
               className="inline-flex h-4 w-4 items-center justify-center rounded-sm bg-sidebar-surface text-[9px] font-bold text-white"
               aria-hidden
             >
-              {t(locale, "app.brand").charAt(0)}
+              {t(locale, "app.normal.brand").charAt(0)}
             </span>
             <h3
               id="sb-mobile-app-heading"
               className="m-0 text-xs font-bold leading-tight uppercase"
             >
-              {t(locale, "rightRail.mobileApp.title")}
+              {t(locale, "rightRail.normal.mobileApp.title")}
             </h3>
           </a>
           <a
@@ -139,7 +139,7 @@ export function RightRailMobileAppWidget({
             />
             <span>
               <span className="block text-[10px] leading-tight">
-                {t(locale, "rightRail.mobileApp.freeDownload")}
+                {t(locale, "rightRail.normal.mobileApp.freeDownload")}
               </span>
             </span>
           </a>
@@ -162,7 +162,7 @@ function MobileAppTabList({
     <div
       className="flex min-w-0 flex-1 gap-px"
       role="tablist"
-      aria-label={t(locale, "rightRail.mobileApp.tabsLabel")}
+      aria-label={t(locale, "rightRail.normal.mobileApp.tabsLabel")}
     >
       {PLATFORM_TABS.map((tab) => {
         const selected = platform === tab.id;

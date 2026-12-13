@@ -74,7 +74,7 @@ export function LeftSidebarShell({
       data-ui="left-sidebar"
       data-collapsed={collapsed ? "true" : "false"}
       data-hover-peek={collapsed && hoverPeek ? "true" : "false"}
-      aria-label={t(locale, "nav.sidePanel")}
+      aria-label={t(locale, "nav.normal.sidePanel")}
       className={cn(
         layoutColumnLeft,
         "group/ls min-h-0 shrink-0 self-stretch bg-sidebar-column text-text-on-nav text-sm leading-base",
