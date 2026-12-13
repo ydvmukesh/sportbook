@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { IconPin, IconStar } from "@tabler/icons-react";
 import type { Locale } from "@/types/sportbook";
 import { t } from "@/lib/i18n";
 
@@ -15,32 +15,19 @@ export function EventRowControls({ locale }: EventRowControlsProps) {
     >
       <button
         type="button"
-        className="flex size-[22px] cursor-default items-center justify-center border-0 bg-surface-panel p-0 opacity-90 rounded-sm"
+        className="flex size-[22px] cursor-default items-center justify-center border-0 bg-surface-panel p-0 text-text-muted opacity-90 rounded-sm"
         tabIndex={-1}
         aria-label={t(locale, "match.normal.pin")}
       >
-        <Image
-          src="/assets/ui/match-icon-pin.svg"
-          alt=""
-          width={14}
-          height={13}
-          aria-hidden
-        />
+        <IconPin className="h-3.5 w-3.5" stroke={1.75} aria-hidden />
       </button>
       <button
         type="button"
-        className="flex size-[22px] cursor-default items-center justify-center border-0 bg-surface-panel p-0 opacity-90 rounded-sm"
+        className="flex size-[22px] cursor-default items-center justify-center border-0 bg-surface-panel p-0 text-text-muted opacity-90 rounded-sm"
         tabIndex={-1}
         aria-label={t(locale, "match.normal.favorite")}
       >
-        <Image
-          src="/assets/ui/match-icon-favorite.svg"
-          alt=""
-          width={14}
-          height={13}
-          className="opacity-45"
-          aria-hidden
-        />
+        <IconStar className="h-3.5 w-3.5 opacity-60" stroke={1.75} aria-hidden />
       </button>
     </div>
   );

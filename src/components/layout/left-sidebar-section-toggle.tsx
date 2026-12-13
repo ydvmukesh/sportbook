@@ -1,5 +1,6 @@
 "use client";
 
+import { IconChevronDown } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
@@ -7,17 +8,11 @@ import type { Locale } from "@/types/sportbook";
 
 function NavAngleIcon({ expanded }: { expanded: boolean }) {
   return (
-    <svg
-      viewBox="0 0 32 19"
-      className={`size-2.5 shrink-0 opacity-90 transition-transform ${expanded ? "rotate-180" : ""}`}
+    <IconChevronDown
+      className={`size-4 shrink-0 opacity-90 transition-transform ${expanded ? "rotate-180" : ""}`}
+      stroke={2}
       aria-hidden
-      focusable="false"
-    >
-      <path
-        fill="currentColor"
-        d="M15.2 18.6.4 4c-.5-.5-.5-1.1 0-1.6l1.9-2c.5-.5 1.3-.5 1.7 0l12 11.8L28 .4c.4-.5 1.2-.5 1.7 0l2 2c.4.5.4 1 0 1.6L17 18.6c-.5.5-1.3.5-1.7 0Z"
-      />
-    </svg>
+    />
   );
 }
 
@@ -40,7 +35,7 @@ export function LeftSidebarSectionToggle({
     : t(locale, "sidebar.normal.expandSection");
 
   return (
-    <SbTooltip content={actionLabel}  align="end">
+    <SbTooltip content={actionLabel} align="end">
       <button
         type="button"
         className={cn(

@@ -37,6 +37,8 @@
   --palette-reg-submit-hover: #93c738;
   --palette-reg-legal: #7599b8;
   --palette-reg-link: #3da5ff;
+  --palette-score-live: #3da4ff; /* INSPECTED — favorite bet live score (P8.12 user) */
+  --palette-scrollbar-thumb: #607a95; /* INSPECTED — bet slip scrollbar thumb (P8.12 user) */
   /* archive reference-palette.css — gray-20-bg, gray-100-clr-decent, gray--5-sep-alt, bad-0-bg */
   --palette-surface-panel: #e2e8ee;
   --palette-muted-text: #7599b8;

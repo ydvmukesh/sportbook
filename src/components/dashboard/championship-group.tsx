@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { IconWorld } from "@tabler/icons-react";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Championship, Locale } from "@/types/sportbook";
@@ -43,12 +43,9 @@ export function ChampionshipGroup({
         data-ui="match-champ-head"
       >
         <div className="flex min-w-0 items-center gap-1">
-          <Image
-            src="/assets/ui/match-icon-globe.svg"
-            alt=""
-            width={14}
-            height={14}
-            className="shrink-0 opacity-85"
+          <IconWorld
+            className="h-3.5 w-3.5 shrink-0 text-text-primary opacity-85"
+            stroke={1.75}
             data-ui="match-champ-icon"
             aria-hidden
           />

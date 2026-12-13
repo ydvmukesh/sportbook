@@ -1,5 +1,11 @@
 "use client";
 
+import {
+  IconChevronDown,
+  IconCricket,
+  IconPlayerPlay,
+  IconStar,
+} from "@tabler/icons-react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
 import { cn } from "@/lib/cn";
@@ -13,61 +19,28 @@ function deckMatchHref(match: MatchCard): string {
 }
 
 function CricketSportIcon() {
-  return (
-    <svg viewBox="0 0 32 32" className="h-3 w-3 shrink-0 text-nav-mid" aria-hidden focusable="false">
-      <path
-        fill="currentColor"
-        d="M32 28a4 4 0 11-8 0 4 4 0 018 0zM3.9 25.3L.3 29a1 1 0 000 1.4l1.4 1.4c.4.4 1 .4 1.4 0l3.6-3.6L4 25.3zM31.4 4.8L27.2.6a2 2 0 00-2.9 0L10.2 14.7a2 2 0 000 2.9l.7.7-5.6 5.6 2.8 2.8 5.6-5.6.7.7c.8.8 2.1.8 2.9 0L31.4 7.7c.8-.8.8-2.1 0-2.9z"
-      />
-    </svg>
-  );
+  return <IconCricket className="h-3.5 w-3.5 shrink-0 text-nav-mid" stroke={1.75} aria-hidden />;
 }
 
 function StreamPlayIcon() {
-  return (
-    <svg viewBox="0 0 16 16" className="h-3 w-3 shrink-0 text-nav-mid" aria-hidden>
-      <path
-        fill="currentColor"
-        fillRule="evenodd"
-        d="M2.67 1.33A2.67 2.67 0 0 0 0 4v8c0 1.47 1.2 2.67 2.67 2.67h10.66c1.48 0 2.67-1.2 2.67-2.67V4c0-1.47-1.2-2.67-2.67-2.67H2.67ZM6 11.46 12 8 6 4.54v6.92Z"
-      />
-    </svg>
-  );
+  return <IconPlayerPlay className="h-3 w-3 shrink-0 text-nav-mid" stroke={1.75} aria-hidden />;
 }
 
 function HollowStarIcon() {
-  return (
-    <svg viewBox="0 0 16 16" className="h-3 w-3 shrink-0 text-accent-cta" aria-hidden>
-      <path
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.25"
-        d="m8 1.2 1.6 3.2 3.5.5-2.5 2.5.6 3.5L8 9.2l-3.2 1.7.6-3.5-2.5-2.5 3.5-.5L8 1.2Z"
-      />
-    </svg>
-  );
+  return <IconStar className="h-3 w-3 shrink-0 text-accent-cta" stroke={1.75} aria-hidden />;
 }
 
 function BattingIcon() {
-  return (
-    <svg viewBox="0 0 32 32" className="h-3 w-3 shrink-0 text-nav-mid" aria-hidden>
-      <path
-        fill="currentColor"
-        d="M31.4 4.8L27.2.6a2 2 0 00-2.9 0L10.2 14.7a2 2 0 000 2.9l.7.7-5.6 5.6 2.8 2.8 5.6-5.6.7.7c.8.8 2.1.8 2.9 0L31.4 7.7c.8-.8.8-2.1 0-2.9z"
-      />
-    </svg>
-  );
+  return <IconCricket className="h-3 w-3 shrink-0 text-nav-mid" stroke={1.75} aria-hidden />;
 }
 
 function ChevronDownSmall({ expanded }: { expanded: boolean }) {
   return (
-    <svg
-      viewBox="0 0 12 8"
-      className={cn("h-2 w-2 shrink-0 transition-transform", expanded && "rotate-180")}
+    <IconChevronDown
+      className={cn("h-3 w-3 shrink-0 transition-transform", expanded && "rotate-180")}
+      stroke={2}
       aria-hidden
-    >
-      <path fill="currentColor" d="M1.2.4 6 5.2 10.8.4l1.2 1.2L6 7.6.4 1.6z" />
-    </svg>
+    />
   );
 }
 

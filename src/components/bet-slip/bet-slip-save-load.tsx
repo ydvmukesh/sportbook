@@ -1,5 +1,6 @@
 "use client";
 
+import { IconDownload, IconUpload } from "@tabler/icons-react";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
@@ -11,10 +12,10 @@ type BetSlipSaveLoadProps = {
 };
 
 const actionBtn = cn(
-  "flex-1 cursor-pointer rounded-sm border border-border-subtle bg-surface-panel",
-  "px-2 py-1.5 text-xs font-semibold tracking-wide text-nav-mid uppercase",
-  "hover:bg-sidebar-row-hover focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
-  "disabled:cursor-not-allowed disabled:opacity-45",
+  "flex h-control min-h-control flex-1 cursor-pointer items-center justify-center gap-1.5 border-0 px-3",
+  "text-md font-medium text-text-on-nav",
+  "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
+  "disabled:cursor-not-allowed disabled:opacity-65",
 );
 
 export function BetSlipSaveLoad({ locale }: BetSlipSaveLoadProps) {
@@ -45,26 +46,31 @@ export function BetSlipSaveLoad({ locale }: BetSlipSaveLoadProps) {
   const canLoad = Boolean(savedSnapshot?.selections.length);
 
   return (
-    <div
-      data-ui="coupon-save-load"
-      className="mb-2 border-b border-border-subtle pb-2"
-    >
-      <div className="flex gap-2">
+    <div data-ui="coupon-save-load" className="flex flex-col">
+      <div className="flex overflow-hidden rounded-md">
         <button
           type="button"
-          className={actionBtn}
+          className={cn(
+            actionBtn,
+            "bg-primary hover:bg-button-primary-hover",
+          )}
           onClick={onSave}
           disabled={selections.length === 0}
         >
-          {t(locale, "betSlip.normal.save")}
+          <IconUpload className="h-4 w-4 shrink-0" stroke={1.75} aria-hidden />
+          <span>{t(locale, "betSlip.normal.save")}</span>
         </button>
         <button
           type="button"
-          className={actionBtn}
+          className={cn(
+            actionBtn,
+            "bg-primary-hover text-nav-toggle-text hover:bg-primary-emphasis hover:text-text-on-nav",
+          )}
           onClick={onLoad}
           disabled={!canLoad}
         >
-          {t(locale, "betSlip.normal.load")}
+          <IconDownload className="h-4 w-4 shrink-0" stroke={1.75} aria-hidden />
+          <span>{t(locale, "betSlip.normal.load")}</span>
         </button>
       </div>
       {statusKey ? (

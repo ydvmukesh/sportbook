@@ -4,7 +4,6 @@ import { BetSlipPanel } from "@/components/bet-slip/bet-slip-panel";
 import { RegistrationWidget } from "@/components/registration/registration-widget";
 import { RightRailCollapsedEdge } from "@/components/layout/right-rail-collapsed-edge";
 import { RightRailCollapseButton } from "@/components/layout/right-rail-collapse-button";
-import { RightRailRegistrationFooter } from "@/components/layout/right-rail-registration-footer";
 import { RightRailMobileAppWidget } from "@/components/layout/right-rail-mobile-app-widget";
 import { useRightRail } from "@/components/layout/right-rail-provider";
 import { layoutColumnRight } from "@/lib/betting-layout-classes";
@@ -78,9 +77,6 @@ export function RightRail({
                     locale={locale}
                     favoriteBetsFeed={rightRailFavoriteBets}
                   />
-                  <div className="shrink-0 px-2 pb-1">
-                    <RightRailRegistrationFooter locale={locale} />
-                  </div>
                 </div>
               </div>
               <div className="shrink-0 px-2 pb-2">

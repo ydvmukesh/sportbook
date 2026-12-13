@@ -36,3 +36,4 @@ trigger: always_on
 - **Registration defaults:** `oneClick` active on load, tab order `One-click` → `By phone`. Fields + caret + list labels use `text-md` + `text-nav-mid`. Legal text uses `text-2xs` + `text-text-muted` with `text-nav-mid` links. Bonus ribbon is solid `bg-nav-toggle-bg`.
 - **Right rail shells:** **No** outer `bg-registration-panel` or extra wrapper padding on the registration widget or flyout — **do not restore** from older intake screenshots.
 - **Bet slip (`P8.8` / `P8.11`):** `data-region="right-rail-bet-slip-band"` wraps panel + `right-rail-registration-cta`; favorite bet embedded when empty; flat inner slip; mobile app below flyout scroll.
+- **i18n shared labels (`common.normal.*`):** Generic shared UI labels (such as `Previous` / `Next`) must use `common.normal.*` in `src/messages/en.json` instead of duplicating keys per section.

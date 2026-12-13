@@ -1,5 +1,6 @@
 "use client";
 
+import { IconBrandAndroid, IconBrandApple, IconX } from "@tabler/icons-react";
 import Image from "next/image";
 import { useCallback, useState } from "react";
 import { cn } from "@/lib/cn";
@@ -66,13 +67,7 @@ export function RightRailMobileAppWidget({
           aria-label={t(locale, "rightRail.normal.mobileApp.close")}
           onClick={handleClose}
         >
-          <Image
-            src="/assets/ui/icon-close-xs.svg"
-            alt=""
-            width={10}
-            height={10}
-            aria-hidden
-          />
+          <IconX className="h-3 w-3 text-nav-mid" stroke={2} aria-hidden />
         </button>
       </header>
       <div className="flex items-center gap-2 p-2">
@@ -126,17 +121,11 @@ export function RightRailMobileAppWidget({
             )}
             onClick={(e) => e.preventDefault()}
           >
-            <Image
-              src={
-                platform === "android"
-                  ? "/assets/ui/logo-android.svg"
-                  : "/assets/ui/logo-apple.svg"
-              }
-              alt=""
-              width={14}
-              height={14}
-              aria-hidden
-            />
+            {platform === "android" ? (
+              <IconBrandAndroid className="h-3.5 w-3.5 shrink-0" stroke={1.75} aria-hidden />
+            ) : (
+              <IconBrandApple className="h-3.5 w-3.5 shrink-0" stroke={1.75} aria-hidden />
+            )}
             <span>
               <span className="block text-[10px] leading-tight">
                 {t(locale, "rightRail.normal.mobileApp.freeDownload")}
@@ -181,17 +170,11 @@ function MobileAppTabList({
             )}
             onClick={() => onPlatformChange(tab.id)}
           >
-            <Image
-              src={
-                tab.id === "android"
-                  ? "/assets/ui/logo-android.svg"
-                  : "/assets/ui/logo-apple.svg"
-              }
-              alt=""
-              width={14}
-              height={14}
-              aria-hidden
-            />
+            {tab.id === "android" ? (
+              <IconBrandAndroid className="h-3.5 w-3.5 shrink-0" stroke={1.75} aria-hidden />
+            ) : (
+              <IconBrandApple className="h-3.5 w-3.5 shrink-0" stroke={1.75} aria-hidden />
+            )}
             <span>{t(locale, tab.labelKey)}</span>
           </button>
         );

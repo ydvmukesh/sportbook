@@ -1,7 +1,10 @@
 "use client";
 
-import Image from "next/image";
+import { IconChevronLeft, IconChevronRight, IconTrophy } from "@tabler/icons-react";
+import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import Link from "next/link";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
+import { SidebarSportIcon } from "@/components/layout/sidebar-sport-icon";
 import { SbButton } from "@/components/ui/sb-button";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
@@ -15,28 +18,6 @@ type RightRailFavoriteBetWidgetProps = {
   embedded?: boolean;
 };
 
-function StepAngleLeft() {
-  return (
-    <svg viewBox="0 0 20 33" className="h-2.5 w-1.5" aria-hidden focusable="false">
-      <path
-        fill="currentColor"
-        d="M.9 15.7 15.5.9c.5-.5 1.1-.5 1.6 0l2 1.9c.5.5.5 1.3 0 1.7l-11.8 12 11.8 12c.5.4.5 1.2 0 1.7l-2 2c-.5.4-1 .4-1.6 0L1 17.4c-.5-.5-.5-1.3 0-1.7Z"
-      />
-    </svg>
-  );
-}
-
-function StepAngleRight() {
-  return (
-    <svg viewBox="0 0 20 33" className="h-2.5 w-1.5" aria-hidden focusable="false">
-      <path
-        fill="currentColor"
-        d="M19.1 17.3 4.5 32.1c-.5.5-1.1.5-1.6 0l-2-1.9c-.5-.5-.5-1.3 0-1.7l11.8-12L1 4.5C.4 4 .4 3.3.9 2.8l2-2c.5-.4 1-.4 1.6 0L19 15.6c.5.5.5 1.3 0 1.7Z"
-      />
-    </svg>
-  );
-}
-
 /** P4.5 — reference “Bet on the favorite!” coupon carousel (mock). */
 export function RightRailFavoriteBetWidget({
   locale,
@@ -49,14 +30,16 @@ export function RightRailFavoriteBetWidget({
   const safeIndex = slideCount === 0 ? 0 : Math.min(slideIndex, slideCount - 1);
   const slide = feed.slides[safeIndex];
 
+  const atStart = safeIndex <= 0;
+  const atEnd = safeIndex >= slideCount - 1;
+
   const goPrev = useCallback(() => {
-    if (slideCount < 2) return;
-    setSlideIndex((i) => (i - 1 + slideCount) % slideCount);
-  }, [slideCount]);
+    setSlideIndex((i) => Math.max(0, i - 1));
+  }, []);
 
   const goNext = useCallback(() => {
     if (slideCount < 2) return;
-    setSlideIndex((i) => (i + 1) % slideCount);
+    setSlideIndex((i) => Math.min(slideCount - 1, i + 1));
   }, [slideCount]);
 
   if (!slide) return null;
@@ -77,24 +60,18 @@ export function RightRailFavoriteBetWidget({
       data-region="right-rail-favorite-bet"
       aria-labelledby="sb-favorite-bet-heading"
       className={cn(
-        "shrink-0",
-        embedded ? "bg-transparent p-0 pt-1" : "rounded-md bg-surface-main p-2",
+        "shrink-0 rounded-md bg-surface-main",
+        embedded ? "p-2.5" : "p-2",
       )}
     >
       <header
         className={cn(
           "flex items-center justify-between gap-2",
-          embedded ? "mb-1" : "mb-2",
+          embedded ? "mb-2" : "mb-2",
         )}
       >
-        <div className="flex min-w-0 items-center gap-1.5">
-          <Image
-            src="/assets/ui/icon-coupon-champ.svg"
-            alt=""
-            width={14}
-            height={14}
-            aria-hidden
-          />
+        <div className="flex min-w-0 items-center gap-1">
+          <IconTrophy className="size-4 shrink-0 text-nav-mid" stroke={1.75} aria-hidden />
           <h3
             id="sb-favorite-bet-heading"
             className="m-0 text-sm font-semibold text-nav-mid"
@@ -109,70 +86,127 @@ export function RightRailFavoriteBetWidget({
               embedded ? "bg-transparent" : "rounded-sm bg-surface-panel px-1",
             )}
           >
-            <button
-              type="button"
-              className={cn(
-                "flex cursor-pointer items-center justify-center border-0 bg-transparent p-1",
-                "text-nav-control hover:text-nav-mid",
-                "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
-              )}
-              aria-label={t(locale, "rightRail.normal.favoriteBet.previous")}
-              onClick={goPrev}
-            >
-              <StepAngleLeft />
-            </button>
-            <span className="text-xs text-text-primary tabular-nums">
-              <span>{safeIndex + 1}</span>
+            <SbTooltip content={t(locale, "common.normal.previous")} side="top">
+              <span className="inline-flex">
+                <button
+                  type="button"
+                  disabled={atStart}
+                  className={cn(
+                    "flex cursor-pointer items-center justify-center border-0 bg-transparent p-1",
+                    "text-nav-control hover:text-nav-mid",
+                    "disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:text-nav-control",
+                    "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
+                  )}
+                  aria-label={t(locale, "common.normal.previous")}
+                  onClick={goPrev}
+                >
+                  <IconChevronLeft className="h-3.5 w-3.5" stroke={2} aria-hidden />
+                </button>
+              </span>
+            </SbTooltip>
+            <span className="text-sm tabular-nums">
+              <span className="text-nav-control">{safeIndex + 1}</span>
               <span className="text-text-muted">/{slideCount}</span>
             </span>
-            <button
-              type="button"
-              className={cn(
-                "flex cursor-pointer items-center justify-center border-0 bg-transparent p-1",
-                "text-nav-control hover:text-nav-mid",
-                "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
-              )}
-              aria-label={t(locale, "rightRail.normal.favoriteBet.next")}
-              onClick={goNext}
-            >
-              <StepAngleRight />
-            </button>
+            <SbTooltip content={t(locale, "common.normal.next")} side="top" align="end">
+              <span className="inline-flex">
+                <button
+                  type="button"
+                  disabled={atEnd}
+                  className={cn(
+                    "flex cursor-pointer items-center justify-center border-0 bg-transparent p-1",
+                    "text-nav-control hover:text-nav-mid",
+                    "disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:text-nav-control",
+                    "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
+                  )}
+                  aria-label={t(locale, "common.normal.next")}
+                  onClick={goNext}
+                >
+                  <IconChevronRight className="h-3.5 w-3.5" stroke={2} aria-hidden />
+                </button>
+              </span>
+            </SbTooltip>
           </div>
         ) : null}
       </header>
-      <article className="rounded-md border border-border-subtle bg-surface-main p-2">
-        <div className="mb-1 flex items-start justify-between gap-2">
-          <p className="m-0 truncate text-sm font-semibold leading-tight text-text-primary">
-            {slide.homeNameKey === slide.awayNameKey
-              ? t(locale, slide.homeNameKey)
-              : `${t(locale, slide.homeNameKey)} — ${t(locale, slide.awayNameKey)}`}
-          </p>
-          {slide.isLive ? (
-            <span className="shrink-0 rounded-sm bg-accent-cta px-1.5 py-0.5 text-2xs font-bold tracking-wide text-white">
-              {t(locale, slide.statusKey)}
-            </span>
-          ) : null}
-        </div>
-        <p className="mb-2 text-xs leading-[1.35] text-text-muted">
-          {t(locale, slide.detailKey)}
-        </p>
-        <div className="mb-2 flex items-center gap-2">
-          <span className="rounded-sm border border-border-subtle bg-surface-panel px-2.5 py-1 text-sm font-semibold tabular-nums">
-            {slide.odds.toFixed(2)}
-          </span>
-          <span className="text-xs text-text-muted">
-            {t(locale, slide.marketLabelKey)}
-          </span>
-        </div>
-        <SbButton
-          type="button"
-          variant="primary"
-          className="w-full rounded-md text-sm"
-          onClick={handleAddToBetSlip}
+      <div className="overflow-hidden">
+        <div
+          className="flex gap-1.5 transition-transform duration-200 ease-out"
+          style={{
+            transform:
+              slideCount > 1 && safeIndex === slideCount - 1
+                ? `translateX(calc(-${safeIndex} * (92% + 0.375rem) + 8%))`
+                : `translateX(calc(-${safeIndex} * (92% + 0.375rem)))`,
+          }}
         >
-          {t(locale, "rightRail.normal.favoriteBet.addToBetSlip")}
-        </SbButton>
-      </article>
-    </section>
+        {feed.slides.map((item, idx) => {
+          const isActiveSlide = idx === safeIndex;
+          return (
+            <article
+              key={item.id}
+              aria-hidden={!isActiveSlide}
+              className="w-[92%] shrink-0 rounded-md border border-border-list bg-sidebar-menu-section-band p-2"
+            >
+              <div className="mb-1.5 flex items-center justify-between gap-1.5 border-b border-surface-main pb-1.5">
+                <Link
+                  href={`#champ-${item.id}`}
+                  title={t(locale, item.detailKey)}
+                  tabIndex={isActiveSlide ? undefined : -1}
+                  className="flex min-w-0 items-center gap-1.5 no-underline hover:underline"
+                >
+                  <SidebarSportIcon
+                    token={item.sportIconToken ?? "sports:66"}
+                    className="h-3.5 w-3.5 shrink-0 text-nav-mid"
+                  />
+                  <span className="truncate text-xs text-nav-mid">
+                    {t(locale, item.detailKey)}
+                  </span>
+                </Link>
+                {item.isLive ? (
+                  <span className="shrink-0 rounded-sm bg-accent-cta px-1 py-0.25 text-[.5rem] font-medium tracking-wide text-white uppercase">
+                    {t(locale, item.statusKey)}
+                  </span>
+                ) : null}
+              </div>
+              <p className="mb-2 text-sm font-medium leading-snug tracking-[-0.01em] text-sidebar-menu-section-label">
+                <Link
+                  href={`#event-${item.eventId}`}
+                  tabIndex={isActiveSlide ? undefined : -1}
+                  className="text-inherit no-underline hover:underline"
+                >
+                  {item.homeNameKey === item.awayNameKey
+                    ? t(locale, item.homeNameKey)
+                    : `${t(locale, item.homeNameKey)} - ${t(locale, item.awayNameKey)}`}
+                  {item.scoreText ? (
+                    <span className="ml-1 font-semibold text-score-live">
+                      {item.scoreText}
+                    </span>
+                  ) : null}
+                </Link>
+              </p>
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <span className="rounded-full bg-surface-main px-3 py-1 text-sm font-bold text-nav-mid tabular-nums">
+                  {item.oddsText ?? item.odds.toFixed(2)}
+                </span>
+                <span className="text-2xs text-text-primary">
+                  {t(locale, item.marketLabelKey)}
+                </span>
+              </div>
+                <SbButton
+                  type="button"
+                  variant="primary"
+                  size="sm"
+                  tabIndex={isActiveSlide ? undefined : -1}
+                  className="w-full rounded-md"
+                  onClick={handleAddToBetSlip}
+                >
+                  {t(locale, "rightRail.normal.favoriteBet.addToBetSlip")}
+                </SbButton>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section >
   );
 }

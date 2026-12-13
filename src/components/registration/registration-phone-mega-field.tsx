@@ -1,5 +1,6 @@
 "use client";
 
+import { IconChevronDown } from "@tabler/icons-react";
 import Image from "next/image";
 import { useId } from "react";
 import { cn } from "@/lib/cn";
@@ -43,14 +44,7 @@ export function RegistrationPhoneMegaField({ locale }: RegistrationPhoneMegaFiel
             className="rounded-full"
             aria-hidden
           />
-          <Image
-            src="/assets/ui/nav-angle.svg"
-            alt=""
-            width={10}
-            height={6}
-            className="opacity-70"
-            aria-hidden
-          />
+          <IconChevronDown className="h-3 w-3 shrink-0 opacity-70" stroke={2} aria-hidden />
           <span className="tabular-nums whitespace-nowrap">+ 91</span>
         </button>
         <input
@@ -70,7 +64,7 @@ export function RegistrationPhoneMegaField({ locale }: RegistrationPhoneMegaFiel
           className="pointer-events-none absolute top-1/2 right-2.5 z-[1] flex -translate-y-1/2 opacity-65"
           aria-hidden
         >
-          <Image src="/assets/ui/nav-angle.svg" alt="" width={10} height={6} />
+          <IconChevronDown className="h-3 w-3 shrink-0" stroke={2} aria-hidden />
         </span>
         <select
           id={codeId}

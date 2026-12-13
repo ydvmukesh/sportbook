@@ -1,4 +1,11 @@
-import Image from "next/image";
+import {
+  IconChartBar,
+  IconPlayerPlay,
+  IconSoccerField,
+  IconTable,
+  IconTrendingUp,
+} from "@tabler/icons-react";
+import type { ComponentType } from "react";
 import { cn } from "@/lib/cn";
 import type { Locale } from "@/types/sportbook";
 import { t } from "@/lib/i18n";
@@ -10,7 +17,7 @@ type EventActionBarProps = {
 };
 
 type ActionIcon = {
-  src: string;
+  Icon: ComponentType<{ className?: string; stroke?: number; "aria-hidden"?: boolean }>;
   labelKey: string;
   accent?: boolean;
 };
@@ -18,7 +25,7 @@ type ActionIcon = {
 const actionBtnClass =
   "flex size-5 cursor-default items-center justify-center border-0 bg-surface-panel p-0 text-text-muted rounded-sm";
 
-/** P5.5 — reference dashboard-game-action-bar (authorized SVG icons). */
+/** P5.5 — reference dashboard-game-action-bar (Tabler icons). */
 export function EventActionBar({
   locale,
   streamAvailable,
@@ -27,14 +34,14 @@ export function EventActionBar({
   const showStreamGroup = Boolean(streamAvailable && isLive);
 
   const streamActions: ActionIcon[] = [
-    { src: "/assets/ui/match-icon-stream.svg", labelKey: "match.normal.stream", accent: true },
-    { src: "/assets/ui/match-icon-field-zone.svg", labelKey: "match.normal.fieldZone" },
+    { Icon: IconPlayerPlay, labelKey: "match.normal.stream", accent: true },
+    { Icon: IconSoccerField, labelKey: "match.normal.fieldZone" },
   ];
 
   const insightActions: ActionIcon[] = [
-    { src: "/assets/ui/match-icon-stats.svg", labelKey: "match.normal.stats" },
-    { src: "/assets/ui/match-icon-coef-graph.svg", labelKey: "match.normal.coefGraph" },
-    { src: "/assets/ui/match-icon-tour-table.svg", labelKey: "match.normal.tourTable" },
+    { Icon: IconChartBar, labelKey: "match.normal.stats" },
+    { Icon: IconTrendingUp, labelKey: "match.normal.coefGraph" },
+    { Icon: IconTable, labelKey: "match.normal.tourTable" },
   ];
 
   return (
@@ -65,6 +72,7 @@ function ActionButton({
   locale: Locale;
   action: ActionIcon;
 }) {
+  const { Icon } = action;
   return (
     <button
       type="button"
@@ -72,16 +80,12 @@ function ActionButton({
       tabIndex={-1}
       aria-label={t(locale, action.labelKey)}
     >
-      <Image
-        src={action.src}
-        alt=""
-        width={16}
-        height={16}
+      <Icon
         className={cn(
-          "opacity-75",
-          action.accent &&
-            "opacity-100 [filter:brightness(0)_saturate(100%)_invert(54%)_sepia(79%)_saturate(467%)_hue-rotate(88deg)_brightness(93%)_contrast(92%)]",
+          "h-3.5 w-3.5",
+          action.accent ? "text-accent-cta" : "opacity-75",
         )}
+        stroke={1.75}
         aria-hidden
       />
     </button>

@@ -17,7 +17,7 @@ export function RightRailRegistrationFooter({
       href="#sb-registration-heading"
       variant="secondary"
       data-region="right-rail-registration-cta"
-      className="w-full rounded-lg text-md font-bold tracking-wide uppercase"
+      className="w-full rounded-lg text-md  tracking-wide uppercase"
     >
       {t(locale, "shell.normal.registration")}
     </SbButton>

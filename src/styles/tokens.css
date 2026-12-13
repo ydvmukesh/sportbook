@@ -12,7 +12,8 @@
   --color-primary-hover: var(--palette-primary-hover);
   --color-primary-emphasis: var(--palette-primary-emphasis);
   --color-button-primary-hover: var(--palette-primary-button-hover);
-  --color-button-secondary-hover: var(--palette-reg-submit-hover); /* #92c738 — user secondary button */
+  --color-button-secondary-hover: var(--palette-reg-submit-hover);
+  /* #92c738 — user secondary button */
   --color-nav-mid: var(--color-primary);
   --color-sidebar-column: var(--palette-navy-sidebar);
   --color-sidebar-deck-row: var(--color-primary);
@@ -26,7 +27,8 @@
   --padding-sidebar-sport-sublink: 0.25rem;
   --color-tooltip-border: var(--palette-tooltip-border);
   --color-nav-toggle-bg: var(--color-primary-hover);
-  --color-nav-toggle-text: var(--palette-toggle-text); /* INSPECTED — collapse block label (P8.3 user) */
+  --color-nav-toggle-text: var(--palette-toggle-text);
+  /* INSPECTED — collapse block label (P8.3 user) */
   --color-nav-toggle-text-hover: var(--palette-toggle-text-hover);
   --color-nav-toggle-hover: var(--color-primary-emphasis);
   --color-surface-main: var(--palette-white);
@@ -44,6 +46,7 @@
   --color-registration-submit-hover: var(--palette-reg-submit-hover);
   --color-registration-legal-text: var(--palette-reg-legal);
   --color-registration-legal-link: var(--palette-reg-link);
+  --color-score-live: var(--palette-score-live);
   --color-live: var(--palette-live-bad);
   --color-express-toolbar: var(--palette-express-toolbar);
   --color-express-surface: var(--palette-express-surface);
@@ -59,6 +62,7 @@
   --color-sidebar-sport-sublink-text: var(--color-nav-mid);
   --color-tooltip-text: var(--color-nav-mid);
   --color-scroll-select-thumb: var(--color-nav-mid);
+  --color-bet-slip-scrollbar-thumb: var(--palette-scrollbar-thumb);
   /* mist band */
   --color-sidebar-row-hover: var(--color-sidebar-menu-section-band);
   --color-tooltip-bg: var(--color-sidebar-menu-section-band);
@@ -127,7 +131,15 @@
   --layout-match-action-width: 44px;
   --layout-match-controls-width: 28px;
   --layout-express-panel-min-height: 200px;
-  --layout-control-height: 32px; /* user lock — buttons, tabs, text inputs (border-box) */
+  --layout-control-height: 32px;
+  /* user lock — buttons, tabs, text inputs (border-box) */
+  --fz: 16;
+  --header-height: 96;
+  --header-indent: 0.5rem;
+  --layout-gutter: 0.5rem;
+  --back-link-height: 0px;
+  --toolbar-height: 0;
+  --sidebar-max-height: calc(100vh - var(--back-link-height, 0px) - var(--toolbar-height, 0) / var(--fz) * 1em - var(--header-height) / var(--fz) * 1em - var(--layout-gutter, 0.5rem) + var(--header-indent, 0px));
 
   --space-0: 0px;
   --space-1: 4px;
@@ -137,12 +149,12 @@
   --space-5: 20px;
   --space-6: 24px;
 
-  --radius-none: 0px;
+  /* --radius-none: 0px;
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
   --radius-xl: 12px;
-  --radius-full: 9999px;
+  --radius-full: 9999px; */
 
   --breakpoint-md: 768px;
   --breakpoint-lg: 1024px;

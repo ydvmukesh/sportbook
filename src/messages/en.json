@@ -1,4 +1,13 @@
 {
+  "common": {
+    "normal": {
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "success": {},
+    "error": {},
+    "validation": {}
+  },
   "app": {
     "normal": {
       "brand": "Sportbook"
@@ -26,8 +35,6 @@
       "recommended": "Recommended",
       "topCompetitions": "Top competitions",
       "topGames": "Top Games",
-      "topGamesPrevious": "Previous",
-      "topGamesNext": "Next",
       "topGamesDetailedScore": "Detailed score",
       "detailedScoreMock": "Last wicket: 11.5 ov — Royal Palms 218 all out. Current partnership 24 (6.0 ov).",
       "favoritesEmptyPress": "Press",
@@ -195,6 +202,8 @@
       "nip": "Ninjas in Pyjamas",
       "desertVipers": "Desert Vipers",
       "gulfGiants": "Gulf Giants",
+      "theBlossomsWomen": "The Blossoms (Women)",
+      "wonderWomensWomen": "Wonder Womens (Women)",
       "southAfrica": "South Africa",
       "bangladesh": "Bangladesh",
       "milan": "Milan",
@@ -384,17 +393,19 @@
     "normal": {
       "favoriteBet": {
         "title": "Bet on the favorite!",
-        "previous": "Previous suggestion",
-        "next": "Next suggestion",
+        "previous": "Previous",
+        "next": "Next",
         "liveBadge": "LIVE",
         "upcomingBadge": "Soon",
         "desertVipersDetail": "International League T20",
+        "agraDistrictWomenDetail": "2618939. Agra District Women",
         "agraChampTitle": "Agra District Women",
         "agraMatchLine": "Agra Royals (Women) - Rani Laxmi Bai XI (Women)",
         "saBangladeshDetail": "South Africa — Bangladesh [ 0:208 ]",
         "engGermanyDetail": "UEFA Nations League · Full time result",
         "nbaDetail": "NBA · Regular season",
         "market1x2W1": "1X2: W1",
+        "market1x2W2": "1X2: W2",
         "addToBetSlip": "Add to bet slip"
       },
       "mobileApp": {

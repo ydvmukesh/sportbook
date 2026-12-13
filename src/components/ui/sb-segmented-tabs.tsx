@@ -67,23 +67,23 @@ export function segmentedTabTriggerClass({
     rounded === "end" && "rounded-r-lg",
     active
       ? cn(
-          "bg-primary text-text-on-nav",
-          "[&_img]:brightness-[1.4] [&_img]:invert [&_img]:opacity-100",
-        )
+        "bg-primary text-text-on-nav",
+        "[&_img]:brightness-[1.4] [&_img]:invert [&_img]:opacity-100",
+      )
       : cn(
-          "[&_img]:opacity-85",
-          chrome === "card"
-            ? "bg-sidebar-row-active text-nav-mid"
-            : "bg-primary-hover text-nav-toggle-text",
-        ),
+        "[&_img]:opacity-85",
+        chrome === "card"
+          ? "bg-sidebar-row-active text-nav-mid"
+          : "bg-primary-hover text-nav-toggle-text",
+      ),
     className,
   );
 }
 
 function listClassForLayout(layout: SbSegmentedTabsLayout) {
   return layout === "flush"
-    ? "flex gap-0 overflow-hidden rounded-t-xl bg-sidebar-deck-row"
-    : "flex gap-[0.1rem] overflow-hidden rounded-lg";
+    ? "flex gap-0 overflow-hidden rounded-t-lg bg-sidebar-deck-row"
+    : "flex gap-[0.1rem] overflow-hidden rounded-md";
 }
 
 function roundedForIndex(

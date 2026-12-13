@@ -1,5 +1,6 @@
 "use client";
 
+import { IconChevronDown } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { SidebarSportIcon } from "@/components/layout/sidebar-sport-icon";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
@@ -39,20 +40,15 @@ function SportRowAngleIcon({
   className?: string;
 }) {
   return (
-    <svg
-      viewBox="0 0 32 19"
+    <IconChevronDown
       className={cn(
-        "h-2 w-2.5 shrink-0 transition-transform",
+        "size-4 shrink-0 transition-transform",
         className ?? "text-text-primary",
         expanded && "rotate-180",
       )}
+      stroke={2}
       aria-hidden
-    >
-      <path
-        fill="currentColor"
-        d="M15.2 18.6.4 4c-.5-.5-.5-1.1 0-1.6l1.9-2c.5-.5 1.3-.5 1.7 0l12 11.8L28 .4c.4-.5 1.2-.5 1.7 0l2 2c.4.5.4 1 0 1.6L17 18.6c-.5.5-1.3.5-1.7 0Z"
-      />
-    </svg>
+    />
   );
 }
 
@@ -196,9 +192,9 @@ function SportsMenuBand({
   const headerClass =
     sectionId === "top"
       ? cn(
-          "m-0 bg-sidebar-menu-section-band px-3 pt-2 pb-1",
-          "text-md font-normal text-sidebar-menu-section-label",
-        )
+        "m-0 bg-sidebar-menu-section-band px-3 pt-2 pb-1",
+        "text-md font-normal text-sidebar-menu-section-label",
+      )
       : sportsMenuSectionHeaderClass;
 
   return (

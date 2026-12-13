@@ -1,5 +1,6 @@
 "use client";
 
+import { IconAward, IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { LeftSidebarDeckSection } from "@/components/layout/left-sidebar-deck-section";
 import { SidebarDeckMatchCard } from "@/components/layout/sidebar-deck-match-card";
@@ -15,40 +16,15 @@ type TopGamesSectionProps = {
 };
 
 function AwardTopGamesIcon() {
-  return (
-    <svg viewBox="0 0 38.7 48" className="h-4 w-3 shrink-0" aria-hidden focusable="false">
-      <path
-        fill="currentColor"
-        d="M25.3 31.2a4.4 4.4 0 014-2.3 2.4 2.4 0 002.6-2.7 4.4 4.4 0 012.3-4 2.4 2.4 0 001-3.6 4.5 4.5 0 010-4.6 2.4 2.4 0 00-1-3.6 4.4 4.4 0 01-2.3-4 2.4 2.4 0 00-2.6-2.7 4.4 4.4 0 01-4-2.3 2.4 2.4 0 00-3.7-1 4.5 4.5 0 01-4.6 0 2.4 2.4 0 00-3.6 1 4.4 4.4 0 01-4 2.3 2.4 2.4 0 00-2.6 2.7 4.5 4.5 0 01-2.3 4 2.4 2.4 0 00-1 3.6 4.4 4.4 0 010 4.6 2.4 2.4 0 001 3.6 4.4 4.4 0 012.3 4A2.4 2.4 0 009.4 29a4.4 4.4 0 014 2.3 2.4 2.4 0 003.7 1 4.5 4.5 0 014.6 0 2.4 2.4 0 003.6-1zm-6-5.3a9.6 9.6 0 119.6-9.6 9.6 9.6 0 01-9.5 9.6z"
-      />
-      <path
-        fill="currentColor"
-        d="M9.3 30.3c-1.9 0-2.1-.9-2.1-.9L0 43.6l5.8-.7L9 47.7 15.7 34c-3.5 0-2.2-3.5-6.4-3.6zM31.4 30c-5.3.6-4.2 1.9-5.4 2.9A3.7 3.7 0 0123 34L31 48l2-5.2 5.7.8zM21.4 14.2l-2-4-2 4-4.6.6 3.3 3.2-.8 4.5 4-2.1 4 2-.7-4.4 3.3-3.2-4.5-.6z"
-      />
-    </svg>
-  );
+  return <IconAward className="h-4 w-4 shrink-0" stroke={1.75} aria-hidden />;
 }
 
 function StepAngleLeft() {
-  return (
-    <svg viewBox="0 0 20 33" className="h-2.5 w-1.5" aria-hidden focusable="false">
-      <path
-        fill="currentColor"
-        d="M.9 15.7 15.5.9c.5-.5 1.1-.5 1.6 0l2 1.9c.5.5.5 1.3 0 1.7l-11.8 12 11.8 12c.5.4.5 1.2 0 1.7l-2 2c-.5.4-1 .4-1.6 0L1 17.4c-.5-.5-.5-1.3 0-1.7Z"
-      />
-    </svg>
-  );
+  return <IconChevronLeft className="h-3.5 w-3.5" stroke={2} aria-hidden />;
 }
 
 function StepAngleRight() {
-  return (
-    <svg viewBox="0 0 20 33" className="h-2.5 w-1.5" aria-hidden focusable="false">
-      <path
-        fill="currentColor"
-        d="M19.1 17.3 4.5 32.1c-.5.5-1.1.5-1.6 0l-2-1.9c-.5-.5-.5-1.3 0-1.7l11.8-12L1 4.5C.4 4 .4 3.3.9 2.8l2-2c.5-.4 1-.4 1.6 0L19 15.6c.5.5.5 1.3 0 1.7Z"
-      />
-    </svg>
-  );
+  return <IconChevronRight className="h-3.5 w-3.5" stroke={2} aria-hidden />;
 }
 
 const stepperBtnClass = cn(
@@ -80,11 +56,11 @@ export function TopGamesSection({ locale, feed, stacked }: TopGamesSectionProps)
         className="flex shrink-0 items-center gap-0.5 px-1"
         data-region="left-sidebar-top-games-stepper"
       >
-        <SbTooltip content={t(locale, "sidebar.normal.topGamesPrevious")} side="top" align="end">
+        <SbTooltip content={t(locale, "common.normal.previous")} side="top" align="end">
           <button
             type="button"
             className={stepperBtnClass}
-            aria-label={t(locale, "sidebar.normal.topGamesPrevious")}
+            aria-label={t(locale, "common.normal.previous")}
             onClick={goPrev}
           >
             <StepAngleLeft />
@@ -93,11 +69,11 @@ export function TopGamesSection({ locale, feed, stacked }: TopGamesSectionProps)
         <span className="min-w-10 text-center text-xs text-text-on-nav tabular-nums">
           {safeIndex + 1} / {slideCount}
         </span>
-        <SbTooltip content={t(locale, "sidebar.normal.topGamesNext")} side="top" align="end">
+        <SbTooltip content={t(locale, "common.normal.next")} side="top" align="end">
           <button
             type="button"
             className={stepperBtnClass}
-            aria-label={t(locale, "sidebar.normal.topGamesNext")}
+            aria-label={t(locale, "common.normal.next")}
             onClick={goNext}
           >
             <StepAngleRight />
@@ -123,7 +99,7 @@ export function TopGamesSection({ locale, feed, stacked }: TopGamesSectionProps)
             "flex flex-col overflow-hidden bg-surface-main text-text-primary",
             "animate-[sb-top-games-slide-fade_220ms_ease-out_both]",
             stacked
-              ? "rounded-b-lg"
+              ? "rounded-b-md"
               : "mx-1 mb-1 rounded-xl border border-border-subtle shadow-sm",
           )}
         >

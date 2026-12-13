@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { IconBolt, IconDeviceMobile } from "@tabler/icons-react";
 import { useState } from "react";
 import { RegistrationOneClickFields } from "@/components/registration/registration-one-click-fields";
 import { RegistrationPhoneMegaField } from "@/components/registration/registration-phone-mega-field";
@@ -18,11 +18,6 @@ type RegistrationWidgetProps = {
 
 /** Reference tab order: One-click first. */
 const TABS: RegistrationTab[] = ["oneClick", "phone"];
-
-const TAB_ICONS: Record<RegistrationTab, string> = {
-  phone: "/assets/ui/icon-phone-reg.svg",
-  oneClick: "/assets/ui/icon-fast-reg.svg",
-};
 
 const legalLinkClass =
   "text-registration-legal-link underline underline-offset-2 hover:text-registration-legal-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-registration-legal-link";
@@ -63,14 +58,11 @@ export function RegistrationWidget({ locale }: RegistrationWidgetProps) {
           tooltip: t(locale, `signup.normal.tab.${id}`),
           label: (
             <>
-              <Image
-                src={TAB_ICONS[id]}
-                alt=""
-                width={11}
-                height={15}
-                className="shrink-0"
-                aria-hidden
-              />
+              {id === "oneClick" ? (
+                <IconBolt className="h-3.5 w-3.5 shrink-0" stroke={1.75} aria-hidden />
+              ) : (
+                <IconDeviceMobile className="h-3.5 w-3.5 shrink-0" stroke={1.75} aria-hidden />
+              )}
               <span>{t(locale, `signup.normal.tab.${id}`)}</span>
             </>
           ),
@@ -132,7 +124,7 @@ export function RegistrationWidget({ locale }: RegistrationWidgetProps) {
         href="/"
         variant="primary"
         data-region="registration-bonus-ribbon"
-        className="m-0 w-full rounded-none text-sm font-bold tracking-wide uppercase"
+        className="m-0 w-full rounded-none text-sm  tracking-wide uppercase"
       >
         {t(locale, "signup.normal.firstDepositBonus")}
       </SbButton>

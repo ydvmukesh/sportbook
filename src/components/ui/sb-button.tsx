@@ -9,9 +9,16 @@ import type {
 } from "react";
 
 export type SbButtonVariant = "primary" | "secondary";
+export type SbButtonSize = "sm" | "md" | "lg";
 
 const baseClass =
-  "inline-flex h-control max-h-control min-h-control cursor-pointer items-center justify-center gap-1.5 border-0 px-3 text-md font-medium text-text-on-nav focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cta disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:pointer-events-none aria-disabled:opacity-60";
+"inline-flex cursor-pointer items-center justify-center gap-1.5 border-0 text-text-on-nav focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cta disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:pointer-events-none aria-disabled:opacity-60";
+
+const sizeClass: Record<SbButtonSize, string> = {
+  sm: "h-7 max-h-7 min-h-7 px-2.5 text-sm",
+  md: "h-control max-h-control min-h-control px-3 text-md",
+  lg: "h-9 max-h-9 min-h-9 px-4 text-base",
+};
 
 const variantClass: Record<SbButtonVariant, string> = {
   primary: "bg-primary hover:bg-button-primary-hover",
@@ -37,19 +44,22 @@ export function sbButtonLinkRel(
   return [...tokens].join(" ");
 }
 
-/** Shared action button — primary (brand blue) / secondary (green CTA). Max height 32px (`h-control`). */
+/** Shared action button — primary (brand blue) / secondary (green CTA). Default size `md` is 32px (`h-control`). */
 export function sbButtonClass({
   variant = "primary",
+  size = "md",
   className,
 }: {
   variant?: SbButtonVariant;
+  size?: SbButtonSize;
   className?: string;
 }) {
-  return cn(baseClass, variantClass[variant], className);
+  return cn(baseClass, sizeClass[size], variantClass[variant], className);
 }
 
 type SbButtonCommon = {
   variant?: SbButtonVariant;
+  size?: SbButtonSize;
   className?: string;
   children: ReactNode;
   disabled?: boolean;
@@ -61,13 +71,13 @@ type SbButtonCommon = {
 
 export type SbButtonProps =
   | (SbButtonCommon &
-      Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof SbButtonCommon> & {
-        href?: undefined;
-      })
+    Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof SbButtonCommon> & {
+      href?: undefined;
+    })
   | (SbButtonCommon &
-      Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof SbButtonCommon> & {
-        href: string;
-      });
+    Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof SbButtonCommon> & {
+      href: string;
+    });
 
 function SbButtonContent({
   loading,
@@ -87,6 +97,7 @@ function SbButtonContent({
 export function SbButton(props: SbButtonProps) {
   const {
     variant = "primary",
+    size = "md",
     className,
     children,
     disabled = false,
@@ -98,6 +109,7 @@ export function SbButton(props: SbButtonProps) {
   const inactive = disabled || loading;
   const classes = sbButtonClass({
     variant,
+    size,
     className: cn(loading && "cursor-wait", className),
   });
 

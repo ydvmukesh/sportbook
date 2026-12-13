@@ -68,6 +68,9 @@ export type RightRailFavoriteBetSlide = {
   marketLabelKey: string;
   outcomeLabelKey: string;
   odds: number;
+  oddsText?: string;
+  scoreText?: string;
+  sportIconToken?: string;
   isLive: boolean;
 };
 

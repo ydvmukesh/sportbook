@@ -1,5 +1,6 @@
 "use client";
 
+import { IconStar, IconStarFilled } from "@tabler/icons-react";
 import { LeftSidebarDeckSection } from "@/components/layout/left-sidebar-deck-section";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
@@ -12,30 +13,11 @@ type FavoriteMatchesSectionProps = {
 };
 
 function StarIcon() {
-  return (
-    <svg
-      viewBox="0 0 16 16"
-      className="h-4 w-4 shrink-0"
-      aria-hidden
-      focusable="false"
-    >
-      <path
-        fill="currentColor"
-        d="m8.8.5 2 4.1 4.5.8c.7.2 1 1 .5 1.5l-3.1 3.4.6 4.7c0 .7-.6 1.2-1.3 1l-4-2.1-4 2c-.6.3-1.3-.2-1.3-1l.6-4.6L.3 7c-.5-.5-.3-1.3.4-1.5l4.4-.8L7.3.5a.8.8 0 0 1 1.5 0Z"
-      />
-    </svg>
-  );
+  return <IconStar className="h-4 w-4 shrink-0" stroke={1.75} aria-hidden />;
 }
 
 function FavoriteHintStarIcon() {
-  return (
-    <svg viewBox="0 0 16 16" className="inline h-3.5 w-3.5 align-[-2px] text-accent-cta" aria-hidden>
-      <path
-        fill="currentColor"
-        d="m8.8.5 2 4.1 4.5.8c.7.2 1 1 .5 1.5l-3.1 3.4.6 4.7c0 .7-.6 1.2-1.3 1l-4-2.1-4 2c-.6.3-1.3-.2-1.3-1l.6-4.6L.3 7c-.5-.5-.3-1.3.4-1.5l4.4-.8L7.3.5a.8.8 0 0 1 1.5 0Z"
-      />
-    </svg>
-  );
+  return <IconStarFilled className="inline h-3.5 w-3.5 align-[-2px] text-accent-cta" aria-hidden />;
 }
 
 const sublistItemClass = cn(

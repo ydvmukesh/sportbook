@@ -1,5 +1,6 @@
 "use client";
 
+import { IconBroadcast } from "@tabler/icons-react";
 import { SbSegmentedTabs } from "@/components/ui/sb-segmented-tabs";
 import {
   type SidebarSportsMenuMode,
@@ -15,20 +16,14 @@ type LeftSidebarSportsMenuTabsProps = {
 
 function LiveSignalIcon({ active }: { active: boolean }) {
   return (
-    <svg
-      viewBox="0 0 16 16"
+    <IconBroadcast
       className={cn(
         "h-4 w-4 shrink-0",
         active ? "text-accent-cta" : "text-current",
       )}
+      stroke={1.75}
       aria-hidden
-      focusable="false"
-    >
-      <path
-        fill="currentColor"
-        d="M14.75 8a6.75 6.75 0 0 0-1.98-4.77.75.75 0 0 0-1.06 1.06 5.25 5.25 0 0 1 0 7.42.75.75 0 0 0 1.06 1.06A6.75 6.75 0 0 0 14.75 8ZM1.76 10.58a6.75 6.75 0 0 1 1.47-7.35.75.75 0 0 1 1.06 1.06 5.25 5.25 0 0 0 0 7.42.75.75 0 0 1-1.06 1.06 6.75 6.75 0 0 1-1.47-2.19ZM11 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
-      />
-    </svg>
+    />
   );
 }
 

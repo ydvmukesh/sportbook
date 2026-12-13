@@ -1,5 +1,6 @@
 "use client";
 
+import { IconChevronsLeft, IconChevronsRight } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { useLeftSidebar } from "@/components/layout/left-sidebar-provider";
 import { cn } from "@/lib/cn";
@@ -13,35 +14,11 @@ type LeftSidebarCollapseButtonProps = {
 };
 
 function ChevronDoubleLeftIcon() {
-  return (
-    <svg
-      viewBox="0 0 448 512"
-      className="h-3 w-3 shrink-0"
-      aria-hidden
-      focusable="false"
-    >
-      <path
-        fill="currentColor"
-        d="M390 474 181 265c-5-5-5-13 0-17L390 38c5-5 13-5 17 0l20 20c5 5 5 12 0 17L246 256l181 181c5 5 5 12 0 17l-20 20c-4 5-12 5-17 0zm-143 0l20-20c5-5 5-12 0-17L86 256 267 75c5-5 5-12 0-17l-20-20c-4-5-12-5-17 0L21 248c-5 4-5 12 0 17l209 209c5 5 13 5 17 0z"
-      />
-    </svg>
-  );
+  return <IconChevronsLeft className="h-3.5 w-3.5 shrink-0" stroke={2} aria-hidden />;
 }
 
 function ChevronDoubleRightIcon() {
-  return (
-    <svg
-      viewBox="0 0 448 512"
-      className="h-3 w-3 shrink-0"
-      aria-hidden
-      focusable="false"
-    >
-      <path
-        fill="currentColor"
-        d="M58 38 209 210c5 4 5 12 0 17L58 474c-5 5-13 5-17 0l-20-20c-5-5-5-12 0-17l181-181L21 75c-5-5-5-12 0-17l20-20c4-5 12-5 17 0zm143 0-20 20c-5 5-5 12 0 17l181 181-181 181c-5 5-5 12 0 17l20 20c4 5 12 5 17 0l209-209c5-5 5-13 0-17L218 38c-5-5-13-5-17 0z"
-      />
-    </svg>
-  );
+  return <IconChevronsRight className="h-3.5 w-3.5 shrink-0" stroke={2} aria-hidden />;
 }
 
 export function LeftSidebarCollapseButton({

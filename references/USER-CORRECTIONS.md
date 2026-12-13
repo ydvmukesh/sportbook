@@ -101,6 +101,7 @@
 | REGISTER | Green `bg-accent-cta`, uppercase. |
 | Bonus ribbon | **Solid** `bg-nav-toggle-bg` — **no** blue gradient. |
 | Tests | Default One-click: update registration specs when changing tab default/order. |
+| **i18n shared labels** | Generic shared UI labels (`Previous` / `Next`, etc.) must come from `common.normal.*` in `src/messages/en.json` — do not duplicate per section. |
 
 **Out of scope** unless user sends new screenshot: bet slip band, favorite bet carousel, mobile app widget polish in same pass.
 

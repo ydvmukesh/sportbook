@@ -1,5 +1,6 @@
 "use client";
 
+import { IconChevronLeft, IconChevronRight, IconX } from "@tabler/icons-react";
 import Image from "next/image";
 import { cn } from "@/lib/cn";
 import { useState } from "react";
@@ -14,7 +15,7 @@ type ExpressDayPanelCardProps = {
 
 const stepperBtnClass = cn(
   "inline-flex cursor-pointer items-center justify-center border-0 bg-transparent p-1",
-  "opacity-90 [filter:brightness(0)_invert(1)]",
+  "text-text-on-nav opacity-90",
   "disabled:cursor-default disabled:opacity-35",
 );
 
@@ -58,13 +59,7 @@ export function ExpressDayPanelCard({ locale, panel }: ExpressDayPanelCardProps)
             disabled={stepIndex <= 1}
             aria-label={t(locale, "expressDay.normal.stepperPrevious")}
           >
-            <Image
-              src="/assets/ui/express-angle-left.svg"
-              alt=""
-              width={8}
-              height={14}
-              aria-hidden
-            />
+            <IconChevronLeft className="h-3.5 w-3.5" stroke={2} aria-hidden />
           </button>
           <span className="inline-flex min-w-7 items-baseline justify-center gap-0 text-2xs tabular-nums">
             <span>{stepIndex}</span>
@@ -77,13 +72,7 @@ export function ExpressDayPanelCard({ locale, panel }: ExpressDayPanelCardProps)
             disabled={stepIndex >= panel.stepperTotal}
             aria-label={t(locale, "expressDay.normal.stepperNext")}
           >
-            <Image
-              src="/assets/ui/express-angle-right.svg"
-              alt=""
-              width={8}
-              height={14}
-              aria-hidden
-            />
+            <IconChevronRight className="h-3.5 w-3.5" stroke={2} aria-hidden />
           </button>
         </div>
         <h2 className="m-0 min-w-0 text-center text-xs font-semibold leading-[1.2] text-inherit">
@@ -91,16 +80,10 @@ export function ExpressDayPanelCard({ locale, panel }: ExpressDayPanelCardProps)
         </h2>
         <button
           type="button"
-          className="inline-flex cursor-pointer border-0 bg-transparent p-1 opacity-85 [filter:brightness(0)_invert(1)]"
+          className="inline-flex cursor-pointer border-0 bg-transparent p-1 text-text-on-nav opacity-85"
           aria-label={t(locale, "expressDay.normal.dismissPanel")}
         >
-          <Image
-            src="/assets/ui/express-times.svg"
-            alt=""
-            width={12}
-            height={12}
-            aria-hidden
-          />
+          <IconX className="h-3.5 w-3.5" stroke={2} aria-hidden />
         </button>
       </header>
       <ul className="m-0 flex flex-1 list-none flex-col gap-px bg-express-surface p-1">
