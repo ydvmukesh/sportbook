@@ -54,7 +54,7 @@ export function RightRail({
         >
           <div
             data-region="right-rail-toolbar"
-            className="mb-1.5 flex min-h-9 w-full shrink-0 items-center"
+            className="flex min-h-9 w-full shrink-0 items-center"
           >
             <RightRailCollapseButton locale={locale} collapsed={collapsed} />
           </div>

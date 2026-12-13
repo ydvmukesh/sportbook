@@ -15,8 +15,8 @@ export type SbSegmentedTabItem = {
   label: ReactNode;
   tabId?: string;
   panelId?: string;
-  /** Optional hover/focus tooltip (e.g. LIVE/SPORTS flush tabs). */
-  tooltip?: ReactNode;
+  /** Optional hover/focus tooltip; defaults to `label` unless explicitly `false`. */
+  tooltip?: ReactNode | false;
 };
 
 export type SbSegmentedTabsProps = {
@@ -58,7 +58,7 @@ export function segmentedTabTriggerClass({
   className?: string;
 }) {
   return cn(
-    "flex h-control min-h-control w-full min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 border-0",
+    "flex h-control min-h-control w-full min-w-0 flex-1 cursor-pointer items-center justify-center gap-1 border-0",
     "px-2 text-md font-medium",
     chrome === "column" ? tabHoverColumn : tabHoverCard,
     chrome === "column" && "uppercase tracking-wide",
@@ -142,15 +142,17 @@ export function SbSegmentedTabs({
           );
 
           const key = item.id;
+          const tooltipContent =
+            item.tooltip === false ? null : (item.tooltip ?? item.label);
 
-          if (!item.tooltip) {
+          if (!tooltipContent) {
             return <div key={key} className="flex min-w-0 flex-1">{tabButton}</div>;
           }
 
           return (
             <SbTooltip
               key={key}
-              content={item.tooltip}
+              content={tooltipContent}
               side={resolvedTooltipSide}
               align="center"
             >

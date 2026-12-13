@@ -122,9 +122,9 @@ export function RightRailMobileAppWidget({
             onClick={(e) => e.preventDefault()}
           >
             {platform === "android" ? (
-              <IconBrandAndroid className="h-3.5 w-3.5 shrink-0" stroke={1.75} aria-hidden />
+              <IconBrandAndroid className="size-4 shrink-0" stroke={1.75} aria-hidden />
             ) : (
-              <IconBrandApple className="h-3.5 w-3.5 shrink-0" stroke={1.75} aria-hidden />
+              <IconBrandApple className="size-4 shrink-0" stroke={1.75} aria-hidden />
             )}
             <span>
               <span className="block text-[10px] leading-tight">
@@ -171,9 +171,9 @@ function MobileAppTabList({
             onClick={() => onPlatformChange(tab.id)}
           >
             {tab.id === "android" ? (
-              <IconBrandAndroid className="h-3.5 w-3.5 shrink-0" stroke={1.75} aria-hidden />
+              <IconBrandAndroid className="size-4 shrink-0" stroke={1.75} aria-hidden />
             ) : (
-              <IconBrandApple className="h-3.5 w-3.5 shrink-0" stroke={1.75} aria-hidden />
+              <IconBrandApple className="size-4 shrink-0" stroke={1.75} aria-hidden />
             )}
             <span>{t(locale, tab.labelKey)}</span>
           </button>

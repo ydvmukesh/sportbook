@@ -6,7 +6,7 @@
     "dpr": 1,
     "playwrightProject": "desktop-reference"
   },
-  "nextId": "P8.13",
+  "nextId": "P8.15",
   "entries": [
     {
       "id": "P8.0",
@@ -251,6 +251,36 @@
       },
       "status": "IN_PROGRESS",
       "evidenceNotes": "Bet slip / My bets flush tabs; YOUR BETS + gear; white empty slip box on #e9eef2 band; Bet on the favorite! 1/3 carousel with peek; Agra District Wo... LIVE; The Blossoms (Women) - Wonder Womens (Women) [ 101:0 ]; 1.744 pill + 1X2: W2; Add to bet slip; REGISTRATION green CTA SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.13",
+      "received": "2026-12-13",
+      "viewport": "1920x1080",
+      "region": "bet-slip-save-load",
+      "file": "p8-13-bet-slip-save-load.png",
+      "componentTargets": [
+        "src/components/bet-slip/bet-slip-save-load.tsx",
+        "src/messages/en.json"
+      ],
+      "compareTarget": {
+        "dataUi": "coupon-save-load",
+        "regressionCeiling": 0.85
+      },
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "Flush Save/Load tabs (Save #276aa5 white + upload icon, Load #205583 #a1bcd4 + download icon); white card body (#fff); heading Save bet slip (#276aa5 text-md semibold); copy Save your bet slip to get back to it later or share it with friends (#276aa5 text-sm); full-width SAVE button (#d4dee8/#e9eef2 muted when empty, h-32px, rounded-md uppercase) SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.14",
+      "received": "2026-12-14",
+      "viewport": "1920x1080",
+      "region": "bet-slip-load-tab",
+      "file": "p8-14-bet-slip-load-tab.png",
+      "componentTargets": [
+        "src/components/bet-slip/bet-slip-save-load.tsx",
+        "src/messages/en.json"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "Load tab active (#276aa5 white); heading Load bet slip (#276aa5 text-md semibold); copy Enter a previously generated bet slip code to load events (#276aa5 text-sm); input Bet slip code (h-32px rounded-md border #c0d0de placeholder #7599b8); LOAD button (#e9eef2 muted when empty, h-32px rounded-md uppercase) SCREENSHOT_DERIVED."
     }
   ],
   "entrySchema": {

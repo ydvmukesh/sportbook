@@ -89,7 +89,7 @@ export function LeftSidebarShell({
     >
       <div
         className={cn(
-          "flex min-h-0 flex-1 flex-col gap-2 pt-1 pb-2",
+          "flex min-h-0 flex-1 flex-col gap-2 pb-2",
           "lg:group-data-[collapsed=true]/ls:relative lg:group-data-[collapsed=true]/ls:overflow-visible",
         )}
         data-region="left-sidebar-inner"

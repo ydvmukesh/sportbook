@@ -1,6 +1,6 @@
 import {
+  IconBrandYoutube,
   IconChartBar,
-  IconPlayerPlay,
   IconSoccerField,
   IconTable,
   IconTrendingUp,
@@ -34,7 +34,7 @@ export function EventActionBar({
   const showStreamGroup = Boolean(streamAvailable && isLive);
 
   const streamActions: ActionIcon[] = [
-    { Icon: IconPlayerPlay, labelKey: "match.normal.stream", accent: true },
+    { Icon: IconBrandYoutube, labelKey: "match.normal.stream", accent: true },
     { Icon: IconSoccerField, labelKey: "match.normal.fieldZone" },
   ];
 
@@ -82,7 +82,7 @@ function ActionButton({
     >
       <Icon
         className={cn(
-          "h-3.5 w-3.5",
+          "size-4",
           action.accent ? "text-accent-cta" : "opacity-75",
         )}
         stroke={1.75}

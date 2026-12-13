@@ -44,7 +44,7 @@ export function ChampionshipGroup({
       >
         <div className="flex min-w-0 items-center gap-1">
           <IconWorld
-            className="h-3.5 w-3.5 shrink-0 text-text-primary opacity-85"
+            className="size-4 shrink-0 text-text-primary opacity-85"
             stroke={1.75}
             data-ui="match-champ-icon"
             aria-hidden

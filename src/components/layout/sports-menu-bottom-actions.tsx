@@ -33,7 +33,7 @@ export function SportsMenuBottomActions({
           <li key={link.id}>
             <SbButton
               href={link.href}
-              variant="soft"
+              variant="subtle"
               className="w-full rounded-lg uppercase"
             >
               {t(locale, link.labelKey)}

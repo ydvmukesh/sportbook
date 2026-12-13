@@ -52,7 +52,7 @@ function SelectCaret({ open }: { open: boolean }) {
   return (
     <IconChevronDown
       className={cn(
-        "h-3.5 w-3.5 shrink-0 transition-transform",
+        "size-4 shrink-0 transition-transform",
         open && "rotate-180",
       )}
       stroke={2}
@@ -347,26 +347,26 @@ export function SbScrollSelect({
   const listPortal =
     open && listPanel && typeof document !== "undefined"
       ? createPortal(
-          <div
-            ref={panelRef}
-            data-ui="sb-scroll-select-panel"
-            data-placement={listPanel.placement}
-            className={cn(
-              "fixed z-[55] overflow-hidden rounded-lg border border-dropdown-row-border",
-              "bg-surface-main shadow-sm",
-              listPanel.placement === "bottom" && "rounded-t-none border-t-0",
-              listPanel.placement === "top" && "rounded-b-none border-b-0",
-            )}
-            style={{
-              top: listPanel.top,
-              left: listPanel.left,
-              width: listPanel.width,
-            }}
-          >
-            {listContent}
-          </div>,
-          document.body,
-        )
+        <div
+          ref={panelRef}
+          data-ui="sb-scroll-select-panel"
+          data-placement={listPanel.placement}
+          className={cn(
+            "fixed z-[55] overflow-hidden rounded-lg border border-dropdown-row-border",
+            "bg-surface-main shadow-sm",
+            listPanel.placement === "bottom" && "rounded-t-none border-t-0",
+            listPanel.placement === "top" && "rounded-b-none border-b-0",
+          )}
+          style={{
+            top: listPanel.top,
+            left: listPanel.left,
+            width: listPanel.width,
+          }}
+        >
+          {listContent}
+        </div>,
+        document.body,
+      )
       : null;
 
   return (

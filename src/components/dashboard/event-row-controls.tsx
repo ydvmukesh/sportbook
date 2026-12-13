@@ -19,7 +19,7 @@ export function EventRowControls({ locale }: EventRowControlsProps) {
         tabIndex={-1}
         aria-label={t(locale, "match.normal.pin")}
       >
-        <IconPin className="h-3.5 w-3.5" stroke={1.75} aria-hidden />
+        <IconPin className="size-4" stroke={1.75} aria-hidden />
       </button>
       <button
         type="button"
@@ -27,7 +27,7 @@ export function EventRowControls({ locale }: EventRowControlsProps) {
         tabIndex={-1}
         aria-label={t(locale, "match.normal.favorite")}
       >
-        <IconStar className="h-3.5 w-3.5 opacity-60" stroke={1.75} aria-hidden />
+        <IconStar className="size-4 opacity-60" stroke={1.75} aria-hidden />
       </button>
     </div>
   );

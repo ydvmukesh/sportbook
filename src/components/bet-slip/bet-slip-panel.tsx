@@ -3,6 +3,7 @@
 import { IconSettings } from "@tabler/icons-react";
 import { useState } from "react";
 import { SbButton } from "@/components/ui/sb-button";
+import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import { SbSegmentedTabs } from "@/components/ui/sb-segmented-tabs";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
@@ -54,12 +55,13 @@ export function BetSlipPanel({ locale, favoriteBetsFeed }: BetSlipPanelProps) {
         />
 
         {couponTab === "slip" ? (
-          <div
-            role="tabpanel"
-            id="sb-coupon-panel-slip"
-            aria-labelledby="sb-coupon-tab-slip"
-            className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto scroll-smooth p-2"
-          >
+          <SbScrollArea className="min-h-0 flex-1">
+            <div
+              role="tabpanel"
+              id="sb-coupon-panel-slip"
+              aria-labelledby="sb-coupon-tab-slip"
+              className="flex flex-col gap-2 p-2"
+            >
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm font-medium tracking-wide text-nav-mid uppercase">
                 {t(locale, "shell.normal.betSlipEmpty")}
@@ -146,20 +148,23 @@ export function BetSlipPanel({ locale, favoriteBetsFeed }: BetSlipPanelProps) {
                 </div>
               </div>
             ) : null}
-          </div>
-        ) : (
-          <div
-            role="tabpanel"
-            id="sb-coupon-panel-my-bets"
-            aria-labelledby="sb-coupon-tab-my-bets"
-            className="flex min-h-0 flex-1 flex-col overflow-y-auto scroll-smooth p-2"
-          >
-            <div className="flex min-h-24 flex-col rounded-md bg-surface-main p-2">
-              <p className="m-0 px-1 py-3 text-center text-xs leading-[1.45] text-balance text-nav-mid">
-                {t(locale, "betSlip.normal.myBetsEmpty")}
-              </p>
             </div>
-          </div>
+          </SbScrollArea>
+        ) : (
+          <SbScrollArea className="min-h-0 flex-1">
+            <div
+              role="tabpanel"
+              id="sb-coupon-panel-my-bets"
+              aria-labelledby="sb-coupon-tab-my-bets"
+              className="flex flex-col p-2"
+            >
+              <div className="flex min-h-24 flex-col rounded-md bg-surface-main p-2">
+                <p className="m-0 px-1 py-3 text-center text-xs leading-[1.45] text-balance text-nav-mid">
+                  {t(locale, "betSlip.normal.myBetsEmpty")}
+                </p>
+              </div>
+            </div>
+          </SbScrollArea>
         )}
         <div className="shrink-0 px-2 pt-1 pb-2">
           <RightRailRegistrationFooter locale={locale} />

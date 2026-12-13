@@ -59,7 +59,7 @@ export function ExpressDayPanelCard({ locale, panel }: ExpressDayPanelCardProps)
             disabled={stepIndex <= 1}
             aria-label={t(locale, "expressDay.normal.stepperPrevious")}
           >
-            <IconChevronLeft className="h-3.5 w-3.5" stroke={2} aria-hidden />
+            <IconChevronLeft className="size-4" stroke={2} aria-hidden />
           </button>
           <span className="inline-flex min-w-7 items-baseline justify-center gap-0 text-2xs tabular-nums">
             <span>{stepIndex}</span>
@@ -72,7 +72,7 @@ export function ExpressDayPanelCard({ locale, panel }: ExpressDayPanelCardProps)
             disabled={stepIndex >= panel.stepperTotal}
             aria-label={t(locale, "expressDay.normal.stepperNext")}
           >
-            <IconChevronRight className="h-3.5 w-3.5" stroke={2} aria-hidden />
+            <IconChevronRight className="size-4" stroke={2} aria-hidden />
           </button>
         </div>
         <h2 className="m-0 min-w-0 text-center text-xs font-semibold leading-[1.2] text-inherit">
@@ -83,7 +83,7 @@ export function ExpressDayPanelCard({ locale, panel }: ExpressDayPanelCardProps)
           className="inline-flex cursor-pointer border-0 bg-transparent p-1 text-text-on-nav opacity-85"
           aria-label={t(locale, "expressDay.normal.dismissPanel")}
         >
-          <IconX className="h-3.5 w-3.5" stroke={2} aria-hidden />
+          <IconX className="size-4" stroke={2} aria-hidden />
         </button>
       </header>
       <ul className="m-0 flex flex-1 list-none flex-col gap-px bg-express-surface p-1">

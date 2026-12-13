@@ -40,7 +40,7 @@ export function RightRailCollapseButton({
             event.currentTarget.blur();
           }}
         >
-          <IconChevronsLeft className="h-3.5 w-3.5 shrink-0" stroke={2} aria-hidden />
+          <IconChevronsLeft className="size-4 shrink-0" stroke={2} aria-hidden />
         </button>
       </SbTooltip>
     );
@@ -60,7 +60,7 @@ export function RightRailCollapseButton({
       }}
     >
       <span className="truncate">{label}</span>
-      <IconChevronsRight className="h-3.5 w-3.5 shrink-0" stroke={2} aria-hidden />
+      <IconChevronsRight className="size-4 shrink-0" stroke={2} aria-hidden />
     </button>
   );
 }

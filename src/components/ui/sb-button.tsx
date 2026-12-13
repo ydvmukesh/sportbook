@@ -8,11 +8,11 @@ import type {
   ReactNode,
 } from "react";
 
-export type SbButtonVariant = "primary" | "secondary";
+export type SbButtonVariant = "primary" | "secondary" | "subtle";
 export type SbButtonSize = "sm" | "md" | "lg";
 
 const baseClass =
-"inline-flex cursor-pointer items-center justify-center gap-1.5 border-0 text-text-on-nav focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cta disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:pointer-events-none aria-disabled:opacity-60";
+  "inline-flex cursor-pointer items-center justify-center gap-1.5 border-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cta disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:pointer-events-none aria-disabled:opacity-60";
 
 const sizeClass: Record<SbButtonSize, string> = {
   sm: "h-7 max-h-7 min-h-7 px-2.5 text-sm",
@@ -21,8 +21,9 @@ const sizeClass: Record<SbButtonSize, string> = {
 };
 
 const variantClass: Record<SbButtonVariant, string> = {
-  primary: "bg-primary hover:bg-button-primary-hover",
-  secondary: "bg-accent-cta hover:bg-button-secondary-hover",
+  primary: "bg-primary text-text-on-nav hover:bg-button-primary-hover",
+  secondary: "bg-accent-cta text-text-on-nav hover:bg-button-secondary-hover",
+  subtle: "bg-sidebar-sport-sublink-bg text-sidebar-sport-sublink-text hover:bg-sidebar-sport-sublink-bg-hover focus-visible:outline-nav-mid",
 };
 
 /** `target="_blank"` → ensures `noopener noreferrer` on `rel`. */

@@ -1,14 +1,11 @@
 "use client";
 
-import { FavoriteMatchesSection } from "@/components/layout/favorite-matches-section";
+import { LeftSidebarDeck } from "@/components/layout/left-sidebar-deck";
 import { LeftSidebarLiveMenuHeader } from "@/components/layout/left-sidebar-live-menu-header";
 import { LeftSidebarShell } from "@/components/layout/left-sidebar-shell";
 import { LeftSidebarSportsMenuTabs } from "@/components/layout/left-sidebar-sports-menu-tabs";
 import { SportsMenuBottomActions } from "@/components/layout/sports-menu-bottom-actions";
 import { LeftSidebarSportsTree } from "@/components/layout/left-sidebar-sports-tree";
-import { RecommendedSection } from "@/components/layout/recommended-section";
-import { TopCompetitionsSection } from "@/components/layout/top-competitions-section";
-import { TopGamesSection } from "@/components/layout/top-games-section";
 import { useLeftSidebar } from "@/components/layout/left-sidebar-provider";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import type {
@@ -45,17 +42,13 @@ export function SportsSidebar({
       locale={locale}
       collapsed={collapsed}
       deck={
-        <>
-          <div
-            className="flex flex-col divide-y divide-white/15 overflow-hidden rounded-lg bg-sidebar-deck-row shadow-[0_2px_6px_rgb(0_0_0_/_12%)]"
-            data-region="left-sidebar-deck-stack"
-          >
-            <FavoriteMatchesSection locale={locale} feed={favoriteMatches} stacked />
-            <RecommendedSection locale={locale} feed={recommended} stacked />
-            <TopCompetitionsSection locale={locale} feed={topCompetitions} stacked />
-            <TopGamesSection locale={locale} feed={topGames} stacked />
-          </div>
-        </>
+        <LeftSidebarDeck
+          locale={locale}
+          favoriteMatches={favoriteMatches}
+          recommended={recommended}
+          topCompetitions={topCompetitions}
+          topGames={topGames}
+        />
       }
     >
       <>

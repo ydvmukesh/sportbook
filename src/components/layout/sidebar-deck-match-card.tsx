@@ -1,9 +1,9 @@
 "use client";
 
 import {
+  IconBrandYoutube,
   IconChevronDown,
   IconCricket,
-  IconPlayerPlay,
   IconStar,
 } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
@@ -19,11 +19,11 @@ function deckMatchHref(match: MatchCard): string {
 }
 
 function CricketSportIcon() {
-  return <IconCricket className="h-3.5 w-3.5 shrink-0 text-nav-mid" stroke={1.75} aria-hidden />;
+  return <IconCricket className="size-4 shrink-0 text-nav-mid" stroke={1.75} aria-hidden />;
 }
 
 function StreamPlayIcon() {
-  return <IconPlayerPlay className="h-3 w-3 shrink-0 text-nav-mid" stroke={1.75} aria-hidden />;
+  return <IconBrandYoutube className="h-3 w-3 shrink-0 text-nav-mid" stroke={1.75} aria-hidden />;
 }
 
 function HollowStarIcon() {
@@ -92,62 +92,62 @@ export function SidebarDeckMatchCard({
           aria-label={eventLabel}
         />
         <div className="pointer-events-none relative z-10 flex flex-col gap-1 p-2 pb-0">
-        <div className="flex items-start gap-1.5" data-region="game-teams-details-header">
-          <CricketSportIcon />
-          <p className="m-0 block min-w-0 flex-1 truncate text-sm text-nav-mid">
-            {t(locale, match.headerKey)}
-          </p>
-          <SbTooltip content={t(locale, "match.normal.stream")} side="top" align="end">
-            <button
-              type="button"
-              className="pointer-events-auto shrink-0 cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid"
-              aria-label={t(locale, "match.normal.stream")}
-            >
-              <StreamPlayIcon />
-            </button>
-          </SbTooltip>
-          {showFavoriteStar ? (
-            <SbTooltip content={t(locale, "sidebar.normal.addToFavorites")} side="top" align="end">
+          <div className="flex items-start gap-1.5" data-region="game-teams-details-header">
+            <CricketSportIcon />
+            <p className="m-0 block min-w-0 flex-1 truncate text-sm text-nav-mid">
+              {t(locale, match.headerKey)}
+            </p>
+            <SbTooltip content={t(locale, "match.normal.stream")} side="top" align="end">
               <button
                 type="button"
                 className="pointer-events-auto shrink-0 cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid"
-                aria-label={t(locale, "sidebar.normal.addToFavorites")}
+                aria-label={t(locale, "match.normal.stream")}
               >
-                <HollowStarIcon />
+                <StreamPlayIcon />
               </button>
             </SbTooltip>
-          ) : null}
-        </div>
-        <p className="game__label m-0 line-clamp-2 text-xs leading-tooltip text-accent-cta">
-          {t(locale, match.metaKey)}
-        </p>
-        <ul className="m-0 flex list-none flex-col gap-1 p-0">
-          <li className="flex items-center gap-1.5 text-sm text-text-primary">
-            <span
-              className="size-3 shrink-0 rounded-full border border-border-subtle bg-surface-odds"
-              aria-hidden
-            />
-            <span className="min-w-0 flex-1 truncate">{home}</span>
-            {match.homeScore ? (
-              <span className="scores__num shrink-0 text-sm font-bold tabular-nums text-text-primary">
-                {match.homeScore}
-              </span>
+            {showFavoriteStar ? (
+              <SbTooltip content={t(locale, "sidebar.normal.addToFavorites")} side="top" align="end">
+                <button
+                  type="button"
+                  className="pointer-events-auto shrink-0 cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid"
+                  aria-label={t(locale, "sidebar.normal.addToFavorites")}
+                >
+                  <HollowStarIcon />
+                </button>
+              </SbTooltip>
             ) : null}
-          </li>
-          <li className="flex items-center gap-1.5 text-sm text-text-primary">
-            <span
-              className="size-3 shrink-0 rounded-full border border-border-subtle bg-surface-odds"
-              aria-hidden
-            />
-            <span className="min-w-0 flex-1 truncate">{away}</span>
-            {match.awayScore ? (
-              <span className="scores__num flex shrink-0 items-center gap-0.5 text-sm font-bold tabular-nums text-text-primary">
-                {hasLiveScores ? <BattingIcon /> : null}
-                {match.awayScore}
-              </span>
-            ) : null}
-          </li>
-        </ul>
+          </div>
+          <p className="game__label m-0 line-clamp-2 text-xs leading-tooltip text-accent-cta">
+            {t(locale, match.metaKey)}
+          </p>
+          <ul className="m-0 flex list-none flex-col gap-1 p-0">
+            <li className="flex items-center gap-1.5 text-sm text-text-primary">
+              <span
+                className="size-3 shrink-0 rounded-full border border-border-subtle bg-surface-odds"
+                aria-hidden
+              />
+              <span className="min-w-0 flex-1 truncate">{home}</span>
+              {match.homeScore ? (
+                <span className="scores__num shrink-0 text-sm font-bold tabular-nums text-text-primary">
+                  {match.homeScore}
+                </span>
+              ) : null}
+            </li>
+            <li className="flex items-center gap-1.5 text-sm text-text-primary">
+              <span
+                className="size-3 shrink-0 rounded-full border border-border-subtle bg-surface-odds"
+                aria-hidden
+              />
+              <span className="min-w-0 flex-1 truncate">{away}</span>
+              {match.awayScore ? (
+                <span className="scores__num flex shrink-0 items-center gap-0.5 text-sm font-bold tabular-nums text-text-primary">
+                  {hasLiveScores ? <BattingIcon /> : null}
+                  {match.awayScore}
+                </span>
+              ) : null}
+            </li>
+          </ul>
         </div>
       </div>
       {hasLiveScores ? (

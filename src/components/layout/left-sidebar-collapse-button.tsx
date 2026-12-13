@@ -14,11 +14,11 @@ type LeftSidebarCollapseButtonProps = {
 };
 
 function ChevronDoubleLeftIcon() {
-  return <IconChevronsLeft className="h-3.5 w-3.5 shrink-0" stroke={2} aria-hidden />;
+  return <IconChevronsLeft className="size-4 shrink-0" stroke={2} aria-hidden />;
 }
 
 function ChevronDoubleRightIcon() {
-  return <IconChevronsRight className="h-3.5 w-3.5 shrink-0" stroke={2} aria-hidden />;
+  return <IconChevronsRight className="size-4 shrink-0" stroke={2} aria-hidden />;
 }
 
 export function LeftSidebarCollapseButton({

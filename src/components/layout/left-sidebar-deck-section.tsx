@@ -10,8 +10,10 @@ type LeftSidebarDeckSectionProps = {
   locale: Locale;
   /** `data-region` value for e2e / debugging */
   region: string;
-  /** Message key for row title and section `aria-label` */
-  titleMessageKey: string;
+  /** Message key for row title and section `aria-label` (used when `title` is omitted). */
+  titleMessageKey?: string;
+  /** Direct title node (alternative to `titleMessageKey`). */
+  title?: ReactNode;
   icon: ReactNode;
   /** Optional control cluster before the angle toggle (e.g. Top Games stepper). */
   trailing?: ReactNode;
@@ -29,6 +31,7 @@ export function LeftSidebarDeckSection({
   locale,
   region,
   titleMessageKey,
+  title,
   icon,
   trailing,
   children,
@@ -37,14 +40,15 @@ export function LeftSidebarDeckSection({
 }: LeftSidebarDeckSectionProps) {
   const panelId = useId();
   const [expanded, setExpanded] = useState(defaultExpanded);
-  const sectionLabel = t(locale, titleMessageKey);
+  const resolvedTitle = title ?? (titleMessageKey ? t(locale, titleMessageKey) : "");
+  const ariaLabel = typeof resolvedTitle === "string" ? resolvedTitle : region;
 
   const toggleExpanded = () => setExpanded((open) => !open);
 
   return (
     <section
       data-region={region}
-      aria-label={sectionLabel}
+      aria-label={ariaLabel}
       className={cn("flex flex-col", stacked ? "gap-0" : "gap-1")}
     >
       <div
@@ -65,7 +69,7 @@ export function LeftSidebarDeckSection({
           onClick={toggleExpanded}
         >
           {icon}
-          <span className="truncate">{sectionLabel}</span>
+          <span className="truncate">{resolvedTitle}</span>
         </button>
         {trailing}
         <LeftSidebarSectionToggle

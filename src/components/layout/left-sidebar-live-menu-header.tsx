@@ -1,6 +1,6 @@
 "use client";
 
-import { IconPlayerPlay, IconWorld } from "@tabler/icons-react";
+import { IconBrandYoutube, IconWorld } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import { cn } from "@/lib/cn";
@@ -13,7 +13,7 @@ type LeftSidebarLiveMenuHeaderProps = {
 };
 
 function StreamIcon() {
-  return <IconPlayerPlay className="h-3.5 w-3.5 shrink-0" stroke={1.75} aria-hidden />;
+  return <IconBrandYoutube className="size-4 shrink-0" stroke={1.75} aria-hidden />;
 }
 
 function GlobeIcon() {
@@ -62,7 +62,7 @@ export function LeftSidebarLiveMenuHeader({
               type="button"
               className={cn(
                 liveSubtabClass,
-                "text-nav-toggle-text font-normal hover:text-nav-mid",
+                "text-text-muted font-normal hover:text-nav-mid",
                 liveCoverage === "stream" && "font-semibold text-nav-mid",
               )}
               aria-label={streamTooltip}

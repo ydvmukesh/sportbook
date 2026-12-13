@@ -59,9 +59,9 @@ export function RegistrationWidget({ locale }: RegistrationWidgetProps) {
           label: (
             <>
               {id === "oneClick" ? (
-                <IconBolt className="h-3.5 w-3.5 shrink-0" stroke={1.75} aria-hidden />
+                <IconBolt className="size-4 shrink-0" stroke={1.75} aria-hidden />
               ) : (
-                <IconDeviceMobile className="h-3.5 w-3.5 shrink-0" stroke={1.75} aria-hidden />
+                <IconDeviceMobile className="size-4 shrink-0" stroke={1.75} aria-hidden />
               )}
               <span>{t(locale, `signup.normal.tab.${id}`)}</span>
             </>

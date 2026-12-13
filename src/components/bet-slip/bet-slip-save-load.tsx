@@ -2,6 +2,8 @@
 
 import { IconDownload, IconUpload } from "@tabler/icons-react";
 import { useState } from "react";
+import { SbButton } from "@/components/ui/sb-button";
+import { SbSegmentedTabs } from "@/components/ui/sb-segmented-tabs";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
@@ -11,12 +13,7 @@ type BetSlipSaveLoadProps = {
   locale: Locale;
 };
 
-const actionBtn = cn(
-  "flex h-control min-h-control flex-1 cursor-pointer items-center justify-center gap-1.5 border-0 px-3",
-  "text-md font-medium text-text-on-nav",
-  "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
-  "disabled:cursor-not-allowed disabled:opacity-65",
-);
+type SaveLoadTab = "save" | "load";
 
 export function BetSlipSaveLoad({ locale }: BetSlipSaveLoadProps) {
   const {
@@ -25,6 +22,8 @@ export function BetSlipSaveLoad({ locale }: BetSlipSaveLoadProps) {
     saveSlipToStorage,
     loadSlipFromStorage,
   } = useBetSlip();
+  const [activeTab, setActiveTab] = useState<SaveLoadTab>("save");
+  const [slipCode, setSlipCode] = useState("");
   const [statusKey, setStatusKey] = useState<string | null>(null);
 
   function onSave() {
@@ -43,45 +42,104 @@ export function BetSlipSaveLoad({ locale }: BetSlipSaveLoadProps) {
     setStatusKey("betSlip.normal.loaded");
   }
 
-  const canLoad = Boolean(savedSnapshot?.selections.length);
+  const canSave = selections.length > 0;
+  const canLoad = Boolean(savedSnapshot?.selections.length) || slipCode.trim().length > 0;
+  const isSaveTab = activeTab === "save";
+  const actionDisabled = isSaveTab ? !canSave : !canLoad;
 
   return (
-    <div data-ui="coupon-save-load" className="flex flex-col">
-      <div className="flex overflow-hidden rounded-md">
-        <button
+    <div
+      data-ui="coupon-save-load"
+      className="flex flex-col overflow-hidden rounded-lg bg-surface-main"
+    >
+      <SbSegmentedTabs
+        layout="flush"
+        className="shrink-0 px-0 pt-0"
+        listClassName="[&_button]:normal-case [&_button]:tracking-normal"
+        ariaLabel={t(locale, "betSlip.normal.saveLoadTabsLabel")}
+        value={activeTab}
+        onValueChange={(id) => {
+          setActiveTab(id as SaveLoadTab);
+          setStatusKey(null);
+        }}
+        items={[
+          {
+            id: "save",
+            tabId: "sb-save-load-tab-save",
+            panelId: "sb-save-load-panel-save",
+            label: (
+              <>
+                <IconUpload className="h-4 w-4 shrink-0" stroke={1.75} aria-hidden />
+                <span>{t(locale, "betSlip.normal.save")}</span>
+              </>
+            ),
+          },
+          {
+            id: "load",
+            tabId: "sb-save-load-tab-load",
+            panelId: "sb-save-load-panel-load",
+            label: (
+              <>
+                <IconDownload className="h-4 w-4 shrink-0" stroke={1.75} aria-hidden />
+                <span>{t(locale, "betSlip.normal.load")}</span>
+              </>
+            ),
+          },
+        ]}
+      />
+      <div
+        role="tabpanel"
+        id={`sb-save-load-panel-${activeTab}`}
+        aria-labelledby={`sb-save-load-tab-${activeTab}`}
+        className="flex flex-col gap-2.5 p-3"
+      >
+        <div className="flex flex-col gap-1">
+          <h3 className="m-0 text-md font-semibold text-nav-mid">
+            {t(locale, isSaveTab ? "betSlip.normal.saveTitle" : "betSlip.normal.loadTitle")}
+          </h3>
+          <p className="m-0 text-sm leading-snug text-nav-mid">
+            {t(
+              locale,
+              isSaveTab ? "betSlip.normal.saveDescription" : "betSlip.normal.loadDescription",
+            )}
+          </p>
+        </div>
+        {!isSaveTab ? (
+          <input
+            type="text"
+            value={slipCode}
+            onChange={(e) => setSlipCode(e.target.value)}
+            placeholder={t(locale, "betSlip.normal.loadCodePlaceholder")}
+            aria-label={t(locale, "betSlip.normal.loadCodePlaceholder")}
+            className={cn(
+              "h-control min-h-control w-full rounded-md border border-tooltip-border bg-surface-main px-2.5",
+              "text-md text-nav-mid placeholder:text-text-muted",
+              "focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent-cta",
+            )}
+          />
+        ) : null}
+        <SbButton
           type="button"
+          variant="primary"
+          disabled={actionDisabled}
+          onClick={isSaveTab ? onSave : onLoad}
           className={cn(
-            actionBtn,
-            "bg-primary hover:bg-button-primary-hover",
+            "w-full rounded-md font-medium uppercase",
+            actionDisabled && "bg-border-list text-text-muted opacity-100",
           )}
-          onClick={onSave}
-          disabled={selections.length === 0}
         >
-          <IconUpload className="h-4 w-4 shrink-0" stroke={1.75} aria-hidden />
-          <span>{t(locale, "betSlip.normal.save")}</span>
-        </button>
-        <button
-          type="button"
-          className={cn(
-            actionBtn,
-            "bg-primary-hover text-nav-toggle-text hover:bg-primary-emphasis hover:text-text-on-nav",
-          )}
-          onClick={onLoad}
-          disabled={!canLoad}
-        >
-          <IconDownload className="h-4 w-4 shrink-0" stroke={1.75} aria-hidden />
-          <span>{t(locale, "betSlip.normal.load")}</span>
-        </button>
+          {t(locale, isSaveTab ? "betSlip.normal.save" : "betSlip.normal.load")}
+        </SbButton>
+        {statusKey ? (
+          <p
+            role="status"
+            aria-live="polite"
+            className="m-0 text-2xs leading-[1.35] text-accent-cta"
+          >
+            {t(locale, statusKey)}
+          </p>
+        ) : null}
       </div>
-      {statusKey ? (
-        <p
-          role="status"
-          aria-live="polite"
-          className="mt-1 text-2xs leading-[1.35] text-accent-cta"
-        >
-          {t(locale, statusKey)}
-        </p>
-      ) : null}
     </div>
   );
 }
