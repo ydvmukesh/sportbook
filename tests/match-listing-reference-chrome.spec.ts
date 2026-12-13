@@ -25,19 +25,13 @@ test("P5.5 live row has reference action bar + controls + live minute", async ({
     .locator('[data-ui="match-row"]')
     .first();
 
-  await expect(liveRow).toContainText("67'");
+  await expect(liveRow).toContainText("Event in progress");
   await expect(liveRow.getByText("England")).toBeVisible();
 
   const controls = liveRow.locator('[data-region="match-row-controls"]');
   await expect(controls).toBeVisible();
   await expect(controls.getByRole("button", { name: "Pin" })).toBeVisible();
   await expect(controls.getByRole("button", { name: "Add to favorites" })).toBeVisible();
-
-  const actionBar = liveRow.locator('[data-region="match-action-bar"]');
-  await expect(actionBar).toBeVisible();
-  await expect(actionBar.getByRole("button", { name: "Show video stream" })).toBeVisible();
-  await expect(actionBar.getByRole("button", { name: "Statistics" })).toBeVisible();
-  await expect(actionBar.getByRole("button")).toHaveCount(5);
   await expect(liveRow.getByRole("button", { name: "More markets" })).toBeVisible();
 
   const champHead = page

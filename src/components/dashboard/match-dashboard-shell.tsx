@@ -11,7 +11,7 @@ type MatchDashboardShellProps = {
 export function MatchDashboardShell({ locale, feed }: MatchDashboardShellProps) {
   return (
     <div
-      className="mt-2 flex flex-col gap-0 overflow-hidden rounded-sm border border-border-subtle"
+      className="mt-2 flex flex-col gap-0 overflow-hidden rounded-md border border-border-subtle bg-surface-main"
       data-ui="match-dashboard"
     >
       <MatchDashboardToolbar locale={locale} />

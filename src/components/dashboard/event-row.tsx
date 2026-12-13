@@ -1,7 +1,7 @@
+import { IconBrandYoutube } from "@tabler/icons-react";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale, SportEvent } from "@/types/sportbook";
-import { EventActionBar } from "./event-action-bar";
 import { EventRowControls } from "./event-row-controls";
 import { EventMarketsRow } from "./event-markets-row";
 import { TeamFlagIcon } from "./team-flag-icon";
@@ -21,71 +21,68 @@ function formatKickoff(iso: string, locale: Locale): string {
 }
 
 const teamLineClass =
-  "grid grid-cols-[2.25rem_14px_minmax(0,1fr)_auto] items-center gap-1 leading-[1.2]";
+  "grid grid-cols-[14px_minmax(0,1fr)_auto] items-center gap-1.5 leading-[1.25]";
 
 export function EventRow({ locale, event }: EventRowProps) {
   return (
     <article
       className={cn(
-        "grid min-h-match-row grid-cols-[minmax(0,1fr)_auto] items-center gap-2",
-        "border-b border-border-list bg-surface-main px-2 py-1",
+        "grid min-h-match-row grid-cols-[minmax(0,1fr)_auto] items-center gap-0",
+        "border-b border-border-list bg-surface-main px-3 py-1.5",
       )}
       data-ui="match-row"
     >
-      <div className="flex min-w-0 items-center gap-1">
-        <EventRowControls locale={locale} />
-        <EventActionBar
-          locale={locale}
-          streamAvailable={event.streamAvailable}
-          isLive={event.isLive}
-        />
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <div className={teamLineClass}>
-            {event.isLive ? (
-              <span className="text-xs font-semibold text-live tabular-nums">
-                {event.liveMinute != null ? `${event.liveMinute}'` : t(locale, "section.normal.live")}
+      <div className="flex min-w-0 flex-col gap-1 pr-3">
+        <div className="flex min-w-0 items-center gap-2">
+          <EventRowControls locale={locale} />
+          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <div className={teamLineClass}>
+              {event.home.flagSrc ? (
+                <TeamFlagIcon
+                  src={event.home.flagSrc}
+                  label={t(locale, event.home.nameKey)}
+                />
+              ) : (
+                <span className="size-3.5" aria-hidden />
+              )}
+              <span className="truncate text-md font-normal text-text-primary">
+                {t(locale, event.home.nameKey)}
               </span>
-            ) : (
-              <span className="text-xs text-text-muted tabular-nums">
-                {formatKickoff(event.startTime, locale)}
+              {event.score ? (
+                <span className="text-xs font-semibold text-text-primary tabular-nums">
+                  {event.score.home}
+                </span>
+              ) : null}
+            </div>
+            <div className={teamLineClass}>
+              {event.away.flagSrc ? (
+                <TeamFlagIcon
+                  src={event.away.flagSrc}
+                  label={t(locale, event.away.nameKey)}
+                />
+              ) : (
+                <span className="size-3.5" aria-hidden />
+              )}
+              <span className="truncate text-md font-normal text-text-primary">
+                {t(locale, event.away.nameKey)}
               </span>
-            )}
-            {event.home.flagSrc ? (
-              <TeamFlagIcon
-                src={event.home.flagSrc}
-                label={t(locale, event.home.nameKey)}
-              />
-            ) : (
-              <span className="size-3.5" aria-hidden />
-            )}
-            <span className="truncate font-medium text-text-primary">
-              {t(locale, event.home.nameKey)}
-            </span>
-            {event.score ? (
-              <span className="text-xs font-semibold text-text-primary tabular-nums">
-                {event.score.home}
-              </span>
-            ) : null}
+              {event.score ? (
+                <span className="text-xs font-semibold text-text-primary tabular-nums">
+                  {event.score.away}
+                </span>
+              ) : null}
+            </div>
           </div>
-          <div className={teamLineClass}>
-            <span className="text-xs text-text-muted tabular-nums" aria-hidden />
-            {event.away.flagSrc ? (
-              <TeamFlagIcon
-                src={event.away.flagSrc}
-                label={t(locale, event.away.nameKey)}
-              />
-            ) : (
-              <span className="size-3.5" aria-hidden />
-            )}
-            <span className="truncate font-medium text-text-primary">
-              {t(locale, event.away.nameKey)}
-            </span>
-            {event.score ? (
-              <span className="text-xs font-semibold text-text-primary tabular-nums">
-                {event.score.away}
-              </span>
-            ) : null}
-          </div>
+        </div>
+        <div className="flex items-center gap-1.5 text-xs text-text-primary">
+          <span>
+            {event.isLive
+              ? "Event in progress"
+              : formatKickoff(event.startTime, locale)}
+          </span>
+          {event.isLive && event.streamAvailable ? (
+            <IconBrandYoutube className="size-3.5 text-text-primary" stroke={1.75} aria-hidden />
+          ) : null}
         </div>
       </div>
       <EventMarketsRow locale={locale} event={event} />

@@ -15,10 +15,10 @@ export function MatchMoreMarkets({ locale, count }: MatchMoreMarketsProps) {
       tabIndex={-1}
       aria-label={t(locale, "match.normal.moreMarkets")}
       className={cn(
-        "flex min-w-odds-more cursor-default items-center justify-center",
-        "h-odds-cell border-0 bg-transparent p-0",
-        "text-xs font-semibold text-odds-value hover:underline",
-        "rounded-sm",
+        "flex w-full cursor-pointer items-center justify-center",
+        "h-odds-cell border-0 border-l border-border-list bg-transparent p-0 pl-2",
+        "text-sm font-medium text-nav-mid underline",
+        "rounded-none",
       )}
     >
       +{count}

@@ -173,25 +173,6 @@ export type DashboardFeed = {
   championships: Championship[];
 };
 
-export type TopEventPromo = {
-  id: string;
-  titleKey: string;
-  subtitleKey?: string;
-  badgeKey?: string;
-  /** Reference TOP-EVENTS chip palette (placeholder art until asset mapping). */
-  accentVariant?:
-    | "ucl"
-    | "epl"
-    | "laliga"
-    | "bundesliga"
-    | "seriea"
-    | "ligue1";
-};
-
-export type TopEventsFeed = {
-  items: TopEventPromo[];
-};
-
 export type ExpressDayLeg = {
   eventId: string;
   outcomeId: string;
@@ -254,7 +235,7 @@ export type HeroBanner = {
 export type GameCard = {
   id: string;
   labelKey: string;
-  variant: "crash" | "crystal" | "hot" | "slots" | "roulette";
+  variant: "1xgames" | "crash" | "crystal" | "hot" | "slots" | "roulette" | "poker" | "western" | "solitaire" | "dice" | "crashPoint";
 };
 
 export type HomeHeroFeed = {
@@ -270,7 +251,6 @@ export type HomePageData = {
   topCompetitions: TopCompetitionsFeed;
   topGames: TopGamesFeed;
   dashboard: DashboardFeed;
-  topEvents: TopEventsFeed;
   expressDay: ExpressDayFeed;
   homeHero: HomeHeroFeed;
   rightRailFavoriteBets: RightRailFavoriteBetsFeed;

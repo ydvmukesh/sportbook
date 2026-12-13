@@ -11,10 +11,10 @@ export function MatchOddsEmpty({ locale, compact = false }: MatchOddsEmptyProps)
   return (
     <span
       className={cn(
-        "flex cursor-default items-center justify-center font-medium text-text-muted",
-        "h-odds-cell rounded-sm bg-surface-panel",
-        compact ? "min-w-odds-cell-compact" : "min-w-odds-cell",
-        "text-xs",
+        "flex w-full cursor-default items-center justify-center font-medium text-text-muted",
+        "h-odds-cell rounded-md bg-border-list",
+        compact ? "min-w-0" : "min-w-odds-cell",
+        "text-sm",
       )}
       data-ui="match-odds-cell"
       data-empty="true"

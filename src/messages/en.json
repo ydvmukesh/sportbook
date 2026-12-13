@@ -2,7 +2,8 @@
   "common": {
     "normal": {
       "previous": "Previous",
-      "next": "Next"
+      "next": "Next",
+      "support": "Support"
     },
     "success": {},
     "error": {},
@@ -242,10 +243,15 @@
       "breadcrumbs": "Sport path",
       "tabsLabel": "Match feed filters",
       "tabMatches": "Matches",
+      "tabMatchesTooltip": "List of events",
       "tabRecommended": "Recommended",
+      "tabRecommendedTooltip": "Recommendations based on your bets",
       "tabUpcoming": "Upcoming events",
+      "tabUpcomingTooltip": "Events that are starting soon",
       "tabPeriod1": "1st period",
+      "tabPeriod1Tooltip": "Bets on the 1st period",
       "tabPeriod2": "2nd period",
+      "tabPeriod2Tooltip": "Bets on the 2nd period",
       "search": "Search matches",
       "searchPlaceholder": "Search by match",
       "liveStreams": "With live streams"
@@ -421,6 +427,7 @@
         "close": "Close",
         "title": "Mobile application",
         "freeDownload": "Free download",
+        "iosInstructions": "INSTRUCTIONS",
         "qrHint": "Show QR code for app download (mock)"
       }
     },
@@ -476,7 +483,12 @@
       },
       "cta": {
         "explore": "Find out more",
-        "liveNow": "Bet live"
+        "liveNow": "Bet live",
+        "placeBet": "Place a bet"
+      },
+      "noRisk": {
+        "title": "NO RISK BET",
+        "subtitle": "Did your bet lose? Get a refund!"
       },
       "liveBoost": {
         "title": "Live odds boost",
@@ -497,8 +509,14 @@
       "crash": "Crash",
       "crystal": "Crystal",
       "hot": "Hot",
+      "burningHot": "Burning Hot",
       "slots": "Slots",
       "roulette": "Roulette",
+      "indianPoker": "Indian Poker",
+      "westernSlot": "Western slot",
+      "solitaire": "Solitaire",
+      "underOver7": "Under and Over 7",
+      "crashPoint": "Crash Point",
       "mockLaunch": "Game launch is mocked — no real money play."
     },
     "success": {},

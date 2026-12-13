@@ -1,5 +1,6 @@
 "use client";
 
+import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 import { cn } from "@/lib/cn";
 import { useEffect, useState } from "react";
 import { t } from "@/lib/i18n";
@@ -7,9 +8,9 @@ import type { HeroBanner, Locale } from "@/types/sportbook";
 import { HeroBannerSlide } from "./hero-banner";
 
 const navBtnClass = cn(
-  "absolute top-1/2 z-[2] flex size-8 h-11 -translate-y-1/2 cursor-pointer items-center justify-center",
-  "border-0 bg-black/25 p-0 text-xl leading-none text-white",
-  "rounded-sm hover:bg-black/40",
+  "absolute top-1/2 z-[2] flex size-9 h-12 -translate-y-1/2 cursor-pointer items-center justify-center",
+  "border-0 bg-transparent p-0 text-white/80",
+  "rounded-sm hover:bg-black/20 hover:text-white",
   "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
 );
 
@@ -56,7 +57,7 @@ export function HeroCarousel({ locale, heroes }: HeroCarouselProps) {
             aria-label={t(locale, "hero.normal.prev")}
             onClick={() => goTo(index - 1)}
           >
-            ‹
+            <IconChevronLeft className="h-5 w-5" stroke={1.75} aria-hidden />
           </button>
           <button
             type="button"
@@ -64,7 +65,7 @@ export function HeroCarousel({ locale, heroes }: HeroCarouselProps) {
             aria-label={t(locale, "hero.normal.next")}
             onClick={() => goTo(index + 1)}
           >
-            ›
+            <IconChevronRight className="h-5 w-5" stroke={1.75} aria-hidden />
           </button>
           <div
             className="absolute inset-x-0 bottom-2 z-[2] flex flex-wrap items-center justify-center gap-1 px-6"

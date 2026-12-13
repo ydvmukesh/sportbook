@@ -7,14 +7,14 @@ test.beforeEach(({}, testInfo) => {
   );
 });
 
-test("P5.1 hero Serie A promo copy and CTA", async ({ page }) => {
+test("P5.1 hero promo copy and CTA", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
 
   const carousel = page.locator('[data-ui="main-hero-carousel"]');
   await expect(carousel).toBeVisible();
-  await expect(carousel.locator('img[src*="hero-serie-a-1440x248"]')).toBeVisible();
-  await expect(carousel.locator('[data-ui="hero-a11y"]')).toContainText("Serie A");
+  await expect(carousel).toContainText("NO RISK BET");
+  await expect(carousel.getByRole("button", { name: "Place a bet" })).toBeVisible();
   await expect(carousel.getByRole("button", { name: "Previous slide" })).toBeVisible();
   await expect(carousel.getByRole("button", { name: "Next slide" })).toBeVisible();
 });

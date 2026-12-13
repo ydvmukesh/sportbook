@@ -1,4 +1,5 @@
-import { IconWorld } from "@tabler/icons-react";
+import { IconChevronDown } from "@tabler/icons-react";
+import { SidebarSportIcon } from "@/components/layout/sidebar-sport-icon";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Championship, Locale } from "@/types/sportbook";
@@ -9,14 +10,26 @@ type ChampionshipGroupProps = {
   championship: Championship;
 };
 
-const MARKET_HEAD_LABEL_KEYS = [
-  "outcome.normal.market1",
-  "outcome.normal.marketX",
-  "outcome.normal.market2",
-  "outcome.normal.market1x",
-  "outcome.normal.market12",
-  "outcome.normal.market2x",
-  "outcome.normal.marketMore",
+const SPORT_ICON_MAP: Record<string, string> = {
+  cricket: "sports:66",
+  football: "sports:1",
+  basketball: "sports:3",
+  tennis: "sports:4",
+  esports: "sports:40",
+  "ice-hockey": "sports:2",
+  volleyball: "sports:6",
+  "table-tennis": "sports:10",
+  "horse-racing": "sports:44",
+};
+
+const MARKET_COLUMNS = [
+  { id: "1", labelKey: "outcome.normal.market1", hasDropdown: false },
+  { id: "x", labelKey: "outcome.normal.marketX", hasDropdown: true },
+  { id: "2", labelKey: "outcome.normal.market2", hasDropdown: false },
+  { id: "o", label: "O", hasDropdown: false },
+  { id: "total", label: "Total", hasDropdown: true },
+  { id: "u", label: "U", hasDropdown: false },
+  { id: "more", label: "+7", hasDropdown: false, isMore: true },
 ] as const;
 
 export function ChampionshipGroup({
@@ -27,28 +40,28 @@ export function ChampionshipGroup({
     (event) =>
       event.doubleChance != null || (event.extraMarketsCount ?? 0) > 0,
   );
-  const headKeys = extendedMarkets
-    ? MARKET_HEAD_LABEL_KEYS
-    : (["outcome.normal.market1", "outcome.normal.marketX", "outcome.normal.market2"] as const);
+  const columns = extendedMarkets
+    ? MARKET_COLUMNS
+    : MARKET_COLUMNS.slice(0, 3);
 
   return (
     <section
-      className="overflow-hidden rounded-sm border border-border-subtle bg-surface-main"
+      className="overflow-hidden bg-surface-main"
       data-ui="match-champ"
       data-extended-markets={extendedMarkets ? "true" : "false"}
       aria-labelledby={`champ-${championship.id}`}
     >
       <header
-        className="flex items-center justify-between gap-2 border-b border-border-subtle bg-champ-head px-2 py-1.5"
+        className="flex items-center justify-between gap-2 border-b border-border-list bg-champ-head px-3 py-1.5"
         data-ui="match-champ-head"
       >
-        <div className="flex min-w-0 items-center gap-1">
-          <IconWorld
-            className="size-4 shrink-0 text-text-primary opacity-85"
-            stroke={1.75}
-            data-ui="match-champ-icon"
-            aria-hidden
-          />
+        <div className="flex min-w-0 items-center gap-1.5">
+          <span data-ui="match-champ-icon" className="inline-flex shrink-0">
+            <SidebarSportIcon
+              token={SPORT_ICON_MAP[championship.sportId] ?? "sports:1"}
+              className="size-4 text-nav-mid"
+            />
+          </span>
           <h3
             id={`champ-${championship.id}`}
             className="m-0 truncate text-sm font-semibold text-text-primary"
@@ -56,30 +69,34 @@ export function ChampionshipGroup({
             {t(locale, championship.nameKey)}
           </h3>
         </div>
-        {championship.isLive ? (
-          <span className="text-2xs font-bold tracking-[0.04em] text-live uppercase">
-            {t(locale, "section.normal.live")}
-          </span>
-        ) : null}
+        <div
+          className={cn(
+            "hidden shrink-0 items-center gap-2 pl-3 text-2xs font-medium text-text-primary lg:grid",
+            extendedMarkets
+              ? "grid-cols-[repeat(6,72px)_52px]"
+              : "grid-cols-[repeat(3,72px)]",
+          )}
+          aria-hidden="true"
+          data-ui="match-champ-markets-head"
+        >
+          {columns.map((col) => (
+            <span
+              key={col.id}
+              className={cn(
+                "flex flex-col items-center justify-center text-center leading-tight",
+                "isMore" in col && col.isMore && "text-nav-mid",
+              )}
+            >
+              <span>{"labelKey" in col ? t(locale, col.labelKey) : col.label}</span>
+              {col.hasDropdown ? (
+                <span className="mt-0.5 inline-flex size-3.5 items-center justify-center rounded-full bg-bet-slip-scrollbar-thumb text-white">
+                  <IconChevronDown className="size-2.5" stroke={2.5} aria-hidden />
+                </span>
+              ) : null}
+            </span>
+          ))}
+        </div>
       </header>
-      <div
-        className={cn(
-          "hidden border-b border-border-subtle bg-surface-panel px-2 py-1 text-2xs font-medium text-text-muted lg:grid",
-          "gap-0.5",
-          extendedMarkets
-            ? "grid-cols-[minmax(0,1fr)_repeat(6,var(--layout-odds-cell-width-compact))_var(--layout-odds-more-width)]"
-            : "grid-cols-[minmax(0,1fr)_repeat(3,var(--layout-odds-cell-width))]",
-        )}
-        aria-hidden="true"
-        data-ui="match-champ-markets-head"
-      >
-        <span className="min-w-0" />
-        {headKeys.map((key) => (
-          <span key={key} className="text-center">
-            {key === "outcome.normal.marketMore" ? "+5" : t(locale, key)}
-          </span>
-        ))}
-      </div>
       <ul className="m-0 list-none p-0">
         {championship.events.map((event) => (
           <li key={event.id} className="last:[&_[data-ui=match-row]]:border-b-0">

@@ -8,7 +8,6 @@ import { homeHeroRepository } from "@/repositories/home-hero.repository";
 import { rightRailFavoriteBetsRepository } from "@/repositories/right-rail-favorite-bets.repository";
 import { rightRailMobileAppRepository } from "@/repositories/right-rail-mobile-app.repository";
 import { sportsMenuRepository } from "@/repositories/sports-menu.repository";
-import { topEventsRepository } from "@/repositories/top-events.repository";
 import type { HomePageData, Locale } from "@/types/sportbook";
 
 export async function getHomePageData(locale: Locale = "en"): Promise<HomePageData> {
@@ -19,7 +18,6 @@ export async function getHomePageData(locale: Locale = "en"): Promise<HomePageDa
     topCompetitions,
     topGames,
     dashboard,
-    topEvents,
     expressDay,
     homeHero,
     rightRailFavoriteBets,
@@ -31,7 +29,6 @@ export async function getHomePageData(locale: Locale = "en"): Promise<HomePageDa
     topCompetitionsRepository.getTopCompetitions(locale),
     topGamesRepository.getTopGames(locale),
     dashboardRepository.getDashboardFeed(locale),
-    topEventsRepository.getTopEvents(locale),
     expressDayRepository.getExpressDay(locale),
     homeHeroRepository.getHomeHero(locale),
     rightRailFavoriteBetsRepository.getRightRailFavoriteBets(locale),
@@ -46,7 +43,6 @@ export async function getHomePageData(locale: Locale = "en"): Promise<HomePageDa
     topCompetitions,
     topGames,
     dashboard,
-    topEvents,
     expressDay,
     homeHero,
     rightRailFavoriteBets,

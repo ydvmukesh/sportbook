@@ -3,6 +3,8 @@
 import { IconBrandAndroid, IconBrandApple, IconX } from "@tabler/icons-react";
 import Image from "next/image";
 import { useCallback, useState } from "react";
+import { SbButton } from "@/components/ui/sb-button";
+import { SbSegmentedTabs } from "@/components/ui/sb-segmented-tabs";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import {
@@ -25,7 +27,7 @@ const PLATFORM_TABS: { id: MobileAppPlatformId; labelKey: string }[] = [
   { id: "ios", labelKey: "rightRail.normal.mobileApp.iosTab" },
 ];
 
-/** P4.7 — reference download-apps-widget (Android / iOS tabs, QR, mock download). */
+/** P4.7 / P8.15 — reference download-apps-widget (Android / iOS tabs, QR, mock download). */
 export function RightRailMobileAppWidget({
   locale,
   feed,
@@ -49,28 +51,45 @@ export function RightRailMobileAppWidget({
     <section
       data-region="right-rail-mobile-app"
       aria-labelledby="sb-mobile-app-heading"
-      className="flex flex-col overflow-hidden rounded-md bg-surface-main text-text-primary"
+      className="flex flex-col overflow-hidden rounded-lg bg-border-list text-text-primary"
     >
-      <header className="flex items-stretch gap-1 bg-primary p-1">
-        <MobileAppTabList
-          locale={locale}
-          platform={platform}
-          onPlatformChange={setPlatform}
+      <header className="flex items-stretch bg-primary-hover p-0">
+        <SbSegmentedTabs
+          layout="flush"
+          className="min-w-0 flex-1 px-0 pt-0"
+          listClassName="[&_button]:normal-case [&_button]:tracking-normal [&_button]:rounded-none"
+          ariaLabel={t(locale, "rightRail.normal.mobileApp.tabsLabel")}
+          value={platform}
+          onValueChange={(id) => setPlatform(id as MobileAppPlatformId)}
+          items={PLATFORM_TABS.map((tab) => ({
+            id: tab.id,
+            tooltip: t(locale, tab.labelKey),
+            label: (
+              <>
+                {tab.id === "android" ? (
+                  <IconBrandAndroid className="h-4 w-4 shrink-0" stroke={1.75} aria-hidden />
+                ) : (
+                  <IconBrandApple className="h-4 w-4 shrink-0" stroke={1.75} aria-hidden />
+                )}
+                <span>{t(locale, tab.labelKey)}</span>
+              </>
+            ),
+          }))}
         />
         <button
           type="button"
           className={cn(
-            "flex w-6 shrink-0 cursor-pointer items-center justify-center rounded-sm border-0",
-            "bg-sidebar-surface hover:opacity-90",
+            "flex h-control min-h-control w-8 shrink-0 cursor-pointer items-center justify-center border-0 border-l border-white/10",
+            "bg-primary-hover text-nav-toggle-text hover:bg-primary-emphasis hover:text-text-on-nav",
             "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
           )}
           aria-label={t(locale, "rightRail.normal.mobileApp.close")}
           onClick={handleClose}
         >
-          <IconX className="h-3 w-3 text-nav-mid" stroke={2} aria-hidden />
+          <IconX className="h-3.5 w-3.5" stroke={2} aria-hidden />
         </button>
       </header>
-      <div className="flex items-center gap-2 p-2">
+      <div className="flex items-end gap-2 px-2 pt-2 pb-0">
         <button
           type="button"
           className="relative shrink-0 cursor-pointer border-0 bg-transparent p-0"
@@ -79,106 +98,54 @@ export function RightRailMobileAppWidget({
           <Image
             src={feed.phoneIllustrationSrc}
             alt=""
-            width={80}
+            width={96}
             height={118}
-            className="block h-auto w-20"
+            className="block h-auto w-24"
             aria-hidden
           />
           <Image
             src={active.qrImageSrc}
             alt=""
-            width={44}
-            height={44}
-            className="absolute right-0.5 bottom-3.5 h-11 w-11 rounded-sm shadow-[0_2px_6px_rgb(0_0_0/0.25)]"
+            width={52}
+            height={52}
+            className="absolute top-1/2 left-1/2 h-13 w-13 -translate-x-1/2 -translate-y-1/2 rounded-sm shadow-[0_2px_6px_rgb(0_0_0/0.25)]"
             aria-hidden
           />
         </button>
-        <div className="flex min-w-0 flex-1 flex-col gap-2">
+        <div className="flex min-w-0 flex-1 flex-col items-center gap-2 pb-3 text-center">
           <a
             href={active.downloadHref}
-            className="flex items-center gap-1 text-inherit no-underline"
+            className="flex flex-col items-center gap-0.5 text-inherit no-underline hover:underline"
             onClick={(e) => e.preventDefault()}
           >
-            <span
-              className="inline-flex h-4 w-4 items-center justify-center rounded-sm bg-sidebar-surface text-[9px] font-bold text-white"
-              aria-hidden
-            >
-              {t(locale, "app.normal.brand").charAt(0)}
+            <span className="text-sm font-extrabold tracking-tight text-nav-mid uppercase italic">
+              {t(locale, "app.normal.brand")}
             </span>
             <h3
               id="sb-mobile-app-heading"
-              className="m-0 text-xs font-bold leading-tight uppercase"
+              className="m-0 text-sm font-bold leading-tight text-sidebar-menu-section-label uppercase"
             >
               {t(locale, "rightRail.normal.mobileApp.title")}
             </h3>
           </a>
-          <a
+          <SbButton
             href={active.downloadHref}
-            className={cn(
-              "inline-flex w-fit items-center gap-1 rounded-full px-2 py-1",
-              "text-xs text-white no-underline bg-accent-cta hover:brightness-105",
-              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-deep",
-            )}
+            variant="secondary"
+            size="sm"
+            className="w-full rounded-md px-2.5 whitespace-nowrap"
             onClick={(e) => e.preventDefault()}
           >
             {platform === "android" ? (
-              <IconBrandAndroid className="size-4 shrink-0" stroke={1.75} aria-hidden />
+              <>
+                <IconBrandAndroid className="h-3.5 w-3.5 shrink-0" stroke={1.75} aria-hidden />
+                <span>{t(locale, "rightRail.normal.mobileApp.freeDownload")}</span>
+              </>
             ) : (
-              <IconBrandApple className="size-4 shrink-0" stroke={1.75} aria-hidden />
+              <span className="uppercase">{t(locale, "rightRail.normal.mobileApp.iosInstructions")}</span>
             )}
-            <span>
-              <span className="block text-[10px] leading-tight">
-                {t(locale, "rightRail.normal.mobileApp.freeDownload")}
-              </span>
-            </span>
-          </a>
+          </SbButton>
         </div>
       </div>
     </section>
-  );
-}
-
-function MobileAppTabList({
-  locale,
-  platform,
-  onPlatformChange,
-}: {
-  locale: Locale;
-  platform: MobileAppPlatformId;
-  onPlatformChange: (id: MobileAppPlatformId) => void;
-}) {
-  return (
-    <div
-      className="flex min-w-0 flex-1 gap-px"
-      role="tablist"
-      aria-label={t(locale, "rightRail.normal.mobileApp.tabsLabel")}
-    >
-      {PLATFORM_TABS.map((tab) => {
-        const selected = platform === tab.id;
-        return (
-          <button
-            key={tab.id}
-            type="button"
-            role="tab"
-            aria-selected={selected}
-            className={cn(
-              "flex h-control min-h-control flex-1 cursor-pointer items-center justify-center gap-1 rounded-sm border-0",
-              "bg-transparent text-text-on-nav text-xs",
-              "hover:bg-primary-emphasis",
-              "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
-              selected && "bg-primary-hover text-white",
-            )}
-            onClick={() => onPlatformChange(tab.id)}
-          >
-            {tab.id === "android" ? (
-              <IconBrandAndroid className="size-4 shrink-0" stroke={1.75} aria-hidden />
-            ) : (
-              <IconBrandApple className="size-4 shrink-0" stroke={1.75} aria-hidden />
-            )}
-            <span>{t(locale, tab.labelKey)}</span>
-          </button>
-        );
-      })}
-    </div>
   );
 }

@@ -13,7 +13,6 @@ const DESKTOP_LANDMARKS = [
   '[data-ui="left-sidebar"]',
   '[data-ui="right-rail"]',
   '[data-ui="main-hero"]',
-  '[data-ui="top-events-strip"]',
   '[data-ui="match-dashboard"]',
   '[data-ui="express-panels"]',
 ] as const;

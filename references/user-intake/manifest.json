@@ -6,7 +6,7 @@
     "dpr": 1,
     "playwrightProject": "desktop-reference"
   },
-  "nextId": "P8.15",
+  "nextId": "P8.17",
   "entries": [
     {
       "id": "P8.0",
@@ -281,6 +281,32 @@
       ],
       "status": "IN_PROGRESS",
       "evidenceNotes": "Load tab active (#276aa5 white); heading Load bet slip (#276aa5 text-md semibold); copy Enter a previously generated bet slip code to load events (#276aa5 text-sm); input Bet slip code (h-32px rounded-md border #c0d0de placeholder #7599b8); LOAD button (#e9eef2 muted when empty, h-32px rounded-md uppercase) SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.15",
+      "received": "2026-12-14",
+      "viewport": "1920x1080",
+      "region": "right-rail-mobile-app",
+      "file": "p8-15-right-rail-mobile-app.png",
+      "componentTargets": [
+        "src/components/layout/right-rail-mobile-app-widget.tsx",
+        "src/components/layout/right-rail.tsx"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "Flush header tabs (Android active #276aa5 white, iOS inactive #205583 #a1bcd4, close X #276aa5/#205583); #e9eef2 body bg; phone+QR left; brand + MOBILE APPLICATION (#224f7c) + green Free download pill (#7eac2f, h-control, rounded-md/lg) right SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.16",
+      "received": "2026-12-14",
+      "viewport": "1920x1080",
+      "region": "right-rail-mobile-app-ios",
+      "file": "p8-16-right-rail-mobile-app-ios.png",
+      "componentTargets": [
+        "src/components/layout/right-rail-mobile-app-widget.tsx",
+        "src/messages/en.json"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "iOS tab active (#276aa5 white), Android inactive (#205583 #a1bcd4); green CTA shows INSTRUCTIONS (uppercase, no icon) instead of Free download SCREENSHOT_DERIVED."
     }
   ],
   "entrySchema": {

@@ -24,10 +24,10 @@ export function EventMarketsRow({ locale, event }: EventMarketsRowProps) {
   return (
     <div
       className={cn(
-        "grid gap-0.5",
+        "grid items-center gap-2 border-l border-border-list pl-3",
         extended
-          ? "grid-cols-[repeat(6,var(--layout-odds-cell-width-compact))_var(--layout-odds-more-width)]"
-          : "grid-cols-[repeat(3,var(--layout-odds-cell-width))]",
+          ? "grid-cols-[repeat(6,72px)_52px]"
+          : "grid-cols-[repeat(3,72px)]",
       )}
       role="group"
       aria-label={t(locale, "match.normal.mainMarket")}

@@ -67,6 +67,7 @@ export function BetSlipSaveLoad({ locale }: BetSlipSaveLoadProps) {
             id: "save",
             tabId: "sb-save-load-tab-save",
             panelId: "sb-save-load-panel-save",
+            tooltip: t(locale, "betSlip.normal.save"),
             label: (
               <>
                 <IconUpload className="h-4 w-4 shrink-0" stroke={1.75} aria-hidden />
@@ -78,6 +79,7 @@ export function BetSlipSaveLoad({ locale }: BetSlipSaveLoadProps) {
             id: "load",
             tabId: "sb-save-load-tab-load",
             panelId: "sb-save-load-panel-load",
+            tooltip: t(locale, "betSlip.normal.load"),
             label: (
               <>
                 <IconDownload className="h-4 w-4 shrink-0" stroke={1.75} aria-hidden />

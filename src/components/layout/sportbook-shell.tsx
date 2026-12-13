@@ -4,13 +4,13 @@ import { BetSlipProvider } from "@/components/bet-slip/bet-slip-provider";
 import { FilteredBettingDashboard } from "@/components/dashboard/filtered-betting-dashboard";
 import { ExpressDaySection } from "@/components/dashboard/express-day-section";
 import { HomeHeroBlock } from "@/components/promo/home-hero-block";
-import { TopEventsStrip } from "@/components/promo/top-events-strip";
 import { SportsNavProvider } from "@/components/sports/sports-nav-provider";
 import { t } from "@/lib/i18n";
 import type { HomePageData } from "@/types/sportbook";
 import { layoutColumnMain } from "@/lib/betting-layout-classes";
 import { cn } from "@/lib/cn";
 import { BettingLayoutGrid } from "./betting-layout-grid";
+import { FloatingSupportButton } from "./floating-support-button";
 import { LeftSidebarGridSync } from "./left-sidebar-grid-sync";
 import { LeftSidebarProvider } from "./left-sidebar-provider";
 import { MobileBottomBar, MobileHeaderActions } from "./mobile-chrome";
@@ -35,7 +35,6 @@ export function SportbookShell({ data }: SportbookShellProps) {
     topCompetitions,
     topGames,
     dashboard,
-    topEvents,
     expressDay,
     homeHero,
     rightRailFavoriteBets,
@@ -80,7 +79,6 @@ export function SportbookShell({ data }: SportbookShellProps) {
                   )}
                 >
                   <HomeHeroBlock locale={locale} feed={homeHero} />
-                  <TopEventsStrip locale={locale} items={topEvents.items} />
                   <FilteredBettingDashboard locale={locale} feed={dashboard} />
                   <ExpressDaySection locale={locale} feed={expressDay} />
                 </main>
@@ -92,6 +90,7 @@ export function SportbookShell({ data }: SportbookShellProps) {
                 />
               </BettingLayoutGrid>
               <MobileBottomBar locale={locale} />
+              <FloatingSupportButton locale={locale} />
             </div>
           </SbTooltipProvider>
           </RightRailProvider>

@@ -2,6 +2,7 @@
 
 import { IconTrophy } from "@tabler/icons-react";
 import Link from "next/link";
+import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
 import { SidebarSportIcon } from "@/components/layout/sidebar-sport-icon";
 import { SbButton } from "@/components/ui/sb-button";
@@ -148,9 +149,11 @@ export function RightRailFavoriteBetWidget({
                   <span className="rounded-full bg-surface-main px-3 py-1 text-sm font-bold text-nav-mid tabular-nums">
                     {item.oddsText ?? item.odds.toFixed(2)}
                   </span>
-                  <span className="text-2xs text-text-primary">
-                    {t(locale, item.marketLabelKey)}
-                  </span>
+                  <SbTooltip content={t(locale, item.marketLabelKey)} side="top">
+                    <span className="text-xs text-text-primary">
+                      {t(locale, item.marketLabelKey)}
+                    </span>
+                  </SbTooltip>
                 </div>
                 <SbButton
                   type="button"

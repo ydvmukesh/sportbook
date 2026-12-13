@@ -11,8 +11,11 @@ export function HomeHeroBlock({ locale, feed }: HomeHeroBlockProps) {
   if (feed.heroes.length === 0) return null;
 
   return (
-    <div className="mb-3" data-ui="main-hero-region">
-      <div className="mb-1" data-ui="main-hero">
+    <div
+      className="-mx-2 -mt-2 mb-3 bg-page px-2 pb-2 md:-mx-3 md:-mt-3 md:px-3 md:pb-2.5"
+      data-ui="main-hero-region"
+    >
+      <div className="mb-2" data-ui="main-hero">
         <HeroCarousel locale={locale} heroes={feed.heroes} />
       </div>
       <GameCardsStrip locale={locale} games={feed.games} />

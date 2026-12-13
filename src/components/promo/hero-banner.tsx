@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SbButton } from "@/components/ui/sb-button";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { HeroBanner as HeroBannerData, Locale } from "@/types/sportbook";
@@ -46,32 +47,24 @@ export function HeroBannerSlide({ locale, hero }: HeroBannerSlideProps) {
   return (
     <div
       className={cn(
-        "relative flex h-full items-center justify-between gap-4 overflow-hidden rounded-md p-4 px-5 text-white",
+        "relative flex h-full items-center overflow-hidden rounded-md px-12 py-5 text-white",
         hero.variant === "brand" && slideBrandAfter,
       )}
       style={{ background: HERO_GRADIENTS[hero.variant] }}
     >
-      <div className="relative z-[1] min-w-0 flex-1">
-        <p className="text-xs font-bold leading-[1.2] tracking-[0.06em] uppercase opacity-92">
-          {t(locale, "hero.normal.sponsoredLabel")}
-        </p>
-        <h2 className="mt-1 text-[clamp(1.125rem,1.6vw,1.5rem)] leading-[1.15] font-bold uppercase">
+      <div className="relative z-[1] flex min-w-0 max-w-lg flex-col items-start">
+        <h2 className="m-0 text-[clamp(1.5rem,2vw,1.875rem)] leading-[1.15] font-bold tracking-tight uppercase">
           {title}
         </h2>
-        <p className="mt-1 max-w-md text-sm leading-[1.3] opacity-92">{subtitle}</p>
-      </div>
-      <div className="relative z-[1] shrink-0">
-        <button
+        <p className="mt-1.5 mb-0 text-md leading-[1.35] text-white/90">{subtitle}</p>
+        <SbButton
           type="button"
-          className={cn(
-            "cursor-pointer border-0 bg-accent-cta px-[1.15rem] py-[0.55rem]",
-            "text-xs leading-[1.2] font-bold tracking-[0.04em] text-white uppercase",
-            "rounded-full shadow-[0_2px_6px_rgb(0_0_0/20%)]",
-            "hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
-          )}
+          variant="secondary"
+          size="md"
+          className="mt-3 rounded-md text-sm font-semibold tracking-wide uppercase"
         >
           {t(locale, hero.ctaKey)}
-        </button>
+        </SbButton>
       </div>
     </div>
   );

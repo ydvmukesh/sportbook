@@ -66,8 +66,8 @@ export function RightRail({
               collapsed && "hidden",
             )}
           >
-            <div className="flex min-h-0 flex-1 flex-col">
-              <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto">
+            <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-2">
                 <RegistrationWidget locale={locale} />
                 <div
                   data-region="right-rail-bet-slip-band"
@@ -79,7 +79,7 @@ export function RightRail({
                   />
                 </div>
               </div>
-              <div className="shrink-0 px-2 pb-2">
+              <div className="shrink-0">
                 <RightRailMobileAppWidget
                   locale={locale}
                   feed={rightRailMobileAppPromo}
