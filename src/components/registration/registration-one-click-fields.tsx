@@ -1,62 +1,40 @@
 "use client";
 
-import Image from "next/image";
 import { useId } from "react";
+import { SbScrollSelect } from "@/components/ui/sb-scroll-select";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
+import registrationCountries from "@/data/en/registration-countries.json";
+import registrationCurrencies from "@/data/en/registration-currencies.json";
 
 type RegistrationOneClickFieldsProps = {
   locale: Locale;
 };
 
-const selectClass = cn(
-  "w-full cursor-pointer appearance-none rounded-md border border-border-list",
-  "bg-surface-main py-2 pr-7 pl-2 text-sm text-text-primary",
-  "focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent-cta",
-);
-
-const caretClass =
-  "pointer-events-none absolute right-2.5 z-[1] flex opacity-65";
-
-/** P4.3 — mock country + currency selects (reference one-click chrome). */
+/** P4.3 / P8 — one-click fields with reusable scroll dropdowns. */
 export function RegistrationOneClickFields({ locale }: RegistrationOneClickFieldsProps) {
-  const countryId = useId();
-  const currencyId = useId();
   const promoId = useId();
 
   return (
     <div className="flex flex-col gap-2" data-region="registration-one-click-fields">
-      <label className="flex flex-col gap-1" htmlFor={countryId}>
-        <span className="sr-only">{t(locale, "registration.country")}</span>
-        <span className="relative flex items-center">
-          <Image
-            src="/assets/ui/flag-in.svg"
-            alt=""
-            width={18}
-            height={18}
-            className="pointer-events-none absolute left-2.5 z-[1] rounded-full"
-            aria-hidden
-          />
-          <span className={caretClass} aria-hidden>
-            <Image src="/assets/ui/nav-angle.svg" alt="" width={10} height={6} />
-          </span>
-          <select id={countryId} name="country" className={cn(selectClass, "pl-9")}>
-            <option value="in">{t(locale, "registration.countryIndia")}</option>
-          </select>
-        </span>
-      </label>
-      <label className="flex flex-col gap-1" htmlFor={currencyId}>
-        <span className="sr-only">{t(locale, "registration.currency")}</span>
-        <span className="relative flex items-center">
-          <span className={caretClass} aria-hidden>
-            <Image src="/assets/ui/nav-angle.svg" alt="" width={10} height={6} />
-          </span>
-          <select id={currencyId} name="currency" className={selectClass}>
-            <option value="inr">{t(locale, "registration.currencyInr")}</option>
-          </select>
-        </span>
-      </label>
+      <SbScrollSelect
+        locale={locale}
+        name="country"
+        options={registrationCountries}
+        defaultOptionId="in"
+        ariaLabel={t(locale, "registration.country")}
+        searchable
+        showFlag
+      />
+      <SbScrollSelect
+        locale={locale}
+        name="currency"
+        options={registrationCurrencies}
+        defaultOptionId="eur"
+        ariaLabel={t(locale, "registration.currency")}
+        searchable
+      />
       <label className="flex flex-col gap-1" htmlFor={promoId}>
         <span className="sr-only">{t(locale, "registration.promoCode")}</span>
         <input
@@ -66,8 +44,8 @@ export function RegistrationOneClickFields({ locale }: RegistrationOneClickField
           autoComplete="off"
           placeholder={t(locale, "registration.promoCode")}
           className={cn(
-            "w-full rounded-md border border-border-list bg-surface-main",
-            "p-2 px-2 text-sm text-text-primary",
+            "w-full rounded-lg border border-border-list bg-surface-main",
+            "p-2 px-2 text-md text-nav-mid placeholder:text-nav-mid/60",
             "focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent-cta",
           )}
         />

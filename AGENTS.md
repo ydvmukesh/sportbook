@@ -423,6 +423,8 @@ Statuses: `NOT_STARTED` | `PLANNED` | `APPROVED` | `IN_PROGRESS` | `PARTIAL` | `
 
 **Defaults (locked 2026-12-11):** desktop compare **1920×1080**, DPR **1** (`desktop-reference`); every shared image archived under [`references/user-intake/`](references/user-intake/) + [`manifest.json`](references/user-intake/manifest.json).
 
+**Anti-rework prompts:** [`references/P8-CHAT-PROMPT.md`](references/P8-CHAT-PROMPT.md) · rules [`.cursor/rules/p8-chat-prompt.mdc`](.cursor/rules/p8-chat-prompt.mdc), [`.cursor/rules/p8-typography-color.mdc`](.cursor/rules/p8-typography-color.mdc) (Turn A font/color CDP diff before `go`).
+
 ### Cursor agent rule (permanent screenshot behavior)
 
 Permanent screenshot-driven refinement: [`.cursor/rules/visual-refinement.mdc`](.cursor/rules/visual-refinement.mdc) (`alwaysApply: true`). **P8 micro-task IDs, intake manifest, npm gates, and ACCEPTED status remain in this section** — the rule defines Plan/Agent behavior only and does not replace the roadmap registry.
@@ -682,6 +684,7 @@ _Last technical run: 2026-12-11, local `D:\Work\office\sportbook`. **Visual acce
 | 2026-12-11 | **P4.6** Save/Load coupon → `localStorage` key `sportbook:coupon:v1` |
 | 2026-12-11 | **P8 Cursor rule** — [`.cursor/rules/visual-refinement.mdc`](.cursor/rules/visual-refinement.mdc) `alwaysApply: true`; AGENTS remains roadmap SoT |
 | 2026-12-12 | **User corrections registry** — [`references/USER-CORRECTIONS.md`](references/USER-CORRECTIONS.md) + [`.cursor/rules/user-corrections.mdc`](.cursor/rules/user-corrections.mdc) `alwaysApply`; P8 sidebar/right-rail/token locks so user need not repeat manually |
+| 2026-12-13 | **P8 anti-rework** — [`references/P8-CHAT-PROMPT.md`](references/P8-CHAT-PROMPT.md), `p8-chat-prompt.mdc`, `p8-typography-color.mdc`; Turn A font/color CDP diff; chat INSPECTED row 0; intake **P8.9** country dropdown |
 
 ---
 

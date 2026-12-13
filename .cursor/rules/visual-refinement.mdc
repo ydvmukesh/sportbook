@@ -139,10 +139,16 @@ Use whenever a reference image is the task. **cursor-ide-browser** (or equivalen
 
 Produce a **numbered** table the user can scan:
 
-| # | Element / band | Reference (measured) | App (measured) | Likely fix (file / token) |
-|---|----------------|----------------------|----------------|---------------------------|
+| # | Element / band | Ref color | Ref font-size / weight | App (CDP) | Likely fix (file / token) |
+|---|----------------|-----------|------------------------|-----------|---------------------------|
+
+Legacy 4-column tables are **non-compliant** for new P8 intakes — use the columns above. See [`.cursor/rules/p8-typography-color.mdc`](p8-typography-color.mdc).
 
 Cover **every** checklist row below that applies to the scope. If unknown, write `UNVERIFIED` — do not skip the row.
+
+**Font/color:** At least one row per **distinct color** and **distinct font-size** in scope (or `N/A` + reason).
+
+**Implement without `go`:** If the user sends a **new/changed** screenshot and asks to implement / match closely but does **not** include `go`, treat as **Turn A only** — diff + assets, **no code** (see [`references/P8-CHAT-PROMPT.md`](references/P8-CHAT-PROMPT.md)).
 
 **Turn A (first response to new/changed intake):** complete Steps 0–4; **no app source edits**. End with: *“Reply `go` (+ optional band number) to implement.”*
 

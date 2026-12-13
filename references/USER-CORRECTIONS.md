@@ -33,6 +33,18 @@
 | CTA green | `#7eac2f` | `bg-accent-cta` |
 | Tab track (registration) | `#d4dee8` | `bg-champ-head` on tab list |
 
+### Typography map (`tokens.css` → utilities)
+
+| Token / px | Tailwind | Typical use |
+|------------|----------|-------------|
+| 14px `--font-size-md` | `text-md` | Registration tabs, country/currency/dropdown rows |
+| 12px `--font-size-sm` | `text-sm` | Compact labels, coupon tabs (verify CDP) |
+| 11px `--font-size-xs` | `text-xs` | YOUR BETS, bonus ribbon, secondary chrome |
+| 10px `--font-size-2xs` | `text-2xs` | Legal disclaimer |
+| 16px `--font-size-lg` | `text-lg` | Body default (rare in compact rails) |
+
+**P8 rule:** Turn A diff must map **color + font-size** per control before Turn B. User **INSPECTED** lines in chat = diff row 0.
+
 ---
 
 ## Left sidebar — structure and behavior
@@ -60,11 +72,11 @@
 |------------|----------------|
 | Default tab | **`oneClick`** on load (not phone). |
 | Tab order | **One-click** left, **By phone** right. |
-| Card surface | `bg-registration-panel` (`#e9eef2`), not white `sidebar-surface` for whole card. |
-| Title | **REGISTRATION** — centered, navy, bold, uppercase. |
-| Tab strip | Track `bg-champ-head`; **active** `bg-nav-toggle-bg text-text-on-nav`; **inactive** `bg-sidebar-surface text-nav-mid`. |
-| Bet slip (P8.8) | Segmented tabs (no gray shell); **YOUR BETS**; white inner card only; save/load when selections &gt; 0; Agra 1/3 on favorite widget. |
-| One-click fields | Visible labels **hidden** (`sr-only`); promo **placeholder** *Promo code (if you have one)*. |
+| Card surface | **No** outer `bg-registration-panel` / wrapper padding on widget or flyout (user directive — **do not restore** from intake PNG). |
+| Title | **REGISTRATION** — centered, navy, bold, uppercase (`text-nav-mid`, `text-md` or CDP). |
+| Tab strip | Joined pill; **active** `bg-nav-mid` + `text-text-on-nav`; **inactive** `bg-sidebar-row-active` + `text-nav-mid`; **hover inactive** `hover:bg-nav-mid hover:text-text-on-nav`; inset shadow on inactive. |
+| Bet slip (P8.8) | Segmented tabs; **no** gray outer shell; **YOUR BETS**; white inner card only; save/load when selections &gt; 0; Agra 1/3 on favorite widget. |
+| One-click fields | `SbScrollSelect` + promo input: **`text-md` + `text-nav-mid`**; caret/list row hover `bg-nav-mid` + white text; labels `sr-only`; promo placeholder *Promo code (if you have one)*. |
 | Legal | Long reference-style sentence; **Terms and Conditions** + **Privacy Policy** as `text-nav-mid` links (`registration.legal*` keys in `en.json`). |
 | REGISTER | Green `bg-accent-cta`, uppercase. |
 | Bonus ribbon | **Solid** `bg-nav-toggle-bg` — **no** blue gradient. |
@@ -80,6 +92,8 @@
 2. **Do not** claim visual acceptance from `npm run check` or Playwright regression alone.
 3. **One region per `go`** unless user says *poora sidebar ek saath* / whole column.
 4. User may **revert files** — always read current components before assuming prior agent work remains.
+5. **Two-message P8:** image = Turn A only; **`go`** = Turn B. See [`P8-CHAT-PROMPT.md`](P8-CHAT-PROMPT.md).
+6. **Do not restore** user-removed bg/padding when matching an older full-column screenshot.
 
 ---
 

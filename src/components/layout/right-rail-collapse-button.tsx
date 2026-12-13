@@ -11,9 +11,10 @@ type RightRailCollapseButtonProps = {
   collapsed: boolean;
 };
 
+/** Match left `LeftSidebarCollapseButton` — USER-CORRECTIONS collapse lock. */
 const toggleBase = cn(
-  "flex min-h-8 cursor-pointer items-center justify-center gap-2 rounded-lg border-0",
-  "bg-nav-toggle-bg p-2 px-3 text-sm font-medium leading-base text-text-on-nav",
+  "flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border-0",
+  "min-h-8 bg-nav-toggle-bg p-2 px-3 text-sm font-medium leading-base text-nav-toggle-text",
   "hover:bg-nav-toggle-hover hover:text-text-on-nav focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-nav",
 );
 
@@ -62,7 +63,7 @@ export function RightRailCollapseButton({
       <SbTooltip content={collapseExpandLabel} side="auto">
         <button
           type="button"
-          className={cn(toggleBase, "w-auto min-h-8 p-2")}
+          className={toggleBase}
           aria-label={collapseExpandLabel}
           aria-expanded={false}
           onClick={(event) => {
@@ -81,7 +82,7 @@ export function RightRailCollapseButton({
   return (
     <button
       type="button"
-      className={cn(toggleBase, "w-full")}
+      className={toggleBase}
       aria-label={label}
       aria-expanded
       onClick={(event) => {

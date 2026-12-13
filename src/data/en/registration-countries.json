@@ -1,0 +1,17 @@
+[
+  { "id": "in", "labelKey": "registration.countryIndia", "flagSrc": "/assets/ui/flag-in.svg" },
+  { "id": "ab", "labelKey": "registration.countries.abkhazia" },
+  { "id": "af", "labelKey": "registration.countries.afghanistan", "flagSrc": "/assets/ui/flags/country-af.svg" },
+  { "id": "al", "labelKey": "registration.countries.albania" },
+  { "id": "dz", "labelKey": "registration.countries.algeria", "flagSrc": "/assets/ui/flags/country-dz.svg" },
+  { "id": "as", "labelKey": "registration.countries.americanSamoa" },
+  { "id": "ad", "labelKey": "registration.countries.andorra" },
+  { "id": "ao", "labelKey": "registration.countries.angola" },
+  { "id": "ai", "labelKey": "registration.countries.anguilla" },
+  { "id": "ag", "labelKey": "registration.countries.antiguaAndBarbuda" },
+  { "id": "ar", "labelKey": "registration.countries.argentina" },
+  { "id": "am", "labelKey": "registration.countries.armenia" },
+  { "id": "aw", "labelKey": "registration.countries.aruba" },
+  { "id": "au", "labelKey": "registration.countries.australia" },
+  { "id": "at", "labelKey": "registration.countries.austria" }
+]

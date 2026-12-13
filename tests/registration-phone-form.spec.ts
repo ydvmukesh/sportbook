@@ -32,7 +32,7 @@ test("P4.3 One-click tab shows country and currency selects", async ({ page }) =
 
   const oneClick = page.locator('[data-region="registration-one-click-fields"]');
   await expect(oneClick).toBeVisible();
-  await expect(oneClick.locator('select[name="country"]')).toBeVisible();
-  await expect(oneClick.locator('select[name="currency"]')).toBeVisible();
+  await expect(oneClick.locator('[data-ui="sb-scroll-select"][data-name="country"]')).toBeVisible();
+  await expect(oneClick.locator('[data-ui="sb-scroll-select"][data-name="currency"]')).toBeVisible();
   await expect(page.locator('[data-region="registration-phone-mega"]')).toHaveCount(0);
 });

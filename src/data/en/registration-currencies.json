@@ -1,0 +1,5 @@
+[
+  { "id": "inr", "labelKey": "registration.currencyInr" },
+  { "id": "usd", "labelKey": "registration.currencies.usd" },
+  { "id": "eur", "labelKey": "registration.currencies.eur" }
+]

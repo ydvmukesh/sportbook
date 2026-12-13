@@ -65,6 +65,11 @@
 
   --color-border-subtle: hsl(var(--gray--5-sep-alt));
   --color-border-list: #e9eef2;
+  /* P8.9 — registration country dropdown scrollbar (SCREENSHOT_DERIVED) */
+  --color-scroll-select-track: #e9eef2;
+  --color-scroll-select-thumb: #276aa5;
+  /* P8.9 — list dividers = row hover/selected band (#d4dee8) */
+  --color-dropdown-row-border: #d4dee8;
   /* INSPECTED — sidebar deck match card / market toggles (P8 user) */
   --color-deck-match-border: #e8eef2;
   /* INSPECTED — deck match card link row (P8 user) */
@@ -80,6 +85,12 @@
 
   --color-accent-cta: #7eac2f;
   --color-accent-cta-hover: #6f9829;
+  /* INSPECTED — registration REGISTER button hover (P8 user) */
+  --color-registration-submit-hover: #93c738;
+  /* INSPECTED — registration legal disclaimer body (P8 user) */
+  --color-registration-legal-text: #7599b8;
+  /* INSPECTED — registration legal links (P8 user) */
+  --color-registration-legal-link: #3da5ff;
 
   --color-live: hsl(var(--bad-0-bg));
 

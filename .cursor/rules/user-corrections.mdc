@@ -22,7 +22,11 @@ alwaysApply: true
 | Stats/Results | Only `sports-menu-bottom-actions` — **no** default subLinks on every chevron |
 | Menu bands | Top / A–Z / 1xPlay + `additionalSections` — band `#f3f8fc`, label `#224f7c` |
 | Stream tooltip | `side="top"`, `align="start"`, `alignOffset={8}`; tooltip tokens in `tokens.css` |
-| Registration | Default **One-click**; tab order One-click → By phone; `bg-registration-panel`; solid navy bonus ribbon |
-| Colors | User-inspected hex in `tokens.css` wins; screenshots beat live site |
+| Registration tabs | Active `bg-nav-mid` + white; inactive `bg-sidebar-row-active` + `text-nav-mid`; hover `bg-nav-mid`; `text-md` labels |
+| Registration fields | `text-md` + `text-nav-mid` (triggers, promo, dropdown list); not `text-sm`/`text-primary` without CDP |
+| Registration | Default **One-click**; tab order One-click → By phone; **no** outer `bg-registration-panel` on widget |
+| Right rail shells | **No** extra wrapper `bg-registration-panel` / padding on flyout — **do not restore** from intake |
+| P8 process | New image = Turn A + font/color diff; `go` = Turn B; see `P8-CHAT-PROMPT.md` + `p8-typography-color.mdc` |
+| Colors | User-inspected hex in `tokens.css` wins; chat INSPECTED beats guessing |
 
 Do **not** ask the user to repeat these unless they explicitly override in the current message.

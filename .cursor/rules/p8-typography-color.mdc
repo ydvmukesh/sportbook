@@ -1,0 +1,58 @@
+---
+description: P8 mandatory typography and color — CDP diff columns, Tailwind utility map, chat INSPECTED row 0
+alwaysApply: true
+---
+
+# P8 typography + color (anti-rework)
+
+Applies to every P8 Turn A / B / C in [`visual-refinement.mdc`](visual-refinement.mdc).
+
+## Turn A diff table (required columns)
+
+| # | Element | Ref color | Ref font-size / weight | App (CDP) | Fix (utility / token) |
+
+- **Every visible control** in scope gets a row, or `N/A` with reason.
+- **At least one row per distinct color and per distinct font-size** seen in the intake image.
+- Sample colors/fonts from image as `SCREENSHOT_DERIVED` until CDP confirms app.
+
+## Chat INSPECTED (row 0)
+
+If the user message includes hex, “font size md”, “#276aa5”, etc. **before** `go`:
+
+- Record as **#0 INSPECTED (chat)** in the diff table.
+- Turn B **must** implement row 0 before other stylistic guesses.
+- Map hex → existing utilities (no raw hex in TSX).
+
+## Size map (`tokens.css` → Tailwind)
+
+| px | Utility |
+|----|---------|
+| 14 | `text-md` |
+| 12 | `text-sm` |
+| 11 | `text-xs` |
+| 10 | `text-2xs` |
+| 16 | `text-lg` (body default) |
+
+## Common color map (INSPECTED)
+
+| Hex | Utility |
+|-----|---------|
+| `#276aa5` | `text-nav-mid`, `bg-nav-mid` |
+| `#1d4268` | `text-text-primary` |
+| `#d4dee8` | `bg-sidebar-row-active`, `bg-champ-head` |
+| `#f3f8fc` | `bg-sidebar-menu-section-band` |
+| `#224f7c` | `text-sidebar-menu-section-label`, `text-odds-value` |
+| `#ffffff` | `text-text-on-nav` |
+| `#e9eef2` | `border-border-list` (not default reg field text color) |
+
+## Registration / dropdown defaults (unless CDP disproves)
+
+- One-click **fields + caret + list labels:** `text-md` + `text-nav-mid`
+- **Tabs active:** `bg-nav-mid` + `text-text-on-nav`; **inactive:** `bg-sidebar-row-active` + `text-nav-mid`; **hover inactive:** `hover:bg-nav-mid hover:text-text-on-nav`
+- **Legal:** `text-2xs` + `text-text-muted`; links `text-nav-mid`
+- Do **not** use `text-sm` / `text-text-primary` on country/currency triggers without a diff row.
+
+## Turn B / C
+
+- Change **only** utilities named in approved diff rows on touched components.
+- Turn C: **remaining font/color rows only** + `npm run check`.

@@ -36,6 +36,9 @@
   --color-text-muted: var(--color-text-muted);
   --color-border-subtle: var(--color-border-subtle);
   --color-border-list: var(--color-border-list);
+  --color-scroll-select-track: var(--color-scroll-select-track);
+  --color-scroll-select-thumb: var(--color-scroll-select-thumb);
+  --color-dropdown-row-border: var(--color-dropdown-row-border);
   --color-deck-match-border: var(--color-deck-match-border);
   --color-deck-match-link-hover: var(--color-deck-match-link-hover);
   --color-deck-match-link-active: var(--color-deck-match-link-active);
@@ -44,6 +47,9 @@
   --color-market-toggle-active: var(--color-market-toggle-active);
   --color-accent-cta: var(--color-accent-cta);
   --color-accent-cta-hover: var(--color-accent-cta-hover);
+  --color-registration-submit-hover: var(--color-registration-submit-hover);
+  --color-registration-legal-text: var(--color-registration-legal-text);
+  --color-registration-legal-link: var(--color-registration-legal-link);
   --color-live: var(--color-live);
   --color-champ-head: var(--color-champ-head);
   --color-odds-value: var(--color-odds-value);
@@ -142,6 +148,26 @@
   border-right-width: 1px;
   border-bottom-width: 1px;
   transform: rotate(45deg) translateY(calc(-1 * var(--tooltip-arrow-overlap)));
+}
+
+/* P8.9 — country/currency dropdown list scrollbar */
+[data-ui="sb-scroll-select-list"] {
+  scrollbar-color: var(--color-scroll-select-thumb) var(--color-scroll-select-track);
+  scrollbar-width: thin;
+}
+
+[data-ui="sb-scroll-select-list"]::-webkit-scrollbar {
+  width: 6px;
+}
+
+[data-ui="sb-scroll-select-list"]::-webkit-scrollbar-track {
+  background: var(--color-scroll-select-track);
+  border-radius: var(--radius-full);
+}
+
+[data-ui="sb-scroll-select-list"]::-webkit-scrollbar-thumb {
+  background: var(--color-scroll-select-thumb);
+  border-radius: var(--radius-full);
 }
 
 @keyframes sb-top-games-slide-fade {

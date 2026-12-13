@@ -6,7 +6,7 @@
     "dpr": 1,
     "playwrightProject": "desktop-reference"
   },
-  "nextId": "P8.9",
+  "nextId": "P8.10",
   "entries": [
     {
       "id": "P8.0",
@@ -183,6 +183,22 @@
       },
       "status": "IN_PROGRESS",
       "evidenceNotes": "Collapse #205583; registration One-click; coupon segmented tabs; YOUR BETS + empty copy; favorite bet 1/3 Agra cricket LIVE SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.9",
+      "received": "2026-12-13",
+      "viewport": "1920x1080",
+      "region": "registration-country-dropdown",
+      "file": "p8-09-registration-country-dropdown.png",
+      "componentTargets": [
+        "src/components/ui/sb-scroll-select.tsx",
+        "src/components/registration/registration-one-click-fields.tsx",
+        "src/components/registration/registration-widget.tsx",
+        "src/data/en/registration-countries.json",
+        "src/messages/en.json"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "Open country list; search trigger; list text #276aa5 text-md; row hover bg-nav-mid; scrollable list SCREENSHOT_DERIVED."
     }
   ],
   "entrySchema": {
