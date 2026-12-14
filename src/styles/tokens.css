@@ -118,6 +118,7 @@
   --layout-column-gap-secondary: 8px;
   --layout-gutter-width: 10px;
   --layout-mobile-icon-rail-width: 48px;
+  --layout-collapsed-rail-width: 32px;
   --layout-mobile-edge-rail-width: 44px;
 
   --layout-site-header-height: 146px;

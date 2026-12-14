@@ -44,8 +44,8 @@ test("P3.2 collapse control toggles sidebar width and content", async ({
   const collapsedWidth = await aside.evaluate((el) =>
     Math.round(el.getBoundingClientRect().width),
   );
-  expect(collapsedWidth).toBeGreaterThanOrEqual(46);
-  expect(collapsedWidth).toBeLessThanOrEqual(50);
+  expect(collapsedWidth).toBeGreaterThanOrEqual(30);
+  expect(collapsedWidth).toBeLessThanOrEqual(34);
 
   const mainLeftCollapsed = await main.evaluate((el) =>
     Math.round(el.getBoundingClientRect().left),

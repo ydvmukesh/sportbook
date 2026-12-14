@@ -1,7 +1,9 @@
 "use client";
 
-import { useRightRail } from "@/components/layout/right-rail-provider";
+import { IconDeviceMobile } from "@tabler/icons-react";
+import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
+import { useRightRail } from "@/components/layout/right-rail-provider";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
@@ -11,27 +13,28 @@ type RightRailCollapsedEdgeProps = {
 };
 
 const edgeStripBase = cn(
-  "relative flex flex-1 cursor-pointer items-center justify-center rounded-sm border-0",
-  "p-1 px-0.5 text-2xs font-semibold leading-[1.2] tracking-wide uppercase",
+  "relative flex flex-none cursor-pointer items-center justify-center rounded-lg border-0",
+  "py-3 px-0 text-sm font-semibold leading-[1.2] tracking-wide",
   "[writing-mode:vertical-rl] rotate-180",
   "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-text-on-nav",
 );
 
-/** P4.2 — vertical REGISTRATION / Bet slip strips @ collapsed desktop right rail. */
+/** P4.2 / P8.22 — vertical REGISTRATION, Bet slip & mobile app pills @ collapsed desktop right rail. */
 export function RightRailCollapsedEdge({ locale }: RightRailCollapsedEdgeProps) {
   const { expand } = useRightRail();
   const { selections } = useBetSlip();
+  const mobileAppLabel = t(locale, "rightRail.normal.mobileApp.title");
 
   return (
     <div
       data-region="right-rail-collapsed-edge"
-      className="flex min-h-0 flex-1 flex-col gap-1"
+      className="flex flex-col gap-1.5"
     >
       <button
         type="button"
         className={cn(
           edgeStripBase,
-          "min-h-28 shrink basis-auto text-white bg-accent-cta hover:bg-accent-cta-hover",
+          "uppercase text-text-on-nav bg-accent-cta hover:bg-accent-cta-hover",
         )}
         onClick={() => expand()}
       >
@@ -42,7 +45,7 @@ export function RightRailCollapsedEdge({ locale }: RightRailCollapsedEdgeProps) 
         aria-label={t(locale, "mobile.normal.openBetSlip")}
         className={cn(
           edgeStripBase,
-          "min-h-20 text-text-on-nav bg-primary hover:bg-primary-hover",
+          "text-text-on-nav bg-primary hover:bg-primary-hover",
         )}
         onClick={() => expand()}
       >
@@ -56,6 +59,20 @@ export function RightRailCollapsedEdge({ locale }: RightRailCollapsedEdgeProps) 
           </span>
         ) : null}
       </button>
+      <SbTooltip content={mobileAppLabel} side="auto" align="end">
+        <button
+          type="button"
+          aria-label={mobileAppLabel}
+          className={cn(
+            "flex min-h-8 w-full cursor-pointer items-center justify-center rounded-lg border-0",
+            "bg-primary text-text-on-nav hover:bg-primary-hover",
+            "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-text-on-nav",
+          )}
+          onClick={() => expand()}
+        >
+          <IconDeviceMobile className="size-4.5 shrink-0" stroke={1.75} aria-hidden />
+        </button>
+      </SbTooltip>
     </div>
   );
 }

@@ -8,9 +8,9 @@ export function bettingLayoutGridClassName() {
     "md:max-lg:flex md:max-lg:flex-row md:max-lg:items-stretch md:max-lg:gap-[var(--layout-column-gap)]",
     "lg:grid lg:gap-0 lg:items-stretch lg:min-h-[calc(100vh-var(--layout-site-header-height)-var(--space-4))]",
     "lg:[grid-template-columns:var(--layout-sidebar-width)_var(--layout-column-gap)_minmax(0,1fr)_var(--layout-column-gap-secondary)_var(--layout-right-rail-width)]",
-    "lg:data-[left-collapsed=true]:[grid-template-columns:var(--layout-mobile-icon-rail-width)_var(--layout-column-gap)_minmax(0,1fr)_var(--layout-column-gap-secondary)_var(--layout-right-rail-width)]",
-    "lg:data-[right-collapsed=true]:[grid-template-columns:var(--layout-sidebar-width)_var(--layout-column-gap)_minmax(0,1fr)_var(--layout-column-gap-secondary)_var(--layout-mobile-icon-rail-width)]",
-    "lg:data-[left-collapsed=true]:data-[right-collapsed=true]:[grid-template-columns:var(--layout-mobile-icon-rail-width)_var(--layout-column-gap)_minmax(0,1fr)_var(--layout-column-gap-secondary)_var(--layout-mobile-icon-rail-width)]",
+    "lg:data-[left-collapsed=true]:[grid-template-columns:var(--layout-collapsed-rail-width)_var(--layout-column-gap)_minmax(0,1fr)_var(--layout-column-gap-secondary)_var(--layout-right-rail-width)]",
+    "lg:data-[right-collapsed=true]:[grid-template-columns:var(--layout-sidebar-width)_var(--layout-column-gap)_minmax(0,1fr)_var(--layout-column-gap-secondary)_var(--layout-collapsed-rail-width)]",
+    "lg:data-[left-collapsed=true]:data-[right-collapsed=true]:[grid-template-columns:var(--layout-collapsed-rail-width)_var(--layout-column-gap)_minmax(0,1fr)_var(--layout-column-gap-secondary)_var(--layout-collapsed-rail-width)]",
   );
 }
 

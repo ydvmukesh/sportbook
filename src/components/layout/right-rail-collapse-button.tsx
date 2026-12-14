@@ -29,10 +29,10 @@ export function RightRailCollapseButton({
 
   if (collapsed) {
     return (
-      <SbTooltip content={collapseExpandLabel} side="auto">
+      <SbTooltip content={collapseExpandLabel} side="auto" align="end">
         <button
           type="button"
-          className={toggleBase}
+          className={cn(toggleBase, "px-0")}
           aria-label={collapseExpandLabel}
           aria-expanded={false}
           onClick={(event) => {

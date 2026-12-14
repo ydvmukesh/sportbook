@@ -373,6 +373,37 @@
       ],
       "status": "IN_PROGRESS",
       "evidenceNotes": "Open SMS delivery SbScrollSelect with 3 options: SMS, Call with code, Telegram; #276aa5 text-md; rotated caret; blue focus border SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.21",
+      "received": "2026-12-14",
+      "viewport": "1920x1080",
+      "region": "left-sidebar-collapsed",
+      "file": "p8-21-left-sidebar-collapsed.png",
+      "componentTargets": [
+        "src/components/layout/left-sidebar-shell.tsx",
+        "src/components/layout/left-sidebar-collapse-button.tsx",
+        "src/components/layout/left-sidebar-deck.tsx",
+        "src/components/layout/left-sidebar-sports-menu-tabs.tsx",
+        "src/components/layout/left-sidebar-live-menu-header.tsx",
+        "src/components/layout/left-sidebar-sports-tree.tsx"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "Collapsed 32px desktop left rail: >> collapse toggle (#205583 rounded-lg), 3 stacked/gapped rounded-lg blue deck icon buttons (#276aa5: star, thumbs-up, medal/award), Live signal icon (#205583 rounded-t-lg, green #7eac2f icon), active count pill 874 (#d4dee8 bg, #276aa5 bold text), vertical list of sport icons on white (#ffffff) with #e9eef2 dividers SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.22",
+      "received": "2026-12-14",
+      "viewport": "1920x1080",
+      "region": "right-rail-collapsed",
+      "file": "p8-22-right-rail-collapsed.png",
+      "componentTargets": [
+        "src/components/layout/right-rail.tsx",
+        "src/components/layout/right-rail-collapse-button.tsx",
+        "src/components/layout/right-rail-collapsed-edge.tsx"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "Collapsed 32px desktop right rail: << collapse toggle (#205583 rounded-lg), vertical REGISTRATION green pill (#7eac2f, rounded-lg, compact auto height ~105px, uppercase white text), vertical Bet slip blue pill (#276aa5, rounded-lg, compact auto height ~78px, title-case white text — NOT flex-1 full-height!), and 32x32 mobile app icon button (#276aa5, rounded-lg) below Bet slip SCREENSHOT_DERIVED."
     }
   ],
   "entrySchema": {

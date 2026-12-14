@@ -36,8 +36,8 @@ test("P4.2 collapse shows vertical edge; click toggle expands", async ({
   const collapsedWidth = await aside.evaluate((el) =>
     Math.round(el.getBoundingClientRect().width),
   );
-  expect(collapsedWidth).toBeGreaterThanOrEqual(46);
-  expect(collapsedWidth).toBeLessThanOrEqual(50);
+  expect(collapsedWidth).toBeGreaterThanOrEqual(30);
+  expect(collapsedWidth).toBeLessThanOrEqual(34);
 
   const expandToggle = page
     .locator('[data-region="right-rail-toolbar"]')

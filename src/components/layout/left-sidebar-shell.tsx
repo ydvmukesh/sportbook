@@ -13,6 +13,8 @@ type LeftSidebarShellProps = {
   collapsed: boolean;
   /** Upper deck (favorites, promos, etc.) — populated in P3.3–P3.7 */
   deck?: ReactNode;
+  /** Compact 32px icon rail shown when collapsed and not hover-peeking */
+  collapsedRail?: ReactNode;
   /** Primary scrollable panel (sports tree in P3.8+) */
   children: ReactNode;
 };
@@ -64,6 +66,7 @@ export function LeftSidebarShell({
   locale,
   collapsed,
   deck,
+  collapsedRail,
   children,
 }: LeftSidebarShellProps) {
   const [hoverPeek, setHoverPeek] = useState(false);
@@ -77,9 +80,9 @@ export function LeftSidebarShell({
       aria-label={t(locale, "nav.normal.sidePanel")}
       className={cn(
         layoutColumnLeft,
-        "group/ls min-h-0 shrink-0 self-stretch bg-sidebar-column text-text-on-nav text-sm leading-base",
+        "group/ls min-h-0 shrink-0 self-stretch text-text-on-nav text-sm leading-base",
         "md:w-44 md:max-w-44 lg:w-full lg:max-w-none",
-        "data-[collapsed=true]:w-mobile-icon-rail data-[collapsed=true]:max-w-mobile-icon-rail",
+        "data-[collapsed=true]:w-collapsed-rail data-[collapsed=true]:max-w-collapsed-rail",
         "lg:data-[collapsed=true]:relative lg:data-[collapsed=true]:overflow-visible",
       )}
       onMouseEnter={() => {
@@ -112,6 +115,11 @@ export function LeftSidebarShell({
               hoverPeek={hoverPeek}
             />
           </div>
+          {collapsedRail ? (
+            <div className="hidden min-h-0 flex-1 flex-col gap-1.5 group-data-[collapsed=true]/ls:flex lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:hidden lg:group-data-[collapsed=true]/ls:group-focus-within/ls:hidden">
+              {collapsedRail}
+            </div>
+          ) : null}
           <div
             className={cn(
               "flex min-h-0 flex-1 flex-col gap-2",

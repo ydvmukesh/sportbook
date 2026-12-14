@@ -71,6 +71,7 @@
   --width-sidebar: var(--layout-sidebar-width);
   --width-right-rail: var(--layout-right-rail-width);
   --width-mobile-icon-rail: var(--layout-mobile-icon-rail-width);
+  --width-collapsed-rail: var(--layout-collapsed-rail-width);
   --width-mobile-edge-rail: var(--layout-mobile-edge-rail-width);
   --spacing-column-gap: var(--layout-column-gap);
   --spacing-column-gap-secondary: var(--layout-column-gap-secondary);

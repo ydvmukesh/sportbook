@@ -1,5 +1,6 @@
 "use client";
 
+import { LeftSidebarCollapsedRail } from "@/components/layout/left-sidebar-collapsed-rail";
 import { LeftSidebarDeck } from "@/components/layout/left-sidebar-deck";
 import { LeftSidebarLiveMenuHeader } from "@/components/layout/left-sidebar-live-menu-header";
 import { LeftSidebarShell } from "@/components/layout/left-sidebar-shell";
@@ -41,6 +42,7 @@ export function SportsSidebar({
     <LeftSidebarShell
       locale={locale}
       collapsed={collapsed}
+      collapsedRail={<LeftSidebarCollapsedRail locale={locale} menu={menu} />}
       deck={
         <LeftSidebarDeck
           locale={locale}

@@ -41,7 +41,7 @@ export function RightRail({
         layoutColumnRight,
         "min-h-0 shrink-0 self-stretch",
         "w-full max-w-right-rail  text-text-on-nav",
-        "data-[collapsed=true]:w-mobile-icon-rail data-[collapsed=true]:max-w-mobile-icon-rail",
+        "data-[collapsed=true]:w-collapsed-rail data-[collapsed=true]:max-w-collapsed-rail",
       )}
     >
       <div

@@ -255,7 +255,7 @@ export function LeftSidebarSportsTree({
     <nav
       data-region="left-sidebar-sports-tree"
       aria-label={t(locale, "nav.normal.sports")}
-      className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto bg-sidebar-surface"
+      className="flex-1 bg-sidebar-surface"
     >
       <div className="pb-1">
         <SportsMenuBand
