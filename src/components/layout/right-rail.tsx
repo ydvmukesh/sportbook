@@ -40,7 +40,7 @@ export function RightRail({
       className={cn(
         layoutColumnRight,
         "min-h-0 shrink-0 self-stretch",
-        "w-full max-w-right-rail  text-text-on-nav",
+        "w-full max-w-right-rail text-text-on-nav",
         "data-[collapsed=true]:w-collapsed-rail data-[collapsed=true]:max-w-collapsed-rail",
       )}
     >
@@ -50,7 +50,10 @@ export function RightRail({
       >
         <div
           data-region="right-rail-panel"
-          className="flex min-h-0 flex-1 flex-col gap-2"
+          className={cn(
+            "flex min-h-0 flex-1 flex-col",
+            collapsed ? "gap-1.5" : "gap-2",
+          )}
         >
           <div
             data-region="right-rail-toolbar"

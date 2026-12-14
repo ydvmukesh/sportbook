@@ -14,7 +14,7 @@ type RightRailCollapsedEdgeProps = {
 
 const edgeStripBase = cn(
   "relative flex flex-none cursor-pointer items-center justify-center rounded-lg border-0",
-  "py-3 px-0 text-sm font-semibold leading-[1.2] tracking-wide",
+  "pt-3.5 pb-3.5 pl-0 pr-0 text-sm font-medium leading-[1.2] tracking-wide",
   "[writing-mode:vertical-rl] rotate-180",
   "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-text-on-nav",
 );
