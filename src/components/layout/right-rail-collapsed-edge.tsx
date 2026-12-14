@@ -1,34 +1,46 @@
 "use client";
 
+import { useState } from "react";
 import { IconDeviceMobile } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { BetSlipPanel } from "@/components/bet-slip/bet-slip-panel";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
 import { RightRailMobileAppWidget } from "@/components/layout/right-rail-mobile-app-widget";
 import { useRightRail } from "@/components/layout/right-rail-provider";
+import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
-import type { Locale, RightRailMobileAppPromoFeed } from "@/types/sportbook";
+import type {
+  Locale,
+  RightRailFavoriteBetsFeed,
+  RightRailMobileAppPromoFeed,
+} from "@/types/sportbook";
 
 type RightRailCollapsedEdgeProps = {
   locale: Locale;
+  favoriteBetsFeed: RightRailFavoriteBetsFeed;
   mobileAppPromo: RightRailMobileAppPromoFeed;
 };
 
 const edgeStripBase = cn(
   "relative flex flex-none cursor-pointer items-center justify-center rounded-lg border-0",
-  "pt-3.5 pb-3.5 pl-0 pr-0 text-sm  leading-[1.2] tracking-wide",
+  "pt-3.5 pb-3.5 pl-0 pr-0 text-sm font-medium leading-[1.2] tracking-wide",
   "[writing-mode:vertical-rl] rotate-180",
   "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-text-on-nav",
 );
 
-/** P4.2 / P8.22 / P8.23 — vertical REGISTRATION, Bet slip & mobile app popover @ collapsed desktop right rail. */
+/** P4.2 / P8.22 / P8.23 / P8.24 — vertical REGISTRATION, Bet slip & mobile app popovers @ collapsed desktop right rail. */
 export function RightRailCollapsedEdge({
   locale,
+  favoriteBetsFeed,
   mobileAppPromo,
 }: RightRailCollapsedEdgeProps) {
   const { expand } = useRightRail();
   const { selections } = useBetSlip();
+  const [slipTab, setSlipTab] = useState<"slip" | "myBets">("slip");
   const mobileAppLabel = t(locale, "rightRail.normal.mobileApp.title");
+  const betSlipLabel = t(locale, "shell.normal.betSlip");
+  const myBetsLabel = t(locale, "shell.normal.myBets");
 
   return (
     <div
@@ -45,25 +57,73 @@ export function RightRailCollapsedEdge({
       >
         {t(locale, "shell.normal.registration")}
       </button>
-      <button
-        type="button"
-        aria-label={t(locale, "mobile.normal.openBetSlip")}
-        className={cn(
-          edgeStripBase,
-          "text-text-on-nav bg-primary hover:bg-primary-hover",
-        )}
-        onClick={() => expand()}
-      >
-        {t(locale, "shell.normal.betSlip")}
-        {selections.length > 0 ? (
-          <span
-            className="pointer-events-none absolute top-1 right-0.5 rounded-full bg-live px-1 text-[9px] leading-[1.3] text-white [writing-mode:horizontal-tb] rotate-180"
-            aria-hidden
+
+      <div className="group/slip relative flex flex-col">
+        <div className="flex flex-col overflow-hidden rounded-lg">
+          <SbTooltip content={betSlipLabel} side="top" align="end">
+            <button
+              type="button"
+              aria-label={t(locale, "mobile.normal.openBetSlip")}
+              className={cn(
+                edgeStripBase,
+                "rounded-none",
+                slipTab === "slip"
+                  ? "bg-primary text-text-on-nav hover:bg-primary-hover"
+                  : "bg-primary-hover text-nav-toggle-text hover:bg-primary-emphasis hover:text-text-on-nav",
+              )}
+              onMouseEnter={() => setSlipTab("slip")}
+              onFocus={() => setSlipTab("slip")}
+              onClick={() => expand()}
+            >
+              {betSlipLabel}
+              {selections.length > 0 ? (
+                <span
+                  className="pointer-events-none absolute top-1 right-0.5 rounded-full bg-live px-1 text-[9px] leading-[1.3] text-white [writing-mode:horizontal-tb] rotate-180"
+                  aria-hidden
+                >
+                  {selections.length}
+                </span>
+              ) : null}
+            </button>
+          </SbTooltip>
+          <button
+            type="button"
+            aria-label={myBetsLabel}
+            className={cn(
+              edgeStripBase,
+              "hidden rounded-none group-hover/slip:flex group-focus-within/slip:flex",
+              slipTab === "myBets"
+                ? "bg-primary text-text-on-nav hover:bg-primary-hover"
+                : "bg-primary-hover text-nav-toggle-text hover:bg-primary-emphasis hover:text-text-on-nav",
+            )}
+            onMouseEnter={() => setSlipTab("myBets")}
+            onFocus={() => setSlipTab("myBets")}
+            onClick={() => expand()}
           >
-            {selections.length}
-          </span>
-        ) : null}
-      </button>
+            {myBetsLabel}
+          </button>
+        </div>
+        <div
+          data-region="right-rail-betslip-popover"
+          className={cn(
+            "pointer-events-none invisible absolute top-0 right-full z-50 w-right-rail pr-1.5 opacity-0 transition-opacity",
+            "group-hover/slip:pointer-events-auto group-hover/slip:visible group-hover/slip:opacity-100",
+            "group-focus-within/slip:pointer-events-auto group-focus-within/slip:visible group-focus-within/slip:opacity-100",
+          )}
+        >
+          <div className="overflow-hidden rounded-lg shadow-[0_4px_16px_rgb(0_0_0_/_25%)]">
+            <SbScrollArea type="auto" className="max-h-[calc(100vh-11rem)]">
+              <BetSlipPanel
+                locale={locale}
+                favoriteBetsFeed={favoriteBetsFeed}
+                hideTabs
+                activeTab={slipTab}
+              />
+            </SbScrollArea>
+          </div>
+        </div>
+      </div>
+
       <div className="group/app relative">
         <SbTooltip content={mobileAppLabel} side="top" align="end">
           <button

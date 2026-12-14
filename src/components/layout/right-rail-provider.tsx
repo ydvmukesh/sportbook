@@ -1,5 +1,6 @@
 "use client";
 
+import { useLgAutoCollapse } from "@/hooks/use-lg-auto-collapse";
 import {
   createContext,
   useCallback,
@@ -19,6 +20,7 @@ const RightRailContext = createContext<RightRailContextValue | null>(null);
 
 export function RightRailProvider({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
+  useLgAutoCollapse(setCollapsed);
   const toggleCollapsed = useCallback(() => {
     setCollapsed((prev) => !prev);
   }, []);

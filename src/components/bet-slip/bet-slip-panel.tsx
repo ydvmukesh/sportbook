@@ -13,12 +13,14 @@ import type { Locale, RightRailFavoriteBetsFeed } from "@/types/sportbook";
 import { BetSlipSaveLoad } from "./bet-slip-save-load";
 import { useBetSlip } from "./bet-slip-provider";
 
+type CouponTab = "slip" | "myBets";
+
 type BetSlipPanelProps = {
   locale: Locale;
   favoriteBetsFeed?: RightRailFavoriteBetsFeed;
+  hideTabs?: boolean;
+  activeTab?: CouponTab;
 };
-
-type CouponTab = "slip" | "myBets";
 
 const COUPON_TABS: CouponTab[] = ["slip", "myBets"];
 
@@ -28,8 +30,14 @@ const tabLabelKey: Record<CouponTab, string> = {
 };
 
 /** P8.8 — reference segmented tabs (mirrors registration chrome). */
-export function BetSlipPanel({ locale, favoriteBetsFeed }: BetSlipPanelProps) {
+export function BetSlipPanel({
+  locale,
+  favoriteBetsFeed,
+  hideTabs = false,
+  activeTab,
+}: BetSlipPanelProps) {
   const [couponTab, setCouponTab] = useState<CouponTab>("slip");
+  const effectiveTab = activeTab ?? couponTab;
   const { selections, removeSelection, clearAll, totalOdds } = useBetSlip();
 
   return (
@@ -39,22 +47,24 @@ export function BetSlipPanel({ locale, favoriteBetsFeed }: BetSlipPanelProps) {
       className="flex shrink-0 flex-col gap-2 p-0 text-text-primary"
     >
       <div className="flex max-h-[var(--sidebar-max-height)] flex-col overflow-hidden rounded-lg bg-border-list">
-        <SbSegmentedTabs
-          layout="flush"
-          className="shrink-0 px-0 pt-0"
-          ariaLabel={t(locale, "betSlip.normal.tabsLabel")}
-          value={couponTab}
-          onValueChange={(id) => setCouponTab(id as CouponTab)}
-          items={COUPON_TABS.map((id) => ({
-            id,
-            tabId: `sb-coupon-tab-${id === "slip" ? "slip" : "my-bets"}`,
-            panelId: `sb-coupon-panel-${id === "slip" ? "slip" : "my-bets"}`,
-            tooltip: t(locale, tabLabelKey[id]),
-            label: t(locale, tabLabelKey[id]),
-          }))}
-        />
+        {!hideTabs ? (
+          <SbSegmentedTabs
+            layout="flush"
+            className="shrink-0 px-0 pt-0"
+            ariaLabel={t(locale, "betSlip.normal.tabsLabel")}
+            value={effectiveTab}
+            onValueChange={(id) => setCouponTab(id as CouponTab)}
+            items={COUPON_TABS.map((id) => ({
+              id,
+              tabId: `sb-coupon-tab-${id === "slip" ? "slip" : "my-bets"}`,
+              panelId: `sb-coupon-panel-${id === "slip" ? "slip" : "my-bets"}`,
+              tooltip: t(locale, tabLabelKey[id]),
+              label: t(locale, tabLabelKey[id]),
+            }))}
+          />
+        ) : null}
 
-        {couponTab === "slip" ? (
+        {effectiveTab === "slip" ? (
           <SbScrollArea className="min-h-0 flex-1">
             <div
               role="tabpanel"
@@ -170,7 +180,7 @@ export function BetSlipPanel({ locale, favoriteBetsFeed }: BetSlipPanelProps) {
           <RightRailRegistrationFooter locale={locale} />
         </div>
       </div>
-      <BetSlipSaveLoad locale={locale} />
+      {effectiveTab === "slip" ? <BetSlipSaveLoad locale={locale} /> : null}
     </section>
   );
 }

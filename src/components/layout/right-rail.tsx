@@ -65,6 +65,7 @@ export function RightRail({
           {collapsed ? (
             <RightRailCollapsedEdge
               locale={locale}
+              favoriteBetsFeed={rightRailFavoriteBets}
               mobileAppPromo={rightRailMobileAppPromo}
             />
           ) : null}

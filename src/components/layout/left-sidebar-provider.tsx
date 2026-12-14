@@ -1,5 +1,6 @@
 "use client";
 
+import { useLgAutoCollapse } from "@/hooks/use-lg-auto-collapse";
 import {
   createContext,
   useCallback,
@@ -18,6 +19,7 @@ const LeftSidebarContext = createContext<LeftSidebarContextValue | null>(null);
 
 export function LeftSidebarProvider({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
+  useLgAutoCollapse(setCollapsed);
   const toggleCollapsed = useCallback(() => {
     setCollapsed((prev) => !prev);
   }, []);
