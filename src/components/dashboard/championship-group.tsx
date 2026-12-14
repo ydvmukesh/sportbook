@@ -1,4 +1,4 @@
-import { IconChevronDown } from "@tabler/icons-react";
+import { IconChevronDown, IconWorld } from "@tabler/icons-react";
 import { SidebarSportIcon } from "@/components/layout/sidebar-sport-icon";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
@@ -62,9 +62,10 @@ export function ChampionshipGroup({
               className="size-4 text-nav-mid"
             />
           </span>
+          <IconWorld className="size-4 shrink-0 text-nav-mid" stroke={1.75} aria-hidden />
           <h3
             id={`champ-${championship.id}`}
-            className="m-0 truncate text-sm font-semibold text-text-primary"
+            className="m-0 truncate text-md text-text-primary"
           >
             {t(locale, championship.nameKey)}
           </h3>

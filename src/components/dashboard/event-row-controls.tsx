@@ -10,12 +10,12 @@ type EventRowControlsProps = {
 export function EventRowControls({ locale }: EventRowControlsProps) {
   return (
     <div
-      className="hidden w-[var(--layout-match-controls-width)] shrink-0 flex-col items-center gap-0.5 lg:flex"
+      className="hidden w-[var(--layout-match-controls-width)] shrink-0 flex-col items-center gap-0.5 border-r border-border-list pr-1.5 lg:flex"
       data-region="match-row-controls"
     >
       <button
         type="button"
-        className="flex size-[22px] cursor-default items-center justify-center border-0 bg-surface-panel p-0 text-text-muted opacity-90 rounded-sm"
+        className="flex size-5 cursor-default items-center justify-center rounded-sm border-0 bg-transparent p-0 text-text-muted/70"
         tabIndex={-1}
         aria-label={t(locale, "match.normal.pin")}
       >
@@ -23,11 +23,11 @@ export function EventRowControls({ locale }: EventRowControlsProps) {
       </button>
       <button
         type="button"
-        className="flex size-[22px] cursor-default items-center justify-center border-0 bg-surface-panel p-0 text-text-muted opacity-90 rounded-sm"
+        className="flex size-5 cursor-default items-center justify-center rounded-sm border-0 bg-transparent p-0 text-accent-cta"
         tabIndex={-1}
         aria-label={t(locale, "match.normal.favorite")}
       >
-        <IconStar className="size-4 opacity-60" stroke={1.75} aria-hidden />
+        <IconStar className="size-4" stroke={1.75} aria-hidden />
       </button>
     </div>
   );

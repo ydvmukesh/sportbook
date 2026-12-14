@@ -56,7 +56,7 @@ export function OddsCell({
         isSelected && "bg-accent-cta text-white",
       )}
     >
-      {outcome.odds.toFixed(2)}
+      {Number(outcome.odds.toFixed(3)).toString()}
     </button>
   );
 }

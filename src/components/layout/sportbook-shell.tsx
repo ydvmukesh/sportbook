@@ -75,7 +75,7 @@ export function SportbookShell({ data }: SportbookShellProps) {
                   tabIndex={-1}
                   className={cn(
                     layoutColumnMain,
-                    "overflow-y-auto bg-surface-panel p-2 md:p-3 lg:min-h-[calc(100vh-var(--layout-site-header-height)-var(--space-4))]",
+                    "overflow-y-auto lg:min-h-[calc(100vh-var(--layout-site-header-height)-var(--space-4))]",
                   )}
                 >
                   <HomeHeroBlock locale={locale} feed={homeHero} />

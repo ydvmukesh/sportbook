@@ -6,7 +6,7 @@
     "dpr": 1,
     "playwrightProject": "desktop-reference"
   },
-  "nextId": "P8.17",
+  "nextId": "P8.19",
   "entries": [
     {
       "id": "P8.0",
@@ -307,6 +307,45 @@
       ],
       "status": "IN_PROGRESS",
       "evidenceNotes": "iOS tab active (#276aa5 white), Android inactive (#205583 #a1bcd4); green CTA shows INSTRUCTIONS (uppercase, no icon) instead of Free download SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.17",
+      "received": "2026-12-14",
+      "viewport": "1920x1080",
+      "region": "express-panel",
+      "file": "p8-17-express-panel.png",
+      "componentTargets": [
+        "src/components/dashboard/express-day-panel.tsx",
+        "src/components/dashboard/express-day-section.tsx",
+        "src/data/en/express-day.json",
+        "src/messages/en.json"
+      ],
+      "compareTarget": {
+        "dataUi": "express-panel",
+        "regressionCeiling": 0.64
+      },
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "Header #276aa5 (not #163a5e), < 1/12 > stepper, Accumulator Of The Day, X; #e9eef2 body bg; 4 white leg cards (rounded-md), cricket icon + champ (#276aa5), odds pill #e9eef2 (#1d4268), market (#276aa5); white Bonus/Overall cards; green ADD TO BET SLIP SbButton (#7eac2f, h-32px, rounded-md) SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.18",
+      "received": "2026-12-14",
+      "viewport": "1920x1080",
+      "region": "match-championship-group",
+      "file": "p8-18-match-championship-group.png",
+      "componentTargets": [
+        "src/components/dashboard/championship-group.tsx",
+        "src/components/dashboard/event-row.tsx",
+        "src/components/dashboard/event-row-controls.tsx",
+        "src/components/dashboard/event-action-bar.tsx",
+        "src/components/dashboard/odds-cell.tsx"
+      ],
+      "compareTarget": {
+        "dataUi": "match-champ",
+        "regressionCeiling": 0.67
+      },
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "Champ header #d4dee8 with sport icon + globe + World Cup. 2027. Qualification + 1/X(v)/2/1X/12(v)/2X/+8; 2 cricket rows (Jersey vs Namibia, Nepal vs Canada), pin+star left with vertical divider, flags, batting icon + 19/0 (4.0) / 0/0, Event in progress / Round Robin + inline action icons + expand chevron, rounded-md #e9eef2 odds pills, +42/+44 blue links SCREENSHOT_DERIVED."
     }
   ],
   "entrySchema": {

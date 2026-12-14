@@ -19,6 +19,7 @@ type SbCarouselStepperProps = {
   /** Tooltip alignment on the previous button (`"center"` default, `"end"` for narrow left headers). */
   prevTooltipAlign?: "start" | "center" | "end";
   className?: string;
+  "data-ui"?: string;
   "data-region"?: string;
 };
 
@@ -33,6 +34,7 @@ export function SbCarouselStepper({
   disableAtEdges = false,
   prevTooltipAlign = "center",
   className,
+  "data-ui": dataUi,
   "data-region": dataRegion,
 }: SbCarouselStepperProps) {
   if (total < 2) return null;
@@ -54,6 +56,7 @@ export function SbCarouselStepper({
   return (
     <div
       className={cn("flex shrink-0 items-center gap-0.5", className)}
+      data-ui={dataUi}
       data-region={dataRegion}
     >
       <SbTooltip

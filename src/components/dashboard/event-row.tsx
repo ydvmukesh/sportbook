@@ -1,4 +1,11 @@
-import { IconBrandYoutube } from "@tabler/icons-react";
+import {
+  IconChartBar,
+  IconChevronDown,
+  IconList,
+  IconPlayerPlay,
+  IconTrendingUp,
+  IconUsers,
+} from "@tabler/icons-react";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale, SportEvent } from "@/types/sportbook";
@@ -49,7 +56,7 @@ export function EventRow({ locale, event }: EventRowProps) {
                 {t(locale, event.home.nameKey)}
               </span>
               {event.score ? (
-                <span className="text-xs font-semibold text-text-primary tabular-nums">
+                <span className="text-sm font-semibold text-text-primary tabular-nums">
                   {event.score.home}
                 </span>
               ) : null}
@@ -67,22 +74,33 @@ export function EventRow({ locale, event }: EventRowProps) {
                 {t(locale, event.away.nameKey)}
               </span>
               {event.score ? (
-                <span className="text-xs font-semibold text-text-primary tabular-nums">
+                <span className="text-sm font-semibold text-text-primary tabular-nums">
                   {event.score.away}
                 </span>
               ) : null}
             </div>
           </div>
         </div>
-        <div className="flex items-center gap-1.5 text-xs text-text-primary">
-          <span>
-            {event.isLive
-              ? "Event in progress"
-              : formatKickoff(event.startTime, locale)}
-          </span>
-          {event.isLive && event.streamAvailable ? (
-            <IconBrandYoutube className="size-3.5 text-text-primary" stroke={1.75} aria-hidden />
-          ) : null}
+        <div className="flex items-center justify-between gap-2 text-xs text-text-primary">
+          <div className="flex min-w-0 items-center gap-1.5">
+            <span>
+              {event.isLive
+                ? "Event in progress"
+                : formatKickoff(event.startTime, locale)}
+            </span>
+            {event.isLive ? (
+              <span className="inline-flex items-center gap-1 text-text-primary/80" aria-hidden>
+                {event.streamAvailable ? (
+                  <IconPlayerPlay className="size-3.5 text-nav-mid" stroke={1.75} />
+                ) : null}
+                <IconChartBar className="size-3.5" stroke={1.75} />
+                <IconTrendingUp className="size-3.5" stroke={1.75} />
+                <IconList className="size-3.5" stroke={1.75} />
+                <IconUsers className="size-3.5" stroke={1.75} />
+              </span>
+            ) : null}
+          </div>
+          <IconChevronDown className="size-3.5 shrink-0 text-nav-mid" stroke={2} aria-hidden />
         </div>
       </div>
       <EventMarketsRow locale={locale} event={event} />

@@ -1,23 +1,23 @@
 "use client";
 
-import { IconChevronLeft, IconChevronRight, IconX } from "@tabler/icons-react";
+import { IconCricket, IconX } from "@tabler/icons-react";
 import Image from "next/image";
-import { cn } from "@/lib/cn";
 import { useState } from "react";
+import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
+import { SbButton } from "@/components/ui/sb-button";
+import { SbCarouselStepper } from "@/components/ui/sb-carousel-stepper";
+import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { BetSelection, ExpressDayPanel, Locale } from "@/types/sportbook";
-import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
 
 type ExpressDayPanelCardProps = {
   locale: Locale;
   panel: ExpressDayPanel;
 };
 
-const stepperBtnClass = cn(
-  "inline-flex cursor-pointer items-center justify-center border-0 bg-transparent p-1",
-  "text-text-on-nav opacity-90",
-  "disabled:cursor-default disabled:opacity-35",
-);
+function formatExpressOdds(odds: number): string {
+  return Number(odds.toFixed(3)).toString();
+}
 
 export function ExpressDayPanelCard({ locale, panel }: ExpressDayPanelCardProps) {
   const { addSelections } = useBetSlip();
@@ -36,69 +36,56 @@ export function ExpressDayPanelCard({ locale, panel }: ExpressDayPanelCardProps)
   }
 
   function goPrevious() {
-    setStepIndex((value) => Math.max(1, value - 1));
+    setStepIndex((value) => (value <= 1 ? panel.stepperTotal : value - 1));
   }
 
   function goNext() {
-    setStepIndex((value) => Math.min(panel.stepperTotal, value + 1));
+    setStepIndex((value) => (value >= panel.stepperTotal ? 1 : value + 1));
   }
 
   return (
     <article
-      className="flex min-h-express-panel flex-col overflow-hidden rounded-sm border border-border-subtle bg-surface-main"
+      className="flex min-h-express-panel flex-col overflow-hidden rounded-lg bg-border-list"
       aria-label={t(locale, panel.titleKey)}
       data-ui="express-panel"
       data-kind={panel.kind}
     >
-      <header className="grid min-h-9 grid-cols-[auto_1fr_auto] items-center gap-2 bg-express-toolbar px-2 py-1 text-text-on-nav">
-        <div className="flex items-center gap-0.5" data-ui="express-stepper">
-          <button
-            type="button"
-            className={stepperBtnClass}
-            onClick={goPrevious}
-            disabled={stepIndex <= 1}
-            aria-label={t(locale, "expressDay.normal.stepperPrevious")}
-          >
-            <IconChevronLeft className="size-4" stroke={2} aria-hidden />
-          </button>
-          <span className="inline-flex min-w-7 items-baseline justify-center gap-0 text-2xs tabular-nums">
-            <span>{stepIndex}</span>
-            <span className="opacity-70">/{panel.stepperTotal}</span>
-          </span>
-          <button
-            type="button"
-            className={stepperBtnClass}
-            onClick={goNext}
-            disabled={stepIndex >= panel.stepperTotal}
-            aria-label={t(locale, "expressDay.normal.stepperNext")}
-          >
-            <IconChevronRight className="size-4" stroke={2} aria-hidden />
-          </button>
+      <header className="flex min-h-9 items-center justify-between gap-2 bg-primary px-2.5 py-1.5 text-text-on-nav">
+        <div className="flex min-w-0 items-center gap-2">
+          <SbCarouselStepper
+            locale={locale}
+            current={stepIndex}
+            total={panel.stepperTotal}
+            onPrev={goPrevious}
+            onNext={goNext}
+            variant="onNav"
+            data-ui="express-stepper"
+          />
+          <h2 className="m-0 min-w-0 truncate text-md font-medium leading-[1.2] text-inherit">
+            {t(locale, panel.titleKey)}
+          </h2>
         </div>
-        <h2 className="m-0 min-w-0 text-center text-xs font-semibold leading-[1.2] text-inherit">
-          {t(locale, panel.titleKey)}
-        </h2>
         <button
           type="button"
-          className="inline-flex cursor-pointer border-0 bg-transparent p-1 text-text-on-nav opacity-85"
+          className="inline-flex shrink-0 cursor-pointer border-0 bg-transparent p-1 text-text-on-nav opacity-85 hover:opacity-100"
           aria-label={t(locale, "expressDay.normal.dismissPanel")}
         >
-          <IconX className="size-4" stroke={2} aria-hidden />
+          <IconX className="h-4 w-4" stroke={2} aria-hidden />
         </button>
       </header>
-      <ul className="m-0 flex flex-1 list-none flex-col gap-px bg-express-surface p-1">
+      <ul className="m-0 flex flex-1 list-none flex-col gap-2 p-2">
         {panel.legs.map((leg) => (
           <li
             key={`${leg.eventId}-${leg.outcomeId}`}
-            className="flex flex-col gap-0.5 rounded-sm bg-surface-main px-2 py-1 text-xs"
+            className="flex flex-col gap-1.5 rounded-md bg-surface-main p-2.5 text-sm"
           >
-            <div className="grid grid-cols-[52px_1fr_auto] items-start gap-2">
-              <div className="flex flex-col text-2xs leading-[1.25] text-nav-mid">
+            <div className="grid grid-cols-[44px_1fr_auto] items-start gap-2">
+              <div className="flex flex-col text-sm leading-tight text-nav-mid">
                 <span>{leg.dateLine1}</span>
                 <span>{leg.dateLine2}</span>
               </div>
-              <div className="flex min-w-0 flex-col gap-0.5">
-                <div className="flex items-center gap-1 leading-[1.2] text-text-primary">
+              <div className="flex min-w-0 flex-col gap-1">
+                <div className="flex items-center gap-1.5 leading-tight text-text-primary">
                   {leg.homeFlagSrc ? (
                     <Image
                       src={leg.homeFlagSrc}
@@ -109,9 +96,9 @@ export function ExpressDayPanelCard({ locale, panel }: ExpressDayPanelCardProps)
                       data-ui="express-leg-crest"
                     />
                   ) : null}
-                  <span>{t(locale, leg.homeNameKey)}</span>
+                  <span className="truncate text-md">{t(locale, leg.homeNameKey)}</span>
                 </div>
-                <div className="flex items-center gap-1 leading-[1.2] text-text-primary">
+                <div className="flex items-center gap-1.5 leading-tight text-text-primary">
                   {leg.awayFlagSrc ? (
                     <Image
                       src={leg.awayFlagSrc}
@@ -122,63 +109,50 @@ export function ExpressDayPanelCard({ locale, panel }: ExpressDayPanelCardProps)
                       data-ui="express-leg-crest"
                     />
                   ) : null}
-                  <span>{t(locale, leg.awayNameKey)}</span>
+                  <span className="truncate text-md">{t(locale, leg.awayNameKey)}</span>
                 </div>
               </div>
               <span
                 className={cn(
-                  "shrink-0 min-w-[52px] rounded-sm px-2 py-1.5 text-center",
-                  "text-xs font-semibold tabular-nums bg-express-surface",
+                  "shrink-0 min-w-[56px] rounded-md bg-border-list px-2.5 py-1.5 text-center",
+                  "text-md font-medium text-text-primary tabular-nums",
                 )}
               >
-                {leg.odds.toFixed(3)}
+                {formatExpressOdds(leg.odds)}
               </span>
             </div>
-            <div className="flex items-center justify-between gap-2 text-2xs text-nav-mid">
-              <div className="flex min-w-0 items-center gap-1">
-                <Image
-                  src={leg.sportIconSrc}
-                  alt=""
-                  width={16}
-                  height={16}
-                  aria-hidden
-                  className="shrink-0"
-                />
-                <span>{t(locale, leg.champMetaKey)}</span>
+            <div className="flex items-start justify-between gap-2 text-sm text-nav-mid">
+              <div className="flex min-w-0 items-start gap-1.5">
+                <IconCricket className="mt-0.5 h-4 w-4 shrink-0 text-nav-mid" stroke={1.75} aria-hidden />
+                <span className="leading-snug">{t(locale, leg.champMetaKey)}</span>
               </div>
-              <span className="shrink-0 font-semibold text-text-primary">
+              <span className="shrink-0 max-w-[48%] text-right leading-snug text-nav-mid">
                 {t(locale, leg.marketLabelKey)}
               </span>
             </div>
           </li>
         ))}
       </ul>
-      <div className="flex flex-col gap-px bg-express-surface p-1">
+      <div className="flex flex-col gap-2 px-2 pb-2">
         {panel.bonusMultiplier != null ? (
-          <div className="flex items-center justify-between rounded-sm bg-express-band px-2 py-2 text-xs text-text-primary">
+          <div className="flex items-center justify-between rounded-md bg-surface-main px-3 py-2.5 text-md text-text-primary">
             <span>{t(locale, "expressDay.normal.bonusFrom")}</span>
             <span className="font-bold tabular-nums">{panel.bonusMultiplier.toFixed(1)}</span>
           </div>
         ) : null}
-        <div className="flex items-center justify-between rounded-sm bg-express-band px-2 py-2 text-xs text-text-primary">
+        <div className="flex items-center justify-between rounded-md bg-surface-main px-3 py-2.5 text-md text-text-primary">
           <span>{t(locale, "expressDay.normal.overallOdds")}</span>
-          <span className="font-bold tabular-nums">{panel.combinedOdds.toFixed(3)}</span>
+          <span className="font-bold tabular-nums">{formatExpressOdds(panel.combinedOdds)}</span>
         </div>
-      </div>
-      <footer className="bg-surface-main p-2">
-        <button
+        <SbButton
           type="button"
+          variant="secondary"
           onClick={addBundleToSlip}
-          className={cn(
-            "w-full cursor-pointer border-0 bg-accent-cta px-3 py-2.5",
-            "text-xs font-bold tracking-[0.03em] text-white uppercase",
-            "rounded-sm hover:brightness-105",
-            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cta",
-          )}
+          className="w-full rounded-md font-medium uppercase"
         >
           {t(locale, "expressDay.normal.addToBetSlip")}
-        </button>
-      </footer>
+        </SbButton>
+      </div>
     </article>
   );
 }
