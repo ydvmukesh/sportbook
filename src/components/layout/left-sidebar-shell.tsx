@@ -21,7 +21,7 @@ type LeftSidebarShellProps = {
 
 const collapsedPeekPanelHoverLg = [
   "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:absolute",
-  "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:inset-y-0",
+  "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:top-0",
   "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:left-0",
   "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:z-40",
   "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:box-border",
@@ -30,12 +30,13 @@ const collapsedPeekPanelHoverLg = [
   "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:flex-col",
   "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:pr-2",
   "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:bg-sidebar-column",
+  "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:shadow-[4px_0_12px_rgb(0_0_0_/_18%)]",
   "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:pointer-events-auto",
 ] as const;
 
 const collapsedPeekPanelFocusLg = [
   "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:absolute",
-  "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:inset-y-0",
+  "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:top-0",
   "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:left-0",
   "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:z-40",
   "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:box-border",
@@ -44,6 +45,7 @@ const collapsedPeekPanelFocusLg = [
   "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:flex-col",
   "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:pr-2",
   "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:bg-sidebar-column",
+  "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:shadow-[4px_0_12px_rgb(0_0_0_/_18%)]",
   "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:pointer-events-auto",
 ] as const;
 
@@ -132,7 +134,7 @@ export function LeftSidebarShell({
             </div>
             <div
               className={cn(
-                "flex min-h-0 flex-1 flex-col overflow-hidden",
+                "flex min-h-0 flex-1 flex-col",
                 ...collapsedHiddenUnlessExpanded,
               )}
               data-region="left-sidebar-body"
