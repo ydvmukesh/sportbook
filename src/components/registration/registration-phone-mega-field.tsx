@@ -1,50 +1,59 @@
 "use client";
 
-import { IconChevronDown } from "@tabler/icons-react";
+import { IconCheck, IconChevronDown } from "@tabler/icons-react";
 import Image from "next/image";
-import { useId } from "react";
+import { useId, useState } from "react";
+import { SbButton } from "@/components/ui/sb-button";
+import { SbScrollSelect } from "@/components/ui/sb-scroll-select";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
+import registrationCurrencies from "@/data/en/registration-currencies.json";
 
 type RegistrationPhoneMegaFieldProps = {
   locale: Locale;
 };
 
-/** P4.3 — reference compact phone row + SMS confirmation (mock). */
+const CODE_DELIVERY_OPTIONS = [
+  { id: "sms", labelKey: "signup.normal.codeSms" },
+  { id: "voice", labelKey: "signup.normal.codeCall" },
+  { id: "telegram", labelKey: "signup.normal.codeTelegram" },
+];
+
+/** P4.3 / P8.19–P8.20 — reference By phone registration fields (mock). */
 export function RegistrationPhoneMegaField({ locale }: RegistrationPhoneMegaFieldProps) {
   const phoneId = useId();
-  const codeId = useId();
+  const confirmId = useId();
+  const promoId = useId();
+  const [phoneValue, setPhoneValue] = useState("");
+  const [confirmCode, setConfirmCode] = useState("");
+
+  const canSendSms = phoneValue.trim().length > 0;
+  const canConfirm = confirmCode.trim().length > 0;
 
   return (
     <div className="flex flex-col gap-2" data-region="registration-phone-mega">
       <div
         className={cn(
-          "flex items-stretch gap-0 overflow-hidden rounded-md border border-border-subtle bg-surface-main",
+          "flex h-control min-h-control items-stretch overflow-hidden rounded-md border border-tooltip-border bg-surface-main",
           "focus-within:outline-2 focus-within:outline-offset-0 focus-within:outline-accent-cta",
         )}
       >
-        <span className="hidden" aria-hidden>
-          *
-        </span>
         <button
           type="button"
-          className={cn(
-            "flex shrink-0 cursor-pointer items-center gap-1 border-0 border-r border-border-subtle",
-            "bg-surface-panel p-2 px-1.5 text-sm text-text-primary hover:bg-sidebar-row-hover",
-          )}
+          className="flex shrink-0 cursor-pointer items-center gap-1 border-0 bg-transparent px-2 text-md text-text-primary hover:bg-sidebar-row-hover"
           aria-label={t(locale, "signup.normal.phoneCountryIndia")}
           aria-haspopup="listbox"
         >
           <Image
             src="/assets/ui/flag-in.svg"
             alt=""
-            width={20}
-            height={20}
+            width={18}
+            height={18}
             className="rounded-full"
             aria-hidden
           />
-          <IconChevronDown className="h-3 w-3 shrink-0 opacity-70" stroke={2} aria-hidden />
+          <IconChevronDown className="h-3.5 w-3.5 shrink-0 text-nav-mid" stroke={2} aria-hidden />
           <span className="tabular-nums whitespace-nowrap">+ 91</span>
         </button>
         <input
@@ -53,32 +62,85 @@ export function RegistrationPhoneMegaField({ locale }: RegistrationPhoneMegaFiel
           name="phone"
           autoComplete="tel"
           required
-          className="min-w-0 flex-1 border-0 bg-transparent p-2 px-2 text-sm focus-visible:outline-none"
+          value={phoneValue}
+          onChange={(e) => setPhoneValue(e.target.value)}
+          className="min-w-0 flex-1 border-0 bg-transparent px-1.5 text-md text-nav-mid placeholder:text-text-muted focus-visible:outline-none"
           placeholder={t(locale, "signup.normal.phonePlaceholder")}
           aria-label={t(locale, "signup.normal.phone")}
         />
       </div>
-      <label className="relative block" htmlFor={codeId}>
-        <span className="sr-only">{t(locale, "signup.normal.codeDelivery")}</span>
-        <span
-          className="pointer-events-none absolute top-1/2 right-2.5 z-[1] flex -translate-y-1/2 opacity-65"
-          aria-hidden
-        >
-          <IconChevronDown className="h-3 w-3 shrink-0" stroke={2} aria-hidden />
-        </span>
-        <select
-          id={codeId}
-          name="codeDelivery"
-          defaultValue="sms"
+      <SbScrollSelect
+        locale={locale}
+        name="codeDelivery"
+        options={CODE_DELIVERY_OPTIONS}
+        defaultOptionId="sms"
+        ariaLabel={t(locale, "signup.normal.codeDelivery")}
+        searchable={false}
+      />
+      <SbButton
+        type="button"
+        variant="primary"
+        disabled={!canSendSms}
+        className={cn(
+          "w-full rounded-md font-medium uppercase",
+          !canSendSms && "bg-text-muted/85 text-white opacity-100",
+        )}
+      >
+        {t(locale, "signup.normal.sendViaSms")}
+      </SbButton>
+      <SbScrollSelect
+        locale={locale}
+        name="currency"
+        options={registrationCurrencies}
+        defaultOptionId="inr"
+        ariaLabel={t(locale, "signup.normal.currency")}
+        searchable
+      />
+      <div
+        className={cn(
+          "flex h-control min-h-control items-stretch overflow-hidden rounded-md border border-tooltip-border bg-surface-main",
+          "focus-within:outline-2 focus-within:outline-offset-0 focus-within:outline-accent-cta",
+        )}
+      >
+        <label className="sr-only" htmlFor={confirmId}>
+          {t(locale, "signup.normal.confirmationCode")}
+        </label>
+        <input
+          id={confirmId}
+          type="text"
+          name="confirmationCode"
+          autoComplete="one-time-code"
+          value={confirmCode}
+          onChange={(e) => setConfirmCode(e.target.value)}
+          placeholder={t(locale, "signup.normal.confirmationCode")}
+          className="min-w-0 flex-1 border-0 bg-transparent px-2.5 text-md text-nav-mid placeholder:text-text-muted focus-visible:outline-none"
+        />
+        <button
+          type="button"
+          disabled={!canConfirm}
+          aria-label={t(locale, "signup.normal.confirmCode")}
           className={cn(
-            "w-full cursor-pointer appearance-none rounded-md border border-border-subtle",
-            "bg-surface-main py-1.5 pr-7 pl-2 text-xs text-text-primary",
-            "focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent-cta",
+            "flex w-10 shrink-0 cursor-pointer items-center justify-center border-0 text-white",
+            canConfirm ? "bg-primary hover:bg-button-primary-hover" : "cursor-not-allowed bg-text-muted/85",
           )}
         >
-          <option value="sms">{t(locale, "signup.normal.codeSms")}</option>
-          <option value="voice">{t(locale, "signup.normal.codeVoice")}</option>
-        </select>
+          <IconCheck className="h-4 w-4" stroke={2} aria-hidden />
+        </button>
+      </div>
+      <label className="block" htmlFor={promoId}>
+        <span className="sr-only">{t(locale, "signup.normal.promoCode")}</span>
+        <input
+          id={promoId}
+          type="text"
+          name="promoCode"
+          autoComplete="off"
+          placeholder={t(locale, "signup.normal.promoCode")}
+          className={cn(
+            "h-control min-h-control w-full rounded-md border border-tooltip-border bg-surface-main px-2.5",
+            "text-md text-nav-mid placeholder:text-text-muted",
+            "focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent-cta",
+          )}
+        />
       </label>
     </div>
   );

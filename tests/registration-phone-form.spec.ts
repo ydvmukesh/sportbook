@@ -20,9 +20,9 @@ test("P4.3 By phone tab shows compact phone mega + SMS select", async ({ page })
     page.getByPlaceholder("81234 56789"),
   ).toBeVisible();
 
-  const delivery = phoneMega.locator('select[name="codeDelivery"]');
+  const delivery = phoneMega.locator('[data-ui="sb-scroll-select"][data-name="codeDelivery"]');
   await expect(delivery).toBeVisible();
-  await expect(delivery).toHaveValue("sms");
+  await expect(delivery).toContainText("SMS");
 });
 
 test("P4.3 One-click tab shows country and currency selects", async ({ page }) => {

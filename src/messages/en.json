@@ -333,7 +333,13 @@
       "phoneCountryIndia": "India (+91)",
       "codeDelivery": "Code delivery method",
       "codeSms": "SMS",
+      "codeCall": "Call with code",
+      "codeTelegram": "Telegram",
       "codeVoice": "Voice call",
+      "sendViaSms": "Send via SMS",
+      "confirmationCode": "Confirmation code*",
+      "confirmCode": "Confirm code",
+      "marketingConsent": "I consent to receiving marketing and promotional offers by phone",
       "country": "Country",
       "countryIndia": "India",
       "countries": {

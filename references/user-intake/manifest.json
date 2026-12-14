@@ -6,7 +6,7 @@
     "dpr": 1,
     "playwrightProject": "desktop-reference"
   },
-  "nextId": "P8.19",
+  "nextId": "P8.21",
   "entries": [
     {
       "id": "P8.0",
@@ -346,6 +346,33 @@
       },
       "status": "IN_PROGRESS",
       "evidenceNotes": "Champ header #d4dee8 with sport icon + globe + World Cup. 2027. Qualification + 1/X(v)/2/1X/12(v)/2X/+8; 2 cricket rows (Jersey vs Namibia, Nepal vs Canada), pin+star left with vertical divider, flags, batting icon + 19/0 (4.0) / 0/0, Event in progress / Round Robin + inline action icons + expand chevron, rounded-md #e9eef2 odds pills, +42/+44 blue links SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.19",
+      "received": "2026-12-14",
+      "viewport": "1920x1080",
+      "region": "registration-by-phone",
+      "file": "p8-19-registration-by-phone.png",
+      "componentTargets": [
+        "src/components/registration/registration-widget.tsx",
+        "src/components/registration/registration-phone-mega-field.tsx",
+        "src/messages/en.json"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "By phone tab active (#276aa5 white); #e9eef2 form surface (USER-CORRECTIONS: no outer bg-registration-panel on widget, keep existing shell); centered By phone subtitle + hint; phone field (+91 81234 56789); SMS select; SEND VIA SMS muted button; Indian rupee (INR) SbScrollSelect; Confirmation code* + check button; Promo code; REGISTER muted green; legal + marketing consent checkbox; BONUS ON YOUR 1ST DEPOSIT SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.20",
+      "received": "2026-12-14",
+      "viewport": "1920x1080",
+      "region": "registration-sms-dropdown",
+      "file": "p8-20-registration-sms-dropdown.png",
+      "componentTargets": [
+        "src/components/registration/registration-phone-mega-field.tsx",
+        "src/messages/en.json"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "Open SMS delivery SbScrollSelect with 3 options: SMS, Call with code, Telegram; #276aa5 text-md; rotated caret; blue focus border SCREENSHOT_DERIVED."
     }
   ],
   "entrySchema": {

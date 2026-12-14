@@ -74,11 +74,11 @@ export function RegistrationWidget({ locale }: RegistrationWidgetProps) {
         aria-labelledby={`sb-registration-tab-${tab}`}
       >
         {tab === "phone" ? (
-          <header className="mb-2 px-2">
-            <p className="mb-1 text-sm font-semibold">
+          <header className="mb-2 px-2 text-center">
+            <p className="mb-1 text-md font-semibold text-nav-mid">
               {t(locale, "signup.normal.tab.phone")}
             </p>
-            <p className="m-0 text-xs leading-[1.35] text-text-muted">
+            <p className="m-0 text-sm leading-snug text-nav-mid">
               {t(locale, "signup.normal.phoneHint")}
             </p>
           </header>
@@ -120,6 +120,16 @@ export function RegistrationWidget({ locale }: RegistrationWidgetProps) {
         </a>{" "}
         {t(locale, "signup.normal.legalOutro")}
       </p>
+      {tab === "phone" ? (
+        <label className="flex cursor-pointer items-start gap-2 bg-registration-panel px-2 pb-2 text-2xs leading-snug text-nav-mid">
+          <input
+            type="checkbox"
+            defaultChecked
+            className="mt-0.5 size-3.5 shrink-0 accent-primary"
+          />
+          <span>{t(locale, "signup.normal.marketingConsent")}</span>
+        </label>
+      ) : null}
       <SbButton
         href="/"
         variant="primary"
