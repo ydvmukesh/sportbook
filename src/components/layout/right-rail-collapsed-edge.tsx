@@ -3,24 +3,29 @@
 import { IconDeviceMobile } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
+import { RightRailMobileAppWidget } from "@/components/layout/right-rail-mobile-app-widget";
 import { useRightRail } from "@/components/layout/right-rail-provider";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
-import type { Locale } from "@/types/sportbook";
+import type { Locale, RightRailMobileAppPromoFeed } from "@/types/sportbook";
 
 type RightRailCollapsedEdgeProps = {
   locale: Locale;
+  mobileAppPromo: RightRailMobileAppPromoFeed;
 };
 
 const edgeStripBase = cn(
   "relative flex flex-none cursor-pointer items-center justify-center rounded-lg border-0",
-  "pt-3.5 pb-3.5 pl-0 pr-0 text-sm font-medium leading-[1.2] tracking-wide",
+  "pt-3.5 pb-3.5 pl-0 pr-0 text-sm  leading-[1.2] tracking-wide",
   "[writing-mode:vertical-rl] rotate-180",
   "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-text-on-nav",
 );
 
-/** P4.2 / P8.22 — vertical REGISTRATION, Bet slip & mobile app pills @ collapsed desktop right rail. */
-export function RightRailCollapsedEdge({ locale }: RightRailCollapsedEdgeProps) {
+/** P4.2 / P8.22 / P8.23 — vertical REGISTRATION, Bet slip & mobile app popover @ collapsed desktop right rail. */
+export function RightRailCollapsedEdge({
+  locale,
+  mobileAppPromo,
+}: RightRailCollapsedEdgeProps) {
   const { expand } = useRightRail();
   const { selections } = useBetSlip();
   const mobileAppLabel = t(locale, "rightRail.normal.mobileApp.title");
@@ -59,20 +64,38 @@ export function RightRailCollapsedEdge({ locale }: RightRailCollapsedEdgeProps) 
           </span>
         ) : null}
       </button>
-      <SbTooltip content={mobileAppLabel} side="auto" align="end">
-        <button
-          type="button"
-          aria-label={mobileAppLabel}
+      <div className="group/app relative">
+        <SbTooltip content={mobileAppLabel} side="top" align="end">
+          <button
+            type="button"
+            aria-label={mobileAppLabel}
+            className={cn(
+              "flex min-h-8 w-full cursor-pointer items-center justify-center rounded-lg border-0",
+              "bg-primary text-text-on-nav hover:bg-primary-hover",
+              "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-text-on-nav",
+            )}
+            onClick={() => expand()}
+          >
+            <IconDeviceMobile
+              className="size-4.5 shrink-0"
+              stroke={1.75}
+              aria-hidden
+            />
+          </button>
+        </SbTooltip>
+        <div
+          data-region="right-rail-mobile-app-popover"
           className={cn(
-            "flex min-h-8 w-full cursor-pointer items-center justify-center rounded-lg border-0",
-            "bg-primary text-text-on-nav hover:bg-primary-hover",
-            "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-text-on-nav",
+            "pointer-events-none invisible absolute top-0 right-full z-50 w-right-rail pr-1.5 opacity-0 transition-opacity",
+            "group-hover/app:pointer-events-auto group-hover/app:visible group-hover/app:opacity-100",
+            "group-focus-within/app:pointer-events-auto group-focus-within/app:visible group-focus-within/app:opacity-100",
           )}
-          onClick={() => expand()}
         >
-          <IconDeviceMobile className="size-4.5 shrink-0" stroke={1.75} aria-hidden />
-        </button>
-      </SbTooltip>
+          <div className="overflow-hidden rounded-lg shadow-[0_4px_16px_rgb(0_0_0_/_25%)]">
+            <RightRailMobileAppWidget locale={locale} feed={mobileAppPromo} />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

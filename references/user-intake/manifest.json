@@ -404,6 +404,34 @@
       ],
       "status": "IN_PROGRESS",
       "evidenceNotes": "Collapsed 32px desktop right rail: << collapse toggle (#205583 rounded-lg), vertical REGISTRATION green pill (#7eac2f, rounded-lg, compact auto height ~105px, uppercase white text), vertical Bet slip blue pill (#276aa5, rounded-lg, compact auto height ~78px, title-case white text — NOT flex-1 full-height!), and 32x32 mobile app icon button (#276aa5, rounded-lg) below Bet slip SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.23",
+      "received": "2026-12-14",
+      "viewport": "1920x1080",
+      "region": "right-rail-mobile-app-popover",
+      "file": "p8-23-right-rail-mobile-app-popover.png",
+      "componentTargets": [
+        "src/components/layout/right-rail-collapsed-edge.tsx",
+        "src/components/layout/right-rail.tsx",
+        "src/components/layout/right-rail-mobile-app-widget.tsx"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "Hovering the collapsed right-rail mobile app icon button shows the 'Mobile application' tooltip above and pops out the RightRailMobileAppWidget card (~254px wide, Android/iOS tabs, QR phone, Free download CTA, drop shadow) to the left of the 32px rail SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.24",
+      "received": "2026-12-14",
+      "viewport": "1920x1080",
+      "region": "right-rail-betslip-popover",
+      "file": "p8-24-right-rail-betslip-popover.jpg",
+      "componentTargets": [
+        "src/components/layout/right-rail-collapsed-edge.tsx",
+        "src/components/layout/right-rail.tsx",
+        "src/components/bet-slip/bet-slip-panel.tsx"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "Hovering the collapsed right-rail Bet slip pill shows vertical Bet slip (#276aa5) + My bets (#205583) tabs, 'Bet slip' tooltip above, and pops out the BetSlipPanel (~254px wide, YOUR BETS + gear, empty card, Bet on the favorite!, REGISTRATION CTA, Save/Load) to the left of the 32px rail SCREENSHOT_DERIVED."
     }
   ],
   "entrySchema": {

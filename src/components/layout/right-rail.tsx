@@ -42,6 +42,7 @@ export function RightRail({
         "min-h-0 shrink-0 self-stretch",
         "w-full max-w-right-rail text-text-on-nav",
         "data-[collapsed=true]:w-collapsed-rail data-[collapsed=true]:max-w-collapsed-rail",
+        "lg:data-[collapsed=true]:relative lg:data-[collapsed=true]:overflow-visible",
       )}
     >
       <div
@@ -61,7 +62,12 @@ export function RightRail({
           >
             <RightRailCollapseButton locale={locale} collapsed={collapsed} />
           </div>
-          {collapsed ? <RightRailCollapsedEdge locale={locale} /> : null}
+          {collapsed ? (
+            <RightRailCollapsedEdge
+              locale={locale}
+              mobileAppPromo={rightRailMobileAppPromo}
+            />
+          ) : null}
           <div
             data-region="right-rail-flyout"
             className={cn(
