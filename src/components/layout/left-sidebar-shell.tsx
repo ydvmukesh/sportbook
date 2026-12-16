@@ -83,7 +83,7 @@ export function LeftSidebarShell({
         "group/ls min-h-0 shrink-0 self-stretch lg:self-start lg:sticky lg:top-[var(--sticky-sidebar-top)] lg:max-h-[var(--sidebar-max-height)] text-text-on-nav text-sm leading-base",
         "md:w-44 md:max-w-44 lg:w-full lg:max-w-none",
         "data-[collapsed=true]:w-collapsed-rail data-[collapsed=true]:max-w-collapsed-rail",
-        "lg:data-[collapsed=true]:relative lg:data-[collapsed=true]:overflow-visible",
+        "lg:data-[collapsed=true]:overflow-visible lg:data-[hover-peek=true]:z-40 lg:focus-within:z-40",
       )}
       onMouseEnter={() => {
         if (collapsed) setHoverPeek(true);
@@ -110,8 +110,9 @@ export function LeftSidebarShell({
             type="auto"
             className={cn(
               "min-h-0 max-h-[var(--sidebar-max-height)] flex-1",
+              collapsed && !hoverPeek && "[&>[data-ui=sb-scrollbar-vertical]]:hidden",
               (!collapsed || hoverPeek) &&
-                "mr-[calc((var(--scrollbar-size)+var(--scrollbar-gap))*-1)]",
+              "mr-[calc((var(--scrollbar-size)+var(--scrollbar-gap))*-1)]",
             )}
             viewportClassName={cn(
               "flex flex-col",

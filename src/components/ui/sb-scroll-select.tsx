@@ -289,7 +289,7 @@ export function SbScrollSelect({
 
   const triggerClosed = cn(
     fieldBorder,
-    "relative flex w-full items-center gap-2 rounded-lg",
+    "relative flex w-full cursor-pointer items-center gap-2 rounded-lg",
     "py-2 pr-9 text-left",
     hasLeading ? "pl-9" : "pl-3",
   );
@@ -359,12 +359,7 @@ export function SbScrollSelect({
           ref={panelRef}
           data-ui="sb-scroll-select-panel"
           data-placement={listPanel.placement}
-          className={cn(
-            "fixed z-[55] overflow-hidden rounded-lg border border-dropdown-row-border",
-            "bg-surface-main shadow-sm",
-            listPanel.placement === "bottom" && "rounded-t-none border-t-0",
-            listPanel.placement === "top" && "rounded-b-none border-b-0",
-          )}
+          className="fixed z-[55] overflow-hidden rounded-lg border border-dropdown-row-border bg-surface-main shadow-sm"
           style={{
             top: listPanel.top,
             left: listPanel.left,
@@ -392,10 +387,18 @@ export function SbScrollSelect({
         <div
           className={triggerClosed}
           role="combobox"
+          tabIndex={0}
           aria-label={ariaLabel}
           aria-expanded={false}
           aria-haspopup="listbox"
           aria-controls={listId}
+          onClick={toggleOpen}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " " || e.key === "ArrowDown") {
+              e.preventDefault();
+              toggleOpen();
+            }
+          }}
         >
           {showFlag && selected ? (
             <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2">
@@ -420,13 +423,7 @@ export function SbScrollSelect({
           />
         </div>
       ) : (
-        <div
-          className={cn(
-            triggerOpen,
-            listPanel?.placement === "bottom" && "rounded-b-none border-b-0",
-            listPanel?.placement === "top" && "rounded-t-none border-t-0",
-          )}
-        >
+        <div className={triggerOpen}>
           {showFlag && selected ? (
             <span className="pointer-events-none absolute left-2.5 top-1/2 z-[1] -translate-y-1/2">
               <FlagBadge
@@ -451,10 +448,7 @@ export function SbScrollSelect({
             aria-controls={listId}
             aria-autocomplete="list"
             role="combobox"
-            className={cn(
-              "w-full border-0 bg-transparent py-2 text-md text-nav-mid outline-none placeholder:text-nav-mid",
-              showFlag && "pl-7",
-            )}
+            className="w-full border-0 bg-transparent py-2 text-md text-nav-mid outline-none placeholder:text-nav-mid"
           />
           <CaretToggle
             open

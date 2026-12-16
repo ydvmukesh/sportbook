@@ -65,7 +65,7 @@
   --color-tooltip-text: var(--color-nav-mid);
   --color-scroll-select-thumb: var(--color-nav-mid);
   --scrollbar-size: 4px;
-  --scrollbar-gap: 1px;
+  --scrollbar-gap: 0.09rem;
   --color-scrollbar-thumb: var(--palette-scrollbar-thumb);
   --color-scrollbar-thumb-hover: var(--palette-scrollbar-thumb-hover);
   --color-scrollbar-track: transparent;

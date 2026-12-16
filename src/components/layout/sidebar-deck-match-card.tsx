@@ -79,7 +79,7 @@ export function SidebarDeckMatchCard({
     <article
       className={cn(
         "relative flex flex-col overflow-hidden transition-colors",
-        isActive ? "bg-deck-match-link-active" : "hover:bg-deck-match-link-hover",
+        isActive ? "bg-deck-match-link-active" : "hover:bg-sidebar-row-hover",
       )}
       data-ui="sidebar-deck-match-card"
       data-active={isActive ? "true" : undefined}

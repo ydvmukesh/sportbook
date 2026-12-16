@@ -142,7 +142,7 @@ export function LeftSidebarDeck({
         stacked
       >
         {topCompetitions.items.length > 0 ? (
-          <div className="flex flex-col overflow-hidden rounded-sm bg-surface-main">
+          <div className="flex flex-col overflow-hidden rounded-sm bg-sidebar-row-active">
             <ul className="m-0 list-none divide-y divide-deck-match-border p-0">
               {topCompetitions.items.map((item) => {
                 const isActive = item.active === true;
@@ -153,11 +153,11 @@ export function LeftSidebarDeck({
                       href={item.href ?? `#champ-${item.id}`}
                       className={cn(
                         "flex w-full items-center gap-2 p-2 px-3 no-underline transition-colors",
-                        "text-md font-medium text-text-primary",
+                        "text-md font-normal text-text-primary",
                         "focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-nav-mid",
                         isActive
                           ? "bg-deck-match-link-active"
-                          : "hover:bg-deck-match-link-hover",
+                          : "hover:bg-sidebar-subrow-hover",
                       )}
                       aria-current={isActive ? "page" : undefined}
                     >
