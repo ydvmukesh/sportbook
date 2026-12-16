@@ -46,14 +46,19 @@ export function SbScrollArea({
       style={style}
       data-region={dataRegion}
       aria-label={ariaLabel}
-      className={cn("relative flex flex-col overflow-hidden", className)}
+      className={cn(
+        "relative flex flex-col overflow-hidden",
+        showVertical &&
+          "[&:has(>[data-ui=sb-scrollbar-vertical])>[data-radix-scroll-area-viewport]]:pr-[calc(var(--scrollbar-size)+var(--scrollbar-gap))]",
+        showHorizontal &&
+          "[&:has(>[data-ui=sb-scrollbar-horizontal])>[data-radix-scroll-area-viewport]]:pb-[calc(var(--scrollbar-size)+var(--scrollbar-gap))]",
+        className,
+      )}
     >
       <ScrollAreaPrimitive.Viewport
         className={cn(
           "min-h-0 w-full flex-1 rounded-[inherit] scroll-smooth",
           "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-          showVertical && "pr-[calc(var(--scrollbar-size)+var(--scrollbar-gap))]",
-          showHorizontal && "pb-[calc(var(--scrollbar-size)+var(--scrollbar-gap))]",
           orientation === "vertical" && "[&>div]:!block [&>div]:w-full [&>div]:!min-w-0",
           orientation === "horizontal" && "[&>div]:!block [&>div]:w-full",
           viewportClassName,

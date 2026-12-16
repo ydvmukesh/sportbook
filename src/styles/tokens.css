@@ -183,4 +183,7 @@
   --game-hot: var(--palette-game-hot);
   --game-slots: var(--palette-game-slots);
   --game-roulette: var(--palette-game-roulette);
+
+  /* INSPECTED — collapsed left-sidebar hover-peek multi-layer shadow */
+  --shadow-sidebar-hover-peek: rgb(29, 66, 104) -15px 0px 0px 10px, rgba(29, 66, 104, 0.7) -10px 0px 0px 10px, rgba(0, 0, 0, 0.23) 5px 0px 18px 5px;
 }
