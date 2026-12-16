@@ -16,10 +16,10 @@ export function FilteredBettingDashboard({
   locale,
   feed,
 }: FilteredBettingDashboardProps) {
-  const { selectedSportId } = useSportsNav();
+  const { selectedSportId, liveCoverage } = useSportsNav();
   const filtered = useMemo(
-    () => filterDashboardBySport(feed, selectedSportId),
-    [feed, selectedSportId],
+    () => filterDashboardBySport(feed, selectedSportId, liveCoverage),
+    [feed, selectedSportId, liveCoverage],
   );
 
   if (filtered.championships.length === 0) {

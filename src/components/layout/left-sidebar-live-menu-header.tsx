@@ -49,7 +49,9 @@ export function LeftSidebarLiveMenuHeader({
             type="button"
             className={cn(
               liveSubtabClass,
-              liveCoverage === "all" && "text-nav-mid",
+              liveCoverage === "all"
+                ? "font-semibold text-nav-mid"
+                : "font-normal text-text-muted hover:text-nav-mid",
             )}
             onClick={() => setLiveCoverage("all")}
           >

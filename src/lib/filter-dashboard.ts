@@ -1,16 +1,37 @@
+import type { LiveMenuCoverage } from "@/components/sports/sports-nav-provider";
 import type { DashboardFeed } from "@/types/sportbook";
+
+function applyCoverageFilter(
+  feed: DashboardFeed,
+  liveCoverage: LiveMenuCoverage,
+): DashboardFeed {
+  if (liveCoverage !== "stream") {
+    return feed;
+  }
+  return {
+    championships: feed.championships
+      .map((c) => ({
+        ...c,
+        events: c.events.filter((e) => e.streamAvailable === true),
+      }))
+      .filter((c) => c.events.length > 0),
+  };
+}
 
 export function filterDashboardBySport(
   feed: DashboardFeed,
   menuSportId: string,
+  liveCoverage: LiveMenuCoverage = "all",
 ): DashboardFeed {
+  const coveredFeed = applyCoverageFilter(feed, liveCoverage);
+
   if (!menuSportId || menuSportId === "all") {
-    return feed;
+    return coveredFeed;
   }
 
   if (menuSportId === "live") {
     return {
-      championships: feed.championships
+      championships: coveredFeed.championships
         .filter((c) => c.isLive || c.events.some((e) => e.isLive))
         .map((c) => ({
           ...c,
@@ -25,6 +46,8 @@ export function filterDashboardBySport(
     : menuSportId;
 
   return {
-    championships: feed.championships.filter((c) => c.sportId === resolvedSportId),
+    championships: coveredFeed.championships.filter(
+      (c) => c.sportId === resolvedSportId,
+    ),
   };
 }

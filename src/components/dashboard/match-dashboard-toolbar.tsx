@@ -14,6 +14,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { SidebarSportIcon } from "@/components/layout/sidebar-sport-icon";
+import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
@@ -39,6 +40,8 @@ const SPORT_CHIPS = [
 /** P5.7 / P8 — reference dashboard filter bars above match listing (mock chrome). */
 export function MatchDashboardToolbar({ locale }: { locale: Locale }) {
   const pathname = usePathname();
+  const { liveCoverage, setLiveCoverage } = useSportsNav();
+  const streamOnly = liveCoverage === "stream";
 
   return (
     <div data-ui="match-dashboard-toolbar">
@@ -98,13 +101,26 @@ export function MatchDashboardToolbar({ locale }: { locale: Locale }) {
         </label>
       </div>
       <div className="flex flex-wrap items-center gap-3 bg-primary-hover px-3 py-1.5 text-text-on-nav">
-        <label className="flex shrink-0 items-center gap-2 border-r border-white/15 pr-3 text-sm whitespace-nowrap">
-          <input type="checkbox" disabled className="pointer-events-none absolute opacity-0" />
+        <label className="flex shrink-0 cursor-pointer items-center gap-2 border-r border-white/15 pr-3 text-sm whitespace-nowrap">
+          <input
+            type="checkbox"
+            checked={streamOnly}
+            onChange={(e) => setLiveCoverage(e.target.checked ? "stream" : "all")}
+            className="sr-only"
+          />
           <span
-            className="inline-flex h-4 w-8 items-center rounded-full bg-white/30 p-0.5"
+            className={cn(
+              "inline-flex h-4 w-8 items-center rounded-full p-0.5 transition-colors",
+              streamOnly ? "bg-accent-cta" : "bg-white/30",
+            )}
             aria-hidden
           >
-            <span className="size-3 rounded-full bg-surface-main" />
+            <span
+              className={cn(
+                "size-3 rounded-full bg-surface-main transition-transform",
+                streamOnly && "translate-x-4",
+              )}
+            />
           </span>
           <span>{t(locale, "matchDashboard.normal.liveStreams")}</span>
         </label>

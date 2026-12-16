@@ -1,6 +1,7 @@
 "use client";
 
 import { LeftSidebarCollapseButton } from "@/components/layout/left-sidebar-collapse-button";
+import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import { layoutColumnLeft } from "@/lib/betting-layout-classes";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
@@ -26,6 +27,7 @@ const collapsedPeekPanelHoverLg = [
   "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:z-40",
   "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:box-border",
   "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:flex",
+  "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:max-h-[var(--sidebar-max-height)]",
   "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:w-sidebar",
   "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:flex-col",
   "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:pr-2",
@@ -41,6 +43,7 @@ const collapsedPeekPanelFocusLg = [
   "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:z-40",
   "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:box-border",
   "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:flex",
+  "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:max-h-[var(--sidebar-max-height)]",
   "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:w-sidebar",
   "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:flex-col",
   "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:pr-2",
@@ -52,6 +55,7 @@ const collapsedPeekPanelFocusLg = [
 const collapsedHiddenUnlessExpanded = [
   "group-data-[collapsed=true]/ls:hidden",
   "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:flex",
+  "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:max-h-[var(--sidebar-max-height)]",
   "lg:group-data-[collapsed=true]/ls:group-focus-within:flex",
 ] as const;
 
@@ -76,7 +80,7 @@ export function LeftSidebarShell({
       aria-label={t(locale, "nav.normal.sidePanel")}
       className={cn(
         layoutColumnLeft,
-        "group/ls min-h-0 shrink-0 self-stretch text-text-on-nav text-sm leading-base",
+        "group/ls min-h-0 shrink-0 self-stretch lg:self-start lg:sticky lg:top-[var(--sticky-sidebar-top)] lg:max-h-[var(--sidebar-max-height)] text-text-on-nav text-sm leading-base",
         "md:w-44 md:max-w-44 lg:w-full lg:max-w-none",
         "data-[collapsed=true]:w-collapsed-rail data-[collapsed=true]:max-w-collapsed-rail",
         "lg:data-[collapsed=true]:relative lg:data-[collapsed=true]:overflow-visible",
@@ -101,47 +105,55 @@ export function LeftSidebarShell({
           )}
           data-region="left-sidebar-panel"
         >
-          <div
-            className="flex min-h-9 shrink-0 items-center mb-1.5"
-            data-region="left-sidebar-toolbar"
-          >
-            <LeftSidebarCollapseButton
-              locale={locale}
-              collapsed={collapsed}
-              hoverPeek={hoverPeek}
-            />
-          </div>
-          {collapsedRail ? (
-            <div className="hidden min-h-0 flex-1 flex-col gap-1.5 group-data-[collapsed=true]/ls:flex lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:hidden lg:group-data-[collapsed=true]/ls:group-focus-within/ls:hidden">
-              {collapsedRail}
-            </div>
-          ) : null}
-          <div
+          <SbScrollArea
+            orientation="vertical"
+            type="auto"
             className={cn(
-              "flex min-h-0 flex-1 flex-col gap-2",
-              ...collapsedHiddenUnlessExpanded,
+              "min-h-0 max-h-[var(--sidebar-max-height)] flex-1",
+              (!collapsed || hoverPeek) &&
+                "mr-[calc((var(--scrollbar-size)+var(--scrollbar-gap))*-1)]",
             )}
-            data-region="left-sidebar-flyout"
+            viewportClassName={cn(
+              "flex flex-col",
+              collapsed && !hoverPeek && "pr-0",
+            )}
           >
             <div
-              className={cn(
-                "flex shrink-0 flex-col gap-2",
-                ...collapsedHiddenUnlessExpanded,
-              )}
-              data-region="left-sidebar-deck"
+              className="mb-2 flex min-h-8 shrink-0 items-center"
+              data-region="left-sidebar-toolbar"
             >
-              {deck}
+              <LeftSidebarCollapseButton
+                locale={locale}
+                collapsed={collapsed}
+                hoverPeek={hoverPeek}
+              />
             </div>
+            {collapsedRail ? (
+              <div className="hidden min-h-0 flex-1 flex-col gap-1.5 group-data-[collapsed=true]/ls:flex lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:hidden lg:group-data-[collapsed=true]/ls:group-focus-within/ls:hidden">
+                {collapsedRail}
+              </div>
+            ) : null}
             <div
               className={cn(
-                "flex min-h-0 flex-1 flex-col",
+                "flex flex-col gap-2",
                 ...collapsedHiddenUnlessExpanded,
               )}
-              data-region="left-sidebar-body"
+              data-region="left-sidebar-flyout"
             >
-              {children}
+              <div
+                className="flex shrink-0 flex-col gap-2"
+                data-region="left-sidebar-deck"
+              >
+                {deck}
+              </div>
+              <div
+                className="flex flex-col"
+                data-region="left-sidebar-body"
+              >
+                {children}
+              </div>
             </div>
-          </div>
+          </SbScrollArea>
         </div>
       </div>
     </aside>

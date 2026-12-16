@@ -78,7 +78,7 @@ export function SportbookShell({ data, mainContent }: SportbookShellProps) {
                   tabIndex={-1}
                   className={cn(
                     layoutColumnMain,
-                    "overflow-x-hidden lg:min-h-[calc(100vh-var(--layout-site-header-height)-var(--space-4))]",
+                    "overflow-x-clip lg:min-h-[calc(100vh-var(--site-header-actual-height,var(--layout-site-header-height))-var(--space-4))]",
                   )}
                 >
                   {mainContent ?? (

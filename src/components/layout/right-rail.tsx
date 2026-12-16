@@ -6,6 +6,7 @@ import { RightRailCollapsedEdge } from "@/components/layout/right-rail-collapsed
 import { RightRailCollapseButton } from "@/components/layout/right-rail-collapse-button";
 import { RightRailMobileAppWidget } from "@/components/layout/right-rail-mobile-app-widget";
 import { useRightRail } from "@/components/layout/right-rail-provider";
+import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import { layoutColumnRight } from "@/lib/betting-layout-classes";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
@@ -41,6 +42,7 @@ export function RightRail({
         layoutColumnRight,
         "min-h-0 shrink-0 self-stretch",
         "w-full max-w-right-rail text-text-on-nav",
+        "lg:self-start lg:sticky lg:top-[var(--sticky-sidebar-top)] lg:max-h-[var(--sidebar-max-height)]",
         "data-[collapsed=true]:w-collapsed-rail data-[collapsed=true]:max-w-collapsed-rail",
         "lg:data-[collapsed=true]:relative lg:data-[collapsed=true]:overflow-visible",
       )}
@@ -56,28 +58,37 @@ export function RightRail({
             collapsed ? "gap-1.5" : "gap-2",
           )}
         >
-          <div
-            data-region="right-rail-toolbar"
-            className="flex min-h-9 w-full shrink-0 items-center"
-          >
-            <RightRailCollapseButton locale={locale} collapsed={collapsed} />
-          </div>
           {collapsed ? (
-            <RightRailCollapsedEdge
-              locale={locale}
-              favoriteBetsFeed={rightRailFavoriteBets}
-              mobileAppPromo={rightRailMobileAppPromo}
-            />
-          ) : null}
-          <div
-            data-region="right-rail-flyout"
-            className={cn(
-              "flex min-h-0 flex-1 flex-col",
-              collapsed && "hidden",
-            )}
-          >
-            <div className="flex flex-col gap-2">
-              <div className="flex flex-col gap-2">
+            <>
+              <div
+                data-region="right-rail-toolbar"
+                className="mb-2 flex min-h-8 w-full shrink-0 items-center"
+              >
+                <RightRailCollapseButton locale={locale} collapsed={collapsed} />
+              </div>
+              <RightRailCollapsedEdge
+                locale={locale}
+                favoriteBetsFeed={rightRailFavoriteBets}
+                mobileAppPromo={rightRailMobileAppPromo}
+              />
+            </>
+          ) : (
+            <SbScrollArea
+              orientation="vertical"
+              type="auto"
+              className="min-h-0 max-h-[var(--sidebar-max-height)] flex-1 mr-[calc(var(--scrollbar-size)*-1)]"
+              viewportClassName="flex flex-col gap-2"
+            >
+              <div
+                data-region="right-rail-toolbar"
+                className="mb-2 flex min-h-8 w-full shrink-0 items-center"
+              >
+                <RightRailCollapseButton locale={locale} collapsed={collapsed} />
+              </div>
+              <div
+                data-region="right-rail-flyout"
+                className="flex flex-col gap-2"
+              >
                 <RegistrationWidget locale={locale} />
                 <div
                   data-region="right-rail-bet-slip-band"
@@ -88,15 +99,15 @@ export function RightRail({
                     favoriteBetsFeed={rightRailFavoriteBets}
                   />
                 </div>
+                <div className="shrink-0">
+                  <RightRailMobileAppWidget
+                    locale={locale}
+                    feed={rightRailMobileAppPromo}
+                  />
+                </div>
               </div>
-              <div className="shrink-0">
-                <RightRailMobileAppWidget
-                  locale={locale}
-                  feed={rightRailMobileAppPromo}
-                />
-              </div>
-            </div>
-          </div>
+            </SbScrollArea>
+          )}
         </div>
       </div>
     </aside>

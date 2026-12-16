@@ -12,8 +12,10 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
+import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
+import type { ReactNode } from "react";
 import type { Locale } from "@/types/sportbook";
 
 export type SbScrollSelectOption = {
@@ -30,6 +32,7 @@ type SbScrollSelectProps = {
   ariaLabel: string;
   searchable?: boolean;
   showFlag?: boolean;
+  leadingIcon?: ReactNode;
   className?: string;
 };
 
@@ -173,6 +176,7 @@ export function SbScrollSelect({
   ariaLabel,
   searchable = false,
   showFlag = false,
+  leadingIcon,
   className,
 }: SbScrollSelectProps) {
   const listId = useId();
@@ -281,35 +285,38 @@ export function SbScrollSelect({
     open && "border-dropdown-row-border",
   );
 
+  const hasLeading = showFlag || leadingIcon != null;
+
   const triggerClosed = cn(
     fieldBorder,
     "relative flex w-full items-center gap-2 rounded-lg",
     "py-2 pr-9 text-left",
-    showFlag ? "pl-9" : "pl-3",
+    hasLeading ? "pl-9" : "pl-3",
   );
 
   const triggerOpen = cn(
     fieldBorder,
     "relative flex w-full items-center rounded-lg",
-    showFlag ? "pl-9 pr-9" : "px-3 pr-9",
+    hasLeading ? "pl-9 pr-9" : "px-3 pr-9",
   );
 
   const listContent = (
-    <ul
-      ref={listRef}
-      id={listId}
-      role="listbox"
-      data-ui="sb-scroll-select-list"
-      aria-label={ariaLabel}
+    <SbScrollArea
+      orientation="vertical"
+      type="auto"
       style={
         listPanel ? { maxHeight: `${listPanel.listMaxHeight}px` } : undefined
       }
-      className={cn(
-        "w-full overflow-y-auto bg-surface-main py-0",
-        "divide-y divide-dropdown-row-border",
-        !listPanel && "max-h-52",
-      )}
+      className={cn("w-full bg-surface-main", !listPanel && "max-h-52")}
     >
+      <ul
+        ref={listRef}
+        id={listId}
+        role="listbox"
+        data-ui="sb-scroll-select-list"
+        aria-label={ariaLabel}
+        className="w-full divide-y divide-dropdown-row-border bg-surface-main py-0"
+      >
       {filtered.length === 0 ? (
         <li className="px-3 py-2 text-sm text-text-muted">—</li>
       ) : (
@@ -341,7 +348,8 @@ export function SbScrollSelect({
           );
         })
       )}
-    </ul>
+      </ul>
+    </SbScrollArea>
   );
 
   const listPortal =
@@ -396,6 +404,10 @@ export function SbScrollSelect({
                 label={t(locale, selected.labelKey)}
               />
             </span>
+          ) : leadingIcon ? (
+            <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2">
+              {leadingIcon}
+            </span>
           ) : null}
           <span className="min-w-0 flex-1 truncate">
             {selected ? t(locale, selected.labelKey) : ""}
@@ -421,6 +433,10 @@ export function SbScrollSelect({
                 src={selected.flagSrc}
                 label={t(locale, selected.labelKey)}
               />
+            </span>
+          ) : leadingIcon ? (
+            <span className="pointer-events-none absolute left-2.5 top-1/2 z-[1] -translate-y-1/2">
+              {leadingIcon}
             </span>
           ) : null}
           <input

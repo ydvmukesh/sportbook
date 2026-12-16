@@ -112,7 +112,7 @@ export function RightRailCollapsedEdge({
           )}
         >
           <div className="overflow-hidden rounded-lg shadow-[0_4px_16px_rgb(0_0_0_/_25%)]">
-            <SbScrollArea type="auto" className="max-h-[calc(100vh-11rem)]">
+            <SbScrollArea type="auto" className="max-h-[var(--sidebar-max-height)]">
               <BetSlipPanel
                 locale={locale}
                 favoriteBetsFeed={favoriteBetsFeed}

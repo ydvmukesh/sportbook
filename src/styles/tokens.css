@@ -64,7 +64,12 @@
   --color-sidebar-sport-sublink-text: var(--color-nav-mid);
   --color-tooltip-text: var(--color-nav-mid);
   --color-scroll-select-thumb: var(--color-nav-mid);
-  --color-bet-slip-scrollbar-thumb: var(--palette-scrollbar-thumb);
+  --scrollbar-size: 4px;
+  --scrollbar-gap: 1px;
+  --color-scrollbar-thumb: var(--palette-scrollbar-thumb);
+  --color-scrollbar-thumb-hover: var(--palette-scrollbar-thumb-hover);
+  --color-scrollbar-track: transparent;
+  --color-bet-slip-scrollbar-thumb: var(--color-scrollbar-thumb);
   /* mist band */
   --color-sidebar-row-hover: var(--color-sidebar-menu-section-band);
   --color-tooltip-bg: var(--color-sidebar-menu-section-band);
@@ -117,7 +122,6 @@
   --layout-sidebar-width: 254px;
   --layout-right-rail-width: 254px;
   --layout-column-gap: 8px;
-  --layout-column-gap-secondary: 8px;
   --layout-gutter-width: 10px;
   --layout-mobile-icon-rail-width: 48px;
   --layout-collapsed-rail-width: 32px;
@@ -142,7 +146,8 @@
   --layout-gutter: 0.5rem;
   --back-link-height: 0px;
   --toolbar-height: 0;
-  --sidebar-max-height: calc(100vh - var(--back-link-height, 0px) - var(--toolbar-height, 0) / var(--fz) * 1em - var(--header-height) / var(--fz) * 1em - var(--layout-gutter, 0.5rem) + var(--header-indent, 0px));
+  --sticky-sidebar-top: calc(var(--site-header-actual-height, var(--layout-site-header-height)) + var(--space-2));
+  --sidebar-max-height: calc(100vh - var(--site-header-actual-height, var(--layout-site-header-height)) - var(--space-4));
 
   --space-0: 0px;
   --space-1: 4px;

@@ -1,55 +1,88 @@
 "use client";
 
 import * as ScrollAreaPrimitive from "@radix-ui/react-scroll-area";
+import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import type { ReactNode } from "react";
+
+export type SbScrollAreaOrientation = "vertical" | "horizontal" | "both";
 
 type SbScrollAreaProps = {
   children: ReactNode;
   className?: string;
   viewportClassName?: string;
+  style?: CSSProperties;
+  orientation?: SbScrollAreaOrientation;
   type?: "auto" | "always" | "scroll" | "hover";
   "data-region"?: string;
   "aria-label"?: string;
 };
 
+const thumbClass = cn(
+  "relative flex-1 rounded-full bg-scrollbar-thumb transition-colors",
+  "hover:bg-scrollbar-thumb-hover active:bg-scrollbar-thumb-hover",
+  "before:absolute before:top-1/2 before:left-1/2 before:h-full before:w-full before:min-h-5 before:min-w-5 before:-translate-x-1/2 before:-translate-y-1/2 before:content-['']",
+);
+
 /**
- * Lightweight overlay scrollbar powered by `@radix-ui/react-scroll-area`.
- * Thumb uses `--color-bet-slip-scrollbar-thumb` (`#607a95`) to match reference.
+ * Centralized thin (6px) overlay scrollbar powered by `@radix-ui/react-scroll-area`.
+ * Supports vertical, horizontal, and dual-axis scrolling without native scrollbar duplication.
  */
 export function SbScrollArea({
   children,
   className,
   viewportClassName,
-  type = "always",
+  style,
+  orientation = "vertical",
+  type = "auto",
   "data-region": dataRegion,
   "aria-label": ariaLabel,
 }: SbScrollAreaProps) {
+  const showVertical = orientation === "vertical" || orientation === "both";
+  const showHorizontal = orientation === "horizontal" || orientation === "both";
+
   return (
     <ScrollAreaPrimitive.Root
       type={type}
+      style={style}
       data-region={dataRegion}
       aria-label={ariaLabel}
       className={cn("relative flex flex-col overflow-hidden", className)}
     >
       <ScrollAreaPrimitive.Viewport
         className={cn(
-          "min-h-0 w-full flex-1 rounded-[inherit] scroll-smooth [&>div]:!block [&>div]:w-full [&>div]:!min-w-0",
+          "min-h-0 w-full flex-1 rounded-[inherit] scroll-smooth",
+          "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          showVertical && "pr-[calc(var(--scrollbar-size)+var(--scrollbar-gap))]",
+          showHorizontal && "pb-[calc(var(--scrollbar-size)+var(--scrollbar-gap))]",
+          orientation === "vertical" && "[&>div]:!block [&>div]:w-full [&>div]:!min-w-0",
+          orientation === "horizontal" && "[&>div]:!block [&>div]:w-full",
           viewportClassName,
         )}
       >
         {children}
       </ScrollAreaPrimitive.Viewport>
-      <ScrollAreaPrimitive.Scrollbar
-        orientation="vertical"
-        className="absolute inset-y-0 right-0 z-10 flex w-2 touch-none select-none rounded-full bg-scroll-select-track/60 p-[1px] transition-colors"
-      >
-        <ScrollAreaPrimitive.Thumb
-          style={{ width: "100%" }}
-          className="relative flex-1 rounded-full bg-bet-slip-scrollbar-thumb"
-        />
-      </ScrollAreaPrimitive.Scrollbar>
-      <ScrollAreaPrimitive.Corner />
+
+      {showVertical ? (
+        <ScrollAreaPrimitive.Scrollbar
+          orientation="vertical"
+          data-ui="sb-scrollbar-vertical"
+          className="z-10 flex w-[var(--scrollbar-size)] touch-none select-none bg-scrollbar-track p-0 transition-colors"
+        >
+          <ScrollAreaPrimitive.Thumb className={thumbClass} />
+        </ScrollAreaPrimitive.Scrollbar>
+      ) : null}
+
+      {showHorizontal ? (
+        <ScrollAreaPrimitive.Scrollbar
+          orientation="horizontal"
+          data-ui="sb-scrollbar-horizontal"
+          className="z-10 flex h-[var(--scrollbar-size)] flex-col touch-none select-none bg-scrollbar-track p-0 transition-colors"
+        >
+          <ScrollAreaPrimitive.Thumb className={thumbClass} />
+        </ScrollAreaPrimitive.Scrollbar>
+      ) : null}
+
+      {orientation === "both" ? <ScrollAreaPrimitive.Corner /> : null}
     </ScrollAreaPrimitive.Root>
   );
 }

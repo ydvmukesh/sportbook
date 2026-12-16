@@ -27,11 +27,21 @@ export function SportChampionshipRow({
   onSelect,
 }: SportChampionshipRowProps) {
   const pathname = usePathname();
-  const { expandedIds, collapsedActiveIds, collapsedAllPath, toggleExpandedId } =
-    useSportsNav();
+  const {
+    expandedIds,
+    collapsedActiveIds,
+    collapsedAllPath,
+    liveCoverage,
+    toggleExpandedId,
+  } = useSportsNav();
   const nodeKey = `champ:${node.id}`;
   const hasActiveMatch = nodeHasActiveMatch(node, pathname);
   const isSelected = selected || hasActiveMatch;
+  const visibleMatches =
+    liveCoverage === "stream"
+      ? node.matches?.filter((m) => m.hasStream === true)
+      : node.matches;
+  const hasMatches = visibleMatches != null && visibleMatches.length > 0;
   const expanded =
     expandedIds.has(nodeKey) ||
     (hasActiveMatch &&
@@ -75,39 +85,41 @@ export function SportChampionshipRow({
             ) : null}
           </span>
         </button>
-        <button
-          type="button"
-          aria-expanded={expanded}
-          aria-label={t(
-            locale,
-            expanded ? "sidebar.normal.collapseSection" : "sidebar.normal.expandSection",
-          )}
-          className={cn(
-            "flex w-8 shrink-0 cursor-pointer items-center justify-center border-0 border-l bg-transparent",
-            isSelected
-              ? "border-white/25 text-text-on-nav"
-              : "border-border-list text-text-primary hover:bg-sidebar-subrow-hover",
-            "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-nav-mid",
-          )}
-          onClick={(e) => {
-            e.stopPropagation();
-            toggleExpandedId(nodeKey, expanded);
-          }}
-        >
-          <IconChevronDown
-            className={cn(
-              "size-4 shrink-0 transition-transform",
-              isSelected ? "text-text-on-nav" : "text-text-primary",
-              expanded && "rotate-180",
+        {hasMatches ? (
+          <button
+            type="button"
+            aria-expanded={expanded}
+            aria-label={t(
+              locale,
+              expanded ? "sidebar.normal.collapseSection" : "sidebar.normal.expandSection",
             )}
-            stroke={2}
-            aria-hidden
-          />
-        </button>
+            className={cn(
+              "flex w-8 shrink-0 cursor-pointer items-center justify-center border-0 border-l bg-transparent",
+              isSelected
+                ? "border-white/25 text-text-on-nav"
+                : "border-border-list text-text-primary hover:bg-sidebar-subrow-hover",
+              "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-nav-mid",
+            )}
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleExpandedId(nodeKey, expanded);
+            }}
+          >
+            <IconChevronDown
+              className={cn(
+                "size-4 shrink-0 transition-transform",
+                isSelected ? "text-text-on-nav" : "text-text-primary",
+                expanded && "rotate-180",
+              )}
+              stroke={2}
+              aria-hidden
+            />
+          </button>
+        ) : null}
       </div>
-      {expanded && node.matches && node.matches.length > 0 ? (
+      {expanded && visibleMatches && visibleMatches.length > 0 ? (
         <div className="flex flex-col">
-          {node.matches.map((match) => (
+          {visibleMatches.map((match) => (
             <SportChampionshipMatchCard
               key={match.id}
               locale={locale}

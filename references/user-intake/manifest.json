@@ -475,6 +475,33 @@
       ],
       "status": "IN_PROGRESS",
       "evidenceNotes": "Hovering match card bottom-right chevron shows 'Show sub-games' tooltip (#f3f8fc bg, #276aa5 text); clicking toggles chevron up and reveals sub-game rows ('Quick events', 'Stats') on white bg with 2px #7eac2f left border and #e9eef2 bottom divider SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.28",
+      "received": "2026-12-16",
+      "viewport": "1920x1080",
+      "region": "left-sidebar-sports-tab",
+      "file": "p8-28-left-sidebar-sports-tab.png",
+      "componentTargets": [
+        "src/components/layout/sports-sidebar.tsx",
+        "src/components/layout/left-sidebar-sports-menu-header.tsx",
+        "src/messages/en.json"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "SPORTS tab active: funnel + 'All time' select dropdown (h-32px, rounded-md, #276aa5 text) on white header band; '8424 Events' (#276aa5 count + #1d4268 label) + Globe icon on #d4dee8 band above Top / Categories from A to Z SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.29",
+      "received": "2026-12-16",
+      "viewport": "1920x1080",
+      "region": "sports-time-dropdown",
+      "file": "p8-29-sports-time-submenu.png",
+      "componentTargets": [
+        "src/components/layout/left-sidebar-sports-menu-header.tsx",
+        "src/messages/en.json"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "All time dropdown opens 4 items: All time, Hourly >, Daily >, For the period >; hovering/selecting Hourly highlights row (#d4dee8), flips chevron to <, and opens right submenu (Next hour, Next 2 hours, Next 3 hours, Next 6 hours, Next 12 hours, Next 24 hours) SCREENSHOT_DERIVED."
     }
   ],
   "entrySchema": {

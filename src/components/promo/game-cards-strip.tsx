@@ -1,5 +1,6 @@
 "use client";
 
+import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import { cn } from "@/lib/cn";
 import { useState } from "react";
 import { t } from "@/lib/i18n";
@@ -34,8 +35,13 @@ export function GameCardsStrip({ locale, games }: GameCardsStripProps) {
       aria-label={t(locale, "games.normal.stripLabel")}
       data-region="main-game-strip"
     >
-      <ul className="m-0 flex list-none snap-x snap-mandatory gap-2 overflow-x-auto scroll-smooth p-0 pb-2">
-        {games.map((game) => {
+      <SbScrollArea
+        orientation="horizontal"
+        type="auto"
+        className="w-full"
+      >
+        <ul className="m-0 flex list-none snap-x snap-mandatory gap-2 p-0">
+          {games.map((game) => {
           const selected = activeId === game.id;
           const label = t(locale, game.labelKey);
           return (
@@ -70,7 +76,8 @@ export function GameCardsStrip({ locale, games }: GameCardsStripProps) {
             </li>
           );
         })}
-      </ul>
+        </ul>
+      </SbScrollArea>
     </section>
   );
 }

@@ -84,6 +84,7 @@ function SportMenuRow({
     expandedIds,
     collapsedActiveIds,
     collapsedAllPath,
+    liveCoverage,
     toggleExpandedId,
   } = useSportsNav();
   const panelId = useId();
@@ -97,7 +98,13 @@ function SportMenuRow({
     ? t(locale, "sidebar.normal.collapseSection")
     : t(locale, "sidebar.normal.expandSection");
   const subLinks = item.subLinks;
-  const children = item.children;
+  const children =
+    liveCoverage === "stream"
+      ? item.children?.filter((c) => c.matches?.some((m) => m.hasStream === true))
+      : item.children;
+  const hasDropdown =
+    (children != null && children.length > 0) ||
+    (subLinks != null && subLinks.length > 0);
 
   return (
     <li data-sport-id={item.id}>
@@ -129,41 +136,43 @@ function SportMenuRow({
             ) : null}
           </span>
         </button>
-        <SbTooltip content={maximizeLabel} side="auto" align="end">
-          <button
-            type="button"
-            className={cn(
-              "flex w-8 shrink-0 cursor-pointer items-center justify-center border-0 border-l",
-              selected
-                ? "border-white/20 bg-nav-mid text-text-on-nav hover:bg-primary-emphasis"
-                : cn(
-                    "border-border-list bg-sidebar-surface hover:bg-sidebar-row-active",
-                    rowTone === "play1x"
-                      ? "text-sidebar-menu-section-label"
-                      : "text-nav-mid hover:text-text-primary",
-                  ),
-              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid",
-            )}
-            aria-expanded={expanded}
-            aria-controls={panelId}
-            aria-label={maximizeLabel}
-            onClick={(e) => {
-              e.stopPropagation();
-              toggleExpandedId(nodeKey, expanded);
-            }}
-          >
-            <SportRowAngleIcon
-              expanded={expanded}
-              className={
+        {hasDropdown ? (
+          <SbTooltip content={maximizeLabel} side="auto" align="end">
+            <button
+              type="button"
+              className={cn(
+                "flex w-8 shrink-0 cursor-pointer items-center justify-center border-0 border-l",
                 selected
-                  ? "text-text-on-nav"
-                  : rowTone === "play1x"
-                    ? "text-sidebar-menu-section-label"
-                    : undefined
-              }
-            />
-          </button>
-        </SbTooltip>
+                  ? "border-white/20 bg-nav-mid text-text-on-nav hover:bg-primary-emphasis"
+                  : cn(
+                      "border-border-list bg-sidebar-surface hover:bg-sidebar-row-active",
+                      rowTone === "play1x"
+                        ? "text-sidebar-menu-section-label"
+                        : "text-nav-mid hover:text-text-primary",
+                    ),
+                "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid",
+              )}
+              aria-expanded={expanded}
+              aria-controls={panelId}
+              aria-label={maximizeLabel}
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleExpandedId(nodeKey, expanded);
+              }}
+            >
+              <SportRowAngleIcon
+                expanded={expanded}
+                className={
+                  selected
+                    ? "text-text-on-nav"
+                    : rowTone === "play1x"
+                      ? "text-sidebar-menu-section-label"
+                      : undefined
+                }
+              />
+            </button>
+          </SbTooltip>
+        ) : null}
       </div>
       {expanded && ((children && children.length > 0) || (subLinks && subLinks.length > 0)) ? (
         <ul
@@ -274,11 +283,30 @@ function SportsMenuSectionList({
   );
 }
 
+function filterMenuByStream(items: SportMenuNode[]): SportMenuNode[] {
+  return items.filter((item) =>
+    item.children?.some((c) => c.matches?.some((m) => m.hasStream === true)),
+  );
+}
+
 export function LeftSidebarSportsTree({
   locale,
   menu,
 }: LeftSidebarSportsTreeProps) {
-  const { selectedSportId, setSelectedSportId } = useSportsNav();
+  const { selectedSportId, setSelectedSportId, liveCoverage } = useSportsNav();
+  const topItems = liveCoverage === "stream" ? filterMenuByStream(menu.top) : menu.top;
+  const azItems =
+    liveCoverage === "stream"
+      ? filterMenuByStream(menu.categoriesAz)
+      : menu.categoriesAz;
+  const play1xItems =
+    liveCoverage === "stream" ? filterMenuByStream(menu.play1x) : menu.play1x;
+  const extraSections =
+    liveCoverage === "stream"
+      ? menu.additionalSections
+          .map((s) => ({ ...s, items: filterMenuByStream(s.items) }))
+          .filter((s) => s.items.length > 0)
+      : menu.additionalSections;
 
   return (
     <nav
@@ -291,7 +319,7 @@ export function LeftSidebarSportsTree({
           locale={locale}
           sectionId="top"
           titleKey="sidebar.normal.sportsMenuTop"
-          items={menu.top}
+          items={topItems}
           selectedSportId={selectedSportId}
           onSelectSport={setSelectedSportId}
           headerDataUi="sports-menu-section-top"
@@ -301,24 +329,24 @@ export function LeftSidebarSportsTree({
           locale={locale}
           sectionId="categories-az"
           titleKey="sidebar.normal.sportsMenuCategoriesAtoZ"
-          items={menu.categoriesAz}
+          items={azItems}
           selectedSportId={selectedSportId}
           onSelectSport={setSelectedSportId}
           headerDataUi="sports-menu-section-atoz"
         />
-        {menu.play1x.length > 0 ? (
+        {play1xItems.length > 0 ? (
           <SportsMenuBand
             locale={locale}
             sectionId="play1x"
             titleKey="sidebar.normal.sportsMenu1xPlay"
-            items={menu.play1x}
+            items={play1xItems}
             selectedSportId={selectedSportId}
             onSelectSport={setSelectedSportId}
             headerDataUi="sports-menu-section-1xplay"
             rowTone="play1x"
           />
         ) : null}
-        {menu.additionalSections.map((section: SportsMenuNamedSection) => (
+        {extraSections.map((section: SportsMenuNamedSection) => (
           <SportsMenuBand
             key={section.id}
             locale={locale}

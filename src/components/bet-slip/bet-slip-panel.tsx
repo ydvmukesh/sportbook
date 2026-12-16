@@ -46,7 +46,7 @@ export function BetSlipPanel({
       aria-label={t(locale, "shell.normal.betSlip")}
       className="flex shrink-0 flex-col gap-2 p-0 text-text-primary"
     >
-      <div className="flex max-h-[var(--sidebar-max-height)] flex-col overflow-hidden rounded-lg bg-border-list">
+      <div className="flex flex-col overflow-hidden rounded-lg bg-border-list">
         {!hideTabs ? (
           <SbSegmentedTabs
             layout="flush"

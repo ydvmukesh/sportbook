@@ -47,6 +47,9 @@
   --color-border-list: var(--color-border-list);
   --color-scroll-select-track: var(--color-scroll-select-track);
   --color-scroll-select-thumb: var(--color-scroll-select-thumb);
+  --color-scrollbar-thumb: var(--color-scrollbar-thumb);
+  --color-scrollbar-thumb-hover: var(--color-scrollbar-thumb-hover);
+  --color-scrollbar-track: var(--color-scrollbar-track);
   --color-bet-slip-scrollbar-thumb: var(--color-bet-slip-scrollbar-thumb);
   --color-dropdown-row-border: var(--color-dropdown-row-border);
   --color-deck-match-border: var(--color-deck-match-border);
@@ -161,56 +164,6 @@
   border-right-width: 1px;
   border-bottom-width: 1px;
   transform: rotate(45deg) translateY(calc(-1 * var(--tooltip-arrow-overlap)));
-}
-
-/* P8.9 — country/currency dropdown list scrollbar */
-[data-ui="sb-scroll-select-list"] {
-  scrollbar-color: var(--color-scroll-select-thumb) var(--color-scroll-select-track);
-  scrollbar-width: thin;
-}
-
-[data-region="bet-slip-panel"] [role="tabpanel"] {
-  scrollbar-color: var(--color-bet-slip-scrollbar-thumb) var(--color-scroll-select-track);
-  scrollbar-width: thin;
-}
-
-[data-ui="sb-scroll-select-list"]::-webkit-scrollbar,
-[data-region="bet-slip-panel"] [role="tabpanel"]::-webkit-scrollbar {
-  width: 6px;
-}
-
-[data-ui="sb-scroll-select-list"]::-webkit-scrollbar-track,
-[data-region="bet-slip-panel"] [role="tabpanel"]::-webkit-scrollbar-track {
-  background: var(--color-scroll-select-track);
-  border-radius: var(--radius-full);
-}
-
-[data-ui="sb-scroll-select-list"]::-webkit-scrollbar-thumb {
-  background: var(--color-scroll-select-thumb);
-  border-radius: var(--radius-full);
-}
-
-[data-region="bet-slip-panel"] [role="tabpanel"]::-webkit-scrollbar-thumb {
-  background: var(--color-bet-slip-scrollbar-thumb);
-  border-radius: var(--radius-full);
-}
-
-[data-region="main-game-strip"] ul {
-  scrollbar-color: var(--color-bet-slip-scrollbar-thumb) transparent;
-  scrollbar-width: thin;
-}
-
-[data-region="main-game-strip"] ul::-webkit-scrollbar {
-  height: 5px;
-}
-
-[data-region="main-game-strip"] ul::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-[data-region="main-game-strip"] ul::-webkit-scrollbar-thumb {
-  background: var(--color-bet-slip-scrollbar-thumb);
-  border-radius: var(--radius-full);
 }
 
 @keyframes sb-top-games-slide-fade {

@@ -4,6 +4,7 @@ import { LeftSidebarCollapsedRail } from "@/components/layout/left-sidebar-colla
 import { LeftSidebarDeck } from "@/components/layout/left-sidebar-deck";
 import { LeftSidebarLiveMenuHeader } from "@/components/layout/left-sidebar-live-menu-header";
 import { LeftSidebarShell } from "@/components/layout/left-sidebar-shell";
+import { LeftSidebarSportsMenuHeader } from "@/components/layout/left-sidebar-sports-menu-header";
 import { LeftSidebarSportsMenuTabs } from "@/components/layout/left-sidebar-sports-menu-tabs";
 import { SportsMenuBottomActions } from "@/components/layout/sports-menu-bottom-actions";
 import { LeftSidebarSportsTree } from "@/components/layout/left-sidebar-sports-tree";
@@ -61,7 +62,9 @@ export function SportsSidebar({
         >
           {menuMode === "live" ? (
             <LeftSidebarLiveMenuHeader locale={locale} />
-          ) : null}
+          ) : (
+            <LeftSidebarSportsMenuHeader locale={locale} />
+          )}
           <LeftSidebarSportsTree locale={locale} menu={menu} />
           <SportsMenuBottomActions locale={locale} />
         </div>
