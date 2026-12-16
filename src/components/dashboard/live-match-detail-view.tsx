@@ -18,7 +18,7 @@ export function LiveMatchDetailView({
 }: LiveMatchDetailViewProps) {
   const title = match ? t(locale, match.titleKey) : matchId;
   const homeName = match ? t(locale, match.homeNameKey) : matchId;
-  const awayName = match ? t(locale, match.awayNameKey) : "";
+  const awayName = match?.awayNameKey ? t(locale, match.awayNameKey) : "";
   const status = match ? t(locale, match.statusKey) : t(locale, "nav.normal.live");
 
   return (
@@ -67,7 +67,7 @@ export function LiveMatchDetailView({
             {awayName ? (
               <div className="flex items-center justify-between gap-2 text-md font-medium">
                 <div className="flex min-w-0 items-center gap-2">
-                  {match ? (
+                  {match?.awayFlagToken ? (
                     <SidebarSportIcon token={match.awayFlagToken} className="size-5 shrink-0" />
                   ) : null}
                   <span className="truncate">{awayName}</span>

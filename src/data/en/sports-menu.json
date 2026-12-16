@@ -37,13 +37,65 @@
           "id": "cricket-uae-ilt20",
           "labelKey": "sidebar.normal.champUaeIlt20",
           "iconToken": "flag:ae",
-          "eventCount": 1
+          "eventCount": 1,
+          "matches": [
+            {
+              "id": "uae-ilt20-gg-adkr",
+              "sportIconToken": "sports:66",
+              "titleKey": "sidebar.normal.champUaeIlt20",
+              "isTop": true,
+              "homeNameKey": "sidebar.normal.teamGulfGiants",
+              "homeFlagToken": "flag:ae",
+              "homeScore": "7/0 (1.1)",
+              "awayNameKey": "sidebar.normal.teamAbuDhabiKnightRiders",
+              "awayFlagToken": "flag:ae",
+              "awayScore": "220/6",
+              "battingSide": "home",
+              "statusKey": "sidebar.normal.matchStatusPlayoffT20"
+            }
+          ]
+        },
+        {
+          "id": "cricket-india-ssmvpl",
+          "labelKey": "sidebar.normal.champIndiaSsmvpl",
+          "iconToken": "flag:in",
+          "eventCount": 1,
+          "matches": [
+            {
+              "id": "ind-ssmvpl-se-kbd",
+              "sportIconToken": "sports:66",
+              "titleKey": "sidebar.normal.champIndiaSsmvpl",
+              "homeNameKey": "sidebar.normal.teamSaanElectrify",
+              "homeFlagToken": "flag:in",
+              "homeScore": "125/7 (14.2)",
+              "awayNameKey": "sidebar.normal.teamKaziBrothersDadhal",
+              "awayFlagToken": "flag:in",
+              "awayScore": "134/8",
+              "battingSide": "home",
+              "statusKey": "sidebar.normal.matchStatusT20"
+            }
+          ]
         },
         {
           "id": "cricket-sa-swd-smackdown",
           "labelKey": "sidebar.normal.champSaSwdSmackdown",
           "iconToken": "flag:za",
-          "eventCount": 1
+          "eventCount": 1,
+          "matches": [
+            {
+              "id": "sa-swd-d10-1",
+              "sportIconToken": "sports:66",
+              "titleKey": "sidebar.normal.champSaSwdSmackdown",
+              "homeNameKey": "sidebar.normal.teamKnysnaCavaliers",
+              "homeFlagToken": "flag:za",
+              "homeScore": "88/3 (7.4)",
+              "awayNameKey": "sidebar.normal.teamMosselBay",
+              "awayFlagToken": "flag:za",
+              "awayScore": "104/5",
+              "battingSide": "home",
+              "statusKey": "sidebar.normal.matchStatusT10"
+            }
+          ]
         }
       ]
     },
@@ -122,13 +174,65 @@
           "id": "cricket-uae-ilt20",
           "labelKey": "sidebar.normal.champUaeIlt20",
           "iconToken": "flag:ae",
-          "eventCount": 1
+          "eventCount": 1,
+          "matches": [
+            {
+              "id": "uae-ilt20-gg-adkr",
+              "sportIconToken": "sports:66",
+              "titleKey": "sidebar.normal.champUaeIlt20",
+              "isTop": true,
+              "homeNameKey": "sidebar.normal.teamGulfGiants",
+              "homeFlagToken": "flag:ae",
+              "homeScore": "7/0 (1.1)",
+              "awayNameKey": "sidebar.normal.teamAbuDhabiKnightRiders",
+              "awayFlagToken": "flag:ae",
+              "awayScore": "220/6",
+              "battingSide": "home",
+              "statusKey": "sidebar.normal.matchStatusPlayoffT20"
+            }
+          ]
+        },
+        {
+          "id": "cricket-india-ssmvpl",
+          "labelKey": "sidebar.normal.champIndiaSsmvpl",
+          "iconToken": "flag:in",
+          "eventCount": 1,
+          "matches": [
+            {
+              "id": "ind-ssmvpl-se-kbd",
+              "sportIconToken": "sports:66",
+              "titleKey": "sidebar.normal.champIndiaSsmvpl",
+              "homeNameKey": "sidebar.normal.teamSaanElectrify",
+              "homeFlagToken": "flag:in",
+              "homeScore": "125/7 (14.2)",
+              "awayNameKey": "sidebar.normal.teamKaziBrothersDadhal",
+              "awayFlagToken": "flag:in",
+              "awayScore": "134/8",
+              "battingSide": "home",
+              "statusKey": "sidebar.normal.matchStatusT20"
+            }
+          ]
         },
         {
           "id": "cricket-sa-swd-smackdown",
           "labelKey": "sidebar.normal.champSaSwdSmackdown",
           "iconToken": "flag:za",
-          "eventCount": 1
+          "eventCount": 1,
+          "matches": [
+            {
+              "id": "sa-swd-d10-1",
+              "sportIconToken": "sports:66",
+              "titleKey": "sidebar.normal.champSaSwdSmackdown",
+              "homeNameKey": "sidebar.normal.teamKnysnaCavaliers",
+              "homeFlagToken": "flag:za",
+              "homeScore": "88/3 (7.4)",
+              "awayNameKey": "sidebar.normal.teamMosselBay",
+              "awayFlagToken": "flag:za",
+              "awayScore": "104/5",
+              "battingSide": "home",
+              "statusKey": "sidebar.normal.matchStatusT10"
+            }
+          ]
         }
       ]
     },
@@ -192,7 +296,57 @@
       "id": "athletics",
       "labelKey": "sports.normal.athletics",
       "iconToken": "sports:29",
-      "eventCount": 17
+      "eventCount": 18,
+      "children": [
+        {
+          "id": "athletics-ca26-100m",
+          "labelKey": "sidebar.normal.champAthleticsWorld100m",
+          "iconToken": "world",
+          "eventCount": 4,
+          "matches": [
+            {
+              "id": "ca26-100m-s41",
+              "sportIconToken": "sports:29",
+              "titleKey": "sidebar.normal.champAthleticsWorld100m",
+              "hasStream": true,
+              "hideSubGames": true,
+              "homeNameKey": "sidebar.normal.athleticsSeries41",
+              "homeFlagToken": "player",
+              "statusKey": "sidebar.normal.statusFiveMinutes"
+            },
+            {
+              "id": "ca26-100m-s41-h2",
+              "sportIconToken": "sports:29",
+              "titleKey": "sidebar.normal.champAthleticsWorld100m",
+              "hasStream": true,
+              "hideSubGames": true,
+              "homeNameKey": "sidebar.normal.athleticsSeries41Heat2",
+              "homeFlagToken": "player",
+              "statusKey": "sidebar.normal.statusFiveMinutes"
+            },
+            {
+              "id": "ca26-100m-s41-h3",
+              "sportIconToken": "sports:29",
+              "titleKey": "sidebar.normal.champAthleticsWorld100m",
+              "hasStream": true,
+              "hideSubGames": true,
+              "homeNameKey": "sidebar.normal.athleticsSeries41Heat3",
+              "homeFlagToken": "player",
+              "statusKey": "sidebar.normal.statusFiveMinutes"
+            },
+            {
+              "id": "ca26-100m-s41-final",
+              "sportIconToken": "sports:29",
+              "titleKey": "sidebar.normal.champAthleticsWorld100m",
+              "hasStream": true,
+              "hideSubGames": true,
+              "homeNameKey": "sidebar.normal.athleticsSeries41Final",
+              "homeFlagToken": "player",
+              "statusKey": "sidebar.normal.statusFiveMinutes"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "bandy",
@@ -212,7 +366,82 @@
       "id": "baccarat",
       "labelKey": "play1x.normal.baccarat",
       "iconToken": "sports:236",
-      "eventCount": 5
+      "eventCount": 5,
+      "children": [
+        {
+          "id": "baccarat-baccara",
+          "labelKey": "play1x.normal.baccara",
+          "iconToken": "world",
+          "eventCount": 5,
+          "matches": [
+            {
+              "id": "baccara-1009",
+              "sportIconToken": "sports:236",
+              "titleKey": "play1x.normal.baccara",
+              "homeNameKey": "play1x.normal.player",
+              "homeFlagToken": "player",
+              "homeScore": "5",
+              "awayNameKey": "play1x.normal.banker",
+              "awayFlagToken": "player",
+              "awayScore": "6",
+              "hideSubGames": true,
+              "statusKey": "play1x.normal.baccaraStatus1009"
+            },
+            {
+              "id": "baccara-1010",
+              "sportIconToken": "sports:236",
+              "titleKey": "play1x.normal.baccara",
+              "homeNameKey": "play1x.normal.player",
+              "homeFlagToken": "player",
+              "homeScore": "0",
+              "awayNameKey": "play1x.normal.banker",
+              "awayFlagToken": "player",
+              "awayScore": "0",
+              "hideSubGames": true,
+              "statusKey": "play1x.normal.baccaraStatus1010"
+            },
+            {
+              "id": "baccara-1011",
+              "sportIconToken": "sports:236",
+              "titleKey": "play1x.normal.baccara",
+              "homeNameKey": "play1x.normal.player",
+              "homeFlagToken": "player",
+              "homeScore": "0",
+              "awayNameKey": "play1x.normal.banker",
+              "awayFlagToken": "player",
+              "awayScore": "0",
+              "hideSubGames": true,
+              "statusKey": "play1x.normal.baccaraStatus1011"
+            },
+            {
+              "id": "baccara-1012",
+              "sportIconToken": "sports:236",
+              "titleKey": "play1x.normal.baccara",
+              "homeNameKey": "play1x.normal.player",
+              "homeFlagToken": "player",
+              "homeScore": "0",
+              "awayNameKey": "play1x.normal.banker",
+              "awayFlagToken": "player",
+              "awayScore": "0",
+              "hideSubGames": true,
+              "statusKey": "play1x.normal.baccaraStatus1012"
+            },
+            {
+              "id": "baccara-1013",
+              "sportIconToken": "sports:236",
+              "titleKey": "play1x.normal.baccara",
+              "homeNameKey": "play1x.normal.player",
+              "homeFlagToken": "player",
+              "homeScore": "0",
+              "awayNameKey": "play1x.normal.banker",
+              "awayFlagToken": "player",
+              "awayScore": "0",
+              "hideSubGames": true,
+              "statusKey": "play1x.normal.baccaraStatus1013"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "battleships",
@@ -254,7 +483,62 @@
           "id": "alt-football",
           "labelKey": "sports.normal.football",
           "iconToken": "sports:1",
-          "eventCount": 4
+          "eventCount": 44,
+          "children": [
+            {
+              "id": "alt-football-matches",
+              "labelKey": "sidebar.normal.champAlternativeMatches",
+              "iconToken": "world",
+              "eventCount": 44,
+              "matches": [
+                {
+                  "id": "alt-mokawloon-wehda",
+                  "sportIconToken": "sports:1",
+                  "titleKey": "sidebar.normal.champAlternativeMatches",
+                  "homeNameKey": "sidebar.normal.teamElMokawloon",
+                  "homeFlagToken": "player",
+                  "homeScore": "1",
+                  "homePeriodScores": ["1", "0"],
+                  "awayNameKey": "sidebar.normal.teamAlWehdaMecca",
+                  "awayFlagToken": "player",
+                  "awayScore": "0",
+                  "awayPeriodScores": ["0", "0"],
+                  "hideSubGames": true,
+                  "statusKey": "sidebar.normal.status2ndHalf88"
+                },
+                {
+                  "id": "alt-mokawloon-alula",
+                  "sportIconToken": "sports:1",
+                  "titleKey": "sidebar.normal.champAlternativeMatches",
+                  "homeNameKey": "sidebar.normal.teamElMokawloon",
+                  "homeFlagToken": "player",
+                  "homeScore": "1",
+                  "homePeriodScores": ["1", "0"],
+                  "awayNameKey": "sidebar.normal.teamAlUla",
+                  "awayFlagToken": "player",
+                  "awayScore": "3",
+                  "awayPeriodScores": ["1", "2"],
+                  "hideSubGames": true,
+                  "statusKey": "sidebar.normal.status2ndHalf88"
+                },
+                {
+                  "id": "alt-alnassr-polokwane",
+                  "sportIconToken": "sports:1",
+                  "titleKey": "sidebar.normal.champAlternativeMatches",
+                  "homeNameKey": "sidebar.normal.teamAlNassr",
+                  "homeFlagToken": "player",
+                  "homeScore": "2",
+                  "homePeriodScores": ["2", "0"],
+                  "awayNameKey": "sidebar.normal.teamPolokwaneCity",
+                  "awayFlagToken": "player",
+                  "awayScore": "0",
+                  "awayPeriodScores": ["0", "0"],
+                  "hideSubGames": true,
+                  "statusKey": "sidebar.normal.status2ndHalf45"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -269,10 +553,116 @@
           "eventCount": 2
         },
         {
+          "id": "esports-streams-cricket",
+          "labelKey": "sports.normal.cricket",
+          "iconToken": "sports:66",
+          "eventCount": 1,
+          "children": [
+            {
+              "id": "esports-ecricket-yodha",
+              "labelKey": "sidebar.normal.champEcricketYodha",
+              "iconToken": "world",
+              "eventCount": 1,
+              "matches": [
+                {
+                  "id": "ecricket-aus-ind",
+                  "sportIconToken": "sports:66",
+                  "titleKey": "sidebar.normal.champEcricketYodha",
+                  "homeNameKey": "sidebar.normal.teamAustraliaSharoock",
+                  "homeFlagToken": "flag:au",
+                  "homeScore": "22/0",
+                  "awayNameKey": "sidebar.normal.teamIndiaScalpel",
+                  "awayFlagToken": "flag:in",
+                  "awayScore": "15/1",
+                  "hideSubGames": true,
+                  "statusKey": "sidebar.normal.statusEcricketRules"
+                }
+              ]
+            }
+          ]
+        },
+        {
           "id": "esports-streams-football",
           "labelKey": "sports.normal.football",
           "iconToken": "sports:1",
-          "eventCount": 18
+          "eventCount": 17,
+          "children": [
+            {
+              "id": "esports-esoccer-battle-volta",
+              "labelKey": "sidebar.normal.champEsoccerBattleVolta",
+              "iconToken": "world",
+              "eventCount": 2,
+              "matches": [
+                {
+                  "id": "esoccer-de-eng",
+                  "sportIconToken": "sports:1",
+                  "titleKey": "sidebar.normal.champEsoccerBattleVolta",
+                  "hasStream": true,
+                  "homeNameKey": "sidebar.normal.teamGermanyMapiston",
+                  "homeFlagToken": "flag:de",
+                  "homeScore": "1",
+                  "homePeriodScores": ["1"],
+                  "awayNameKey": "sidebar.normal.teamEnglandStasyan",
+                  "awayFlagToken": "flag:gb-eng",
+                  "awayScore": "0",
+                  "awayPeriodScores": ["0"],
+                  "statusKey": "sidebar.normal.status1stHalf2x3"
+                },
+                {
+                  "id": "esoccer-es-fr",
+                  "sportIconToken": "sports:1",
+                  "titleKey": "sidebar.normal.champEsoccerBattleVolta",
+                  "hasStream": true,
+                  "homeNameKey": "sidebar.normal.teamSpainKoss",
+                  "homeFlagToken": "flag:es",
+                  "homeScore": "0",
+                  "homePeriodScores": ["0"],
+                  "awayNameKey": "sidebar.normal.teamFranceKolesya",
+                  "awayFlagToken": "flag:fr",
+                  "awayScore": "2",
+                  "awayPeriodScores": ["2"],
+                  "statusKey": "sidebar.normal.status1stHalf2x3"
+                }
+              ]
+            },
+            {
+              "id": "esports-esoccer-gg",
+              "labelKey": "sidebar.normal.champEsoccerGgLeague",
+              "iconToken": "world",
+              "eventCount": 2,
+              "matches": [
+                {
+                  "id": "esoccer-atm-rma",
+                  "sportIconToken": "sports:1",
+                  "titleKey": "sidebar.normal.champEsoccerGgLeague",
+                  "homeNameKey": "sidebar.normal.teamAtleticoAssault",
+                  "homeFlagToken": "player",
+                  "homeScore": "0",
+                  "homePeriodScores": ["0"],
+                  "awayNameKey": "sidebar.normal.teamRealMadridSmhamila",
+                  "awayFlagToken": "player",
+                  "awayScore": "0",
+                  "awayPeriodScores": ["0"],
+                  "statusKey": "sidebar.normal.status1stHalf2x4"
+                },
+                {
+                  "id": "esoccer-juv-rom",
+                  "sportIconToken": "sports:1",
+                  "titleKey": "sidebar.normal.champEsoccerGgLeague",
+                  "homeNameKey": "sidebar.normal.teamJuventusZt",
+                  "homeFlagToken": "player",
+                  "homeScore": "0",
+                  "homePeriodScores": ["0", "0"],
+                  "awayNameKey": "sidebar.normal.teamRomaDezzy",
+                  "awayFlagToken": "player",
+                  "awayScore": "0",
+                  "awayPeriodScores": ["0", "0"],
+                  "hideSubGames": true,
+                  "statusKey": "sidebar.normal.status2x4"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "esports-streams-basketball",
@@ -290,7 +680,30 @@
           "id": "marble-football",
           "labelKey": "sports.normal.marbleFootball",
           "iconToken": "sports:40",
-          "eventCount": 1
+          "eventCount": 1,
+          "children": [
+            {
+              "id": "marble-international-league",
+              "labelKey": "sidebar.normal.champInternationalLeague",
+              "iconToken": "world",
+              "eventCount": 1,
+              "matches": [
+                {
+                  "id": "marble-arg-chl",
+                  "sportIconToken": "sports:40",
+                  "titleKey": "sidebar.normal.champInternationalLeague",
+                  "hasStream": true,
+                  "homeNameKey": "sidebar.normal.teamArgentina",
+                  "homeFlagToken": "flag:ar",
+                  "homeScore": "0",
+                  "awayNameKey": "sidebar.normal.teamChile",
+                  "awayFlagToken": "flag:cl",
+                  "awayScore": "0",
+                  "statusKey": "sidebar.normal.statusMarble104"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "marble-golf",
@@ -304,6 +717,75 @@
       "id": "esports-live",
       "titleKey": "sidebar.normal.sportsMenuEsportsLive",
       "items": [
+        {
+          "id": "esports-ice-hockey",
+          "labelKey": "sports.normal.esportsIceHockey",
+          "iconToken": "sports:4",
+          "eventCount": 9,
+          "children": [
+            {
+              "id": "nhl26-threes",
+              "labelKey": "sidebar.normal.champNhl26Threes",
+              "iconToken": "world",
+              "eventCount": 1,
+              "matches": [
+                {
+                  "id": "nhl26-tor-car",
+                  "sportIconToken": "sports:4",
+                  "titleKey": "sidebar.normal.champNhl26Threes",
+                  "hasStream": true,
+                  "homeNameKey": "sidebar.normal.teamTorontoMapleLeafs",
+                  "homeFlagToken": "player",
+                  "homeScore": "1",
+                  "homePeriodScores": ["1"],
+                  "awayNameKey": "sidebar.normal.teamCarolinaHurricanes",
+                  "awayFlagToken": "player",
+                  "awayScore": "1",
+                  "awayPeriodScores": ["1"],
+                  "statusKey": "sidebar.normal.status1stPeriod3m"
+                }
+              ]
+            },
+            {
+              "id": "nhl26-ones",
+              "labelKey": "sidebar.normal.champNhl26Ones",
+              "iconToken": "world",
+              "eventCount": 3,
+              "matches": [
+                {
+                  "id": "nhl26-ones-70",
+                  "sportIconToken": "sports:4",
+                  "titleKey": "sidebar.normal.champNhl26Ones",
+                  "homeNameKey": "sidebar.normal.playersOvechkinKucherovCrosby",
+                  "homeFlagToken": "player",
+                  "homeExtraCount": "+2",
+                  "hideSubGames": true,
+                  "statusKey": "sidebar.normal.statusOnes70"
+                },
+                {
+                  "id": "nhl26-ones-71",
+                  "sportIconToken": "sports:4",
+                  "titleKey": "sidebar.normal.champNhl26Ones",
+                  "homeNameKey": "sidebar.normal.playersOvechkinCrosbyPettersson",
+                  "homeFlagToken": "player",
+                  "homeExtraCount": "+2",
+                  "hideSubGames": true,
+                  "statusKey": "sidebar.normal.statusOnes71"
+                },
+                {
+                  "id": "nhl26-ones-72",
+                  "sportIconToken": "sports:4",
+                  "titleKey": "sidebar.normal.champNhl26Ones",
+                  "homeNameKey": "sidebar.normal.playersMacKinnonKucherovForsberg",
+                  "homeFlagToken": "player",
+                  "homeExtraCount": "+2",
+                  "hideSubGames": true,
+                  "statusKey": "sidebar.normal.statusOnes72"
+                }
+              ]
+            }
+          ]
+        },
         {
           "id": "world-of-warcraft",
           "labelKey": "sports.normal.worldOfWarcraft",

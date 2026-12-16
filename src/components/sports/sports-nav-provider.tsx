@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import {
   createContext,
   useCallback,
@@ -20,7 +21,11 @@ type SportsNavContextValue = {
   setMenuMode: (mode: SidebarSportsMenuMode) => void;
   liveCoverage: LiveMenuCoverage;
   setLiveCoverage: (coverage: LiveMenuCoverage) => void;
-  collapseAllCount: number;
+  expandedIds: Set<string>;
+  collapsedActiveIds: Set<string>;
+  collapsedAllPath: string | null;
+  hasExpandedRows: boolean;
+  toggleExpandedId: (id: string, currentlyExpanded: boolean) => void;
   triggerCollapseAll: () => void;
 };
 
@@ -35,24 +40,63 @@ export function SportsNavProvider({
   initialSportId?: string;
   initialMenuMode?: SidebarSportsMenuMode;
 }) {
+  const pathname = usePathname();
   const [selectedSportId, setSelectedSportId] = useState(initialSportId);
   const [menuMode, setMenuModeState] = useState<SidebarSportsMenuMode>(
     initialMenuMode,
   );
   const [liveCoverage, setLiveCoverage] = useState<LiveMenuCoverage>("all");
-  const [collapseAllCount, setCollapseAllCount] = useState(0);
+  const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
+  const [collapsedActiveIds, setCollapsedActiveIds] = useState<Set<string>>(
+    () => new Set(),
+  );
+  const [collapsedAllPath, setCollapsedAllPath] = useState<string | null>(null);
+
+  const toggleExpandedId = useCallback(
+    (id: string, currentlyExpanded: boolean) => {
+      if (currentlyExpanded) {
+        setExpandedIds((prev) => {
+          const next = new Set(prev);
+          next.delete(id);
+          return next;
+        });
+        setCollapsedActiveIds((prev) => {
+          const next = new Set(prev);
+          next.add(id);
+          return next;
+        });
+      } else {
+        setExpandedIds((prev) => {
+          const next = new Set(prev);
+          next.add(id);
+          return next;
+        });
+        setCollapsedActiveIds((prev) => {
+          const next = new Set(prev);
+          next.delete(id);
+          return next;
+        });
+      }
+    },
+    [],
+  );
 
   const triggerCollapseAll = useCallback(() => {
-    setCollapseAllCount((c) => c + 1);
-  }, []);
+    setExpandedIds(new Set());
+    setCollapsedAllPath(pathname);
+  }, [pathname]);
 
-  const setMenuMode = (mode: SidebarSportsMenuMode) => {
+  const setMenuMode = useCallback((mode: SidebarSportsMenuMode) => {
     setMenuModeState(mode);
     setSelectedSportId((current) => {
       if (mode === "sports" && current === "live") return "football";
       return current;
     });
-  };
+  }, []);
+
+  const hasAutoExpandedRoute =
+    pathname.startsWith("/en/live/") && collapsedAllPath !== pathname;
+  const hasExpandedRows = expandedIds.size > 0 || hasAutoExpandedRoute;
 
   const value = useMemo(
     () => ({
@@ -62,10 +106,25 @@ export function SportsNavProvider({
       setMenuMode,
       liveCoverage,
       setLiveCoverage,
-      collapseAllCount,
+      expandedIds,
+      collapsedActiveIds,
+      collapsedAllPath,
+      hasExpandedRows,
+      toggleExpandedId,
       triggerCollapseAll,
     }),
-    [selectedSportId, menuMode, liveCoverage, collapseAllCount, triggerCollapseAll],
+    [
+      selectedSportId,
+      menuMode,
+      setMenuMode,
+      liveCoverage,
+      expandedIds,
+      collapsedActiveIds,
+      collapsedAllPath,
+      hasExpandedRows,
+      toggleExpandedId,
+      triggerCollapseAll,
+    ],
   );
   return (
     <SportsNavContext.Provider value={value}>{children}</SportsNavContext.Provider>

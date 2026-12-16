@@ -33,7 +33,8 @@ const liveSubtabClass = cn(
 export function LeftSidebarLiveMenuHeader({
   locale,
 }: LeftSidebarLiveMenuHeaderProps) {
-  const { liveCoverage, setLiveCoverage, triggerCollapseAll } = useSportsNav();
+  const { liveCoverage, setLiveCoverage, hasExpandedRows, triggerCollapseAll } =
+    useSportsNav();
   const { allCount, streamCount } = liveMeta;
   const streamTooltip = t(locale, "sidebar.normal.liveStreamOnly");
 
@@ -79,20 +80,22 @@ export function LeftSidebarLiveMenuHeader({
         </li>
       </ul>
       <div className="flex items-center gap-1.5">
-        <SbTooltip
-          content={t(locale, "sidebar.normal.collapseAll")}
-          side="top"
-          align="end"
-        >
-          <button
-            type="button"
-            className="cursor-pointer border-0 bg-transparent p-1 text-nav-mid hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid"
-            aria-label={t(locale, "sidebar.normal.collapseAll")}
-            onClick={triggerCollapseAll}
+        {hasExpandedRows ? (
+          <SbTooltip
+            content={t(locale, "sidebar.normal.collapseAll")}
+            side="top"
+            align="end"
           >
-            <CollapseAllIcon />
-          </button>
-        </SbTooltip>
+            <button
+              type="button"
+              className="cursor-pointer border-0 bg-transparent p-1 text-nav-mid hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid"
+              aria-label={t(locale, "sidebar.normal.collapseAll")}
+              onClick={triggerCollapseAll}
+            >
+              <CollapseAllIcon />
+            </button>
+          </SbTooltip>
+        ) : null}
         <button
           type="button"
           className="cursor-pointer border-0 bg-transparent p-1 text-nav-mid hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid"

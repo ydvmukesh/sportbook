@@ -1,0 +1,121 @@
+"use client";
+
+import { IconChevronDown } from "@tabler/icons-react";
+import { usePathname } from "next/navigation";
+import { SidebarSportIcon } from "@/components/layout/sidebar-sport-icon";
+import {
+  nodeHasActiveMatch,
+  SportChampionshipMatchCard,
+} from "@/components/layout/sport-championship-match-card";
+import { useSportsNav } from "@/components/sports/sports-nav-provider";
+import { cn } from "@/lib/cn";
+import { t } from "@/lib/i18n";
+import type { Locale, SportMenuNode } from "@/types/sportbook";
+
+type SportChampionshipRowProps = {
+  locale: Locale;
+  node: SportMenuNode;
+  selected: boolean;
+  onSelect: () => void;
+};
+
+/** Reusable expandable child row for `SportMenuNode.children` (championships / leagues / 1xPlay tables). */
+export function SportChampionshipRow({
+  locale,
+  node,
+  selected,
+  onSelect,
+}: SportChampionshipRowProps) {
+  const pathname = usePathname();
+  const { expandedIds, collapsedActiveIds, collapsedAllPath, toggleExpandedId } =
+    useSportsNav();
+  const nodeKey = `champ:${node.id}`;
+  const hasActiveMatch = nodeHasActiveMatch(node, pathname);
+  const isSelected = selected || hasActiveMatch;
+  const expanded =
+    expandedIds.has(nodeKey) ||
+    (hasActiveMatch &&
+      collapsedAllPath !== pathname &&
+      !collapsedActiveIds.has(nodeKey));
+
+  return (
+    <li data-champ-id={node.id} className="flex flex-col">
+      <div
+        className={cn(
+          "flex min-h-8 items-stretch border-b border-border-list",
+          isSelected ? "bg-sidebar-subrow-active" : "bg-sidebar-row-active",
+        )}
+      >
+        <button
+          type="button"
+          aria-current={isSelected ? "page" : undefined}
+          className={cn(
+            "flex min-w-0 flex-1 cursor-pointer items-center gap-2 border-0 bg-transparent py-1.5 px-2 text-left text-md leading-snug",
+            isSelected
+              ? "text-text-on-nav"
+              : "text-text-primary hover:bg-sidebar-subrow-hover",
+            "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-nav-mid",
+          )}
+          onClick={onSelect}
+        >
+          <SidebarSportIcon
+            token={node.iconToken}
+            className={cn(
+              "size-4.5 shrink-0",
+              isSelected ? "text-text-on-nav" : "text-nav-mid",
+            )}
+          />
+          <span className="min-w-0 flex-1 font-normal">
+            {t(locale, node.labelKey)}
+            {node.eventCount != null ? (
+              <span className={isSelected ? "text-text-on-nav" : "text-text-primary"}>
+                {" "}
+                ({node.eventCount})
+              </span>
+            ) : null}
+          </span>
+        </button>
+        <button
+          type="button"
+          aria-expanded={expanded}
+          aria-label={t(
+            locale,
+            expanded ? "sidebar.normal.collapseSection" : "sidebar.normal.expandSection",
+          )}
+          className={cn(
+            "flex w-8 shrink-0 cursor-pointer items-center justify-center border-0 border-l bg-transparent",
+            isSelected
+              ? "border-white/25 text-text-on-nav"
+              : "border-border-list text-text-primary hover:bg-sidebar-subrow-hover",
+            "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-nav-mid",
+          )}
+          onClick={(e) => {
+            e.stopPropagation();
+            toggleExpandedId(nodeKey, expanded);
+          }}
+        >
+          <IconChevronDown
+            className={cn(
+              "size-4 shrink-0 transition-transform",
+              isSelected ? "text-text-on-nav" : "text-text-primary",
+              expanded && "rotate-180",
+            )}
+            stroke={2}
+            aria-hidden
+          />
+        </button>
+      </div>
+      {expanded && node.matches && node.matches.length > 0 ? (
+        <div className="flex flex-col">
+          {node.matches.map((match) => (
+            <SportChampionshipMatchCard
+              key={match.id}
+              locale={locale}
+              match={match}
+            />
+          ))}
+        </div>
+      ) : null}
+    </li>
+  );
+}

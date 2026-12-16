@@ -104,10 +104,16 @@ export type SportMenuMatchNode = {
   homeNameKey: string;
   homeFlagToken: string;
   homeScore?: string;
-  awayNameKey: string;
-  awayFlagToken: string;
+  homePeriodScores?: string[];
+  homeExtraCount?: string;
+  awayNameKey?: string;
+  awayFlagToken?: string;
   awayScore?: string;
+  awayPeriodScores?: string[];
   battingSide?: "home" | "away";
+  isTop?: boolean;
+  hasStream?: boolean;
+  hideSubGames?: boolean;
   statusKey: string;
 };
 

@@ -8,6 +8,8 @@ import {
   IconCricket,
   IconDeviceGamepad2,
   IconHorse,
+  IconRun,
+  IconUserCircle,
   IconWorld,
 } from "@tabler/icons-react";
 import type { ComponentType } from "react";
@@ -56,6 +58,10 @@ export function SidebarSportIcon({
     return <IconWorld className={className} stroke={1.75} aria-hidden />;
   }
 
+  if (token === "player") {
+    return <IconUserCircle className={`${className} text-nav-mid`} stroke={1.75} aria-hidden />;
+  }
+
   if (token === "flag:in") {
     return (
       <img
@@ -69,7 +75,15 @@ export function SidebarSportIcon({
 
   const flagEmoji: Record<string, string> = {
     "flag:ae": "🇦🇪",
+    "flag:ar": "🇦🇷",
+    "flag:au": "🇦🇺",
+    "flag:cl": "🇨🇱",
+    "flag:de": "🇩🇪",
+    "flag:es": "🇪🇸",
+    "flag:fr": "🇫🇷",
+    "flag:gb-eng": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
     "flag:lk": "🇱🇰",
+    "flag:pk": "🇵🇰",
     "flag:za": "🇿🇦",
   };
   if (flagEmoji[token]) {
@@ -96,7 +110,7 @@ export function SidebarSportIcon({
     "sports:66": IconCricket,
     "sports:10": IconBallBaseball,
     "sports:16": IconBallBaseball,
-    "sports:29": IconBallVolleyball,
+    "sports:29": IconRun,
     "sports:44": IconHorse,
   };
 
