@@ -1,6 +1,6 @@
 "use client";
 
-import { IconBrandYoutube, IconWorld } from "@tabler/icons-react";
+import { IconBrandYoutube, IconChevronsUp, IconWorld } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import { cn } from "@/lib/cn";
@@ -16,6 +16,10 @@ function StreamIcon() {
   return <IconBrandYoutube className="size-4 shrink-0" stroke={1.75} aria-hidden />;
 }
 
+function CollapseAllIcon() {
+  return <IconChevronsUp className="h-4 w-4 shrink-0" stroke={1.75} aria-hidden />;
+}
+
 function GlobeIcon() {
   return <IconWorld className="h-4 w-4 shrink-0" stroke={1.75} aria-hidden />;
 }
@@ -29,7 +33,7 @@ const liveSubtabClass = cn(
 export function LeftSidebarLiveMenuHeader({
   locale,
 }: LeftSidebarLiveMenuHeaderProps) {
-  const { liveCoverage, setLiveCoverage } = useSportsNav();
+  const { liveCoverage, setLiveCoverage, triggerCollapseAll } = useSportsNav();
   const { allCount, streamCount } = liveMeta;
   const streamTooltip = t(locale, "sidebar.normal.liveStreamOnly");
 
@@ -74,13 +78,29 @@ export function LeftSidebarLiveMenuHeader({
           </SbTooltip>
         </li>
       </ul>
-      <button
-        type="button"
-        className="cursor-pointer border-0 bg-transparent p-1 text-nav-mid hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid"
-        aria-label={t(locale, "sidebar.normal.liveRegions")}
-      >
-        <GlobeIcon />
-      </button>
+      <div className="flex items-center gap-1.5">
+        <SbTooltip
+          content={t(locale, "sidebar.normal.collapseAll")}
+          side="top"
+          align="end"
+        >
+          <button
+            type="button"
+            className="cursor-pointer border-0 bg-transparent p-1 text-nav-mid hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid"
+            aria-label={t(locale, "sidebar.normal.collapseAll")}
+            onClick={triggerCollapseAll}
+          >
+            <CollapseAllIcon />
+          </button>
+        </SbTooltip>
+        <button
+          type="button"
+          className="cursor-pointer border-0 bg-transparent p-1 text-nav-mid hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid"
+          aria-label={t(locale, "sidebar.normal.liveRegions")}
+        >
+          <GlobeIcon />
+        </button>
+      </div>
     </div>
   );
 }

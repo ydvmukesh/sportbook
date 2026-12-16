@@ -10,7 +10,42 @@
       "id": "cricket",
       "labelKey": "sports.normal.cricket",
       "iconToken": "sports:66",
-      "eventCount": 20
+      "eventCount": 20,
+      "children": [
+        {
+          "id": "cricket-india-vs-sri-lanka",
+          "labelKey": "sidebar.normal.champIndiaVsSriLanka",
+          "iconToken": "world",
+          "eventCount": 1,
+          "matches": [
+            {
+              "id": "ind-sl-odi-2",
+              "sportIconToken": "sports:66",
+              "titleKey": "sidebar.normal.champIndiaVsSriLanka",
+              "homeNameKey": "sidebar.normal.teamIndia",
+              "homeFlagToken": "flag:in",
+              "homeScore": "397/8",
+              "awayNameKey": "sidebar.normal.teamSriLanka",
+              "awayFlagToken": "flag:lk",
+              "awayScore": "291/8 (37.0)",
+              "battingSide": "away",
+              "statusKey": "sidebar.normal.matchStatusSecondOdi"
+            }
+          ]
+        },
+        {
+          "id": "cricket-uae-ilt20",
+          "labelKey": "sidebar.normal.champUaeIlt20",
+          "iconToken": "flag:ae",
+          "eventCount": 1
+        },
+        {
+          "id": "cricket-sa-swd-smackdown",
+          "labelKey": "sidebar.normal.champSaSwdSmackdown",
+          "iconToken": "flag:za",
+          "eventCount": 1
+        }
+      ]
     },
     {
       "id": "football",
@@ -60,7 +95,42 @@
       "id": "cricket",
       "labelKey": "sports.normal.cricket",
       "iconToken": "sports:66",
-      "eventCount": 20
+      "eventCount": 20,
+      "children": [
+        {
+          "id": "cricket-india-vs-sri-lanka",
+          "labelKey": "sidebar.normal.champIndiaVsSriLanka",
+          "iconToken": "world",
+          "eventCount": 1,
+          "matches": [
+            {
+              "id": "ind-sl-odi-2",
+              "sportIconToken": "sports:66",
+              "titleKey": "sidebar.normal.champIndiaVsSriLanka",
+              "homeNameKey": "sidebar.normal.teamIndia",
+              "homeFlagToken": "flag:in",
+              "homeScore": "397/8",
+              "awayNameKey": "sidebar.normal.teamSriLanka",
+              "awayFlagToken": "flag:lk",
+              "awayScore": "291/8 (37.0)",
+              "battingSide": "away",
+              "statusKey": "sidebar.normal.matchStatusSecondOdi"
+            }
+          ]
+        },
+        {
+          "id": "cricket-uae-ilt20",
+          "labelKey": "sidebar.normal.champUaeIlt20",
+          "iconToken": "flag:ae",
+          "eventCount": 1
+        },
+        {
+          "id": "cricket-sa-swd-smackdown",
+          "labelKey": "sidebar.normal.champSaSwdSmackdown",
+          "iconToken": "flag:za",
+          "eventCount": 1
+        }
+      ]
     },
     {
       "id": "football",

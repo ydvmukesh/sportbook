@@ -97,6 +97,20 @@ export type SportMenuSubLink = {
   href: string;
 };
 
+export type SportMenuMatchNode = {
+  id: string;
+  sportIconToken: string;
+  titleKey: string;
+  homeNameKey: string;
+  homeFlagToken: string;
+  homeScore?: string;
+  awayNameKey: string;
+  awayFlagToken: string;
+  awayScore?: string;
+  battingSide?: "home" | "away";
+  statusKey: string;
+};
+
 export type SportMenuNode = {
   id: string;
   labelKey: string;
@@ -106,6 +120,7 @@ export type SportMenuNode = {
   /** Expanded row links (e.g. `/en/statistic`); defaults to statistics + results mock. */
   subLinks?: SportMenuSubLink[];
   children?: SportMenuNode[];
+  matches?: SportMenuMatchNode[];
 };
 
 /** Named band below Top / A–Z / 1xPlay (reference: Alternative sports, Esports streams, …). */

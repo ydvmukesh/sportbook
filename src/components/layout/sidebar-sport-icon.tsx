@@ -8,6 +8,7 @@ import {
   IconCricket,
   IconDeviceGamepad2,
   IconHorse,
+  IconWorld,
 } from "@tabler/icons-react";
 import type { ComponentType } from "react";
 
@@ -49,6 +50,37 @@ export function SidebarSportIcon({
 
   if (token === "live") {
     return <IconBroadcast className={className} stroke={1.75} aria-hidden />;
+  }
+
+  if (token === "world") {
+    return <IconWorld className={className} stroke={1.75} aria-hidden />;
+  }
+
+  if (token === "flag:in") {
+    return (
+      <img
+        src="/assets/ui/flag-in.svg"
+        alt=""
+        aria-hidden
+        className="size-4.5 shrink-0 rounded-full object-cover"
+      />
+    );
+  }
+
+  const flagEmoji: Record<string, string> = {
+    "flag:ae": "🇦🇪",
+    "flag:lk": "🇱🇰",
+    "flag:za": "🇿🇦",
+  };
+  if (flagEmoji[token]) {
+    return (
+      <span
+        aria-hidden
+        className="inline-flex size-4.5 shrink-0 items-center justify-center text-sm leading-none"
+      >
+        {flagEmoji[token]}
+      </span>
+    );
   }
 
   const iconMap: Record<

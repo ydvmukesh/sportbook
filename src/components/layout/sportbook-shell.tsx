@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { SkipLink } from "@/components/a11y/skip-link";
 import { SbTooltipProvider } from "@/components/a11y/sb-tooltip";
 import { BetSlipProvider } from "@/components/bet-slip/bet-slip-provider";
@@ -24,9 +25,11 @@ import { SportsSidebar } from "./sports-sidebar";
 
 type SportbookShellProps = {
   data: HomePageData;
+  /** Optional replacement for `#main-content` on sub-routes (keeps header & sidebars identical). */
+  mainContent?: ReactNode;
 };
 
-export function SportbookShell({ data }: SportbookShellProps) {
+export function SportbookShell({ data, mainContent }: SportbookShellProps) {
   const {
     locale,
     sportsMenu,
@@ -43,7 +46,7 @@ export function SportbookShell({ data }: SportbookShellProps) {
 
   return (
     <BetSlipProvider>
-      <SportsNavProvider initialSportId="football">
+      <SportsNavProvider initialSportId="">
         <LeftSidebarProvider>
           <RightRailProvider>
           <SbTooltipProvider>
@@ -78,9 +81,13 @@ export function SportbookShell({ data }: SportbookShellProps) {
                     "overflow-x-hidden lg:min-h-[calc(100vh-var(--layout-site-header-height)-var(--space-4))]",
                   )}
                 >
-                  <HomeHeroBlock locale={locale} feed={homeHero} />
-                  <FilteredBettingDashboard locale={locale} feed={dashboard} />
-                  <ExpressDaySection locale={locale} feed={expressDay} />
+                  {mainContent ?? (
+                    <>
+                      <HomeHeroBlock locale={locale} feed={homeHero} />
+                      <FilteredBettingDashboard locale={locale} feed={dashboard} />
+                      <ExpressDaySection locale={locale} feed={expressDay} />
+                    </>
+                  )}
                 </main>
                 <MobileEdgeRail locale={locale} />
                 <RightRail

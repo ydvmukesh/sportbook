@@ -25,6 +25,8 @@
   --color-registration-panel: var(--color-registration-panel);
   --color-sidebar-row-hover: var(--color-sidebar-row-hover);
   --color-sidebar-row-active: var(--color-sidebar-row-active);
+  --color-sidebar-subrow-hover: var(--color-sidebar-subrow-hover);
+  --color-sidebar-subrow-active: var(--color-sidebar-subrow-active);
   --color-sidebar-menu-section-band: var(--color-sidebar-menu-section-band);
   --color-sidebar-menu-section-label: var(--color-sidebar-menu-section-label);
   --color-sidebar-sport-sublink-text: var(--color-sidebar-sport-sublink-text);

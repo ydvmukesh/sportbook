@@ -22,6 +22,8 @@
   --color-sidebar-tab-hover: var(--color-primary-emphasis);
   --color-sidebar-menu-section-band: var(--palette-mist-band);
   --color-sidebar-row-active: var(--palette-row-active);
+  --color-sidebar-subrow-hover: var(--palette-subrow-hover);
+  --color-sidebar-subrow-active: var(--palette-subrow-active);
   --color-sidebar-menu-section-label: var(--palette-label-navy);
   --color-sidebar-sport-sublink-bg-hover: var(--palette-sublink-hover);
   --padding-sidebar-sport-sublink: 0.25rem;

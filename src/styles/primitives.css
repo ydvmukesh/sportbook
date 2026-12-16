@@ -24,6 +24,8 @@
   --palette-toggle-hover: var(--palette-primary-emphasis);
   --palette-mist-band: #f3f8fc;
   --palette-row-active: #d4dee8;
+  --palette-subrow-hover: #bfcfde; /* INSPECTED — expanded championship sub-row hover (P8.25 user) */
+  --palette-subrow-active: #658db3; /* INSPECTED — active championship sub-row bg (P8.27 user) */
   --palette-list-surface: #e9eef2;
   --palette-deck-border: #e8eef2;
   --palette-tooltip-border: #c0d0de;

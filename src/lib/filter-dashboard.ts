@@ -4,6 +4,10 @@ export function filterDashboardBySport(
   feed: DashboardFeed,
   menuSportId: string,
 ): DashboardFeed {
+  if (!menuSportId || menuSportId === "all") {
+    return feed;
+  }
+
   if (menuSportId === "live") {
     return {
       championships: feed.championships
@@ -16,7 +20,11 @@ export function filterDashboardBySport(
     };
   }
 
+  const resolvedSportId = menuSportId.startsWith("cricket-")
+    ? "cricket"
+    : menuSportId;
+
   return {
-    championships: feed.championships.filter((c) => c.sportId === menuSportId),
+    championships: feed.championships.filter((c) => c.sportId === resolvedSportId),
   };
 }

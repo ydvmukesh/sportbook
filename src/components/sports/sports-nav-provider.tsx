@@ -2,6 +2,7 @@
 
 import {
   createContext,
+  useCallback,
   useContext,
   useMemo,
   useState,
@@ -19,6 +20,8 @@ type SportsNavContextValue = {
   setMenuMode: (mode: SidebarSportsMenuMode) => void;
   liveCoverage: LiveMenuCoverage;
   setLiveCoverage: (coverage: LiveMenuCoverage) => void;
+  collapseAllCount: number;
+  triggerCollapseAll: () => void;
 };
 
 const SportsNavContext = createContext<SportsNavContextValue | null>(null);
@@ -37,6 +40,11 @@ export function SportsNavProvider({
     initialMenuMode,
   );
   const [liveCoverage, setLiveCoverage] = useState<LiveMenuCoverage>("all");
+  const [collapseAllCount, setCollapseAllCount] = useState(0);
+
+  const triggerCollapseAll = useCallback(() => {
+    setCollapseAllCount((c) => c + 1);
+  }, []);
 
   const setMenuMode = (mode: SidebarSportsMenuMode) => {
     setMenuModeState(mode);
@@ -54,8 +62,10 @@ export function SportsNavProvider({
       setMenuMode,
       liveCoverage,
       setLiveCoverage,
+      collapseAllCount,
+      triggerCollapseAll,
     }),
-    [selectedSportId, menuMode, liveCoverage],
+    [selectedSportId, menuMode, liveCoverage, collapseAllCount, triggerCollapseAll],
   );
   return (
     <SportsNavContext.Provider value={value}>{children}</SportsNavContext.Provider>

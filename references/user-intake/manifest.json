@@ -432,6 +432,49 @@
       ],
       "status": "IN_PROGRESS",
       "evidenceNotes": "Hovering the collapsed right-rail Bet slip pill shows vertical Bet slip (#276aa5) + My bets (#205583) tabs, 'Bet slip' tooltip above, and pops out the BetSlipPanel (~254px wide, YOUR BETS + gear, empty card, Bet on the favorite!, REGISTRATION CTA, Save/Load) to the left of the 32px rail SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.25",
+      "received": "2026-12-16",
+      "viewport": "1920x1080",
+      "region": "left-sidebar-sport-expanded",
+      "file": "p8-25-left-sidebar-sport-expanded.png",
+      "componentTargets": [
+        "src/components/layout/left-sidebar-live-menu-header.tsx",
+        "src/components/layout/left-sidebar-sports-tree.tsx",
+        "src/data/en/sports-menu.json",
+        "src/types/sportbook.ts"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "LIVE/SPORTS tabs; ALL 992 + stream 438 header with double-chevron-up collapse-all icon next to Globe; Top band; expanded Cricket (18) row (up chevron); nested championship sub-rows on #d4dee8 bg with flag/globe icons, wrapping 2-line titles (#1d4268 text-md), and right expand chevron column SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.26",
+      "received": "2026-12-16",
+      "viewport": "1920x1080",
+      "region": "left-sidebar-champ-match-card",
+      "file": "p8-26-left-sidebar-champ-match-card.png",
+      "componentTargets": [
+        "src/components/layout/left-sidebar-sports-tree.tsx",
+        "src/data/en/sports-menu.json",
+        "src/types/sportbook.ts",
+        "src/messages/en.json"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "Expanded championship sub-row (India vs Sri Lanka (1), up chevron on #d4dee8) reveals white match card (#ffffff): cricket icon + title (#276aa5) + star (#7eac2f); India 397/8 & Sri Lanka batting icon 291/8 (37.0) (#1d4268 text-sm); Event in progress / Second Match / ODI (#7eac2f text-sm) + down chevron (#276aa5) SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.27",
+      "received": "2026-12-16",
+      "viewport": "1920x1080",
+      "region": "left-sidebar-subgames",
+      "file": "p8-27-left-sidebar-subgames-open.png",
+      "componentTargets": [
+        "src/components/layout/left-sidebar-sports-tree.tsx",
+        "src/messages/en.json"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "Hovering match card bottom-right chevron shows 'Show sub-games' tooltip (#f3f8fc bg, #276aa5 text); clicking toggles chevron up and reveals sub-game rows ('Quick events', 'Stats') on white bg with 2px #7eac2f left border and #e9eef2 bottom divider SCREENSHOT_DERIVED."
     }
   ],
   "entrySchema": {
