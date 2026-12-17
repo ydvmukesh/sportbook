@@ -81,7 +81,7 @@ export function LeftSidebarShell({
         "group/ls min-h-0 shrink-0 self-stretch lg:self-start lg:sticky lg:top-[var(--sticky-sidebar-top)] lg:max-h-[var(--sidebar-max-height)] text-text-on-nav text-sm leading-base",
         "md:w-44 md:max-w-44 lg:w-full lg:max-w-none",
         "data-[collapsed=true]:w-collapsed-rail data-[collapsed=true]:max-w-collapsed-rail",
-        "lg:data-[collapsed=true]:overflow-visible lg:data-[hover-peek=true]:z-40 lg:focus-within:z-40",
+        "lg:data-[collapsed=true]:overflow-visible lg:data-[collapsed=true]:data-[hover-peek=true]:z-40 lg:data-[collapsed=true]:focus-within:z-40",
       )}
       onMouseEnter={() => {
         if (collapsed) setHoverPeek(true);

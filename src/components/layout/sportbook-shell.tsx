@@ -7,7 +7,7 @@ import { ExpressDaySection } from "@/components/dashboard/express-day-section";
 import { HomeHeroBlock } from "@/components/promo/home-hero-block";
 import { SportsNavProvider } from "@/components/sports/sports-nav-provider";
 import { t } from "@/lib/i18n";
-import type { HomePageData } from "@/types/sportbook";
+import type { HomePageData, SidebarLoadState } from "@/types/sportbook";
 import { layoutColumnMain } from "@/lib/betting-layout-classes";
 import { cn } from "@/lib/cn";
 import { BettingLayoutGrid } from "./betting-layout-grid";
@@ -27,9 +27,15 @@ type SportbookShellProps = {
   data: HomePageData;
   /** Optional replacement for `#main-content` on sub-routes (keeps header & sidebars identical). */
   mainContent?: ReactNode;
+  /** Loading / empty / error state for left & right sidebars. */
+  sidebarState?: SidebarLoadState;
 };
 
-export function SportbookShell({ data, mainContent }: SportbookShellProps) {
+export function SportbookShell({
+  data,
+  mainContent,
+  sidebarState = "loaded",
+}: SportbookShellProps) {
   const {
     locale,
     sportsMenu,
@@ -71,6 +77,7 @@ export function SportbookShell({ data, mainContent }: SportbookShellProps) {
                   recommended={recommended}
                   topCompetitions={topCompetitions}
                   topGames={topGames}
+                  state={sidebarState}
                 />
                 <main
                   id="main-content"
@@ -94,6 +101,7 @@ export function SportbookShell({ data, mainContent }: SportbookShellProps) {
                   locale={locale}
                   rightRailFavoriteBets={rightRailFavoriteBets}
                   rightRailMobileAppPromo={rightRailMobileAppPromo}
+                  state={sidebarState}
                 />
               </BettingLayoutGrid>
               <MobileBottomBar locale={locale} />

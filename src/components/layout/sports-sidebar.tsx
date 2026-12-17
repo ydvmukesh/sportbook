@@ -4,16 +4,23 @@ import { LeftSidebarCollapsedRail } from "@/components/layout/left-sidebar-colla
 import { LeftSidebarDeck } from "@/components/layout/left-sidebar-deck";
 import { LeftSidebarLiveMenuHeader } from "@/components/layout/left-sidebar-live-menu-header";
 import { LeftSidebarShell } from "@/components/layout/left-sidebar-shell";
+import {
+  LeftSidebarCollapsedSkeleton,
+  LeftSidebarExpandedSkeleton,
+  LeftSidebarStatusCard,
+} from "@/components/layout/left-sidebar-skeleton";
 import { LeftSidebarSportsMenuHeader } from "@/components/layout/left-sidebar-sports-menu-header";
 import { LeftSidebarSportsMenuTabs } from "@/components/layout/left-sidebar-sports-menu-tabs";
 import { SportsMenuBottomActions } from "@/components/layout/sports-menu-bottom-actions";
 import { LeftSidebarSportsTree } from "@/components/layout/left-sidebar-sports-tree";
 import { useLeftSidebar } from "@/components/layout/left-sidebar-provider";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
+import { t } from "@/lib/i18n";
 import type {
   FavoriteMatchesFeed,
   Locale,
   RecommendedFeed,
+  SidebarLoadState,
   SportsMenuFeed,
   TopCompetitionsFeed,
   TopGamesFeed,
@@ -26,6 +33,9 @@ type SportsSidebarProps = {
   recommended: RecommendedFeed;
   topCompetitions: TopCompetitionsFeed;
   topGames: TopGamesFeed;
+  state?: SidebarLoadState;
+  errorMessage?: string;
+  onRetry?: () => void;
 };
 
 export function SportsSidebar({
@@ -35,25 +45,64 @@ export function SportsSidebar({
   recommended,
   topCompetitions,
   topGames,
+  state = "loaded",
+  errorMessage,
+  onRetry,
 }: SportsSidebarProps) {
   const { collapsed } = useLeftSidebar();
   const { menuMode } = useSportsNav();
 
-  return (
-    <LeftSidebarShell
-      locale={locale}
-      collapsed={collapsed}
-      collapsedRail={<LeftSidebarCollapsedRail locale={locale} menu={menu} />}
-      deck={
-        <LeftSidebarDeck
-          locale={locale}
-          favoriteMatches={favoriteMatches}
-          recommended={recommended}
-          topCompetitions={topCompetitions}
-          topGames={topGames}
-        />
-      }
-    >
+  const isMenuEmpty =
+    menu.top.length === 0 &&
+    menu.categoriesAz.length === 0 &&
+    menu.play1x.length === 0 &&
+    menu.additionalSections.length === 0;
+  const effectiveState: SidebarLoadState =
+    state === "loaded" && isMenuEmpty ? "empty" : state;
+
+  const collapsedRail =
+    effectiveState === "loading" ? (
+      <LeftSidebarCollapsedSkeleton locale={locale} />
+    ) : effectiveState === "empty" || effectiveState === "error" ? (
+      <div
+        data-ui="left-sidebar-collapsed-status"
+        data-state={effectiveState}
+        role={effectiveState === "error" ? "alert" : "status"}
+        aria-label={
+          effectiveState === "error"
+            ? t(locale, "common.error.loadFailed")
+            : t(locale, "common.normal.noData")
+        }
+        className="flex min-h-8 w-full items-center justify-center rounded-lg bg-sidebar-surface text-xs font-medium text-text-muted"
+      >
+        {effectiveState === "error" ? "!" : "—"}
+      </div>
+    ) : (
+      <LeftSidebarCollapsedRail locale={locale} menu={menu} />
+    );
+
+  const deck =
+    effectiveState === "loaded" ? (
+      <LeftSidebarDeck
+        locale={locale}
+        favoriteMatches={favoriteMatches}
+        recommended={recommended}
+        topCompetitions={topCompetitions}
+        topGames={topGames}
+      />
+    ) : null;
+
+  const body =
+    effectiveState === "loading" ? (
+      <LeftSidebarExpandedSkeleton locale={locale} />
+    ) : effectiveState === "empty" || effectiveState === "error" ? (
+      <LeftSidebarStatusCard
+        locale={locale}
+        variant={effectiveState}
+        message={errorMessage}
+        onRetry={onRetry}
+      />
+    ) : (
       <>
         <LeftSidebarSportsMenuTabs locale={locale} />
         <div
@@ -69,6 +118,16 @@ export function SportsSidebar({
           <SportsMenuBottomActions locale={locale} />
         </div>
       </>
+    );
+
+  return (
+    <LeftSidebarShell
+      locale={locale}
+      collapsed={collapsed}
+      collapsedRail={collapsedRail}
+      deck={deck}
+    >
+      {body}
     </LeftSidebarShell>
   );
 }

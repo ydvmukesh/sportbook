@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  IconCalendar,
   IconChevronDown,
   IconChevronLeft,
   IconChevronRight,
@@ -11,9 +12,11 @@ import {
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { SbCalendar } from "@/components/ui/sb-calendar";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
+import { getViewportSafeTop } from "@/lib/viewport-bounds";
 import type { Locale } from "@/types/sportbook";
 
 type LeftSidebarSportsMenuHeaderProps = {
@@ -24,6 +27,7 @@ type TimeFilterOption = {
   id: string;
   labelKey: string;
   children?: { id: string; labelKey: string }[];
+  hasCustomPanel?: boolean;
 };
 
 const TIME_FILTER_TREE: TimeFilterOption[] = [
@@ -51,24 +55,101 @@ const TIME_FILTER_TREE: TimeFilterOption[] = [
   {
     id: "period",
     labelKey: "sidebar.normal.sportsTimePeriod",
-    children: [
-      { id: "this-week", labelKey: "sidebar.normal.sportsTimeThisWeek" },
-      { id: "this-month", labelKey: "sidebar.normal.sportsTimeThisMonth" },
-    ],
+    hasCustomPanel: true,
   },
 ];
 
+function formatDisplayDate(date: Date): string {
+  const d = String(date.getDate()).padStart(2, "0");
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const y = date.getFullYear();
+  return `${d}/${m}/${y}`;
+}
+
+function formatTriggerDate(date: Date): string {
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  const y = date.getFullYear();
+  return `${m}/${d}/${y}`;
+}
+
+function parseDisplayDate(val: string): Date | undefined {
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(val.trim());
+  if (!m) return undefined;
+  const d = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+  return Number.isNaN(d.getTime()) ? undefined : d;
+}
+
+function PeriodDateInput({
+  inputRef,
+  placeholder,
+  value,
+  active,
+  onFocusOpen,
+  onChange,
+  ariaLabel,
+}: {
+  inputRef: React.RefObject<HTMLInputElement | null>;
+  placeholder: string;
+  value: string;
+  active: boolean;
+  onFocusOpen: () => void;
+  onChange: (val: string) => void;
+  ariaLabel: string;
+}) {
+  return (
+    <div
+      className={cn(
+        "flex h-control min-h-control items-center gap-1 rounded-lg border bg-surface-main px-2.5",
+        active ? "border-nav-mid ring-1 ring-nav-mid/30" : "border-nav-mid/50",
+      )}
+      onClick={() => {
+        inputRef.current?.focus();
+        onFocusOpen();
+      }}
+    >
+      <input
+        ref={inputRef}
+        type="text"
+        value={value}
+        placeholder={placeholder}
+        aria-label={ariaLabel}
+        onFocus={onFocusOpen}
+        onChange={(e) => onChange(e.target.value)}
+        className="min-w-0 flex-1 border-0 bg-transparent p-0 text-sm text-nav-mid placeholder:text-text-muted focus:outline-none"
+      />
+      <IconCalendar
+        className="size-4 shrink-0 cursor-pointer text-nav-mid"
+        stroke={1.75}
+        aria-hidden
+      />
+    </div>
+  );
+}
+
 type MenuCoords = { top: number; left: number; width: number };
+type CalendarCoords = { top: number; left: number };
 
 function SportsTimeFilterDropdown({ locale }: { locale: Locale }) {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const periodPanelRef = useRef<HTMLDivElement>(null);
+  const fromInputRef = useRef<HTMLInputElement>(null);
+  const toInputRef = useRef<HTMLInputElement>(null);
+  const calendarRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [coords, setCoords] = useState<MenuCoords | null>(null);
   const [activeGroupId, setActiveGroupId] = useState<string | null>(null);
+  const [activeField, setActiveField] = useState<"from" | "to" | null>(null);
+  const [calendarCoords, setCalendarCoords] = useState<CalendarCoords | null>(null);
+  const [fromText, setFromText] = useState("");
+  const [toText, setToText] = useState("");
   const [selectedLabelKey, setSelectedLabelKey] = useState(
     "sidebar.normal.sportsTimeAll",
   );
+
+  const fromDateObj = parseDisplayDate(fromText);
+  const toDateObj = parseDisplayDate(toText);
 
   useLayoutEffect(() => {
     if (!open) return;
@@ -90,22 +171,68 @@ function SportsTimeFilterDropdown({ locale }: { locale: Locale }) {
     };
   }, [open]);
 
+  useLayoutEffect(() => {
+    if (!open || activeGroupId !== "period" || !activeField) return;
+    const updateCal = () => {
+      const anchorEl =
+        activeField === "to"
+          ? toInputRef.current?.parentElement
+          : fromInputRef.current?.parentElement;
+      const anchor = (anchorEl ?? periodPanelRef.current)?.getBoundingClientRect();
+      if (!anchor) return;
+      const calRect = calendarRef.current?.getBoundingClientRect();
+      const calW = calRect?.width ?? 252;
+      const calH = calRect?.height ?? 290;
+      const pad = 8;
+      const safeTop = getViewportSafeTop(pad);
+
+      // Anchor 4px above active input (covering Select period heading); flip below on top/header overflow
+      let top = anchor.top - calH - 4;
+      if (top < safeTop) {
+        top = anchor.bottom + 4;
+      }
+      top = Math.max(safeTop, Math.min(top, window.innerHeight - calH - pad));
+
+      // Align left to "from" when from is active, or right-align to "to" when to is active
+      let left = activeField === "to" ? anchor.right - calW : anchor.left;
+      if (left + calW > window.innerWidth - pad) {
+        left = window.innerWidth - calW - pad;
+      }
+      left = Math.max(pad, left);
+
+      setCalendarCoords({ top, left });
+    };
+    updateCal();
+    window.addEventListener("resize", updateCal);
+    window.addEventListener("scroll", updateCal, true);
+    return () => {
+      window.removeEventListener("resize", updateCal);
+      window.removeEventListener("scroll", updateCal, true);
+    };
+  }, [open, activeGroupId, activeField]);
+
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (e: PointerEvent) => {
       const target = e.target as Node;
       if (
         !triggerRef.current?.contains(target) &&
-        !menuRef.current?.contains(target)
+        !menuRef.current?.contains(target) &&
+        !calendarRef.current?.contains(target)
       ) {
         setOpen(false);
         setActiveGroupId(null);
+        setActiveField(null);
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setOpen(false);
-        setActiveGroupId(null);
+        if (activeField) {
+          setActiveField(null);
+        } else {
+          setOpen(false);
+          setActiveGroupId(null);
+        }
       }
     };
     document.addEventListener("pointerdown", onPointerDown);
@@ -114,10 +241,12 @@ function SportsTimeFilterDropdown({ locale }: { locale: Locale }) {
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [open]);
+  }, [open, activeField]);
 
   const activeGroup = TIME_FILTER_TREE.find(
-    (item) => item.id === activeGroupId && item.children?.length,
+    (item) =>
+      item.id === activeGroupId &&
+      (item.children?.length || item.hasCustomPanel),
   );
 
   const menuPortal =
@@ -132,11 +261,15 @@ function SportsTimeFilterDropdown({ locale }: { locale: Locale }) {
               left: `${coords.left}px`,
               width: `${coords.width}px`,
             }}
-            className="fixed z-[55] rounded-lg border border-dropdown-row-border bg-surface-main shadow-md"
+            className="fixed z-20 rounded-lg border border-dropdown-row-border bg-surface-main shadow-md"
           >
-            <ul className="m-0 list-none divide-y divide-dropdown-row-border p-0">
-              {TIME_FILTER_TREE.map((item) => {
-                const hasChildren = Boolean(item.children?.length);
+            <ul className="m-0 list-none divide-y divide-dropdown-row-border rounded-lg p-0">
+              {TIME_FILTER_TREE.map((item, idx) => {
+                const isFirst = idx === 0;
+                const isLast = idx === TIME_FILTER_TREE.length - 1;
+                const hasChildren = Boolean(
+                  item.children?.length || item.hasCustomPanel,
+                );
                 const isGroupOpen = activeGroupId === item.id;
                 return (
                   <li
@@ -156,13 +289,12 @@ function SportsTimeFilterDropdown({ locale }: { locale: Locale }) {
                         isGroupOpen
                           ? "bg-sidebar-row-active"
                           : "bg-surface-main hover:bg-sidebar-row-active",
-                        "first:rounded-t-lg last:rounded-b-lg",
+                        isFirst && "rounded-t-lg",
+                        isLast && "rounded-b-lg",
                       )}
                       onClick={() => {
                         if (hasChildren) {
-                          setActiveGroupId((prev) =>
-                            prev === item.id ? null : item.id,
-                          );
+                          setActiveGroupId(item.id);
                         } else {
                           setSelectedLabelKey(item.labelKey);
                           setOpen(false);
@@ -187,7 +319,54 @@ function SportsTimeFilterDropdown({ locale }: { locale: Locale }) {
                         )
                       ) : null}
                     </button>
-                    {hasChildren && isGroupOpen && activeGroup?.children ? (
+                    {hasChildren && isGroupOpen && item.hasCustomPanel ? (
+                      <div
+                        ref={periodPanelRef}
+                        data-ui="sports-time-period-panel"
+                        onClick={(e) => e.stopPropagation()}
+                        className="absolute top-0 left-full z-[60] w-68 rounded-lg border border-dropdown-row-border bg-surface-main p-2.5 shadow-md"
+                      >
+                        <p className="m-0 mb-2 text-md font-normal text-nav-mid">
+                          {t(locale, "sidebar.normal.sportsTimeSelectPeriod")}
+                        </p>
+                        <div className="grid grid-cols-2 gap-2">
+                          <PeriodDateInput
+                            inputRef={fromInputRef}
+                            placeholder={t(locale, "sidebar.normal.sportsTimeFrom")}
+                            value={fromText}
+                            active={activeField === "from"}
+                            onFocusOpen={() => setActiveField("from")}
+                            onChange={(val) => {
+                              setFromText(val);
+                              if (parseDisplayDate(val) && toDateObj) {
+                                setSelectedLabelKey("sidebar.normal.sportsTimePeriod");
+                                setOpen(false);
+                                setActiveGroupId(null);
+                                setActiveField(null);
+                              }
+                            }}
+                            ariaLabel={t(locale, "sidebar.normal.sportsTimeFrom")}
+                          />
+                          <PeriodDateInput
+                            inputRef={toInputRef}
+                            placeholder={t(locale, "sidebar.normal.sportsTimeTo")}
+                            value={toText}
+                            active={activeField === "to"}
+                            onFocusOpen={() => setActiveField("to")}
+                            onChange={(val) => {
+                              setToText(val);
+                              if (fromDateObj && parseDisplayDate(val)) {
+                                setSelectedLabelKey("sidebar.normal.sportsTimePeriod");
+                                setOpen(false);
+                                setActiveGroupId(null);
+                                setActiveField(null);
+                              }
+                            }}
+                            ariaLabel={t(locale, "sidebar.normal.sportsTimeTo")}
+                          />
+                        </div>
+                      </div>
+                    ) : hasChildren && isGroupOpen && activeGroup?.children ? (
                       <ul
                         role="menu"
                         data-ui="sports-time-submenu"
@@ -235,7 +414,7 @@ function SportsTimeFilterDropdown({ locale }: { locale: Locale }) {
           setActiveGroupId(null);
         }}
         className={cn(
-          "flex h-control min-h-control w-full cursor-pointer items-center gap-2 rounded-lg",
+          "flex min-h-control w-full cursor-pointer items-center gap-2 rounded-lg py-1",
           "border border-dropdown-row-border bg-surface-main px-2.5 text-left text-md text-nav-mid",
           "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-nav-mid",
         )}
@@ -244,8 +423,12 @@ function SportsTimeFilterDropdown({ locale }: { locale: Locale }) {
           className="size-4 shrink-0 text-nav-mid"
           aria-hidden
         />
-        <span className="min-w-0 flex-1 truncate">
-          {t(locale, selectedLabelKey)}
+        <span className="min-w-0 flex-1 leading-tight">
+          {selectedLabelKey === "sidebar.normal.sportsTimePeriod" &&
+          fromDateObj &&
+          toDateObj
+            ? `${t(locale, "sidebar.normal.sportsTimeFrom")} ${formatTriggerDate(fromDateObj)} ${t(locale, "sidebar.normal.sportsTimeTo")} ${formatTriggerDate(toDateObj)}`
+            : t(locale, selectedLabelKey)}
         </span>
         <IconChevronDown
           className={cn(
@@ -257,6 +440,50 @@ function SportsTimeFilterDropdown({ locale }: { locale: Locale }) {
         />
       </button>
       {menuPortal}
+      {open &&
+      activeGroupId === "period" &&
+      activeField &&
+      typeof document !== "undefined"
+        ? createPortal(
+            <div
+              ref={calendarRef}
+              style={
+                calendarCoords
+                  ? {
+                      top: `${calendarCoords.top}px`,
+                      left: `${calendarCoords.left}px`,
+                    }
+                  : { top: "-9999px", left: "-9999px" }
+              }
+              className="fixed z-[25] w-[252px]"
+            >
+              <SbCalendar
+                selected={activeField === "from" ? fromDateObj : toDateObj}
+                minDate={activeField === "to" ? fromDateObj : undefined}
+                onSelect={(date) => {
+                  if (!date) return;
+                  if (activeField === "from") {
+                    setFromText(formatDisplayDate(date));
+                    if (toDateObj && date > toDateObj) {
+                      setToText("");
+                    }
+                    setActiveField("to");
+                    toInputRef.current?.focus();
+                  } else {
+                    setToText(formatDisplayDate(date));
+                    setSelectedLabelKey("sidebar.normal.sportsTimePeriod");
+                    setActiveField(null);
+                    if (fromDateObj) {
+                      setOpen(false);
+                      setActiveGroupId(null);
+                    }
+                  }
+                }}
+              />
+            </div>,
+            document.body,
+          )
+        : null}
     </div>
   );
 }

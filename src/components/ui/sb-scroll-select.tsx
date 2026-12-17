@@ -15,6 +15,7 @@ import { createPortal } from "react-dom";
 import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
+import { getViewportSafeTop } from "@/lib/viewport-bounds";
 import type { ReactNode } from "react";
 import type { Locale } from "@/types/sportbook";
 
@@ -136,8 +137,9 @@ function getScrollParents(el: HTMLElement | null): HTMLElement[] {
 function measureListPanel(trigger: HTMLElement): ListPanelCoords {
   const rect = trigger.getBoundingClientRect();
   const viewportH = window.innerHeight;
+  const safeTop = getViewportSafeTop(VIEWPORT_PAD);
   const spaceBelow = viewportH - rect.bottom - VIEWPORT_PAD;
-  const spaceAbove = rect.top - VIEWPORT_PAD;
+  const spaceAbove = rect.top - safeTop;
 
   let placement: ListPlacement = "bottom";
   if (spaceBelow < MIN_LIST_PX && spaceAbove > spaceBelow) {
@@ -158,7 +160,7 @@ function measureListPanel(trigger: HTMLElement): ListPanelCoords {
       : rect.top - PANEL_GAP - listMaxHeight;
 
   top = Math.max(
-    VIEWPORT_PAD,
+    safeTop,
     Math.min(top, viewportH - VIEWPORT_PAD - listMaxHeight),
   );
 
@@ -359,7 +361,7 @@ export function SbScrollSelect({
           ref={panelRef}
           data-ui="sb-scroll-select-panel"
           data-placement={listPanel.placement}
-          className="fixed z-[55] overflow-hidden rounded-lg border border-dropdown-row-border bg-surface-main shadow-sm"
+          className="fixed z-20 overflow-hidden rounded-lg border border-dropdown-row-border bg-surface-main shadow-sm"
           style={{
             top: listPanel.top,
             left: listPanel.left,

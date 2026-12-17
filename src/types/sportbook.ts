@@ -1,5 +1,7 @@
 export type Locale = "en";
 
+export type SidebarLoadState = "loaded" | "loading" | "empty" | "error";
+
 export type SidebarFavoriteMatch = {
   id: string;
   homeNameKey: string;

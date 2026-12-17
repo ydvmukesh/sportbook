@@ -3,10 +3,15 @@
     "normal": {
       "previous": "Previous",
       "next": "Next",
-      "support": "Support"
+      "support": "Support",
+      "loading": "Loading",
+      "retry": "Retry",
+      "noData": "No data available"
     },
     "success": {},
-    "error": {},
+    "error": {
+      "loadFailed": "Failed to load data"
+    },
     "validation": {}
   },
   "app": {
@@ -53,6 +58,9 @@
       "sportsTimeHourly": "Hourly",
       "sportsTimeDaily": "Daily",
       "sportsTimePeriod": "For the period",
+      "sportsTimeSelectPeriod": "Select period",
+      "sportsTimeFrom": "from",
+      "sportsTimeTo": "to",
       "sportsTimeNext1h": "Next hour",
       "sportsTimeNext2h": "Next 2 hours",
       "sportsTimeNext3h": "Next 3 hours",

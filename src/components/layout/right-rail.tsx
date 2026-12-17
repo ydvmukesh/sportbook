@@ -5,6 +5,11 @@ import { RegistrationWidget } from "@/components/registration/registration-widge
 import { RightRailCollapsedEdge } from "@/components/layout/right-rail-collapsed-edge";
 import { RightRailCollapseButton } from "@/components/layout/right-rail-collapse-button";
 import { RightRailMobileAppWidget } from "@/components/layout/right-rail-mobile-app-widget";
+import {
+  RightRailCollapsedSkeleton,
+  RightRailExpandedSkeleton,
+  RightRailStatusCard,
+} from "@/components/layout/right-rail-skeleton";
 import { useRightRail } from "@/components/layout/right-rail-provider";
 import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import { layoutColumnRight } from "@/lib/betting-layout-classes";
@@ -14,12 +19,16 @@ import type {
   Locale,
   RightRailFavoriteBetsFeed,
   RightRailMobileAppPromoFeed,
+  SidebarLoadState,
 } from "@/types/sportbook";
 
 type RightRailProps = {
   locale: Locale;
   rightRailFavoriteBets: RightRailFavoriteBetsFeed;
   rightRailMobileAppPromo: RightRailMobileAppPromoFeed;
+  state?: SidebarLoadState;
+  errorMessage?: string;
+  onRetry?: () => void;
 };
 
 /**
@@ -29,6 +38,9 @@ export function RightRail({
   locale,
   rightRailFavoriteBets,
   rightRailMobileAppPromo,
+  state = "loaded",
+  errorMessage,
+  onRetry,
 }: RightRailProps) {
   const { collapsed } = useRightRail();
 
@@ -44,7 +56,7 @@ export function RightRail({
         "w-full max-w-right-rail text-text-on-nav",
         "lg:self-start lg:sticky lg:top-[var(--sticky-sidebar-top)] lg:max-h-[var(--sidebar-max-height)]",
         "data-[collapsed=true]:w-collapsed-rail data-[collapsed=true]:max-w-collapsed-rail",
-        "lg:data-[collapsed=true]:relative lg:data-[collapsed=true]:overflow-visible",
+        "lg:data-[collapsed=true]:overflow-visible",
       )}
     >
       <div
@@ -66,11 +78,29 @@ export function RightRail({
               >
                 <RightRailCollapseButton locale={locale} collapsed={collapsed} />
               </div>
-              <RightRailCollapsedEdge
-                locale={locale}
-                favoriteBetsFeed={rightRailFavoriteBets}
-                mobileAppPromo={rightRailMobileAppPromo}
-              />
+              {state === "loading" ? (
+                <RightRailCollapsedSkeleton locale={locale} />
+              ) : state === "empty" || state === "error" ? (
+                <div
+                  data-ui="right-rail-collapsed-status"
+                  data-state={state}
+                  role={state === "error" ? "alert" : "status"}
+                  aria-label={
+                    state === "error"
+                      ? t(locale, "common.error.loadFailed")
+                      : t(locale, "common.normal.noData")
+                  }
+                  className="flex min-h-8 w-full items-center justify-center rounded-lg bg-surface-main text-xs font-medium text-text-muted"
+                >
+                  {state === "error" ? "!" : "—"}
+                </div>
+              ) : (
+                <RightRailCollapsedEdge
+                  locale={locale}
+                  favoriteBetsFeed={rightRailFavoriteBets}
+                  mobileAppPromo={rightRailMobileAppPromo}
+                />
+              )}
             </>
           ) : (
             <SbScrollArea
@@ -89,22 +119,35 @@ export function RightRail({
                 data-region="right-rail-flyout"
                 className="flex flex-col gap-2"
               >
-                <RegistrationWidget locale={locale} />
-                <div
-                  data-region="right-rail-bet-slip-band"
-                  className="flex flex-col gap-1"
-                >
-                  <BetSlipPanel
+                {state === "loading" ? (
+                  <RightRailExpandedSkeleton locale={locale} />
+                ) : state === "empty" || state === "error" ? (
+                  <RightRailStatusCard
                     locale={locale}
-                    favoriteBetsFeed={rightRailFavoriteBets}
+                    variant={state}
+                    message={errorMessage}
+                    onRetry={onRetry}
                   />
-                </div>
-                <div className="shrink-0">
-                  <RightRailMobileAppWidget
-                    locale={locale}
-                    feed={rightRailMobileAppPromo}
-                  />
-                </div>
+                ) : (
+                  <>
+                    <RegistrationWidget locale={locale} />
+                    <div
+                      data-region="right-rail-bet-slip-band"
+                      className="flex flex-col gap-1"
+                    >
+                      <BetSlipPanel
+                        locale={locale}
+                        favoriteBetsFeed={rightRailFavoriteBets}
+                      />
+                    </div>
+                    <div className="shrink-0">
+                      <RightRailMobileAppWidget
+                        locale={locale}
+                        feed={rightRailMobileAppPromo}
+                      />
+                    </div>
+                  </>
+                )}
               </div>
             </SbScrollArea>
           )}
