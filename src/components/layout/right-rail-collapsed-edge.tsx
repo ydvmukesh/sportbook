@@ -1,13 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { IconDeviceMobile } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { BetSlipPanel } from "@/components/bet-slip/bet-slip-panel";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
 import { RightRailMobileAppWidget } from "@/components/layout/right-rail-mobile-app-widget";
 import { useRightRail } from "@/components/layout/right-rail-provider";
-import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type {
@@ -38,6 +37,25 @@ export function RightRailCollapsedEdge({
   const { expand } = useRightRail();
   const { selections } = useBetSlip();
   const [slipTab, setSlipTab] = useState<"slip" | "myBets">("slip");
+  const slipPopoverRef = useRef<HTMLDivElement>(null);
+  const [slipTopPx, setSlipTopPx] = useState<number | null>(null);
+
+  const measureSlipTop = useCallback(() => {
+    const el = slipPopoverRef.current;
+    if (!el) return;
+    const top = Math.max(0, Math.round(el.getBoundingClientRect().top));
+    setSlipTopPx(top);
+  }, []);
+
+  useEffect(() => {
+    measureSlipTop();
+    window.addEventListener("resize", measureSlipTop);
+    window.addEventListener("scroll", measureSlipTop, true);
+    return () => {
+      window.removeEventListener("resize", measureSlipTop);
+      window.removeEventListener("scroll", measureSlipTop, true);
+    };
+  }, [measureSlipTop]);
   const mobileAppLabel = t(locale, "rightRail.normal.mobileApp.title");
   const betSlipLabel = t(locale, "shell.normal.betSlip");
   const myBetsLabel = t(locale, "shell.normal.myBets");
@@ -58,7 +76,11 @@ export function RightRailCollapsedEdge({
         {t(locale, "shell.normal.registration")}
       </button>
 
-      <div className="group/slip relative flex flex-col">
+      <div
+        className="group/slip relative flex flex-col"
+        onMouseEnter={measureSlipTop}
+        onFocus={measureSlipTop}
+      >
         <div className="flex flex-col overflow-hidden rounded-lg">
           <SbTooltip content={betSlipLabel} side="top" align="end">
             <button
@@ -104,6 +126,7 @@ export function RightRailCollapsedEdge({
           </button>
         </div>
         <div
+          ref={slipPopoverRef}
           data-region="right-rail-betslip-popover"
           className={cn(
             "pointer-events-none invisible absolute top-0 right-full z-50 w-right-rail pr-1.5 opacity-0 transition-opacity",
@@ -112,14 +135,18 @@ export function RightRailCollapsedEdge({
           )}
         >
           <div className="overflow-hidden rounded-lg shadow-[0_4px_16px_rgb(0_0_0_/_25%)]">
-            <SbScrollArea type="auto" className="max-h-[var(--sidebar-max-height)]">
-              <BetSlipPanel
-                locale={locale}
-                favoriteBetsFeed={favoriteBetsFeed}
-                hideTabs
-                activeTab={slipTab}
-              />
-            </SbScrollArea>
+            <BetSlipPanel
+              locale={locale}
+              favoriteBetsFeed={favoriteBetsFeed}
+              hideTabs
+              activeTab={slipTab}
+              style={{
+                maxHeight:
+                  slipTopPx != null
+                    ? `min(580px, calc(100vh - ${slipTopPx}px - var(--space-4)))`
+                    : "min(580px, var(--sidebar-max-height))",
+              }}
+            />
           </div>
         </div>
       </div>

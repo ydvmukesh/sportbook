@@ -1,7 +1,7 @@
 "use client";
 
 import { IconSettings } from "@tabler/icons-react";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { SbButton } from "@/components/ui/sb-button";
 import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import { SbSegmentedTabs } from "@/components/ui/sb-segmented-tabs";
@@ -20,6 +20,7 @@ type BetSlipPanelProps = {
   favoriteBetsFeed?: RightRailFavoriteBetsFeed;
   hideTabs?: boolean;
   activeTab?: CouponTab;
+  style?: CSSProperties;
 };
 
 const COUPON_TABS: CouponTab[] = ["slip", "myBets"];
@@ -35,6 +36,7 @@ export function BetSlipPanel({
   favoriteBetsFeed,
   hideTabs = false,
   activeTab,
+  style,
 }: BetSlipPanelProps) {
   const [couponTab, setCouponTab] = useState<CouponTab>("slip");
   const effectiveTab = activeTab ?? couponTab;
@@ -44,9 +46,10 @@ export function BetSlipPanel({
     <section
       data-region="bet-slip-panel"
       aria-label={t(locale, "shell.normal.betSlip")}
-      className="flex shrink-0 flex-col gap-2 p-0 text-text-primary"
+      style={style}
+      className="flex min-h-0 shrink-0 flex-col gap-2 p-0 text-text-primary"
     >
-      <div className="flex flex-col overflow-hidden rounded-lg bg-border-list">
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg bg-border-list">
         {!hideTabs ? (
           <SbSegmentedTabs
             layout="flush"
@@ -65,7 +68,7 @@ export function BetSlipPanel({
         ) : null}
 
         {effectiveTab === "slip" ? (
-          <SbScrollArea className="min-h-0 flex-1">
+          <SbScrollArea type="auto" className="min-h-0 flex-1">
             <div
               role="tabpanel"
               id="sb-coupon-panel-slip"
@@ -180,7 +183,11 @@ export function BetSlipPanel({
           <RightRailRegistrationFooter locale={locale} />
         </div>
       </div>
-      {effectiveTab === "slip" ? <BetSlipSaveLoad locale={locale} /> : null}
+      {effectiveTab === "slip" ? (
+        <div className="shrink-0">
+          <BetSlipSaveLoad locale={locale} />
+        </div>
+      ) : null}
     </section>
   );
 }

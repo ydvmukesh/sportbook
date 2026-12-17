@@ -42,40 +42,40 @@ export function GameCardsStrip({ locale, games }: GameCardsStripProps) {
       >
         <ul className="m-0 flex list-none snap-x snap-mandatory gap-2 p-0">
           {games.map((game) => {
-          const selected = activeId === game.id;
-          const label = t(locale, game.labelKey);
-          return (
-            <li
-              key={game.id}
-              className="w-[calc((100%-0.5rem)/2)] shrink-0 snap-start sm:w-[calc((100%-2rem)/5)]"
-            >
-              <button
-                type="button"
-                aria-pressed={selected}
-                data-ui="game-strip-card"
-                onClick={() => setActiveId(selected ? null : game.id)}
-                className={cn(
-                  "flex w-full cursor-pointer flex-col items-stretch overflow-hidden border border-transparent",
-                  "rounded-lg bg-primary-hover p-0 text-left transition-colors hover:bg-primary-emphasis",
-                  selected && "border-accent-cta shadow-[0_0_0_1px_var(--color-accent-cta)]",
-                )}
+            const selected = activeId === game.id;
+            const label = t(locale, game.labelKey);
+            return (
+              <li
+                key={game.id}
+                className="w-[calc((100%-0.5rem)/2)] shrink-0 snap-start sm:w-[190px]"
               >
-                <span
-                  className="flex aspect-[2] w-full items-center justify-center overflow-hidden"
-                  style={{ background: GAME_VAR_GRADIENTS[game.variant] }}
-                  aria-hidden
+                <button
+                  type="button"
+                  aria-pressed={selected}
+                  data-ui="game-strip-card"
+                  onClick={() => setActiveId(selected ? null : game.id)}
+                  className={cn(
+                    "flex w-full cursor-pointer flex-col items-stretch overflow-hidden border border-transparent",
+                    "rounded-lg bg-primary-hover p-0 text-left transition-colors hover:bg-primary-emphasis",
+                    selected && "border-accent-cta shadow-[0_0_0_1px_var(--color-accent-cta)]",
+                  )}
                 >
-                  <span className="text-lg font-extrabold tracking-wide text-white/95 uppercase drop-shadow-sm">
+                  <span
+                    className="flex aspect-[2] w-full items-center justify-center overflow-hidden"
+                    style={{ background: GAME_VAR_GRADIENTS[game.variant] }}
+                    aria-hidden
+                  >
+                    <span className="text-lg font-extrabold tracking-wide text-white/95 uppercase drop-shadow-sm">
+                      {label}
+                    </span>
+                  </span>
+                  <span className="w-full truncate px-2 py-0.5 text-center text-sm  text-text-on-nav">
                     {label}
                   </span>
-                </span>
-                <span className="w-full truncate px-2 py-1.5 text-center text-sm font-medium text-text-on-nav">
-                  {label}
-                </span>
-              </button>
-            </li>
-          );
-        })}
+                </button>
+              </li>
+            );
+          })}
         </ul>
       </SbScrollArea>
     </section>
