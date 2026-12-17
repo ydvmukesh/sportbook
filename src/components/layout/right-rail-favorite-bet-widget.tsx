@@ -160,7 +160,7 @@ export function RightRailFavoriteBetWidget({
                   variant="primary"
                   size="sm"
                   tabIndex={isActiveSlide ? undefined : -1}
-                  className="w-full rounded-md"
+                  className="w-full"
                   onClick={handleAddToBetSlip}
                 >
                   {t(locale, "rightRail.normal.favoriteBet.addToBetSlip")}

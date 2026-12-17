@@ -148,7 +148,7 @@ export function ExpressDayPanelCard({ locale, panel }: ExpressDayPanelCardProps)
           type="button"
           variant="secondary"
           onClick={addBundleToSlip}
-          className="w-full rounded-md font-medium uppercase"
+          className="w-full font-medium uppercase"
         >
           {t(locale, "expressDay.normal.addToBetSlip")}
         </SbButton>

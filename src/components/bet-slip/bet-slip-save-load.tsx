@@ -126,7 +126,7 @@ export function BetSlipSaveLoad({ locale }: BetSlipSaveLoadProps) {
           disabled={actionDisabled}
           onClick={isSaveTab ? onSave : onLoad}
           className={cn(
-            "w-full rounded-md font-medium uppercase",
+            "w-full  font-medium uppercase",
             actionDisabled && "bg-border-list text-text-muted opacity-100",
           )}
         >

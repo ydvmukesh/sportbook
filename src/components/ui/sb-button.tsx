@@ -12,7 +12,7 @@ export type SbButtonVariant = "primary" | "secondary" | "subtle";
 export type SbButtonSize = "sm" | "md" | "lg";
 
 const baseClass =
-  "inline-flex cursor-pointer items-center justify-center gap-1.5 border-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cta disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:pointer-events-none aria-disabled:opacity-60";
+  "inline-flex cursor-pointer items-center justify-center gap-1.5 border-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cta disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:pointer-events-none aria-disabled:opacity-60";
 
 const sizeClass: Record<SbButtonSize, string> = {
   sm: "h-7 max-h-7 min-h-7 px-2.5 text-sm",

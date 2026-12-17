@@ -132,7 +132,7 @@ export function RightRailMobileAppWidget({
             href={active.downloadHref}
             variant="secondary"
             size="sm"
-            className="w-full rounded-md px-2.5 whitespace-nowrap"
+            className="w-full px-2.5 whitespace-nowrap"
             onClick={(e) => e.preventDefault()}
           >
             {platform === "android" ? (
