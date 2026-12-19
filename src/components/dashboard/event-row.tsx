@@ -41,7 +41,9 @@ export function EventRow({ locale, event }: EventRowProps) {
     >
       <div className="flex min-w-0 flex-col gap-1 pr-3">
         <div className="flex min-w-0 items-center gap-2">
-          <EventRowControls locale={locale} />
+          <div className="shrink-0 border-r border-border-list pr-2">
+            <EventRowControls locale={locale} />
+          </div>
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
             <div className={teamLineClass}>
               {event.home.flagSrc ? (

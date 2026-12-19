@@ -23,49 +23,57 @@ export function EventMarketsRow({ locale, event }: EventMarketsRowProps) {
 
   return (
     <div
-      className={cn(
-        "grid items-center gap-2 border-l border-border-list pl-3",
-        extended
-          ? "grid-cols-[repeat(6,72px)_52px]"
-          : "grid-cols-[repeat(3,72px)]",
-      )}
+      className="flex items-center"
       role="group"
       aria-label={t(locale, "match.normal.mainMarket")}
       data-ui="match-markets-row"
       data-extended={extended ? "true" : "false"}
     >
-      {mainMarket.outcomes.map((outcome) => (
-        <OddsCell
-          key={outcome.id}
-          locale={locale}
-          eventId={event.id}
-          homeNameKey={event.home.nameKey}
-          awayNameKey={event.away.nameKey}
-          outcome={outcome}
-          compact={extended}
-        />
-      ))}
-      {extended
-        ? DC_SLOT_IDS.map((slotId) => {
-            const outcome = dcById.get(slotId);
-            if (!outcome) {
-              return <MatchOddsEmpty key={slotId} locale={locale} compact />;
-            }
-            return (
-              <OddsCell
-                key={outcome.id}
-                locale={locale}
-                eventId={event.id}
-                homeNameKey={event.home.nameKey}
-                awayNameKey={event.away.nameKey}
-                outcome={outcome}
-                compact
-              />
-            );
-          })
-        : null}
-      {extended && event.extraMarketsCount != null && event.extraMarketsCount > 0 ? (
-        <MatchMoreMarkets locale={locale} count={event.extraMarketsCount} />
+      <div
+        className={cn(
+          "grid grid-cols-[repeat(3,72px)] items-center gap-1.5 border-l border-border-list pl-2.5",
+          extended && "pr-2.5",
+        )}
+      >
+        {mainMarket.outcomes.map((outcome) => (
+          <OddsCell
+            key={outcome.id}
+            locale={locale}
+            eventId={event.id}
+            homeNameKey={event.home.nameKey}
+            awayNameKey={event.away.nameKey}
+            outcome={outcome}
+            compact={extended}
+          />
+        ))}
+      </div>
+      {extended ? (
+        <>
+          <div className="grid grid-cols-[repeat(3,72px)] items-center gap-1.5 border-l border-border-list px-2.5">
+            {DC_SLOT_IDS.map((slotId) => {
+              const outcome = dcById.get(slotId);
+              if (!outcome) {
+                return <MatchOddsEmpty key={slotId} locale={locale} compact />;
+              }
+              return (
+                <OddsCell
+                  key={outcome.id}
+                  locale={locale}
+                  eventId={event.id}
+                  homeNameKey={event.home.nameKey}
+                  awayNameKey={event.away.nameKey}
+                  outcome={outcome}
+                  compact
+                />
+              );
+            })}
+          </div>
+          <div className="flex w-[52px] items-center justify-center border-l border-border-list pl-2">
+            {event.extraMarketsCount != null && event.extraMarketsCount > 0 ? (
+              <MatchMoreMarkets locale={locale} count={event.extraMarketsCount} />
+            ) : null}
+          </div>
+        </>
       ) : null}
     </div>
   );

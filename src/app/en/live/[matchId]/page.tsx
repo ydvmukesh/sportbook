@@ -1,7 +1,8 @@
+import { Suspense } from "react";
 import { LiveMatchDetailView } from "@/components/dashboard/live-match-detail-view";
 import { SportbookShell } from "@/components/layout/sportbook-shell";
 import { getHomePageData } from "@/services/home-page.service";
-import type { SportMenuMatchNode, SportMenuNode } from "@/types/sportbook";
+import type { HomePageData, SportMenuMatchNode, SportMenuNode } from "@/types/sportbook";
 
 function findMenuMatchById(
   nodes: SportMenuNode[],
@@ -18,13 +19,14 @@ function findMenuMatchById(
   return undefined;
 }
 
-export default async function LiveMatchPage({
+async function LiveMatchContent({
   params,
+  data,
 }: {
   params: Promise<{ matchId: string }>;
+  data: HomePageData;
 }) {
   const { matchId } = await params;
-  const data = await getHomePageData("en");
   const allMenuNodes = [
     ...data.sportsMenu.top,
     ...data.sportsMenu.categoriesAz,
@@ -44,5 +46,19 @@ export default async function LiveMatchPage({
         />
       }
     />
+  );
+}
+
+export default async function LiveMatchPage({
+  params,
+}: {
+  params: Promise<{ matchId: string }>;
+}) {
+  const data = await getHomePageData("en");
+
+  return (
+    <Suspense fallback={null}>
+      <LiveMatchContent params={params} data={data} />
+    </Suspense>
   );
 }
