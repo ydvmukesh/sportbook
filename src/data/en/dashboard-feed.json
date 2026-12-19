@@ -1,6 +1,138 @@
 {
   "championships": [
     {
+      "id": "big-bash-league",
+      "slug": "1852063-big-bash-league",
+      "nameKey": "champ.normal.bigBashLeague",
+      "sportId": "cricket",
+      "isLive": true,
+      "extraMarketsCount": 3,
+      "events": [
+        {
+          "id": "evt-bbl-1",
+          "slug": "780838110-sydney-thunder-sydney-sixers",
+          "championshipId": "big-bash-league",
+          "startTime": "2026-12-19T07:30:00.000Z",
+          "isLive": true,
+          "streamAvailable": false,
+          "home": { "id": "syt", "nameKey": "team.normal.sydneyThunder" },
+          "away": { "id": "sys", "nameKey": "team.normal.sydneySixers" },
+          "scoreText": { "home": "0/0 (0.0)", "away": "0/0" },
+          "battingTeam": "home",
+          "statusTextKey": "match.normal.eventInProgress",
+          "markets": [
+            {
+              "id": "mkt-1x2",
+              "outcomes": [
+                { "id": "w1", "labelKey": "outcome.normal.w1", "odds": 2.12 },
+                { "id": "x", "labelKey": "outcome.normal.x", "odds": 30 },
+                { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 1.745 }
+              ]
+            }
+          ],
+          "doubleChance": [
+            { "id": "1x", "labelKey": "outcome.normal.1x", "odds": 2.064 },
+            { "id": "12", "labelKey": "outcome.normal.12", "odds": 1.003 },
+            { "id": "2x", "labelKey": "outcome.normal.2x", "odds": 1.71 }
+          ],
+          "extraMarketsCount": 205,
+          "hasNewMarkets": true,
+          "subGames": [
+            { "id": "quick-events", "labelKey": "match.normal.subGameQuickEvents", "extraMarketsCount": 142 },
+            { "id": "stats", "labelKey": "match.normal.subGameStats", "extraMarketsCount": 37 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aus-vs-nz",
+      "slug": "1852064-australia-vs-new-zealand",
+      "nameKey": "champ.normal.ausVsNz",
+      "sportId": "cricket",
+      "isLive": true,
+      "extraMarketsCount": 3,
+      "events": [
+        {
+          "id": "evt-aus-nz",
+          "slug": "780838111-australia-new-zealand",
+          "championshipId": "aus-vs-nz",
+          "startTime": "2026-12-19T03:00:00.000Z",
+          "isLive": true,
+          "streamAvailable": true,
+          "home": { "id": "aus", "nameKey": "team.normal.australia" },
+          "away": { "id": "nz", "nameKey": "team.normal.newZealand" },
+          "scoreText": { "home": "363/10 & 0/0", "away": "384/10 & 13/0 (4.4)" },
+          "scoreSummary": { "home": ["363/10", "0/0"], "away": ["384/10", "13/0"] },
+          "battingTeam": "away",
+          "statusTextKey": "match.normal.eventInProgress2ndTest",
+          "markets": [
+            {
+              "id": "mkt-1x2",
+              "outcomes": [
+                { "id": "w1", "labelKey": "outcome.normal.w1", "odds": 3.91, "trend": "down" },
+                { "id": "x", "labelKey": "outcome.normal.x", "odds": 1.46, "trend": "up" },
+                { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 5.87, "trend": "down" }
+              ]
+            }
+          ],
+          "doubleChance": [
+            { "id": "1x", "labelKey": "outcome.normal.1x", "odds": null },
+            { "id": "12", "labelKey": "outcome.normal.12", "odds": null },
+            { "id": "2x", "labelKey": "outcome.normal.2x", "odds": null }
+          ],
+          "extraMarketsCount": 5
+        }
+      ]
+    },
+    {
+      "id": "ind-w-vs-eng-w",
+      "slug": "1852065-india-a-women-vs-england-a-women",
+      "nameKey": "champ.normal.indWVsEngW",
+      "sportId": "cricket",
+      "isLive": true,
+      "extraMarketsCount": 3,
+      "events": [
+        {
+          "id": "evt-ind-eng-w",
+          "slug": "780838112-india-a-women-england-a-women",
+          "championshipId": "ind-w-vs-eng-w",
+          "startTime": "2026-12-19T04:30:00.000Z",
+          "isLive": true,
+          "streamAvailable": false,
+          "home": {
+            "id": "ind-w",
+            "nameKey": "team.normal.indiaAWomen",
+            "flagSrc": "/assets/ui/flag-in.svg"
+          },
+          "away": {
+            "id": "eng-w",
+            "nameKey": "team.normal.englandAWomen",
+            "flagSrc": "/assets/teams/team-eng-16.webp"
+          },
+          "scoreText": { "home": "0/0", "away": "135/6 (45.0)" },
+          "scoreSummary": { "home": ["0/0"], "away": ["135/6"] },
+          "battingTeam": "away",
+          "statusTextKey": "match.normal.eventInProgress",
+          "markets": [
+            {
+              "id": "mkt-1x2",
+              "outcomes": [
+                { "id": "w1", "labelKey": "outcome.normal.w1", "odds": null },
+                { "id": "x", "labelKey": "outcome.normal.x", "odds": null },
+                { "id": "w2", "labelKey": "outcome.normal.w2", "odds": null }
+              ]
+            }
+          ],
+          "doubleChance": [
+            { "id": "1x", "labelKey": "outcome.normal.1x", "odds": null },
+            { "id": "12", "labelKey": "outcome.normal.12", "odds": null },
+            { "id": "2x", "labelKey": "outcome.normal.2x", "odds": null }
+          ],
+          "extraMarketsCount": 2
+        }
+      ]
+    },
+    {
       "id": "uefa-nations",
       "nameKey": "champ.normal.uefaNations",
       "sportId": "football",

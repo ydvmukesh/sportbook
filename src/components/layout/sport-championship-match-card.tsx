@@ -75,7 +75,7 @@ export function SportChampionshipMatchCard({
             className="size-4 shrink-0 text-nav-mid"
           />
           {match.isTop ? (
-            <span className="shrink-0 rounded-sm bg-accent-cta px-1 py-0.5 text-[9px] font-bold uppercase leading-none text-text-on-nav">
+            <span className="shrink-0 rounded-sm bg-accent-cta px-1 py-0.5 text-[0.5625rem] font-bold uppercase leading-none text-text-on-nav">
               TOP
             </span>
           ) : null}
@@ -224,7 +224,7 @@ export function SportChampionshipMatchCard({
             >
               <Link
                 href={sub.href}
-                className="block w-full py-1.5 px-2.5 text-left text-sm text-text-primary no-underline hover:text-nav-mid hover:underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-nav-mid"
+                className="block w-full py-1.5 px-2.5 text-left text-sm text-text-primary no-underline transition-colors hover:bg-sidebar-menu-section-band hover:text-nav-mid hover:underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-nav-mid"
               >
                 {t(locale, sub.key)}
               </Link>

@@ -455,7 +455,7 @@ function SportsTimeFilterDropdown({ locale }: { locale: Locale }) {
                     }
                   : { top: "-9999px", left: "-9999px" }
               }
-              className="fixed z-[25] w-[252px]"
+              className="fixed z-[25] w-[15.75rem]"
             >
               <SbCalendar
                 selected={activeField === "from" ? fromDateObj : toDateObj}

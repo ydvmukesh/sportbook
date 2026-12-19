@@ -158,7 +158,8 @@ export type TeamSide = {
 export type Outcome = {
   id: string;
   labelKey: string;
-  odds: number;
+  odds: number | null;
+  trend?: "up" | "down";
 };
 
 export type MarketGroup = {
@@ -166,8 +167,15 @@ export type MarketGroup = {
   outcomes: Outcome[];
 };
 
+export type SubGameRow = {
+  id: string;
+  labelKey: string;
+  extraMarketsCount: number;
+};
+
 export type SportEvent = {
   id: string;
+  slug?: string;
   championshipId: string;
   startTime: string;
   isLive: boolean;
@@ -176,19 +184,33 @@ export type SportEvent = {
   home: TeamSide;
   away: TeamSide;
   score?: { home: number; away: number };
+  /** Formatted cricket/multi-innings score (e.g. "363/10 & 0/0"). */
+  scoreText?: { home: string; away: string };
+  /** Right-hand summary score breakdown columns (e.g. ["363/10", "0/0"]). */
+  scoreSummary?: { home: string[]; away: string[] };
+  /** Active batting side for cricket batting indicator. */
+  battingTeam?: "home" | "away";
+  /** Optional i18n key for live status subline (e.g. "Event in progress / 2nd test"). */
+  statusTextKey?: string;
   streamAvailable?: boolean;
   markets: MarketGroup[];
   /** Double chance column (reference 1X / 12 / 2X @ lg). */
   doubleChance?: Outcome[];
   /** “+N” more markets affordance. */
   extraMarketsCount?: number;
+  /** Blue dot indicator next to “+N” when new markets are available. */
+  hasNewMarkets?: boolean;
+  /** Expandable sub-game rows (e.g. Quick events, Stats). */
+  subGames?: SubGameRow[];
 };
 
 export type Championship = {
   id: string;
+  slug?: string;
   nameKey: string;
   sportId: string;
   isLive?: boolean;
+  extraMarketsCount?: number;
   events: SportEvent[];
 };
 
@@ -243,6 +265,11 @@ export type BetSelection = {
   awayNameKey: string;
   outcomeLabelKey: string;
   odds: number;
+  trend?: "up" | "down";
+  isLive?: boolean;
+  scoreText?: string;
+  blocked?: boolean;
+  expired?: boolean;
 };
 
 export type HeroBanner = {

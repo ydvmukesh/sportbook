@@ -47,7 +47,7 @@ export function GameCardsStrip({ locale, games }: GameCardsStripProps) {
             return (
               <li
                 key={game.id}
-                className="w-[calc((100%-0.5rem)/2)] shrink-0 snap-start sm:w-[190px]"
+                className="w-[calc((100%-0.5rem)/2)] shrink-0 snap-start sm:w-[11.875rem]"
               >
                 <button
                   type="button"

@@ -1,5 +1,6 @@
 "use client";
 
+import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale, Outcome } from "@/types/sportbook";
@@ -23,6 +24,8 @@ export function OddsCell({
   compact = false,
 }: OddsCellProps) {
   const { addSelection, selections } = useBetSlip();
+  if (outcome.odds == null) return null;
+  const numericOdds = outcome.odds;
   const selectionId = `${eventId}-${outcome.id}`;
   const isSelected = selections.some((s) => s.id === selectionId);
   const home = t(locale, homeNameKey);
@@ -31,32 +34,53 @@ export function OddsCell({
   const ariaLabel = `${home} ${t(locale, "match.normal.vs")} ${away}, ${outcomeLabel}`;
 
   return (
-    <button
-      type="button"
-      aria-label={ariaLabel}
-      aria-pressed={isSelected}
-      data-ui="match-odds-cell"
-      onClick={() =>
-        addSelection({
-          id: selectionId,
-          eventId,
-          homeNameKey,
-          awayNameKey,
-          outcomeLabelKey: outcome.labelKey,
-          odds: outcome.odds,
-        })
-      }
-      className={cn(
-        "flex w-full cursor-pointer items-center justify-center border-0 px-2",
-        "text-sm font-medium text-odds-value tabular-nums",
-        "h-odds-cell rounded-md bg-border-list",
-        compact ? "min-w-0" : "min-w-odds-cell",
-        "hover:bg-surface-odds-hover",
-        "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
-        isSelected && "bg-accent-cta text-white",
-      )}
-    >
-      {Number(outcome.odds.toFixed(3)).toString()}
-    </button>
+    <SbTooltip content={outcomeLabel}>
+      <button
+        type="button"
+        aria-label={ariaLabel}
+        aria-pressed={isSelected}
+        data-ui="match-odds-cell"
+        onClick={() =>
+          addSelection({
+            id: selectionId,
+            eventId,
+            homeNameKey,
+            awayNameKey,
+            outcomeLabelKey: outcome.labelKey,
+            odds: numericOdds,
+            trend: outcome.trend,
+          })
+        }
+        className={cn(
+          "relative flex w-full cursor-pointer items-center justify-center border-0 px-2",
+          "text-sm font-medium tabular-nums",
+          "h-odds-cell rounded-md bg-border-list",
+          compact ? "min-w-0" : "min-w-odds-cell",
+          "hover:bg-market-toggle-hover",
+          "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
+          isSelected
+            ? "bg-market-toggle-hover text-odds-value"
+            : outcome.trend === "up"
+              ? "text-accent-cta"
+              : outcome.trend === "down"
+                ? "text-live"
+                : "text-odds-value",
+        )}
+      >
+        {Number(numericOdds.toFixed(3)).toString()}
+        {!isSelected && outcome.trend === "up" ? (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute right-2.5 bottom-0 size-0 border-x-[0.25rem] border-b-[0.3125rem] border-x-transparent border-b-accent-cta/60"
+          />
+        ) : null}
+        {!isSelected && outcome.trend === "down" ? (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 right-2.5 size-0 border-x-[0.25rem] border-t-[0.3125rem] border-x-transparent border-t-live/60"
+          />
+        ) : null}
+      </button>
+    </SbTooltip>
   );
 }

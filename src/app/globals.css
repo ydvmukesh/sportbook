@@ -68,6 +68,7 @@
   --color-express-surface: var(--color-express-surface);
   --color-express-band: var(--color-express-band);
   --color-odds-cell-border: var(--color-odds-cell-border);
+  --color-booster-bg: var(--color-booster-bg);
   --color-live: var(--color-live);
   --color-champ-head: var(--color-champ-head);
   --color-odds-value: var(--color-odds-value);
@@ -196,7 +197,7 @@ body {
   }
 
   30% {
-    transform: translateY(-3px);
+    transform: translateY(-0.1875rem);
     opacity: 1;
   }
 }

@@ -83,7 +83,7 @@ export function HeroCarousel({ locale, heroes }: HeroCarouselProps) {
                 className={cn(
                   "h-1.5 cursor-pointer border-0 rounded-full bg-white/35 p-0",
                   "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
-                  i === index ? "w-[18px] bg-white/92" : "w-1.5",
+                  i === index ? "w-[1.125rem] bg-white/92" : "w-1.5",
                 )}
               />
             ))}

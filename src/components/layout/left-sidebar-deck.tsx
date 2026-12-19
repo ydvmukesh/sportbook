@@ -96,7 +96,7 @@ export function LeftSidebarDeck({
           <p className="m-0 rounded-sm bg-sidebar-surface p-3 px-2 text-center text-xs leading-[1.35] text-nav-mid">
             {t(locale, "sidebar.normal.favoritesEmptyPress")}{" "}
             <IconStarFilled
-              className="inline h-3.5 w-3.5 align-[-2px] text-accent-cta"
+              className="inline h-3.5 w-3.5 align-[-0.125rem] text-accent-cta"
               aria-hidden
             />{" "}
             {t(locale, "sidebar.normal.favoritesEmptySuffix")}
@@ -154,7 +154,7 @@ export function LeftSidebarDeck({
                       className={cn(
                         "flex w-full items-center gap-2 p-2 px-3 no-underline transition-colors",
                         "text-md font-normal text-text-primary",
-                        "focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-nav-mid",
+                        "focus-visible:outline-2 focus-visible:outline-offset-[-0.125rem] focus-visible:outline-nav-mid",
                         isActive
                           ? "bg-deck-match-link-active"
                           : "hover:bg-sidebar-subrow-hover",
@@ -162,7 +162,7 @@ export function LeftSidebarDeck({
                       aria-current={isActive ? "page" : undefined}
                     >
                       <span
-                        className="flex h-[18px] w-[18px] shrink-0 items-center justify-center text-md leading-none"
+                        className="flex h-[1.125rem] w-[1.125rem] shrink-0 items-center justify-center text-md leading-none"
                         aria-hidden
                       >
                         {COMPETITION_FLAG[item.countryCode] ?? item.countryCode.toUpperCase()}

@@ -34,7 +34,7 @@ export function MobileEdgeRail({ locale }: MobileEdgeRailProps) {
         <button
           type="button"
           onClick={() => setRegOpen(true)}
-          className="mx-auto flex min-h-[7rem] w-[calc(100%-0.5rem)] items-center justify-center rounded-sm bg-accent-cta px-1 py-2 text-center text-[10px] font-bold uppercase leading-tight tracking-wide text-white [writing-mode:vertical-rl] rotate-180"
+          className="mx-auto flex min-h-[7rem] w-[calc(100%-0.5rem)] items-center justify-center rounded-sm bg-accent-cta px-1 py-2 text-center text-[0.625rem] font-bold uppercase leading-tight tracking-wide text-white [writing-mode:vertical-rl] rotate-180"
         >
           {t(locale, "shell.normal.registration")}
         </button>
@@ -42,11 +42,11 @@ export function MobileEdgeRail({ locale }: MobileEdgeRailProps) {
           type="button"
           aria-label={t(locale, "mobile.normal.openBetSlip")}
           onClick={() => setSlipOpen(true)}
-          className="relative mx-auto flex min-h-[5rem] flex-1 w-[calc(100%-0.5rem)] items-center justify-center rounded-sm bg-nav-mid px-1 py-2 text-center text-[10px] font-bold uppercase leading-tight tracking-wide text-text-on-nav [writing-mode:vertical-rl] rotate-180"
+          className="relative mx-auto flex min-h-[5rem] flex-1 w-[calc(100%-0.5rem)] items-center justify-center rounded-sm bg-nav-mid px-1 py-2 text-center text-[0.625rem] font-bold uppercase leading-tight tracking-wide text-text-on-nav [writing-mode:vertical-rl] rotate-180"
         >
           {t(locale, "shell.normal.betSlip")}
           {selections.length > 0 ? (
-            <span className="absolute right-0.5 top-1 rounded-full bg-live px-1 text-[9px] text-white [writing-mode:horizontal-tb] rotate-180">
+            <span className="absolute right-0.5 top-1 rounded-full bg-live px-1 text-[0.5625rem] text-white [writing-mode:horizontal-tb] rotate-180">
               {selections.length}
             </span>
           ) : null}

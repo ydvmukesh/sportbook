@@ -13,6 +13,8 @@ import { EventRow } from "./event-row";
 type ChampionshipGroupProps = {
   locale: Locale;
   championship: Championship;
+  pinnedEventIds?: string[];
+  onTogglePin?: (eventId: string) => void;
 };
 
 const SPORT_ICON_MAP: Record<string, string> = {
@@ -82,7 +84,7 @@ function MarketHeaderCell({
               onToggle(col.id as DropdownColumnId, rect);
             }}
             className={cn(
-              "mt-0.5 inline-flex h-[13px] w-[17px] cursor-pointer items-center justify-center rounded-full transition-colors",
+              "mt-0.5 inline-flex h-[0.8125rem] w-[1.0625rem] cursor-pointer items-center justify-center rounded-full transition-colors",
               isOpen
                 ? "bg-sidebar-subrow-hover text-nav-mid"
                 : "bg-scrollbar-thumb-hover text-white hover:bg-sidebar-subrow-hover hover:text-nav-mid",
@@ -103,6 +105,8 @@ function MarketHeaderCell({
 export function ChampionshipGroup({
   locale,
   championship,
+  pinnedEventIds = [],
+  onTogglePin,
 }: ChampionshipGroupProps) {
   const [openDropdown, setOpenDropdown] = useState<{
     id: DropdownColumnId;
@@ -172,6 +176,17 @@ export function ChampionshipGroup({
   const columns = extendedMarkets
     ? MARKET_COLUMNS
     : MARKET_COLUMNS.slice(0, 3);
+  const champName = t(locale, championship.nameKey);
+  const champHref = `/${locale}/live/${championship.sportId}/${championship.slug ?? championship.id}`;
+  const orderedEvents =
+    pinnedEventIds.length > 0
+      ? [...championship.events].sort((a, b) => {
+          const aPinned = pinnedEventIds.includes(a.id);
+          const bPinned = pinnedEventIds.includes(b.id);
+          if (aPinned === bPinned) return 0;
+          return aPinned ? -1 : 1;
+        })
+      : championship.events;
 
   return (
     <section
@@ -181,7 +196,7 @@ export function ChampionshipGroup({
       aria-labelledby={`champ-${championship.id}`}
     >
       <header
-        className="flex h-[50px] items-stretch justify-between gap-2 border-b border-border-list bg-champ-head px-3"
+        className="flex h-[3.125rem] items-stretch justify-between gap-2 border-b border-border-list bg-champ-head pl-3"
         data-ui="match-champ-head"
       >
         <div className="flex min-w-0 items-center gap-1.5 py-2">
@@ -194,9 +209,17 @@ export function ChampionshipGroup({
           <IconWorld className="size-4.5 shrink-0 text-nav-mid" stroke={1.75} aria-hidden />
           <h3
             id={`champ-${championship.id}`}
-            className="m-0 truncate text-md text-text-primary"
+            className="m-0 min-w-0 truncate text-md text-text-primary"
           >
-            {t(locale, championship.nameKey)}
+            <SbTooltip content={champName}>
+              <a
+                href={champHref}
+                onClick={(e) => e.preventDefault()}
+                className="block truncate text-md text-text-primary no-underline hover:underline"
+              >
+                {champName}
+              </a>
+            </SbTooltip>
           </h3>
         </div>
         <div
@@ -206,8 +229,8 @@ export function ChampionshipGroup({
         >
           <div
             className={cn(
-              "grid grid-cols-[repeat(3,72px)] gap-1.5 py-1.5 pl-2.5",
-              extendedMarkets && "pr-2.5",
+              "grid w-[13.125rem] grid-cols-3 gap-1.5 py-1.5 pl-2.5",
+              extendedMarkets ? "pr-2.5" : "pr-0",
             )}
           >
             {columns.slice(0, 3).map((col) => (
@@ -223,7 +246,7 @@ export function ChampionshipGroup({
           </div>
           {extendedMarkets ? (
             <>
-              <div className="grid grid-cols-[repeat(3,72px)] gap-1.5 px-2.5 py-1.5">
+              <div className="grid w-[13.125rem] grid-cols-3 gap-1.5 px-2.5 py-1.5">
                 {columns.slice(3, 6).map((col) => (
                   <MarketHeaderCell
                     key={col.id}
@@ -235,10 +258,19 @@ export function ChampionshipGroup({
                   />
                 ))}
               </div>
-              <SbTooltip content={t(locale, columns[6].tooltipKey)}>
-                <span className="flex w-[52px] flex-col items-center justify-center pl-2 text-center leading-tight text-nav-mid">
-                  {"label" in columns[6] ? columns[6].label : ""}
-                </span>
+              <SbTooltip
+                content={t(locale, columns[6].tooltipKey).replace(
+                  "{count}",
+                  String(championship.extraMarketsCount ?? 7),
+                )}
+              >
+                <a
+                  href={champHref}
+                  onClick={(e) => e.preventDefault()}
+                  className="flex w-[4.25rem] cursor-pointer flex-col items-center justify-center text-center leading-tight text-nav-mid no-underline hover:underline"
+                >
+                  {`+${championship.extraMarketsCount ?? 7}`}
+                </a>
               </SbTooltip>
             </>
           ) : null}
@@ -260,12 +292,12 @@ export function ChampionshipGroup({
                 top: `${openDropdown.top}px`,
                 left: `${openDropdown.left}px`,
               }}
-              className="fixed z-40 w-[204px] rounded-lg border border-border-list bg-white shadow-lg"
+              className="fixed z-40 w-[12.75rem] rounded-lg border border-border-list bg-white shadow-lg"
             >
               <span
                 aria-hidden="true"
                 className={cn(
-                  "pointer-events-none absolute -top-[5px] left-1/2 size-2.5 -translate-x-1/2 rotate-45 border-l border-t border-border-list",
+                  "pointer-events-none absolute -top-[0.3125rem] left-1/2 size-2.5 -translate-x-1/2 rotate-45 border-l border-t border-border-list",
                   selectedGroups[openDropdown.id] === MARKET_GROUP_OPTIONS[0].id
                     ? "bg-sidebar-menu-section-band"
                     : "bg-white",
@@ -308,9 +340,15 @@ export function ChampionshipGroup({
           )
         : null}
       <ul className="m-0 list-none p-0">
-        {championship.events.map((event) => (
+        {orderedEvents.map((event) => (
           <li key={event.id} className="last:[&_[data-ui=match-row]]:border-b-0">
-            <EventRow locale={locale} event={event} />
+            <EventRow
+              locale={locale}
+              event={event}
+              champHref={champHref}
+              isPinned={pinnedEventIds.includes(event.id)}
+              onTogglePin={onTogglePin}
+            />
           </li>
         ))}
       </ul>

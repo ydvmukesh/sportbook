@@ -105,9 +105,10 @@ export function SbTooltip({
           alignOffset={alignOffset}
           sideOffset={4}
           arrowPadding={TOOLTIP_ARROW_PADDING}
-          avoidCollisions={false}
+          avoidCollisions
+          collisionPadding={8}
           className={cn(
-            "z-[60] max-w-[220px] select-none overflow-visible",
+            "z-[60] max-w-[13.75rem] select-none overflow-visible",
             "motion-reduce:animate-none",
           )}
         >

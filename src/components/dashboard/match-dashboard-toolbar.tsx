@@ -73,7 +73,7 @@ export function MatchDashboardToolbar({ locale }: { locale: Locale }) {
                   role="tab"
                   aria-selected={isActive}
                   className={cn(
-                    "flex h-10 items-center border-0 border-b-[3px] border-transparent bg-transparent px-0 text-md no-underline font-medium ",
+                    "flex h-10 items-center border-0 border-b-[0.1875rem] border-transparent bg-transparent px-0 text-md no-underline font-medium ",
                     isActive
                       ? "border-b-registration-submit-hover text-text-on-nav"
                       : "text-nav-toggle-text hover:text-text-on-nav",
@@ -91,7 +91,7 @@ export function MatchDashboardToolbar({ locale }: { locale: Locale }) {
             type="search"
             readOnly
             placeholder={t(locale, "matchDashboard.normal.searchPlaceholder")}
-            className="h-control min-h-control w-[190px] max-w-full rounded-md border border-white/15 bg-primary-hover pr-8 pl-2.5 text-sm text-text-on-nav placeholder:text-nav-toggle-text focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta"
+            className="h-[1.75rem] w-[11.875rem] max-w-full rounded-md border border-white/15 bg-primary-hover pr-8 pl-2.5 text-sm text-text-on-nav placeholder:text-nav-toggle-text focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta"
           />
           <IconSearch
             className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-text-on-nav"
@@ -133,7 +133,7 @@ export function MatchDashboardToolbar({ locale }: { locale: Locale }) {
                   href={href}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "flex items-center gap-1.5 border-b-[3px] border-transparent px-0.5 py-0.5 text-md font-semibold no-underline transition-colors",
+                    "flex items-center gap-1.5 border-b-[0.1875rem] border-transparent px-0.5 py-0.5 text-md font-semibold no-underline transition-colors",
                     isActive
                       ? "border-b-registration-submit-hover text-text-on-nav"
                       : "text-nav-toggle-text hover:text-text-on-nav",

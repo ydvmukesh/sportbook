@@ -35,6 +35,7 @@ type SbScrollSelectProps = {
   showFlag?: boolean;
   leadingIcon?: ReactNode;
   className?: string;
+  onValueChange?: (id: string) => void;
 };
 
 const PANEL_GAP = 4;
@@ -180,6 +181,7 @@ export function SbScrollSelect({
   showFlag = false,
   leadingIcon,
   className,
+  onValueChange,
 }: SbScrollSelectProps) {
   const listId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -271,6 +273,7 @@ export function SbScrollSelect({
 
   function selectOption(id: string) {
     setSelectedId(id);
+    onValueChange?.(id);
     close();
   }
 

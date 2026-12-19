@@ -23,7 +23,7 @@ export function EventMarketsRow({ locale, event }: EventMarketsRowProps) {
 
   return (
     <div
-      className="flex items-center"
+      className="flex self-stretch items-stretch"
       role="group"
       aria-label={t(locale, "match.normal.mainMarket")}
       data-ui="match-markets-row"
@@ -31,28 +31,32 @@ export function EventMarketsRow({ locale, event }: EventMarketsRowProps) {
     >
       <div
         className={cn(
-          "grid grid-cols-[repeat(3,72px)] items-center gap-1.5 border-l border-border-list pl-2.5",
+          "grid w-[13.125rem] grid-cols-3 items-center gap-1.5 border-l border-border-list py-1.5 pl-2.5",
           extended && "pr-2.5",
         )}
       >
-        {mainMarket.outcomes.map((outcome) => (
-          <OddsCell
-            key={outcome.id}
-            locale={locale}
-            eventId={event.id}
-            homeNameKey={event.home.nameKey}
-            awayNameKey={event.away.nameKey}
-            outcome={outcome}
-            compact={extended}
-          />
-        ))}
+        {mainMarket.outcomes.map((outcome) =>
+          outcome.odds == null ? (
+            <MatchOddsEmpty key={outcome.id} locale={locale} compact={extended} />
+          ) : (
+            <OddsCell
+              key={outcome.id}
+              locale={locale}
+              eventId={event.id}
+              homeNameKey={event.home.nameKey}
+              awayNameKey={event.away.nameKey}
+              outcome={outcome}
+              compact={extended}
+            />
+          ),
+        )}
       </div>
       {extended ? (
         <>
-          <div className="grid grid-cols-[repeat(3,72px)] items-center gap-1.5 border-l border-border-list px-2.5">
+          <div className="grid w-[13.125rem] grid-cols-3 items-center gap-1.5 border-l border-border-list px-2 py-1.5">
             {DC_SLOT_IDS.map((slotId) => {
               const outcome = dcById.get(slotId);
-              if (!outcome) {
+              if (!outcome || outcome.odds == null) {
                 return <MatchOddsEmpty key={slotId} locale={locale} compact />;
               }
               return (
@@ -68,9 +72,13 @@ export function EventMarketsRow({ locale, event }: EventMarketsRowProps) {
               );
             })}
           </div>
-          <div className="flex w-[52px] items-center justify-center border-l border-border-list pl-2">
+          <div className="flex w-[4.625rem] items-stretch justify-center border-l border-border-list">
             {event.extraMarketsCount != null && event.extraMarketsCount > 0 ? (
-              <MatchMoreMarkets locale={locale} count={event.extraMarketsCount} />
+              <MatchMoreMarkets
+                locale={locale}
+                count={event.extraMarketsCount}
+                hasNew={event.hasNewMarkets}
+              />
             ) : null}
           </div>
         </>

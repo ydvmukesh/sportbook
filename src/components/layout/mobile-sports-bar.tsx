@@ -35,7 +35,7 @@ export function MobileSportsBar({ locale, items }: MobileSportsBarProps) {
               <span>{t(locale, item.labelKey)}</span>
               {item.eventCount != null ? (
                 <span
-                  className={`rounded-full px-1.5 text-[10px] ${
+                  className={`rounded-full px-1.5 text-[0.625rem] ${
                     selected ? "bg-white/20" : "bg-nav-deep opacity-90"
                   }`}
                 >

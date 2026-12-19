@@ -114,7 +114,7 @@ export function ExpressDayPanelCard({ locale, panel }: ExpressDayPanelCardProps)
               </div>
               <span
                 className={cn(
-                  "shrink-0 min-w-[56px] rounded-md bg-border-list px-2.5 py-1.5 text-center",
+                  "shrink-0 min-w-[3.5rem] rounded-md bg-border-list px-2.5 py-1.5 text-center",
                   "text-md font-medium text-text-primary tabular-nums",
                 )}
               >

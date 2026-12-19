@@ -97,15 +97,17 @@ export function RightRailCollapsedEdge({
               onFocus={() => setSlipTab("slip")}
               onClick={() => expand()}
             >
-              {betSlipLabel}
-              {selections.length > 0 ? (
-                <span
-                  className="pointer-events-none absolute top-1 right-0.5 rounded-full bg-live px-1 text-[9px] leading-[1.3] text-white [writing-mode:horizontal-tb] rotate-180"
-                  aria-hidden
-                >
-                  {selections.length}
-                </span>
-              ) : null}
+              <span className="inline-flex items-center gap-1.5">
+                <span>{betSlipLabel}</span>
+                {selections.length > 0 ? (
+                  <span
+                    className="inline-flex min-w-[1.125rem] items-center justify-center rounded bg-white px-1 py-0.5 text-sm font-semibold leading-none text-nav-mid tabular-nums"
+                    aria-hidden
+                  >
+                    {selections.length}
+                  </span>
+                ) : null}
+              </span>
             </button>
           </SbTooltip>
           <button

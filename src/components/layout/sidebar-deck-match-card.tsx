@@ -87,7 +87,7 @@ export function SidebarDeckMatchCard({
       <div className="relative">
         <Link
           href={href}
-          className="absolute inset-0 z-0 rounded-[inherit] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-nav-mid"
+          className="absolute inset-0 z-0 rounded-[inherit] focus-visible:outline-2 focus-visible:outline-offset-[-0.125rem] focus-visible:outline-nav-mid"
           aria-current={isActive ? "page" : undefined}
           aria-label={eventLabel}
         />
