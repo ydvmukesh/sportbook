@@ -179,6 +179,64 @@
   }
 }
 
+@keyframes sb-slip-row-enter {
+  from {
+    grid-template-rows: 0fr;
+  }
+
+  to {
+    grid-template-rows: 1fr;
+  }
+}
+
+@keyframes sb-slip-row-exit {
+  from {
+    grid-template-rows: 1fr;
+  }
+
+  to {
+    grid-template-rows: 0fr;
+  }
+}
+
+@keyframes sb-slip-card-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+    box-shadow: inset 0 0 0 0 transparent;
+  }
+
+  45% {
+    opacity: 1;
+    box-shadow: inset 0 0 2.5rem 0.5rem color-mix(in srgb, var(--color-primary) 14%, transparent);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: inset 0 0 0 0 transparent;
+  }
+}
+
+@keyframes sb-slip-card-exit {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: inset 0 0 0 0 transparent;
+  }
+
+  45% {
+    opacity: 0.75;
+    box-shadow: inset 0 0 2.5rem 0.5rem color-mix(in srgb, var(--color-primary) 14%, transparent);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.96);
+    box-shadow: inset 0 0 0 0 transparent;
+  }
+}
+
 body {
   background: var(--color-page-bg);
   color: var(--color-text-primary);
