@@ -1,4 +1,9 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { IconChevronDown, IconWorld } from "@tabler/icons-react";
+import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { SidebarSportIcon } from "@/components/layout/sidebar-sport-icon";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
@@ -23,19 +28,143 @@ const SPORT_ICON_MAP: Record<string, string> = {
 };
 
 const MARKET_COLUMNS = [
-  { id: "1", labelKey: "outcome.normal.market1", hasDropdown: false },
-  { id: "x", labelKey: "outcome.normal.marketX", hasDropdown: true },
-  { id: "2", labelKey: "outcome.normal.market2", hasDropdown: false },
-  { id: "1x", labelKey: "outcome.normal.1x", hasDropdown: false },
-  { id: "12", labelKey: "outcome.normal.12", hasDropdown: true },
-  { id: "2x", labelKey: "outcome.normal.2x", hasDropdown: false },
-  { id: "more", label: "+7", hasDropdown: false, isMore: true },
+  { id: "1", labelKey: "outcome.normal.market1", tooltipKey: "matchDashboard.normal.market1Tooltip", hasDropdown: false },
+  { id: "x", labelKey: "outcome.normal.marketX", tooltipKey: "matchDashboard.normal.marketXTooltip", hasDropdown: true },
+  { id: "2", labelKey: "outcome.normal.market2", tooltipKey: "matchDashboard.normal.market2Tooltip", hasDropdown: false },
+  { id: "1x", labelKey: "outcome.normal.1x", tooltipKey: "matchDashboard.normal.market1xTooltip", hasDropdown: false },
+  { id: "12", labelKey: "outcome.normal.12", tooltipKey: "matchDashboard.normal.market12Tooltip", hasDropdown: true },
+  { id: "2x", labelKey: "outcome.normal.2x", tooltipKey: "matchDashboard.normal.market2xTooltip", hasDropdown: false },
+  { id: "more", label: "+7", tooltipKey: "matchDashboard.normal.marketMoreTooltip", hasDropdown: false, isMore: true },
 ] as const;
+
+const MARKET_GROUP_OPTIONS = [
+  { id: "1x2", labelKey: "matchDashboard.normal.marketGroup1x2" },
+  { id: "double-chance", labelKey: "matchDashboard.normal.marketGroupDoubleChance" },
+  { id: "total-1", labelKey: "matchDashboard.normal.marketGroupTotal1" },
+  { id: "total-2", labelKey: "matchDashboard.normal.marketGroupTotal2" },
+  { id: "team-wins", labelKey: "matchDashboard.normal.marketGroupTeamWins" },
+] as const;
+
+type MarketGroupId = (typeof MARKET_GROUP_OPTIONS)[number]["id"];
+type DropdownColumnId = "x" | "12";
+type MarketColumn = (typeof MARKET_COLUMNS)[number];
+
+type MarketHeaderCellProps = {
+  locale: Locale;
+  col: MarketColumn;
+  isOpen: boolean;
+  selectedGroup: MarketGroupId;
+  onToggle: (id: DropdownColumnId, rect: DOMRect) => void;
+};
+
+function MarketHeaderCell({
+  locale,
+  col,
+  isOpen,
+  onToggle,
+}: MarketHeaderCellProps) {
+  const pillRef = useRef<HTMLButtonElement>(null);
+
+  return (
+    <SbTooltip content={t(locale, col.tooltipKey)}>
+      <span className="flex flex-col items-center justify-center text-center leading-tight">
+        <span>{"labelKey" in col ? t(locale, col.labelKey) : col.label}</span>
+        {col.hasDropdown ? (
+          <button
+            ref={pillRef}
+            type="button"
+            aria-label={t(locale, col.tooltipKey)}
+            aria-expanded={isOpen}
+            aria-haspopup="listbox"
+            onClick={(e) => {
+              e.stopPropagation();
+              const rect = e.currentTarget.getBoundingClientRect();
+              onToggle(col.id as DropdownColumnId, rect);
+            }}
+            className={cn(
+              "mt-0.5 inline-flex h-[13px] w-[17px] cursor-pointer items-center justify-center rounded-full transition-colors",
+              isOpen
+                ? "bg-sidebar-subrow-hover text-nav-mid"
+                : "bg-scrollbar-thumb-hover text-white hover:bg-sidebar-subrow-hover hover:text-nav-mid",
+            )}
+          >
+            <IconChevronDown
+              className={cn("size-3 transition-transform", isOpen && "rotate-180")}
+              stroke={2.5}
+              aria-hidden
+            />
+          </button>
+        ) : null}
+      </span>
+    </SbTooltip>
+  );
+}
 
 export function ChampionshipGroup({
   locale,
   championship,
 }: ChampionshipGroupProps) {
+  const [openDropdown, setOpenDropdown] = useState<{
+    id: DropdownColumnId;
+    top: number;
+    left: number;
+  } | null>(null);
+  const [selectedGroups, setSelectedGroups] = useState<
+    Record<DropdownColumnId, MarketGroupId>
+  >({
+    x: "1x2",
+    "12": "double-chance",
+  });
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!openDropdown) return;
+
+    const handlePointerDown = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (menuRef.current?.contains(target)) return;
+      if (target?.closest("[data-ui='match-champ-markets-head']")) return;
+      setOpenDropdown(null);
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpenDropdown(null);
+      }
+    };
+
+    const handleScrollOrResize = () => {
+      setOpenDropdown(null);
+    };
+
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("scroll", handleScrollOrResize, true);
+    window.addEventListener("resize", handleScrollOrResize);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("scroll", handleScrollOrResize, true);
+      window.removeEventListener("resize", handleScrollOrResize);
+    };
+  }, [openDropdown]);
+
+  const handleToggleDropdown = (id: DropdownColumnId, rect: DOMRect) => {
+    setOpenDropdown((prev) => {
+      if (prev?.id === id) return null;
+      const menuWidth = 204;
+      const centerX = rect.left + rect.width / 2;
+      const clampedLeft = Math.max(
+        8,
+        Math.min(centerX - menuWidth / 2, window.innerWidth - menuWidth - 8),
+      );
+      return {
+        id,
+        top: rect.bottom + 8,
+        left: clampedLeft,
+      };
+    });
+  };
   const extendedMarkets = championship.events.some(
     (event) =>
       event.doubleChance != null || (event.extraMarketsCount ?? 0) > 0,
@@ -52,7 +181,7 @@ export function ChampionshipGroup({
       aria-labelledby={`champ-${championship.id}`}
     >
       <header
-        className="flex items-stretch justify-between gap-2 border-b border-border-list bg-champ-head px-3 transition-colors hover:bg-sidebar-subrow-hover"
+        className="flex h-[50px] items-stretch justify-between gap-2 border-b border-border-list bg-champ-head px-3"
         data-ui="match-champ-head"
       >
         <div className="flex min-w-0 items-center gap-1.5 py-2">
@@ -71,7 +200,7 @@ export function ChampionshipGroup({
           </h3>
         </div>
         <div
-          className="hidden shrink-0 items-stretch text-xs font-normal text-text-primary lg:flex"
+          className="hidden shrink-0 items-stretch text-sm font-normal text-text-primary lg:flex"
           aria-hidden="true"
           data-ui="match-champ-markets-head"
         >
@@ -82,43 +211,102 @@ export function ChampionshipGroup({
             )}
           >
             {columns.slice(0, 3).map((col) => (
-              <span
+              <MarketHeaderCell
                 key={col.id}
-                className="flex flex-col items-center justify-center text-center leading-tight"
-              >
-                <span>{"labelKey" in col ? t(locale, col.labelKey) : col.label}</span>
-                {col.hasDropdown ? (
-                  <span className="mt-0.5 inline-flex h-[13px] w-[17px] items-center justify-center rounded-full bg-scrollbar-thumb-hover text-white">
-                    <IconChevronDown className="size-3" stroke={2.5} aria-hidden />
-                  </span>
-                ) : null}
-              </span>
+                locale={locale}
+                col={col}
+                isOpen={openDropdown?.id === col.id}
+                selectedGroup={selectedGroups.x}
+                onToggle={handleToggleDropdown}
+              />
             ))}
           </div>
           {extendedMarkets ? (
             <>
-              <div className="grid grid-cols-[repeat(3,72px)] gap-1.5 bg-white/25 px-2.5 py-1.5">
+              <div className="grid grid-cols-[repeat(3,72px)] gap-1.5 px-2.5 py-1.5">
                 {columns.slice(3, 6).map((col) => (
-                  <span
+                  <MarketHeaderCell
                     key={col.id}
-                    className="flex flex-col items-center justify-center text-center leading-tight"
-                  >
-                    <span>{"labelKey" in col ? t(locale, col.labelKey) : col.label}</span>
-                    {col.hasDropdown ? (
-                      <span className="mt-0.5 inline-flex h-[13px] w-[17px] items-center justify-center rounded-full bg-scrollbar-thumb-hover text-white">
-                        <IconChevronDown className="size-3" stroke={2.5} aria-hidden />
-                      </span>
-                    ) : null}
-                  </span>
+                    locale={locale}
+                    col={col}
+                    isOpen={openDropdown?.id === col.id}
+                    selectedGroup={selectedGroups["12"]}
+                    onToggle={handleToggleDropdown}
+                  />
                 ))}
               </div>
-              <span className="flex w-[52px] flex-col items-center justify-center pl-2 text-center leading-tight text-nav-mid">
-                {"label" in columns[6] ? columns[6].label : ""}
-              </span>
+              <SbTooltip content={t(locale, columns[6].tooltipKey)}>
+                <span className="flex w-[52px] flex-col items-center justify-center pl-2 text-center leading-tight text-nav-mid">
+                  {"label" in columns[6] ? columns[6].label : ""}
+                </span>
+              </SbTooltip>
             </>
           ) : null}
         </div>
       </header>
+      {openDropdown && typeof document !== "undefined"
+        ? createPortal(
+            <div
+              ref={menuRef}
+              role="listbox"
+              aria-label={t(
+                locale,
+                openDropdown.id === "x"
+                  ? "matchDashboard.normal.marketXTooltip"
+                  : "matchDashboard.normal.market12Tooltip",
+              )}
+              data-ui="match-champ-market-dropdown"
+              style={{
+                top: `${openDropdown.top}px`,
+                left: `${openDropdown.left}px`,
+              }}
+              className="fixed z-40 w-[204px] rounded-lg border border-border-list bg-white shadow-lg"
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "pointer-events-none absolute -top-[5px] left-1/2 size-2.5 -translate-x-1/2 rotate-45 border-l border-t border-border-list",
+                  selectedGroups[openDropdown.id] === MARKET_GROUP_OPTIONS[0].id
+                    ? "bg-sidebar-menu-section-band"
+                    : "bg-white",
+                )}
+              />
+              <ul className="relative m-0 list-none overflow-hidden rounded-lg p-0">
+                {MARKET_GROUP_OPTIONS.map((option) => {
+                  const isSelected = selectedGroups[openDropdown.id] === option.id;
+                  return (
+                    <li
+                      key={option.id}
+                      className="border-b border-border-list last:border-b-0"
+                    >
+                      <button
+                        type="button"
+                        role="option"
+                        aria-selected={isSelected}
+                        onClick={() => {
+                          setSelectedGroups((prev) => ({
+                            ...prev,
+                            [openDropdown.id]: option.id,
+                          }));
+                          setOpenDropdown(null);
+                        }}
+                        className={cn(
+                          "w-full cursor-pointer px-3 py-2 text-left text-md text-nav-mid transition-colors",
+                          isSelected
+                            ? "bg-sidebar-menu-section-band"
+                            : "bg-white hover:bg-sidebar-menu-section-band",
+                        )}
+                      >
+                        {t(locale, option.labelKey)}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>,
+            document.body,
+          )
+        : null}
       <ul className="m-0 list-none p-0">
         {championship.events.map((event) => (
           <li key={event.id} className="last:[&_[data-ui=match-row]]:border-b-0">
