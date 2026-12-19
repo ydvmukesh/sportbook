@@ -11,6 +11,7 @@ import {
   RightRailStatusCard,
 } from "@/components/layout/right-rail-skeleton";
 import { useRightRail } from "@/components/layout/right-rail-provider";
+import { RightRailStreamWidget } from "@/components/layout/right-rail-stream-widget";
 import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import { layoutColumnRight } from "@/lib/betting-layout-classes";
 import { cn } from "@/lib/cn";
@@ -42,7 +43,7 @@ export function RightRail({
   errorMessage,
   onRetry,
 }: RightRailProps) {
-  const { collapsed } = useRightRail();
+  const { collapsed, activeStreams, closeStream } = useRightRail();
 
   return (
     <aside
@@ -130,7 +131,18 @@ export function RightRail({
                   />
                 ) : (
                   <>
-                    <RegistrationWidget locale={locale} />
+                    {activeStreams.length > 0 ? (
+                      activeStreams.map((stream) => (
+                        <RightRailStreamWidget
+                          key={stream.id}
+                          locale={locale}
+                          stream={stream}
+                          onClose={closeStream}
+                        />
+                      ))
+                    ) : (
+                      <RegistrationWidget locale={locale} />
+                    )}
                     <div
                       data-region="right-rail-bet-slip-band"
                       className="flex flex-col gap-1"

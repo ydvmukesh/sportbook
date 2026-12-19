@@ -14,7 +14,7 @@
           "championshipId": "big-bash-league",
           "startTime": "2026-12-19T07:30:00.000Z",
           "isLive": true,
-          "streamAvailable": false,
+          "streamAvailable": true,
           "home": { "id": "syt", "nameKey": "team.normal.sydneyThunder" },
           "away": { "id": "sys", "nameKey": "team.normal.sydneySixers" },
           "scoreText": { "home": "0/0 (0.0)", "away": "0/0" },
@@ -38,8 +38,11 @@
           "extraMarketsCount": 205,
           "hasNewMarkets": true,
           "subGames": [
-            { "id": "quick-events", "labelKey": "match.normal.subGameQuickEvents", "extraMarketsCount": 142 },
-            { "id": "stats", "labelKey": "match.normal.subGameStats", "extraMarketsCount": 37 }
+            { "id": "2nd-innings", "labelKey": "match.normal.subGame2ndInnings", "extraMarketsCount": 10 },
+            { "id": "quick-events", "labelKey": "match.normal.subGameQuickEvents", "extraMarketsCount": 0 },
+            { "id": "quick-events-2nd-innings", "labelKey": "match.normal.subGameQuickEvents2ndInnings", "extraMarketsCount": 8 },
+            { "id": "stats", "labelKey": "match.normal.subGameStats", "extraMarketsCount": 0 },
+            { "id": "stats-2nd-innings", "labelKey": "match.normal.subGameStats2ndInnings", "extraMarketsCount": 48 }
           ]
         }
       ]

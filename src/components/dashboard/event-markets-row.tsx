@@ -8,18 +8,30 @@ import { OddsCell } from "./odds-cell";
 type EventMarketsRowProps = {
   locale: Locale;
   event: SportEvent;
+  moreExpanded?: boolean;
+  onToggleMore?: () => void;
 };
 
 const DC_SLOT_IDS = ["1x", "12", "2x"] as const;
 
 /** P5.8 — 1X2 + double chance + more markets (reference desktop row). */
-export function EventMarketsRow({ locale, event }: EventMarketsRowProps) {
+export function EventMarketsRow({
+  locale,
+  event,
+  moreExpanded = false,
+  onToggleMore,
+}: EventMarketsRowProps) {
   const mainMarket = event.markets[0];
   if (!mainMarket) return null;
 
   const extended =
     event.doubleChance != null || (event.extraMarketsCount ?? 0) > 0;
   const dcById = new Map(event.doubleChance?.map((o) => [o.id, o]) ?? []);
+  const scoreText = event.scoreText
+    ? event.scoreText.home
+    : event.score
+      ? `${event.score.home}:${event.score.away}`
+      : undefined;
 
   return (
     <div
@@ -47,6 +59,8 @@ export function EventMarketsRow({ locale, event }: EventMarketsRowProps) {
               awayNameKey={event.away.nameKey}
               outcome={outcome}
               compact={extended}
+              isLive={event.isLive}
+              scoreText={scoreText}
             />
           ),
         )}
@@ -68,6 +82,8 @@ export function EventMarketsRow({ locale, event }: EventMarketsRowProps) {
                   awayNameKey={event.away.nameKey}
                   outcome={outcome}
                   compact
+                  isLive={event.isLive}
+                  scoreText={scoreText}
                 />
               );
             })}
@@ -78,6 +94,8 @@ export function EventMarketsRow({ locale, event }: EventMarketsRowProps) {
                 locale={locale}
                 count={event.extraMarketsCount}
                 hasNew={event.hasNewMarkets}
+                expanded={moreExpanded}
+                onToggle={onToggleMore}
               />
             ) : null}
           </div>

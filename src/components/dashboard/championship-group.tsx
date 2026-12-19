@@ -120,6 +120,29 @@ export function ChampionshipGroup({
     "12": "double-chance",
   });
   const menuRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const [isStuck, setIsStuck] = useState(false);
+
+  useEffect(() => {
+    const updateStuck = () => {
+      const el = headerRef.current;
+      if (!el) return;
+      const computedTop = parseFloat(window.getComputedStyle(el).top) || 0;
+      const rect = el.getBoundingClientRect();
+      setIsStuck(
+        rect.top <= computedTop + 0.5 &&
+        rect.bottom > computedTop &&
+        window.scrollY > 0,
+      );
+    };
+    updateStuck();
+    window.addEventListener("scroll", updateStuck, { passive: true });
+    window.addEventListener("resize", updateStuck);
+    return () => {
+      window.removeEventListener("scroll", updateStuck);
+      window.removeEventListener("resize", updateStuck);
+    };
+  }, []);
 
   useEffect(() => {
     if (!openDropdown) return;
@@ -181,22 +204,26 @@ export function ChampionshipGroup({
   const orderedEvents =
     pinnedEventIds.length > 0
       ? [...championship.events].sort((a, b) => {
-          const aPinned = pinnedEventIds.includes(a.id);
-          const bPinned = pinnedEventIds.includes(b.id);
-          if (aPinned === bPinned) return 0;
-          return aPinned ? -1 : 1;
-        })
+        const aPinned = pinnedEventIds.includes(a.id);
+        const bPinned = pinnedEventIds.includes(b.id);
+        if (aPinned === bPinned) return 0;
+        return aPinned ? -1 : 1;
+      })
       : championship.events;
 
   return (
     <section
-      className="overflow-hidden bg-surface-main"
+      className="overflow-x-clip bg-surface-main"
       data-ui="match-champ"
       data-extended-markets={extendedMarkets ? "true" : "false"}
       aria-labelledby={`champ-${championship.id}`}
     >
       <header
-        className="flex h-[3.125rem] items-stretch justify-between gap-2 border-b border-border-list bg-champ-head pl-3"
+        ref={headerRef}
+        className={cn(
+          "sticky top-0 z-20 flex h-[3.125rem] items-stretch justify-between gap-2 bg-champ-head pl-3 transition-shadow lg:top-[var(--site-header-actual-height,var(--layout-site-header-height))]",
+          isStuck && "shadow-[0_0.25rem_0.75rem_rgb(29_66_104_/_0.25)]",
+        )}
         data-ui="match-champ-head"
       >
         <div className="flex min-w-0 items-center gap-1.5 py-2">
@@ -278,66 +305,66 @@ export function ChampionshipGroup({
       </header>
       {openDropdown && typeof document !== "undefined"
         ? createPortal(
-            <div
-              ref={menuRef}
-              role="listbox"
-              aria-label={t(
-                locale,
-                openDropdown.id === "x"
-                  ? "matchDashboard.normal.marketXTooltip"
-                  : "matchDashboard.normal.market12Tooltip",
+          <div
+            ref={menuRef}
+            role="listbox"
+            aria-label={t(
+              locale,
+              openDropdown.id === "x"
+                ? "matchDashboard.normal.marketXTooltip"
+                : "matchDashboard.normal.market12Tooltip",
+            )}
+            data-ui="match-champ-market-dropdown"
+            style={{
+              top: `${openDropdown.top}px`,
+              left: `${openDropdown.left}px`,
+            }}
+            className="fixed z-40 w-[12.75rem] rounded-lg border border-border-list bg-white shadow-lg"
+          >
+            <span
+              aria-hidden="true"
+              className={cn(
+                "pointer-events-none absolute -top-[0.3125rem] left-1/2 size-2.5 -translate-x-1/2 rotate-45 border-l border-t border-border-list",
+                selectedGroups[openDropdown.id] === MARKET_GROUP_OPTIONS[0].id
+                  ? "bg-sidebar-menu-section-band"
+                  : "bg-white",
               )}
-              data-ui="match-champ-market-dropdown"
-              style={{
-                top: `${openDropdown.top}px`,
-                left: `${openDropdown.left}px`,
-              }}
-              className="fixed z-40 w-[12.75rem] rounded-lg border border-border-list bg-white shadow-lg"
-            >
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "pointer-events-none absolute -top-[0.3125rem] left-1/2 size-2.5 -translate-x-1/2 rotate-45 border-l border-t border-border-list",
-                  selectedGroups[openDropdown.id] === MARKET_GROUP_OPTIONS[0].id
-                    ? "bg-sidebar-menu-section-band"
-                    : "bg-white",
-                )}
-              />
-              <ul className="relative m-0 list-none overflow-hidden rounded-lg p-0">
-                {MARKET_GROUP_OPTIONS.map((option) => {
-                  const isSelected = selectedGroups[openDropdown.id] === option.id;
-                  return (
-                    <li
-                      key={option.id}
-                      className="border-b border-border-list last:border-b-0"
+            />
+            <ul className="relative m-0 list-none overflow-hidden rounded-lg p-0">
+              {MARKET_GROUP_OPTIONS.map((option) => {
+                const isSelected = selectedGroups[openDropdown.id] === option.id;
+                return (
+                  <li
+                    key={option.id}
+                    className="border-b border-border-list last:border-b-0"
+                  >
+                    <button
+                      type="button"
+                      role="option"
+                      aria-selected={isSelected}
+                      onClick={() => {
+                        setSelectedGroups((prev) => ({
+                          ...prev,
+                          [openDropdown.id]: option.id,
+                        }));
+                        setOpenDropdown(null);
+                      }}
+                      className={cn(
+                        "w-full cursor-pointer px-3 py-2 text-left text-md text-nav-mid transition-colors",
+                        isSelected
+                          ? "bg-sidebar-menu-section-band"
+                          : "bg-white hover:bg-sidebar-menu-section-band",
+                      )}
                     >
-                      <button
-                        type="button"
-                        role="option"
-                        aria-selected={isSelected}
-                        onClick={() => {
-                          setSelectedGroups((prev) => ({
-                            ...prev,
-                            [openDropdown.id]: option.id,
-                          }));
-                          setOpenDropdown(null);
-                        }}
-                        className={cn(
-                          "w-full cursor-pointer px-3 py-2 text-left text-md text-nav-mid transition-colors",
-                          isSelected
-                            ? "bg-sidebar-menu-section-band"
-                            : "bg-white hover:bg-sidebar-menu-section-band",
-                        )}
-                      >
-                        {t(locale, option.labelKey)}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>,
-            document.body,
-          )
+                      {t(locale, option.labelKey)}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>,
+          document.body,
+        )
         : null}
       <ul className="m-0 list-none p-0">
         {orderedEvents.map((event) => (

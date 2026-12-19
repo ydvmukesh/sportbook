@@ -10,16 +10,25 @@ import {
   type ReactNode,
 } from "react";
 
+export type RightRailStreamItem = {
+  id: string;
+  href: string;
+};
+
 type RightRailContextValue = {
   collapsed: boolean;
   toggleCollapsed: () => void;
   expand: () => void;
+  activeStreams: RightRailStreamItem[];
+  openStream: (item: RightRailStreamItem) => void;
+  closeStream: (id: string) => void;
 };
 
 const RightRailContext = createContext<RightRailContextValue | null>(null);
 
 export function RightRailProvider({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
+  const [activeStreams, setActiveStreams] = useState<RightRailStreamItem[]>([]);
   useLgAutoCollapse(setCollapsed);
   const toggleCollapsed = useCallback(() => {
     setCollapsed((prev) => !prev);
@@ -29,9 +38,27 @@ export function RightRailProvider({ children }: { children: ReactNode }) {
     setCollapsed(false);
   }, []);
 
+  const openStream = useCallback((item: RightRailStreamItem) => {
+    setCollapsed(false);
+    setActiveStreams((prev) =>
+      prev.some((s) => s.id === item.id) ? prev : [...prev, item],
+    );
+  }, []);
+
+  const closeStream = useCallback((id: string) => {
+    setActiveStreams((prev) => prev.filter((s) => s.id !== id));
+  }, []);
+
   const value = useMemo(
-    () => ({ collapsed, toggleCollapsed, expand }),
-    [collapsed, toggleCollapsed, expand],
+    () => ({
+      collapsed,
+      toggleCollapsed,
+      expand,
+      activeStreams,
+      openStream,
+      closeStream,
+    }),
+    [collapsed, toggleCollapsed, expand, activeStreams, openStream, closeStream],
   );
 
   return (

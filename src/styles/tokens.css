@@ -55,6 +55,8 @@
   --color-express-band: var(--palette-express-band);
   --color-odds-cell-border: var(--palette-odds-border);
   --color-booster-bg: var(--palette-booster-bg);
+  --color-market-highlight: var(--palette-market-highlight);
+  --color-stream-outer: var(--palette-stream-outer);
 
   /* —— Color aliases (same value as leader today; @theme utility names unchanged) —— */
   /* page navy */

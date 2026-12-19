@@ -110,7 +110,7 @@ export function BetSlipPanel({
       aria-label={t(locale, "shell.normal.betSlip")}
       style={style}
       className={cn(
-        "flex min-h-0 shrink-0 flex-col gap-2 p-0 text-text-primary",
+        "flex min-h-0 shrink-0 flex-col gap-2 p-0 text-text-primary transition-[max-height] duration-200 ease-out",
         selections.length > 0 && "max-h-[calc(100vh-6.875rem)]",
       )}
     >
@@ -200,7 +200,8 @@ export function BetSlipPanel({
                           <li
                             key={sel.id}
                             className={cn(
-                              "relative bg-white p-2.5 text-xs",
+                              "relative bg-white p-2.5 text-xs transition-all duration-200",
+                              sel.isLive && "pt-4",
                               isTicket
                                 ? "border-b border-border-list"
                                 : "rounded-md shadow-xs",
@@ -234,7 +235,7 @@ export function BetSlipPanel({
                               </div>
                             ) : null}
                             {sel.isLive ? (
-                              <span className="-mt-2.5 mb-1 inline-block rounded-b bg-accent-cta px-1.5 py-0.5 text-2xs font-semibold leading-none text-white uppercase">
+                              <span className="absolute top-0 left-2.5 rounded-b bg-accent-cta px-1.5 py-0.5 text-2xs font-semibold leading-none text-white uppercase">
                                 {t(locale, "betSlip.normal.liveBadge")}
                               </span>
                             ) : null}
@@ -261,7 +262,7 @@ export function BetSlipPanel({
                                 </button>
                               </SbTooltip>
                             </div>
-                            <p className="mt-1.5 mb-0 truncate text-sm font-semibold text-text-primary">
+                            <p className="mt-1.5 mb-0 truncates text-sm font-semibold text-text-primary">
                               {t(locale, sel.homeNameKey)} - {t(locale, sel.awayNameKey)}
                               {sel.scoreText ? (
                                 <span className="ml-1.5 font-semibold text-accent-cta tabular-nums">
@@ -269,89 +270,89 @@ export function BetSlipPanel({
                                 </span>
                               ) : null}
                             </p>
-                          <div className="mt-2 flex items-center gap-2">
-                            <span
-                              className={cn(
-                                "inline-flex items-center rounded-full px-2.5 py-0.5 text-sm font-semibold tabular-nums",
-                                sel.trend === "down"
-                                  ? "bg-live/15 text-live"
-                                  : sel.trend === "up"
-                                    ? "bg-accent-cta/15 text-accent-cta"
-                                    : isTicket
-                                      ? "bg-border-list text-nav-mid"
-                                      : "border border-border-list bg-white text-nav-mid",
-                              )}
-                            >
-                              {Number(sel.odds.toFixed(3)).toString()}
-                            </span>
-                            <span className="text-xs text-nav-mid">
-                              1X2: {t(locale, sel.outcomeLabelKey)}
-                            </span>
-                          </div>
-                          {isSinglesMode ? (
-                            <div className="mt-2.5 flex flex-col gap-1.5">
-                              <span className="text-xs text-nav-mid">
-                                {t(locale, "betSlip.normal.betOnThisEvent")}
+                            <div className="mt-2 flex items-center gap-2">
+                              <span
+                                className={cn(
+                                  "inline-flex items-center rounded-full px-2.5 py-0.5 text-sm font-semibold tabular-nums",
+                                  sel.trend === "down"
+                                    ? "bg-live/15 text-live"
+                                    : sel.trend === "up"
+                                      ? "bg-accent-cta/15 text-accent-cta"
+                                      : isTicket
+                                        ? "bg-border-list text-nav-mid"
+                                        : "border border-border-list bg-white text-nav-mid",
+                                )}
+                              >
+                                {Number(sel.odds.toFixed(3)).toString()}
                               </span>
-                              <div className="flex h-6 items-center overflow-hidden rounded-md border border-odds-cell-border bg-white">
-                                <SbTooltip content={t(locale, "betSlip.normal.stakeUnder")}>
-                                  <button
-                                    type="button"
-                                    aria-label={t(locale, "betSlip.normal.decreaseStake")}
-                                    onClick={() =>
-                                      setPerEventStakes((prev) => ({
-                                        ...prev,
-                                        [sel.id]: Math.max(10, (prev[sel.id] ?? 1610) - 50),
-                                      }))
-                                    }
-                                    className="flex size-6 shrink-0 cursor-pointer items-center justify-center border-0 border-r border-odds-cell-border bg-white text-nav-mid transition-colors hover:bg-sidebar-menu-section-band"
-                                  >
-                                    <IconMinus className="size-3" stroke={2} aria-hidden />
-                                  </button>
-                                </SbTooltip>
-                                <input
-                                  type="number"
-                                  min={1}
-                                  value={perEventStakes[sel.id] ?? 1610}
-                                  onChange={(e) => {
-                                    const next = Number(e.target.value);
-                                    setPerEventStakes((prev) => ({
-                                      ...prev,
-                                      [sel.id]:
-                                        Number.isFinite(next) && next >= 0 ? next : 0,
-                                    }));
-                                  }}
-                                  aria-label={t(locale, "betSlip.normal.betOnThisEvent")}
-                                  className="h-full w-full min-w-0 border-0 bg-transparent text-center text-sm text-nav-mid tabular-nums outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                                />
-                                <SbTooltip content={t(locale, "betSlip.normal.stakeOver")}>
-                                  <button
-                                    type="button"
-                                    aria-label={t(locale, "betSlip.normal.increaseStake")}
-                                    onClick={() =>
-                                      setPerEventStakes((prev) => ({
-                                        ...prev,
-                                        [sel.id]: (prev[sel.id] ?? 1610) + 50,
-                                      }))
-                                    }
-                                    className="flex size-6 shrink-0 cursor-pointer items-center justify-center border-0 border-l border-odds-cell-border bg-white text-nav-mid transition-colors hover:bg-sidebar-menu-section-band"
-                                  >
-                                    <IconPlus className="size-3" stroke={2} aria-hidden />
-                                  </button>
-                                </SbTooltip>
-                              </div>
-                              <div className="flex items-center justify-between gap-2 pt-0.5 text-sm font-semibold text-nav-mid">
-                                <span>{t(locale, "betSlip.normal.potentialWinnings")}</span>
-                                <span className="tabular-nums">
-                                  {Number(
-                                    ((perEventStakes[sel.id] ?? 1610) * sel.odds).toFixed(2),
-                                  )}{" "}
-                                  INR
-                                </span>
-                              </div>
+                              <span className="text-xs text-nav-mid">
+                                1X2: {t(locale, sel.outcomeLabelKey)}
+                              </span>
                             </div>
-                          ) : null}
-                        </li>
+                            {isSinglesMode ? (
+                              <div className="mt-2.5 flex flex-col gap-1.5">
+                                <span className="text-xs text-nav-mid">
+                                  {t(locale, "betSlip.normal.betOnThisEvent")}
+                                </span>
+                                <div className="flex h-6 items-center overflow-hidden rounded-md border border-odds-cell-border bg-white">
+                                  <SbTooltip content={t(locale, "betSlip.normal.stakeUnder")}>
+                                    <button
+                                      type="button"
+                                      aria-label={t(locale, "betSlip.normal.decreaseStake")}
+                                      onClick={() =>
+                                        setPerEventStakes((prev) => ({
+                                          ...prev,
+                                          [sel.id]: Math.max(10, (prev[sel.id] ?? 1610) - 50),
+                                        }))
+                                      }
+                                      className="flex size-6 shrink-0 cursor-pointer items-center justify-center border-0 border-r border-odds-cell-border bg-white text-nav-mid transition-colors hover:bg-sidebar-menu-section-band"
+                                    >
+                                      <IconMinus className="size-3" stroke={2} aria-hidden />
+                                    </button>
+                                  </SbTooltip>
+                                  <input
+                                    type="number"
+                                    min={1}
+                                    value={perEventStakes[sel.id] ?? 1610}
+                                    onChange={(e) => {
+                                      const next = Number(e.target.value);
+                                      setPerEventStakes((prev) => ({
+                                        ...prev,
+                                        [sel.id]:
+                                          Number.isFinite(next) && next >= 0 ? next : 0,
+                                      }));
+                                    }}
+                                    aria-label={t(locale, "betSlip.normal.betOnThisEvent")}
+                                    className="h-full w-full min-w-0 border-0 bg-transparent text-center text-sm text-nav-mid tabular-nums outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                  />
+                                  <SbTooltip content={t(locale, "betSlip.normal.stakeOver")}>
+                                    <button
+                                      type="button"
+                                      aria-label={t(locale, "betSlip.normal.increaseStake")}
+                                      onClick={() =>
+                                        setPerEventStakes((prev) => ({
+                                          ...prev,
+                                          [sel.id]: (prev[sel.id] ?? 1610) + 50,
+                                        }))
+                                      }
+                                      className="flex size-6 shrink-0 cursor-pointer items-center justify-center border-0 border-l border-odds-cell-border bg-white text-nav-mid transition-colors hover:bg-sidebar-menu-section-band"
+                                    >
+                                      <IconPlus className="size-3" stroke={2} aria-hidden />
+                                    </button>
+                                  </SbTooltip>
+                                </div>
+                                <div className="flex items-center justify-between gap-2 pt-0.5 text-sm font-semibold text-nav-mid">
+                                  <span>{t(locale, "betSlip.normal.potentialWinnings")}</span>
+                                  <span className="tabular-nums">
+                                    {Number(
+                                      ((perEventStakes[sel.id] ?? 1610) * sel.odds).toFixed(2),
+                                    )}{" "}
+                                    INR
+                                  </span>
+                                </div>
+                              </div>
+                            ) : null}
+                          </li>
                         );
                       })}
                     </ul>

@@ -1,0 +1,104 @@
+"use client";
+
+import { useState } from "react";
+import {
+  IconArrowBackUp,
+  IconArrowsMove,
+  IconBrandAndroid,
+  IconBrandApple,
+  IconBrandWindows,
+  IconX,
+} from "@tabler/icons-react";
+import { cn } from "@/lib/cn";
+import { t } from "@/lib/i18n";
+import type { Locale } from "@/types/sportbook";
+import type { RightRailStreamItem } from "./right-rail-provider";
+
+type RightRailStreamWidgetProps = {
+  locale: Locale;
+  stream: RightRailStreamItem;
+  onClose: (id: string) => void;
+};
+
+export function RightRailStreamWidget({
+  locale,
+  stream,
+  onClose,
+}: RightRailStreamWidgetProps) {
+  const [titleHovered, setTitleHovered] = useState(false);
+
+  return (
+    <section
+      data-region="right-rail-stream-widget"
+      aria-label={t(locale, "match.normal.stream")}
+      className="overflow-hidden rounded-lg bg-nav-mid text-white"
+    >
+      <div className="flex items-center justify-between gap-2 px-2.5 py-1.5">
+        <a
+          href={stream.href}
+          onClick={(e) => e.preventDefault()}
+          onMouseEnter={() => setTitleHovered(true)}
+          onMouseLeave={() => setTitleHovered(false)}
+          onFocus={() => setTitleHovered(true)}
+          onBlur={() => setTitleHovered(false)}
+          className={cn(
+            "truncate text-sm font-medium text-white",
+            titleHovered ? "underline" : "no-underline",
+          )}
+        >
+          {t(
+            locale,
+            titleHovered
+              ? "match.normal.streamGoToMatch"
+              : "match.normal.streamLiveTitle",
+          )}
+        </a>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <button
+            type="button"
+            title={t(locale, "match.normal.streamMoveWindow")}
+            aria-label={t(locale, "match.normal.streamMoveWindow")}
+            className="inline-flex cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-white/90 hover:text-white"
+          >
+            <IconArrowsMove className="size-3.5" stroke={2} aria-hidden />
+          </button>
+          <button
+            type="button"
+            title={t(locale, "match.normal.streamReturnWindow")}
+            aria-label={t(locale, "match.normal.streamReturnWindow")}
+            className="inline-flex cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-white/90 hover:text-white"
+          >
+            <IconArrowBackUp className="size-3.5" stroke={2} aria-hidden />
+          </button>
+          <button
+            type="button"
+            title={t(locale, "match.normal.streamClose")}
+            aria-label={t(locale, "match.normal.streamClose")}
+            onClick={() => onClose(stream.id)}
+            className="inline-flex cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-white/90 hover:text-white"
+          >
+            <IconX className="size-4" stroke={2} aria-hidden />
+          </button>
+        </div>
+      </div>
+
+      <div className="mx-1.5 flex min-h-[9.5rem] flex-col items-center justify-center gap-2.5 bg-[radial-gradient(50%_50%,var(--color-text-primary)_0,var(--color-stream-outer)_100%)] px-3 py-4 text-center">
+        <p className="m-0 text-sm font-medium text-white">
+          {t(locale, "match.normal.streamLoginPrompt")}
+        </p>
+        <button
+          type="button"
+          className="cursor-pointer rounded border-0 bg-accent-cta px-4 py-1.5 text-sm font-semibold text-white uppercase transition-colors hover:bg-accent-cta-hover"
+        >
+          {t(locale, "match.normal.streamLoginButton")}
+        </button>
+      </div>
+
+      <div className="flex items-center justify-end gap-2 px-2.5 py-1">
+        <IconBrandAndroid className="size-3.5 text-white" aria-hidden />
+        <IconBrandApple className="size-3.5 text-white" aria-hidden />
+        <IconBrandWindows className="size-3.5 text-white" aria-hidden />
+      </div>
+    </section>
+  );
+}

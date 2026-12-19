@@ -7,12 +7,16 @@ type MatchMoreMarketsProps = {
   locale: Locale;
   count: number;
   hasNew?: boolean;
+  expanded?: boolean;
+  onToggle?: () => void;
 };
 
 export function MatchMoreMarkets({
   locale,
   count,
   hasNew = false,
+  expanded = false,
+  onToggle,
 }: MatchMoreMarketsProps) {
   const label = t(locale, "match.normal.showAllMarkets");
 
@@ -21,13 +25,16 @@ export function MatchMoreMarkets({
       <button
         type="button"
         data-ui="match-odds-more"
-        tabIndex={-1}
+        aria-expanded={expanded}
         aria-label={label}
+        onClick={onToggle}
         className={cn(
           "group flex h-full w-full cursor-pointer items-center justify-center",
-          "border-0 bg-transparent p-0 transition-colors",
-          "text-sm font-medium text-nav-mid underline",
-          "hover:bg-nav-mid hover:text-white",
+          "border-0 p-0 transition-colors",
+          "text-sm font-medium underline",
+          expanded
+            ? "bg-nav-mid text-white"
+            : "bg-transparent text-nav-mid hover:bg-nav-mid hover:text-white",
           "rounded-none",
         )}
       >
@@ -36,7 +43,10 @@ export function MatchMoreMarkets({
           {hasNew ? (
             <span
               aria-hidden="true"
-              className="absolute -right-2 -top-1 size-1.5 rounded-full bg-score-live group-hover:bg-white"
+              className={cn(
+                "absolute -right-2 -top-1 size-1.5 rounded-full",
+                expanded ? "bg-white" : "bg-score-live group-hover:bg-white",
+              )}
             />
           ) : null}
         </span>

@@ -13,6 +13,8 @@ type OddsCellProps = {
   awayNameKey: string;
   outcome: Outcome;
   compact?: boolean;
+  isLive?: boolean;
+  scoreText?: string;
 };
 
 export function OddsCell({
@@ -22,6 +24,8 @@ export function OddsCell({
   awayNameKey,
   outcome,
   compact = false,
+  isLive,
+  scoreText,
 }: OddsCellProps) {
   const { addSelection, selections } = useBetSlip();
   if (outcome.odds == null) return null;
@@ -49,6 +53,8 @@ export function OddsCell({
             outcomeLabelKey: outcome.labelKey,
             odds: numericOdds,
             trend: outcome.trend,
+            isLive,
+            scoreText,
           })
         }
         className={cn(

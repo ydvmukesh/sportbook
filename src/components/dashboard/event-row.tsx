@@ -2,20 +2,23 @@
 
 import { useState } from "react";
 import {
+  IconBrandYoutube,
   IconChartBar,
   IconChevronDown,
   IconCricket,
   IconList,
-  IconPlayerPlay,
+  IconPlayerPlayFilled,
   IconSoccerField,
   IconTrendingUp,
   IconUsers,
 } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { useRightRail } from "@/components/layout/right-rail-provider";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale, SportEvent } from "@/types/sportbook";
 import { EventRowControls } from "./event-row-controls";
+import { EventMarketsDrawer } from "./event-markets-drawer";
 import { EventMarketsRow } from "./event-markets-row";
 import { MatchMoreMarkets } from "./match-more-markets";
 import { MatchOddsEmpty } from "./match-odds-empty";
@@ -50,8 +53,11 @@ const EVENT_ACTION_BUTTONS = [
 ] as const;
 
 const DEFAULT_SUB_GAMES = [
-  { id: "quick-events", labelKey: "match.normal.subGameQuickEvents", extraMarketsCount: 142 },
-  { id: "stats", labelKey: "match.normal.subGameStats", extraMarketsCount: 37 },
+  { id: "2nd-innings", labelKey: "match.normal.subGame2ndInnings", extraMarketsCount: 10 },
+  { id: "quick-events", labelKey: "match.normal.subGameQuickEvents", extraMarketsCount: 0 },
+  { id: "quick-events-2nd-innings", labelKey: "match.normal.subGameQuickEvents2ndInnings", extraMarketsCount: 8 },
+  { id: "stats", labelKey: "match.normal.subGameStats", extraMarketsCount: 0 },
+  { id: "stats-2nd-innings", labelKey: "match.normal.subGameStats2ndInnings", extraMarketsCount: 48 },
 ] as const;
 
 export function EventRow({
@@ -62,6 +68,9 @@ export function EventRow({
   onTogglePin,
 }: EventRowProps) {
   const [showSubGames, setShowSubGames] = useState(false);
+  const [showAllMarkets, setShowAllMarkets] = useState(false);
+  const [openSubGameId, setOpenSubGameId] = useState<string | null>(null);
+  const { openStream } = useRightRail();
   const eventSlug = event.slug ?? event.id;
   const eventHref = champHref
     ? `${champHref}/${eventSlug}`
@@ -165,15 +174,16 @@ export function EventRow({
                     : formatKickoff(event.startTime, locale)}
               </span>
               {event.isLive ? (
-                <span className="inline-flex items-center gap-1">
+                <span className="inline-flex items-center gap-1.5">
                   {event.streamAvailable ? (
                     <SbTooltip content={t(locale, "match.normal.stream")}>
                       <button
                         type="button"
                         aria-label={t(locale, "match.normal.stream")}
-                        className="inline-flex cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-nav-mid transition-colors hover:text-primary-emphasis"
+                        onClick={() => openStream({ id: event.id, href: eventHref })}
+                        className="inline-flex cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-text-primary transition-colors hover:text-scrollbar-thumb-hover"
                       >
-                        <IconPlayerPlay className="size-3.5" stroke={1.75} aria-hidden />
+                        <IconBrandYoutube className="size-3.5" stroke={1.75} aria-hidden />
                       </button>
                     </SbTooltip>
                   ) : null}
@@ -184,7 +194,7 @@ export function EventRow({
                         <button
                           type="button"
                           aria-label={label}
-                          className="inline-flex cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-text-primary/80 transition-colors hover:text-nav-mid"
+                          className="inline-flex cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-text-primary transition-colors hover:text-scrollbar-thumb-hover"
                         >
                           <Icon className="size-3.5" stroke={1.75} aria-hidden />
                         </button>
@@ -216,49 +226,77 @@ export function EventRow({
             </SbTooltip>
           </div>
         </div>
-        <EventMarketsRow locale={locale} event={event} />
+        <EventMarketsRow
+          locale={locale}
+          event={event}
+          moreExpanded={showAllMarkets}
+          onToggleMore={() => setShowAllMarkets((prev) => !prev)}
+        />
       </article>
+      {showAllMarkets ? (
+        <EventMarketsDrawer locale={locale} event={event} />
+      ) : null}
       {showSubGames
         ? subGames.map((sub) => {
           const label = t(locale, sub.labelKey);
+          const isSubExpanded = openSubGameId === sub.id;
           return (
-            <div
-              key={sub.id}
-              data-ui="match-subgame-row"
-              className="grid grid-cols-[minmax(0,1fr)_auto] items-stretch border-b border-border-list border-l-[0.1875rem] border-l-accent-cta bg-surface-main"
-            >
-              <a
-                href={`${eventHref}/${sub.id}`}
-                onClick={(e) => e.preventDefault()}
-                title={label}
-                className="flex min-w-0 items-center py-2 pl-[0.5625rem] pr-3 text-md font-normal text-text-primary no-underline transition-colors hover:bg-sidebar-menu-section-band hover:underline"
+            <div key={sub.id}>
+              <div
+                data-ui="match-subgame-row"
+                className="grid grid-cols-[minmax(0,1fr)_auto] items-stretch border-b border-border-list border-l-[0.1875rem] border-l-accent-cta bg-surface-main"
               >
-                <span className="truncate">{label}</span>
-              </a>
-              <div className="flex self-stretch items-stretch" aria-hidden="true">
-                <div
-                  className={cn(
-                    "grid w-[13.125rem] grid-cols-3 items-center gap-1.5 border-l border-border-list py-1.5 pl-2.5",
-                    extended && "pr-2.5",
-                  )}
+                <a
+                  href={`${eventHref}/${sub.id}`}
+                  onClick={(e) => e.preventDefault()}
+                  title={label}
+                  className="flex min-w-0 items-center py-2 pl-[0.5625rem] pr-3 text-md font-normal text-text-primary no-underline transition-colors hover:bg-sidebar-menu-section-band hover:underline"
                 >
-                  <MatchOddsEmpty locale={locale} compact={extended} />
-                  <MatchOddsEmpty locale={locale} compact={extended} />
-                  <MatchOddsEmpty locale={locale} compact={extended} />
+                  <span className="truncate">{label}</span>
+                </a>
+                <div className="flex self-stretch items-stretch">
+                  <div
+                    className={cn(
+                      "grid w-[13.125rem] grid-cols-3 items-center gap-1.5 border-l border-border-list py-1.5 pl-2.5",
+                      extended && "pr-2.5",
+                    )}
+                    aria-hidden="true"
+                  >
+                    <MatchOddsEmpty locale={locale} compact={extended} />
+                    <MatchOddsEmpty locale={locale} compact={extended} />
+                    <MatchOddsEmpty locale={locale} compact={extended} />
+                  </div>
+                  {extended ? (
+                    <>
+                      <div
+                        className="grid w-[13.125rem] grid-cols-3 items-center gap-1.5 border-l border-border-list px-2 py-1.5"
+                        aria-hidden="true"
+                      >
+                        <MatchOddsEmpty locale={locale} compact />
+                        <MatchOddsEmpty locale={locale} compact />
+                        <MatchOddsEmpty locale={locale} compact />
+                      </div>
+                      <div className="flex w-[4.625rem] items-stretch justify-center border-l border-border-list">
+                        {sub.extraMarketsCount > 0 ? (
+                          <MatchMoreMarkets
+                            locale={locale}
+                            count={sub.extraMarketsCount}
+                            expanded={isSubExpanded}
+                            onToggle={() =>
+                              setOpenSubGameId((prev) =>
+                                prev === sub.id ? null : sub.id,
+                              )
+                            }
+                          />
+                        ) : null}
+                      </div>
+                    </>
+                  ) : null}
                 </div>
-                {extended ? (
-                  <>
-                    <div className="grid w-[13.125rem] grid-cols-3 items-center gap-1.5 border-l border-border-list px-2 py-1.5">
-                      <MatchOddsEmpty locale={locale} compact />
-                      <MatchOddsEmpty locale={locale} compact />
-                      <MatchOddsEmpty locale={locale} compact />
-                    </div>
-                    <div className="flex w-[4.625rem] items-stretch justify-center border-l border-border-list">
-                      <MatchMoreMarkets locale={locale} count={sub.extraMarketsCount} />
-                    </div>
-                  </>
-                ) : null}
               </div>
+              {isSubExpanded ? (
+                <EventMarketsDrawer locale={locale} event={event} hideSubSections />
+              ) : null}
             </div>
           );
         })

@@ -10,6 +10,8 @@ type SbScrollAreaProps = {
   children: ReactNode;
   className?: string;
   viewportClassName?: string;
+  scrollbarClassName?: string;
+  thumbClassName?: string;
   style?: CSSProperties;
   orientation?: SbScrollAreaOrientation;
   type?: "auto" | "always" | "scroll" | "hover";
@@ -31,6 +33,8 @@ export function SbScrollArea({
   children,
   className,
   viewportClassName,
+  scrollbarClassName,
+  thumbClassName,
   style,
   orientation = "vertical",
   type = "auto",
@@ -71,9 +75,12 @@ export function SbScrollArea({
         <ScrollAreaPrimitive.Scrollbar
           orientation="vertical"
           data-ui="sb-scrollbar-vertical"
-          className="z-10 flex w-[var(--scrollbar-size)] touch-none select-none bg-scrollbar-track p-0 transition-colors"
+          className={cn(
+            "z-10 flex w-[var(--scrollbar-size)] touch-none select-none bg-scrollbar-track p-0 transition-colors",
+            scrollbarClassName,
+          )}
         >
-          <ScrollAreaPrimitive.Thumb className={thumbClass} />
+          <ScrollAreaPrimitive.Thumb className={cn(thumbClass, thumbClassName)} />
         </ScrollAreaPrimitive.Scrollbar>
       ) : null}
 
@@ -81,9 +88,12 @@ export function SbScrollArea({
         <ScrollAreaPrimitive.Scrollbar
           orientation="horizontal"
           data-ui="sb-scrollbar-horizontal"
-          className="z-10 flex h-[var(--scrollbar-size)] flex-col touch-none select-none bg-scrollbar-track p-0 transition-colors"
+          className={cn(
+            "z-10 flex h-[var(--scrollbar-size)] flex-col touch-none select-none bg-scrollbar-track p-0 transition-colors",
+            scrollbarClassName,
+          )}
         >
-          <ScrollAreaPrimitive.Thumb className={thumbClass} />
+          <ScrollAreaPrimitive.Thumb className={cn(thumbClass, thumbClassName)} />
         </ScrollAreaPrimitive.Scrollbar>
       ) : null}
 
