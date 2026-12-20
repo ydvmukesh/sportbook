@@ -30,7 +30,7 @@ const collapsedPeekPanelHoverLg = [
   "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:max-h-[var(--sidebar-max-height)]",
   "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:w-sidebar",
   "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:flex-col",
-  "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:pr-2",
+  "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:pr-1",
   "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:bg-sidebar-column",
   "lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:pointer-events-auto",
 ] as const;
@@ -45,7 +45,7 @@ const collapsedPeekPanelFocusLg = [
   "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:max-h-[var(--sidebar-max-height)]",
   "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:w-sidebar",
   "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:flex-col",
-  "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:pr-2",
+  "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:pr-1",
   "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:bg-sidebar-column",
   "lg:group-data-[collapsed=true]/ls:group-focus-within/ls:pointer-events-auto",
 ] as const;
