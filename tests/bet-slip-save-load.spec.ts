@@ -30,7 +30,8 @@ test("P4.6 save and load bet slip via localStorage", async ({ page }) => {
   await saveBtn.click();
   await expect(panel.getByRole("status")).toContainText("saved");
 
-  await panel.getByRole("button", { name: "Clear" }).click();
+  await panel.getByRole("button", { name: "Clear bet slip" }).click();
+  await page.getByRole("button", { name: "Clear", exact: true }).click();
   await expect(panel).toContainText("Your bet slip is empty");
 
   await saveLoad.getByRole("tab", { name: "Load" }).click();

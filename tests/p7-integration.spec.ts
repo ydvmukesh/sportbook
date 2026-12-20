@@ -68,7 +68,8 @@ test.describe("P7 integration — desktop shell @ desktop-reference", () => {
 
     await saveBtn.click();
     await expect(panel.getByRole("status")).toContainText("saved");
-    await panel.getByRole("button", { name: "Clear" }).click();
+    await panel.getByRole("button", { name: "Clear bet slip" }).click();
+    await page.getByRole("button", { name: "Clear", exact: true }).click();
     await loadBtn.click();
     await expect(panel).toContainText("England");
     await expect(panel).toContainText("Lakers");

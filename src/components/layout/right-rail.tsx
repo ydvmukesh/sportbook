@@ -1,6 +1,7 @@
 "use client";
 
 import { BetSlipPanel } from "@/components/bet-slip/bet-slip-panel";
+import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
 import { RegistrationWidget } from "@/components/registration/registration-widget";
 import { RightRailCollapsedEdge } from "@/components/layout/right-rail-collapsed-edge";
 import { RightRailCollapseButton } from "@/components/layout/right-rail-collapse-button";
@@ -44,6 +45,8 @@ export function RightRail({
   onRetry,
 }: RightRailProps) {
   const { collapsed, activeStreams, closeStream } = useRightRail();
+  const { selections } = useBetSlip();
+  const slipHasSelections = selections.length > 0;
 
   return (
     <aside
@@ -140,7 +143,7 @@ export function RightRail({
                           onClose={closeStream}
                         />
                       ))
-                    ) : (
+                    ) : slipHasSelections ? null : (
                       <RegistrationWidget locale={locale} />
                     )}
                     <div

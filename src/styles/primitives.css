@@ -63,4 +63,8 @@
   --palette-game-hot: #ef5350;
   --palette-game-slots: #ab47bc;
   --palette-game-roulette: #66bb6a;
+  --palette-modal-question: #43a3fa; /* SCREENSHOT_DERIVED — P8.33 clear-slip question circle */
+  --palette-modal-title: #5694c7; /* SCREENSHOT_DERIVED — P8.33 clear-slip title */
+  --palette-modal-body: #3a4758; /* SCREENSHOT_DERIVED — P8.33 clear-slip body copy */
+  --palette-modal-cancel-text: #466079; /* SCREENSHOT_DERIVED — P8.33 CANCEL label */
 }

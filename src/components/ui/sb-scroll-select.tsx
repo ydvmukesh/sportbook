@@ -295,7 +295,7 @@ export function SbScrollSelect({
   const triggerClosed = cn(
     fieldBorder,
     "relative flex w-full cursor-pointer items-center gap-2 rounded-lg",
-    "py-2 pr-9 text-left",
+    "py-1.5 pr-9 text-left",
     hasLeading ? "pl-9" : "pl-3",
   );
 

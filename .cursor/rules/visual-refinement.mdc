@@ -1,240 +1,66 @@
 ---
-description: Screenshot-driven visual match; mandatory measure-then-code loop; P8 gates in AGENTS.md
+description: Screenshot-driven P8 visual match; mandatory measure-then-code; band lock and scope lock (canonical anti-rework)
 alwaysApply: true
 ---
 
 # Screenshot-driven visual refinement
 
-## Permanent screenshot trigger
+When the user attaches a **UI reference screenshot** (or crop) and does not give a different task, treat it as **P8** under [`AGENTS.md`](AGENTS.md). Do **not** re-ask stack or process.
 
-When the user attaches a **UI reference screenshot** (or image crop) and does **not** give a different task, automatically treat it as: **match the on-screen region to that reference as accurately as evidence allows**, under **P8** in [`AGENTS.md`](AGENTS.md). Do **not** ask again for stack or process.
+**Activate skill:** [`.agents/skills/p8-visual-refinement/SKILL.md`](.agents/skills/p8-visual-refinement/SKILL.md) before any P8 turn.
 
-Triggers: attached image, “match this”, “ye match karo”, “exact match”, “next screen”, “P8”, or Hindi/English equivalents with little else.
+**Triggers:** attached image, "match this", "ye match karo", "exact match", "next screen", "P8".
 
-**Default agent workflow:** **measure → diff → user `go` → implement → re-measure** — see **Anti-rework (canonical)**. A green build is never acceptance.
+**Workflow:** measure → diff → user `go` → implement → re-measure. A green build is **never** visual acceptance.
 
----
-
-## Anti-rework (canonical — do not skip)
-
-This is the **only** path. Extra options, guessing, or coding before measurement cause rework.
-
-### Two-turn gate (new intake image)
+## Two-turn gate (new intake image)
 
 | Turn | Agent | Code edits |
 |------|--------|------------|
 | **A** — new/changed screenshot or new P8.n | Intake + stabilize state + browser/CDP measure + asset inventory + **full diff table** | **Forbidden** |
-| **B** — user writes **`go`** / **`implement`** / **`kar do`** | Implement **only** rows user marks or all rows if user said “sab” | Allowed |
-| **C** — after B | Re-measure + **remaining** diff only + `npm run check` | Fixes only for remaining rows |
-| **D** — user **`ACCEPTED`** | Close P8.n in manifest; stop | None unless user opens next band |
+| **B** — `go` / `implement` / `kar do` | Implement **only** approved diff rows / one horizontal band | Allowed |
+| **C** — after B | Re-measure + **remaining** diff only + `lint` + `typecheck`; **ask before build** | Fixes for remaining rows only |
+| **D** — `ACCEPTED` | Close P8.n in `references/user-intake/manifest.json` | None unless next band |
 
-- **“ye match karo” + new image** = Turn **A** only (not Turn B). No exceptions on first sight of a new PNG.
-- **Continuing same P8.n** after user already said `go`: Turn **C** (fix remaining), still no scope creep.
-- **Rework trigger to avoid:** editing tokens/components before Turn A diff; changing two horizontal bands in one Turn B (see band lock below).
+- **New image without `go` in the same message** = Turn **A** only, even if user says "implement".
+- **USER-CORRECTIONS** overrides (e.g. no outer `bg-registration-panel` on right rail) beat older intake PNGs.
+- **Cursor permission locks (2026-12-20):** Do **not** run `npm run build` or the build step of `npm run check` unless the user says yes on that turn. Measure with browser CDP first. If CDP fails, **ask** before running Playwright. All other P8 accuracy gates stay unchanged.
 
-### Band lock (large regions)
+## Band lock (full columns)
 
-If the image shows a **full column** (e.g. whole left sidebar), default **one horizontal band per Turn B**, top → bottom:
+Default **one horizontal band per Turn B**, top → bottom:
 
-1. Collapse + deck stack (Favorite / Recommended / Top competitions)  
-2. Top Games card  
-3. LIVE/SPORTS tabs + ALL bar + sports list  
+1. Collapse + deck stack (Favorite / Recommended / Top competitions)
+2. Top Games card
+3. LIVE/SPORTS tabs + ALL bar + sports list
 
-Same intake PNG may span all bands; still **one band per `go`** unless the user writes **“poora sidebar ek saath”**. State which band Turn B targets in the first line of the implement reply.
+Unless user writes **"poora sidebar ek saath"**, state which band Turn B targets in the first implement reply.
 
-### State freeze (must match screenshot before measure)
+## State freeze (before measure)
 
-Record and enforce in Playwright/browser before capture:
+LIVE vs SPORTS; ALL/stream; deck expanded/collapsed; Top Games slide `n/N`; sidebar collapsed; counts/odds/copy match screenshot. **BLOCKED** in diff if not settable — do not fake UI.
 
-- Tab: LIVE vs SPORTS; sub-tab ALL vs stream  
-- Deck sections expanded/collapsed; Top Games slide index (e.g. **1/5**)  
-- Sidebar collapsed vs expanded  
-- Any visible counts/odds/copy (must match JSON/i18n in same Turn B as that band)
+## Asset + token rules
 
-If state cannot be set in app, list **BLOCKED** in diff table — do not fake UI.
+- Turn A: every icon/crest → AVAILABLE_AND_AUTHORIZED | PLACEHOLDER | BLOCKED; Turn B wires authorized art before color polish.
+- Prefer band-local semantic tokens; avoid changing global `--color-page-bg` / `--color-nav-mid` without blast-radius note in diff.
+- Verified hex → `src/styles/tokens.css` + `@theme`; no raw hex in TSX.
 
-### Asset rule (stops second-pass icon rework)
+## Scope lock
 
-For Turn A, list **every** visible icon/crest in scope with AVAILABLE_AND_AUTHORIZED | PLACEHOLDER | BLOCKED. Turn B for that band **must** wire authorized copies before polish colors on the same control.
-
-### Token rule (stops global rework)
-
-- Prefer **new semantic token** or **band-local utility** over changing `--color-page-bg`, `--color-nav-mid`, or other cross-column tokens unless diff table names blast radius and user `go` covers it.
-- Verified hex → `tokens.css` + `@theme`; never one-off hex in TSX.
-
-### Canonical user message (copy every time — minimal rework)
-
-User should attach image + paste:
-
-```text
-P8 | scope: [e.g. left sidebar — band 2 Top Games only]
-Desktop 1920×1080. Image = truth.
-Turn A only: measure + diff table + assets — NO code until I reply go.
-```
-
-Agent: follow Turn A → wait → Turn B on `go` → Turn C → wait for `ACCEPTED`.
-
----
+User text wins ("sirf left sidebar", "header mat chhedo"). One region per P8.n until `ACCEPTED`. Infer smallest region containing reference UI if scope omitted.
 
 ## Authority
 
 | Source | Role |
 |--------|------|
-| [`AGENTS.md`](AGENTS.md) | Roadmap P0–P8, intake manifest, npm scripts, **ACCEPTED** gates |
-| [`tokens.css`](src/styles/tokens.css) / [`src/app/globals.css`](src/app/globals.css) | Semantic tokens + `@theme` utilities only in TSX |
-| [`reference-palette.css`](src/styles/reference-palette.css) | Archive HSL; no hand-tuning during UI tasks |
-| [`references/desktop.png`](references/desktop.png), crops manifest, user-intake | Visual evidence; **user screen-share beats generic full-page** when both apply |
-| [`references/assets/`](references/assets/) | Authorized art — verify per task, copy to `public/assets/` |
+| [`AGENTS.md`](AGENTS.md) | Roadmap, npm scripts, ACCEPTED gates |
+| [`references/USER-CORRECTIONS.md`](references/USER-CORRECTIONS.md) | User locks |
+| [`references/P8-CHAT-PROMPT.md`](references/P8-CHAT-PROMPT.md) | Copy-paste prompts |
+| [`references/user-intake/manifest.json`](references/user-intake/manifest.json) | P8 intake registry |
+| [`references/assets/`](references/assets/) | Read-only; copy to `public/assets/` when verified |
+| [`.cursor/rules/p8-chat-prompt.mdc`](p8-chat-prompt.mdc) | Turn keywords |
+| [`.cursor/rules/p8-typography-color.mdc`](p8-typography-color.mdc) | Font/color diff gate |
+| [`.cursor/rules/user-corrections.mdc`](user-corrections.mdc) | UI locks |
 
-Discover real paths under `src/components/`, `tests/`, `public/assets/`. **P8 IDs and manifest:** AGENTS.md § P8 only.
-
----
-
-## Scope lock (one image = one region)
-
-1. **User text wins.** Examples: “sirf left sidebar”, “only right rail”, “header mat chhedo”. Never edit out-of-scope regions in the same cycle.
-2. If scope is **not** stated: infer the **smallest** region that fully contains the reference UI in the image; **state it in one sentence** at the start (e.g. “Scope: left sidebar column only, excluding TOP-EVENTS strip above”). Do not expand scope without user approval.
-3. **Screenshot framing:** Match only what the image shows. If the crop includes adjacent chrome the user excluded in text, **ignore** that chrome.
-4. **One region per P8.n** until user **ACCEPTED**; use **band lock** (above) for full columns unless user says “ek saath”.
-5. Do not start the next band or region without a new user `go` or new screenshot.
-
----
-
-## Mandatory workflow (Turn A / B / C detail)
-
-Use whenever a reference image is the task. **cursor-ide-browser** (or equivalent) is required when available — do not rely on code reading alone.
-
-### Step 0 — Intake (before or with first measure)
-
-- Archive image: `references/user-intake/p8-NN-<region>.png`
-- Update [`references/user-intake/manifest.json`](references/user-intake/manifest.json) (`id`, `region`, `componentTargets`, `compareTarget.dataSb` if applicable, `status: IN_PROGRESS`)
-
-### Step 1 — Stabilize app viewport
-
-| Target | Width × height | DPR |
-|--------|----------------|-----|
-| Desktop (default) | **1920 × 1080** | **1** |
-| Mobile (only if image is clearly mobile) | **390 × 844** | **2** |
-
-- `prefers-reduced-motion`, fixed carousel/slide index, consistent mock data, expanded/collapsed states **as in the screenshot** (deck expanded, LIVE tab active, etc.).
-- Navigate local dev URL; wait for layout settle before capture.
-
-### Step 2 — Measure reference + app (no guessing)
-
-**Reference (image):** For each visible UI band in scope, record:
-
-- Box geometry (width, height, padding, gap, alignment) — estimate from image proportions if needed; mark `SCREENSHOT_DERIVED`
-- Colors (background, text, border, CTA) — sample from image; mark `SCREENSHOT_DERIVED`
-- Typography (size, weight, case, line-height) — mark estimate until CDP confirms
-- Icons/assets — note placeholder vs reference art
-
-**App (browser):** On the matching subtree prefer `[data-ui="…"]` or `[data-region="…"]` from intake / component map:
-
-- `browser_take_screenshot` of the region
-- **CDP** `getComputedStyle` + `getBoundingClientRect` for: shell width, row heights, padding/margin/gap, `font-size`, `line-height`, `font-weight`, `color`, `background-color`, `border-*`, `border-radius`, `box-shadow`
-
-**Evidence rule:** If screenshot and live reference site disagree, **screenshot wins**. Live DevTools is allowed **only** to fill gaps the intake image cannot resolve; record as `INSPECTED` in `tokens.css` comment when writing tokens.
-
-### Step 3 — Diff table (required before first code edit)
-
-Produce a **numbered** table the user can scan:
-
-| # | Element / band | Ref color | Ref font-size / weight | App (CDP) | Likely fix (file / token) |
-|---|----------------|-----------|------------------------|-----------|---------------------------|
-
-Legacy 4-column tables are **non-compliant** for new P8 intakes — use the columns above. See [`.cursor/rules/p8-typography-color.mdc`](p8-typography-color.mdc).
-
-Cover **every** checklist row below that applies to the scope. If unknown, write `UNVERIFIED` — do not skip the row.
-
-**Font/color:** At least one row per **distinct color** and **distinct font-size** in scope (or `N/A` + reason).
-
-**Implement without `go`:** If the user sends a **new/changed** screenshot and asks to implement / match closely but does **not** include `go`, treat as **Turn A only** — diff + assets, **no code** (see [`references/P8-CHAT-PROMPT.md`](references/P8-CHAT-PROMPT.md)).
-
-**Turn A (first response to new/changed intake):** complete Steps 0–4; **no app source edits**. End with: *“Reply `go` (+ optional band number) to implement.”*
-
-**Turn B:** implement only approved rows/band; then Step 6 once.
-
-### Step 4 — Asset search (before keeping placeholders)
-
-Search [`references/assets/`](references/assets/) incrementally for icons/crests/art visible in scope. Classify each: **AVAILABLE_AND_AUTHORIZED** | **PLACEHOLDER** | **BLOCKED**. Prefer copy to `public/assets/` when verified.
-
-### Step 5 — Implement (minimal diff)
-
-Priority order:
-
-1. Layout box model and column width (254px sidebar, gaps per AGENTS)
-2. Semantic **tokens** + `@theme` (no raw hex in TSX)
-3. Typography and density (`text-xs`, `text-sm`, tracking, uppercase labels)
-4. Borders, radius, inset shadows, dividers
-5. Authorized assets
-6. Mock JSON/i18n (counts, labels, scores, odds) when visible in reference
-
-Preserve: App Router, client islands, repos/services, i18n, `data-ui` / layout grid attrs.
-
-### Step 6 — Re-measure loop (required)
-
-After each implementation batch:
-
-1. Same viewport + stabilization
-2. New element screenshot vs intake image
-3. Update diff table — **remaining rows only**
-4. Run `npm run check`; run `npm run test:p8-intake` when manifest `compareTarget` is set (if Playwright browsers installed)
-
-**Stop after at most 3 implement/re-measure rounds** per P8.n; report remaining gaps and wait for user visual **ACCEPTED**. Do not claim “pixel-perfect” or match % without intake/crop compare evidence.
-
-### Step 7 — Gate
-
-Mark P8.n **ACCEPTED** only on user approval. Update manifest status + optional `measuredDiffPixelRatio` after compare run.
-
----
-
-## Full visual checklist (apply all in scope)
-
-- Layout: width, height, min/max, flex/grid tracks, alignment, z-index/overlap
-- Spacing: padding, margin, gap, stack dividers
-- Colors: page, column shell, deck rows, tabs active/inactive, white panels, list rows, CTA, live green
-- Typography: family, size, weight, line-height, letter-spacing, uppercase
-- Borders & radius & shadows (including inset `1px` hairlines)
-- Icons & images (size, color, position)
-- Component state in screenshot (expanded deck, active tab, selected row, carousel index)
-- Mock copy and numbers (ALL/stream counts, sport counts, odds, scores)
-- Excluded chrome **not** in user scope — must remain unchanged
-
-Do **not** redesign, simplify, or “modernize”.
-
----
-
-## Design tokens
-
-- Map verified colors to [`tokens.css`](src/styles/tokens.css); expose via [`src/app/globals.css`](src/app/globals.css) `@theme`.
-- Prefer utilities (`bg-sidebar-column`, `text-sm`, `gap-2`) over arbitrary values; use `var(--token-name)` with **double dash** in arbitrary classes.
-- Before changing shared tokens, note blast radius on other sections.
-
----
-
-## Strict restrictions
-
-- No unrelated files, dependencies, or duplicate components
-- No fabricated match percentages
-- No visual acceptance from build green or self-snapshots alone
-- Do not auto-update Playwright regression baselines as acceptance
-- Do not restart roadmap phases or contradict AGENTS
-
----
-
-## User message cheatsheet (agent)
-
-| User says | Agent does |
-|-----------|------------|
-| Screenshot / “match karo” / “exact match” (new PNG) | **Turn A only** — diff + assets, **no code** |
-| `go` / `implement` / `kar do` | **Turn B** — band named in user message or last proposed band |
-| `go band 3` | Turn B for that band only |
-| “poora sidebar ek saath” | Turn B may include all bands in scope; still one re-measure pass |
-| “sirf X” / “only X” | Scope lock X; exclude rest |
-| `ACCEPTED` | Turn D — close P8.n |
-
----
-
-## Regression pointer
-
-Intake compare: [`tests/reference-compare/user-intake-crop.spec.ts`](tests/reference-compare/user-intake-crop.spec.ts) · `npm run test:p8-intake`. Crop harness details: AGENTS.md § Visual comparison protocol.
+End Turn A with: *Reply `go` (+ optional rows/band) to implement.*

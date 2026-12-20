@@ -8,7 +8,6 @@ import {
   IconInfoCircleFilled,
   IconMinus,
   IconPlus,
-  IconSettings,
   IconTrash,
   IconX,
 } from "@tabler/icons-react";
@@ -28,6 +27,7 @@ import { RightRailFavoriteBetWidget } from "@/components/layout/right-rail-favor
 import { RightRailRegistrationFooter } from "@/components/layout/right-rail-registration-footer";
 import type { Locale, RightRailFavoriteBetsFeed } from "@/types/sportbook";
 import { BetSlipSaveLoad } from "./bet-slip-save-load";
+import { ClearBetSlipDialog } from "./clear-bet-slip-dialog";
 import { useBetSlip } from "./bet-slip-provider";
 
 type CouponTab = "slip" | "myBets";
@@ -67,6 +67,25 @@ const ODDS_POLICY_OPTIONS: SbScrollSelectOption[] = [
   { id: "any", labelKey: "betSlip.normal.oddsAcceptAny" },
 ];
 
+function CouponSettingsIcon({ className }: { className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={cn("inline-block bg-nav-mid", className)}
+      style={{
+        maskImage: "url(/assets/ui/icon-settings.svg)",
+        WebkitMaskImage: "url(/assets/ui/icon-settings.svg)",
+        maskRepeat: "no-repeat",
+        WebkitMaskRepeat: "no-repeat",
+        maskPosition: "center",
+        WebkitMaskPosition: "center",
+        maskSize: "contain",
+        WebkitMaskSize: "contain",
+      }}
+    />
+  );
+}
+
 /** P8.8 — reference segmented tabs (mirrors registration chrome). */
 export function BetSlipPanel({
   locale,
@@ -77,6 +96,7 @@ export function BetSlipPanel({
 }: BetSlipPanelProps) {
   const [couponTab, setCouponTab] = useState<CouponTab>("slip");
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [clearConfirmOpen, setClearConfirmOpen] = useState(false);
   const [stake, setStake] = useState(300);
   const [multiBetType, setMultiBetType] = useState<string>("accumulator");
   const [perEventStakes, setPerEventStakes] = useState<Record<string, number>>({});
@@ -149,6 +169,7 @@ export function BetSlipPanel({
         {!hideTabs ? (
           <SbSegmentedTabs
             layout="flush"
+            uppercase={false}
             className="shrink-0 px-0 pt-0"
             ariaLabel={t(locale, "betSlip.normal.tabsLabel")}
             value={effectiveTab}
@@ -183,7 +204,7 @@ export function BetSlipPanel({
                 className="flex flex-col p-2"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-medium tracking-wide text-nav-mid uppercase">
+                  <span className="text-sm font-medium tracking-wide text-nav-mid">
                     {t(locale, "shell.normal.betSlipEmpty")}
                   </span>
                   <div className="flex items-center gap-1.5">
@@ -203,11 +224,7 @@ export function BetSlipPanel({
                         )}
                         aria-label={t(locale, "betSlip.normal.settings")}
                       >
-                        <IconSettings
-                          className="h-4 w-4 text-nav-mid transition-transform duration-900 ease group-hover/settings:rotate-120"
-                          stroke={1.75}
-                          aria-hidden
-                        />
+                        <CouponSettingsIcon className="size-4 transition-transform duration-900 ease group-hover/settings:rotate-120" />
                       </button>
                     </SbTooltip>
                   </div>
@@ -504,14 +521,18 @@ export function BetSlipPanel({
                           }}
                         />
                       </div>
-                      <SbTooltip content={t(locale, "betSlip.normal.clearAll")}>
+                      <SbTooltip
+                        content={t(locale, "betSlip.normal.clearAll")}
+                        side="top"
+                        align="end"
+                      >
                         <button
                           type="button"
-                          onClick={clearAll}
+                          onClick={() => setClearConfirmOpen(true)}
                           aria-label={t(locale, "betSlip.normal.clearAll")}
-                          className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md border-0 bg-sidebar-row-active text-nav-mid transition-colors hover:bg-sidebar-row-hover"
+                          className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md border-0 bg-sidebar-row-active text-nav-mid transition-colors hover:bg-sidebar-row-hover"
                         >
-                          <IconTrash className="size-4" stroke={1.75} aria-hidden />
+                          <IconTrash className="size-3.5" stroke={1.75} aria-hidden />
                         </button>
                       </SbTooltip>
                     </div>
@@ -532,27 +553,31 @@ export function BetSlipPanel({
                               type="button"
                               onClick={() => setSettingsOpen((prev) => !prev)}
                               aria-label={t(locale, "betSlip.normal.settings")}
-                              className="flex size-7 cursor-pointer items-center justify-center rounded-md border-0 bg-sidebar-row-active text-nav-mid transition-colors hover:bg-sidebar-row-hover"
+                              className="flex size-6 cursor-pointer items-center justify-center rounded-md border-0 bg-sidebar-row-active text-nav-mid transition-colors hover:bg-sidebar-row-hover"
                             >
-                              <IconSettings className="size-3.5" stroke={1.75} aria-hidden />
+                              <CouponSettingsIcon className="size-3" />
                             </button>
                           </SbTooltip>
                         ) : null}
                       </div>
                     </div>
-
+                    <div
+                      data-ui="bet-slip-stake-divider"
+                      className="h-px w-full bg-bet-slip-divider"
+                      aria-hidden
+                    />
                     <div className="flex flex-col gap-1.5">
                       <span className="text-sm text-nav-mid">
                         {t(locale, "betSlip.normal.stakeAmount")}
                       </span>
                       <div className="flex items-center gap-1.5">
-                        <div className="flex h-6 flex-1 items-center overflow-hidden rounded-md border border-odds-cell-border bg-white">
+                        <div className="flex h-6 flex-1 items-center overflow-hidden rounded-md border border-bet-slip-divider bg-white">
                           <SbTooltip content={t(locale, "betSlip.normal.stakeUnder")}>
                             <button
                               type="button"
                               aria-label={t(locale, "betSlip.normal.decreaseStake")}
                               onClick={() => setStake((prev) => Math.max(10, prev - 50))}
-                              className="flex size-6 shrink-0 cursor-pointer items-center justify-center border-0 border-r border-odds-cell-border bg-white text-nav-mid transition-colors hover:bg-sidebar-menu-section-band"
+                              className="flex size-6 shrink-0 cursor-pointer items-center justify-center border-0 border-r border-bet-slip-divider bg-white text-nav-mid transition-colors hover:bg-sidebar-menu-section-band"
                             >
                               <IconMinus className="size-3" stroke={2} aria-hidden />
                             </button>
@@ -573,7 +598,7 @@ export function BetSlipPanel({
                               type="button"
                               aria-label={t(locale, "betSlip.normal.increaseStake")}
                               onClick={() => setStake((prev) => prev + 50)}
-                              className="flex size-6 shrink-0 cursor-pointer items-center justify-center border-0 border-l border-odds-cell-border bg-white text-nav-mid transition-colors hover:bg-sidebar-menu-section-band"
+                              className="flex size-6 shrink-0 cursor-pointer items-center justify-center border-0 border-l border-bet-slip-divider bg-white text-nav-mid transition-colors hover:bg-sidebar-menu-section-band"
                             >
                               <IconPlus className="size-3" stroke={2} aria-hidden />
                             </button>
@@ -584,9 +609,9 @@ export function BetSlipPanel({
                             type="button"
                             onClick={() => setSettingsOpen((prev) => !prev)}
                             aria-label={t(locale, "betSlip.normal.settings")}
-                            className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md border-0 bg-sidebar-row-active text-nav-mid transition-colors hover:bg-sidebar-row-hover"
+                            className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md border-0 bg-sidebar-row-active text-nav-mid transition-colors hover:bg-sidebar-row-hover"
                           >
-                            <IconSettings className="size-4" stroke={1.75} aria-hidden />
+                            <CouponSettingsIcon className="size-3.5" />
                           </button>
                         </SbTooltip>
                       </div>
@@ -596,13 +621,19 @@ export function BetSlipPanel({
                             key={chip}
                             type="button"
                             onClick={() => setStake((prev) => prev + chip)}
-                            className="h-7 cursor-pointer rounded-md border-0 bg-sidebar-row-active text-sm font-medium text-nav-mid tabular-nums transition-colors hover:bg-sidebar-row-hover"
+                            className="h-6 cursor-pointer rounded-md border-0 bg-sidebar-row-active text-sm font-medium text-nav-mid tabular-nums transition-colors hover:bg-sidebar-row-hover"
                           >
                             +{chip}
                           </button>
                         ))}
                       </div>
                     </div>
+
+                    <div
+                      data-ui="bet-slip-stake-divider"
+                      className="h-px w-full bg-bet-slip-divider"
+                      aria-hidden
+                    />
 
                     <div className="flex items-center justify-between gap-2 text-sm text-nav-mid">
                       <span>{t(locale, "betSlip.normal.maximumStake")}</span>
@@ -626,6 +657,7 @@ export function BetSlipPanel({
                         defaultOptionId="increase"
                         ariaLabel={t(locale, "betSlip.normal.whenOddsChange")}
                         searchable={false}
+                        className="[&_[role=combobox]]:h-control [&_[role=combobox]]:py-0"
                       />
                     </div>
 
@@ -685,7 +717,9 @@ export function BetSlipPanel({
                 <span className="tabular-nums">{potentialWinnings} INR</span>
               </div>
             </SmoothCollapse>
-            <RightRailRegistrationFooter locale={locale} />
+            {selections.length === 0 ? (
+              <RightRailRegistrationFooter locale={locale} />
+            ) : null}
           </div>
           {settingsOpen ? (
             <div
@@ -760,6 +794,15 @@ export function BetSlipPanel({
           <BetSlipSaveLoad locale={locale} />
         </div>
       ) : null}
+      <ClearBetSlipDialog
+        locale={locale}
+        open={clearConfirmOpen}
+        onCancel={() => setClearConfirmOpen(false)}
+        onConfirm={() => {
+          clearAll();
+          setClearConfirmOpen(false);
+        }}
+      />
     </section>
   );
 }

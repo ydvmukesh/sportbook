@@ -68,6 +68,11 @@
   --color-express-surface: var(--color-express-surface);
   --color-express-band: var(--color-express-band);
   --color-odds-cell-border: var(--color-odds-cell-border);
+  --color-bet-slip-divider: var(--color-bet-slip-divider);
+  --color-modal-question: var(--color-modal-question);
+  --color-modal-title: var(--color-modal-title);
+  --color-modal-body: var(--color-modal-body);
+  --color-modal-cancel-text: var(--color-modal-cancel-text);
   --color-booster-bg: var(--color-booster-bg);
   --color-market-highlight: var(--color-market-highlight);
   --color-stream-outer: var(--color-stream-outer);
@@ -100,6 +105,7 @@
   --text-sm: var(--font-size-sm);
   --text-md: var(--font-size-md);
   --text-base: var(--font-size-base);
+  --text-clear-modal-title: var(--font-size-clear-modal-title);
   --font-weight-regular: var(--font-weight-regular);
   --font-weight-medium: var(--font-weight-medium);
   --font-weight-semibold: var(--font-weight-semibold);

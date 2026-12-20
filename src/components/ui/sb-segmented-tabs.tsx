@@ -27,6 +27,8 @@ export type SbSegmentedTabsProps = {
   layout?: SbSegmentedTabsLayout;
   className?: string;
   listClassName?: string;
+  /** Flush LIVE/SPORTS stay uppercase. Coupon tabs can opt out. */
+  uppercase?: boolean;
   /** Per-item tooltip side when `item.tooltip` is set; flush defaults to `top`. */
   tooltipSide?: SbTooltipSideProp;
   "data-ui"?: string;
@@ -50,18 +52,20 @@ export function segmentedTabTriggerClass({
   active,
   chrome,
   rounded = "none",
+  uppercase = true,
   className,
 }: {
   active: boolean;
   chrome: TabChrome;
   rounded?: "start" | "end" | "none";
+  uppercase?: boolean;
   className?: string;
 }) {
   return cn(
     "flex h-control min-h-control w-full min-w-0 flex-1 cursor-pointer items-center justify-center gap-1 border-0",
     "px-2 text-md font-medium",
     chrome === "column" ? tabHoverColumn : tabHoverCard,
-    chrome === "column" && "uppercase tracking-wide",
+    chrome === "column" && uppercase && "uppercase tracking-wide",
     "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
     rounded === "start" && "rounded-l-lg",
     rounded === "end" && "rounded-r-lg",
@@ -105,11 +109,13 @@ export function SbSegmentedTabs({
   layout = "inset",
   className,
   listClassName,
+  uppercase,
   tooltipSide,
   "data-ui": dataUi,
   "data-region": dataRegion,
 }: SbSegmentedTabsProps) {
   const chrome = chromeForLayout(layout);
+  const resolvedUppercase = uppercase ?? layout === "flush";
   const resolvedTooltipSide = tooltipSide ?? (layout === "flush" ? "top" : "auto");
 
   return (
@@ -135,6 +141,7 @@ export function SbSegmentedTabs({
                 active,
                 chrome,
                 rounded: roundedForIndex(index, items.length, layout),
+                uppercase: resolvedUppercase,
               })}
             >
               {item.label}

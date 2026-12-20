@@ -93,6 +93,7 @@
 | Bonus ribbon | **BONUS ON YOUR 1ST DEPOSIT** — `SbButton` `variant="primary"` + `href` (clickable; no `pointer-events-none`). |
 | Tab strip | Shared [`SbSegmentedTabs`](../src/components/ui/sb-segmented-tabs.tsx): **active** `bg-primary`; **inactive** `inset` → `bg-sidebar-row-active` + `text-nav-mid`, hover `bg-primary/80`; **inactive** `flush` (LIVE/SPORTS) → `bg-primary-hover` + `text-nav-toggle-text`, hover `bg-primary-emphasis` + `text-nav-toggle-text-hover` (`#95aec4`). Optional `item.tooltip` on inset + flush (reg, bet slip, LIVE/SPORTS). |
 | Bet slip (P8.8 / P8.11) | `data-region="right-rail-bet-slip-band"` wraps panel + `right-rail-registration-cta`; favorite embedded when empty; flat inner slip (no nested card); mobile app below flyout scroll. Intake compare `p8-11-right-rail-bet-slip-band.png`. |
+| Bet slip stake band (P8.32) | Filled slip: stake stepper, quick chips, and stake-row settings gear **24px**; **1px** divider `#bfcfde` (`border-bet-slip-divider` / `bg-bet-slip-divider`) between chips and **Maximum stake**; stake field border same divider color. Odds-change select **32px** (`h-control`). Do not restore the missing divider or the 32px stake-row gear. |
 | Mobile app promo | Header `bg-primary`; platform tab **selected** `bg-primary-hover`; tab hover `bg-primary-emphasis`. |
 | Favorite bet CTA | `SbButton` `primary`; widget shell `bg-surface-main`. |
 | Collapsed edge | Bet slip strip `bg-primary` + `hover:bg-primary-hover` (registration strip stays CTA green). |

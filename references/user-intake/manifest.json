@@ -6,7 +6,7 @@
     "dpr": 1,
     "playwrightProject": "desktop-reference"
   },
-  "nextId": "P8.21",
+  "nextId": "P8.34",
   "entries": [
     {
       "id": "P8.0",
@@ -502,6 +502,62 @@
       ],
       "status": "IN_PROGRESS",
       "evidenceNotes": "All time dropdown opens 4 items: All time, Hourly >, Daily >, For the period >; hovering/selecting Hourly highlights row (#d4dee8), flips chevron to <, and opens right submenu (Next hour, Next 2 hours, Next 3 hours, Next 6 hours, Next 12 hours, Next 24 hours) SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.30",
+      "received": "2026-12-20",
+      "viewport": "1920x1080",
+      "region": "bet-slip-clear-tooltip",
+      "file": "p8-30-clear-bet-slip-tooltip-hover.png",
+      "componentTargets": [
+        "src/components/bet-slip/bet-slip-panel.tsx",
+        "src/components/a11y/sb-tooltip.tsx",
+        "src/messages/en.json",
+        "src/styles/tokens.css",
+        "src/app/globals.css"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "Filled accumulator slip; trash clear control with tooltip 'Clear bet slip' above, arrow down. Hover + click crops are byte-identical. Adjacent Accumulator select, overall odds 2.741, settings gear. SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.31",
+      "received": "2026-12-20",
+      "viewport": "1920x1080",
+      "region": "bet-slip-your-bets-header",
+      "file": "p8-31-bet-slip-your-bets-header.png",
+      "componentTargets": [
+        "src/components/bet-slip/bet-slip-panel.tsx",
+        "src/components/ui/sb-segmented-tabs.tsx",
+        "src/messages/en.json"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "Crop shows BET SLIP / MY BETS tabs and YOUR BETS + settings gear. User chat: uppercase nahi. SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.32",
+      "received": "2026-12-20",
+      "viewport": "1920x1080",
+      "region": "bet-slip-stake-band",
+      "file": "p8-32-bet-slip-stake-ref.png",
+      "componentTargets": [
+        "src/components/bet-slip/bet-slip-panel.tsx",
+        "src/messages/en.json"
+      ],
+      "status": "ACCEPTED",
+      "evidenceNotes": "User ACCEPTED 2026-12-20. Stake stepper, chips, and stake-row gear 24px; 1px #bfcfde divider above Maximum stake; odds-change select 32px. App crop p8-32-bet-slip-stake-app.png."
+    },
+    {
+      "id": "P8.33",
+      "received": "2026-12-20",
+      "viewport": "1920x1080",
+      "region": "clear-bet-slip-modal",
+      "file": "p8-33-clear-bet-slip-modal.png",
+      "componentTargets": [
+        "src/components/bet-slip/bet-slip-panel.tsx",
+        "src/messages/en.json"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "User chat: clear bet slip click pe modal show hoga. Ref: centered white confirm dialog — ? icon, Clear bet slip?, body copy, CLEAR / CANCEL, close X, dimmed overlay. SCREENSHOT_DERIVED."
     }
   ],
   "entrySchema": {

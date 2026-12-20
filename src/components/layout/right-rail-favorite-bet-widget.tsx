@@ -59,7 +59,7 @@ export function RightRailFavoriteBetWidget({
       aria-labelledby="sb-favorite-bet-heading"
       className={cn(
         "shrink-0 rounded-md bg-surface-main",
-        embedded ? "p-2.5" : "p-2",
+        embedded ? "p-2" : "p-2",
       )}
     >
       <header

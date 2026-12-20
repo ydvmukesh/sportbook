@@ -1,32 +1,32 @@
 ---
-description: P8 copy-paste prompts — two-message Turn A/go; anti-rework; typography rule cross-link
+description: P8 copy-paste prompts — two-message Turn A/go; reply keywords; INSPECTED row 0
 alwaysApply: true
 ---
 
 # P8 chat prompts
 
-**Full templates:** [`references/P8-CHAT-PROMPT.md`](references/P8-CHAT-PROMPT.md)  
-**Typography/color gate:** [`.cursor/rules/p8-typography-color.mdc`](p8-typography-color.mdc)  
-**Workflow:** [`.cursor/rules/visual-refinement.mdc`](visual-refinement.mdc) · **Locks:** [`references/USER-CORRECTIONS.md`](references/USER-CORRECTIONS.md)
-
-## Triggers
-
-Screenshot + match / P8 / `ye match karo` / “implement reference” / “image to code” → **P8** (do not re-ask stack).
+**Templates:** [`references/P8-CHAT-PROMPT.md`](references/P8-CHAT-PROMPT.md)  
+**Typography/color:** [`.cursor/rules/p8-typography-color.mdc`](p8-typography-color.mdc)  
+**Workflow:** [`.cursor/rules/visual-refinement.mdc`](visual-refinement.mdc)  
+**Locks:** [`references/USER-CORRECTIONS.md`](references/USER-CORRECTIONS.md)  
+**Skill:** [`.agents/skills/p8-visual-refinement/SKILL.md`](.agents/skills/p8-visual-refinement/SKILL.md)
 
 ## Hard gates
 
-1. **New or changed image** without user `go` in the same message → **Turn A only** (diff + CDP font/color, **no code**), even if user says “implement”.
-2. **User INSPECTED** hex or font size in chat → **diff row 0**; Turn B must apply before guessing.
-3. **USER-CORRECTIONS** layout overrides (e.g. no outer `bg-registration-panel` on right rail) **beat** restoring from intake PNG.
+1. New/changed image without `go` in the same message → **Turn A only** (diff + CDP font/color, **no code**).
+2. User INSPECTED hex/font in chat → **diff row #0**; Turn B applies before guessing.
+3. USER-CORRECTIONS beats restoring from intake PNG.
+4. Do **not** run production build unless the user says yes on that turn. Ask first.
+5. Measure with browser CDP first. If CDP fails, ask before Playwright.
 
 ## Reply keywords
 
 | User | Agent turn |
 |------|------------|
-| Turn A block / new image + scope | Turn A |
-| `go` / `kar do` / `implement` | Turn B (approved rows only) |
+| New image + scope | Turn A |
+| `go` / `kar do` / `implement` | Turn B |
 | Gap list after visual check | Turn C |
-| `ACCEPTED` | Close P8.n manifest |
+| `ACCEPTED` | Close P8.n in manifest |
 
 ## Canonical Turn A one-liner
 
@@ -34,5 +34,3 @@ Screenshot + match / P8 / `ye match karo` / “implement reference” / “image
 P8 | scope: [region]
 Desktop 1920×1080. Image = truth. USER-CORRECTIONS.md. Turn A only: CDP diff incl. color + font per control — NO code until go.
 ```
-
-End Turn A: *Reply `go` (+ optional rows/band) to implement.*
