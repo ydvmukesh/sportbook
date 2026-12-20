@@ -59,7 +59,7 @@ export function SidebarSportIcon({
   }
 
   if (token === "player") {
-    return <IconUserCircle className={`${className} text-nav-mid`} stroke={1.75} aria-hidden />;
+    return <IconUserCircle className={className} stroke={1.75} aria-hidden />;
   }
 
   if (token === "flag:in") {

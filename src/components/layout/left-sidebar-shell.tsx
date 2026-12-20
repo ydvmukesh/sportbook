@@ -146,7 +146,7 @@ export function LeftSidebarShell({
                 {deck}
               </div>
               <div
-                className="flex flex-col"
+                className="flex flex-col text-text-primary"
                 data-region="left-sidebar-body"
               >
                 {children}

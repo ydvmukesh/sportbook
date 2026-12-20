@@ -17,7 +17,7 @@ function StreamIcon() {
 }
 
 function CollapseAllIcon() {
-  return <IconChevronsUp className="h-4 w-4 shrink-0" stroke={1.75} aria-hidden />;
+  return <IconChevronsUp className="size-4.5 shrink-0" stroke={2} aria-hidden />;
 }
 
 function GlobeIcon() {
@@ -81,7 +81,7 @@ export function LeftSidebarLiveMenuHeader({
           </SbTooltip>
         </li>
       </ul>
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-1">
         {hasExpandedRows ? (
           <SbTooltip
             content={t(locale, "sidebar.normal.collapseAll")}
