@@ -1,0 +1,87 @@
+{
+  "buildId": "uqlh9eStGA7qP92hLCtsk",
+  "buildIdTime": "2026-12-20T18:16:27",
+  "exitCode": 0,
+  "routes": [
+    "/ static",
+    "/_not-found static",
+    "/en/live/[matchId] partial prerender"
+  ],
+  "productionCss": [
+    {
+      "file": "static/chunks/1e9s_25ws2hmh.css",
+      "bytes": 104640
+    }
+  ],
+  "productionJs": [
+    [
+      "2cjtnc8ro6xsz.js",
+      433428
+    ],
+    [
+      "2n_x2qi7t-hbw.js",
+      229413
+    ],
+    [
+      "2l2el08-6a-k3.js",
+      182186
+    ],
+    [
+      "0cz1d0mv5g_q7.js",
+      112594
+    ],
+    [
+      "1xt7ni8k6v5g_.js",
+      24259
+    ],
+    [
+      "3-tnfsmfboyis.js",
+      14024
+    ],
+    [
+      "turbopack-2lihmh2pdnr2x.js",
+      10548
+    ],
+    [
+      "_buildManifest.js",
+      219
+    ],
+    [
+      "_ssgManifest.js",
+      115
+    ],
+    [
+      "_clientMiddlewareManifest.js",
+      96
+    ]
+  ],
+  "productionJsTotalBytes": 1006882,
+  "fontFilesEmitted": 9,
+  "fontManifestPreload": [
+    "static/media/c5f006ccf96c15fe-s.p.0a0h245ktd4x0.woff2"
+  ],
+  "shadowDeclarations": [
+    {
+      "index": 21445,
+      "value": "var(--shadow-bet-slip-popover)"
+    },
+    {
+      "index": 95351,
+      "value": "0 .125rem .625rem #0003"
+    }
+  ],
+  "chunkStringHits": {
+    "DayPicker": "2cjtnc8ro6xsz.js",
+    "sb_markets_drawer": "2cjtnc8ro6xsz.js",
+    "BaselineOdds": "2cjtnc8ro6xsz.js",
+    "stake-settings": "2cjtnc8ro6xsz.js",
+    "EventMarketsDrawer": "not found as literal",
+    "CORE_MARKETS": "not found as literal",
+    "react-day-picker": "not found as literal"
+  },
+  "htmlDecodedBytesFromInvokeWebRequest": {
+    "home": 454987,
+    "live": 307124
+  },
+  "note": "HTML lengths are PowerShell RawContentLength of the decoded response, not CDP encoded bytes. Dev .next/dev files are excluded."
+}

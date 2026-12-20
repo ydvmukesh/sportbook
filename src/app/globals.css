@@ -113,6 +113,7 @@
   --leading-base: var(--line-height-base);
   --leading-tooltip: var(--line-height-tooltip);
   --shadow-tooltip: var(--shadow-tooltip);
+  --shadow-bet-slip-popover: var(--shadow-bet-slip-popover);
   --height-top-events: var(--layout-top-events-height);
   --min-height-match-row: var(--layout-match-row-min-height);
   --min-height-express-panel: var(--layout-express-panel-min-height);
@@ -182,6 +183,30 @@
 
   to {
     opacity: 1;
+  }
+}
+
+@keyframes sb-popover-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sb-popover-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(0.5rem);
   }
 }
 

@@ -6,7 +6,7 @@
     "dpr": 1,
     "playwrightProject": "desktop-reference"
   },
-  "nextId": "P8.34",
+  "nextId": "P8.37",
   "entries": [
     {
       "id": "P8.0",
@@ -558,6 +558,57 @@
       ],
       "status": "IN_PROGRESS",
       "evidenceNotes": "User chat: clear bet slip click pe modal show hoga. Ref: centered white confirm dialog — ? icon, Clear bet slip?, body copy, CLEAR / CANCEL, close X, dimmed overlay. SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.34",
+      "received": "2026-12-20",
+      "viewport": "1920x1080",
+      "region": "bet-slip-baseline-odds",
+      "file": "p8-34-baseline-odds-panel.png",
+      "componentTargets": [
+        "src/components/bet-slip/bet-slip-panel.tsx",
+        "src/messages/en.json"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "User chat: on click. Hover crop p8-34-overall-odds-gear.png: overall-odds gear tooltip Settings. Click crop: white BASELINE ODDS card — info icon, close X, Set baseline odds input, Cancel request if the score changes, green SAVE + trash, Potential winnings, REGISTRATION. App click currently opens BET SLIP SETTINGS. SCREENSHOT_DERIVED. Round 2 (user, 2026-12-20): p8-34-baseline-odds-ref-tooltip.png vs p8-34-baseline-odds-app-user.png — missing 1px divider under title, card border #d4dee8, all-round shadow, tighter spacing (checkbox label wraps in app), info tooltip copy, overlay over stake band, slide-up + fade enter/exit.",
+      "relatedFiles": [
+        "p8-34-baseline-odds-ref-tooltip.png",
+        "p8-34-baseline-odds-app-user.png"
+      ]
+    },
+    {
+      "id": "P8.35",
+      "received": "2026-12-20",
+      "viewport": "1920x1080",
+      "region": "bet-slip-settings-card",
+      "file": "p8-35-bet-slip-settings-card.png",
+      "componentTargets": [
+        "src/components/bet-slip/bet-slip-panel.tsx",
+        "src/components/bet-slip/baseline-odds-panel.tsx",
+        "src/components/ui/sb-popover-card.tsx",
+        "src/components/ui/sb-checkbox.tsx"
+      ],
+      "status": "IMPLEMENTED",
+      "evidenceNotes": "User chat: same slide-up + fade on BET SLIP SETTINGS; reusable SbPopoverCard (title, children, optional info/close/footer) shared with BASELINE ODDS; SbCheckbox shared. Intake image shows Save in title case at ~32px (not uppercase). Turn B complete; awaiting ACCEPTED. SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.36",
+      "received": "2026-12-20",
+      "viewport": "1920x1080",
+      "region": "bet-slip-stake-settings",
+      "file": "p8-36-stake-settings-card.png",
+      "componentTargets": [
+        "src/components/bet-slip/bet-slip-panel.tsx",
+        "src/components/bet-slip/stake-settings-panel.tsx",
+        "src/components/ui/sb-popover-card.tsx",
+        "src/messages/en.json"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "User images (no text): p8-36-stake-gear-hover.png — stake-row gear tooltip Settings; p8-36-stake-settings-card.png — click opens STAKE card (increment 100, three quick amounts 10/600/1500, green SAVE). App stake-row gear opens BET SLIP SETTINGS. SCREENSHOT_DERIVED.",
+      "relatedFiles": [
+        "p8-36-stake-gear-hover.png",
+        "p8-36-stake-settings-card.png"
+      ]
     }
   ],
   "entrySchema": {

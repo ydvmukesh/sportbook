@@ -1,0 +1,237 @@
+{
+  "environment": {
+    "viewportDesktop": {
+      "w": 1920,
+      "h": 1080,
+      "dpr": 1
+    },
+    "viewportMobile": {
+      "w": 390,
+      "h": 844,
+      "dpr": 2
+    },
+    "cacheDisabledForCold": true,
+    "throttling": "none",
+    "server": "http://127.0.0.1:3000 production next start",
+    "browser": "Cursor/3.34.14 Chrome/150.0.7871.250"
+  },
+  "desktopHomeCold": [
+    {
+      "run": 1,
+      "ttfb": 168.1,
+      "fcp": 948,
+      "lcpMs": 948,
+      "lcp": "P registration legal text",
+      "cls": 0.00116,
+      "htmlTransfer": 37147,
+      "htmlEncoded": 36847,
+      "htmlDecoded": 454987,
+      "jsTransfer": 257793,
+      "cssTransfer": 18584,
+      "fontTransfer": 37820,
+      "imageTransfer": 18622,
+      "rscFetchTransfer": 6621,
+      "requests": 36,
+      "dom": 2889,
+      "heroIndex": "0",
+      "heroImg": false
+    },
+    {
+      "run": 2,
+      "ttfb": 28.5,
+      "fcp": 1244,
+      "lcpMs": 1244,
+      "lcp": "P registration legal text",
+      "cls": 0.00116,
+      "htmlTransfer": 37147,
+      "jsTransfer": 257793,
+      "cssTransfer": 18584,
+      "fontTransfer": 37820,
+      "imageTransfer": 18622,
+      "requests": 37,
+      "dom": 2889
+    },
+    {
+      "run": 3,
+      "ttfb": 18.9,
+      "fcp": 2040,
+      "lcpMs": 2040,
+      "lcp": "P registration legal text",
+      "cls": 0.00116,
+      "htmlTransfer": 37147,
+      "jsTransfer": 257793,
+      "cssTransfer": 18584,
+      "fontTransfer": 37820,
+      "imageTransfer": 18622,
+      "requests": 37
+    }
+  ],
+  "desktopHomeWarm": [
+    {
+      "run": 1,
+      "ttfb": 129.5,
+      "fcp": 2168,
+      "htmlTransfer": 300,
+      "js": 0,
+      "css": 0,
+      "font": 0,
+      "img": 3900,
+      "fetch": 6621
+    },
+    {
+      "run": 2,
+      "ttfb": 13.7,
+      "fcp": 2040,
+      "htmlTransfer": 300,
+      "js": 0,
+      "css": 0,
+      "font": 0,
+      "img": 3900,
+      "fetch": 6621
+    },
+    {
+      "run": 3,
+      "ttfb": 6.6,
+      "fcp": 2028,
+      "htmlTransfer": 300,
+      "js": 0,
+      "css": 0,
+      "font": 0,
+      "img": 3900,
+      "fetch": 6621
+    }
+  ],
+  "liveCold": [
+    {
+      "run": 1,
+      "ttfb": 32.1,
+      "fcp": 2072,
+      "lcpMs": 2072,
+      "cls": 0.000049,
+      "htmlTransfer": 35871,
+      "htmlDecoded": 307124,
+      "js": 257793,
+      "css": 18584,
+      "font": 54812,
+      "img": 15998,
+      "fetch": 10343,
+      "requests": 25,
+      "dom": 1429
+    },
+    {
+      "run": 2,
+      "ttfb": 136.3,
+      "fcp": 2220,
+      "lcpMs": 2220,
+      "cls": 0.000049,
+      "htmlTransfer": 35885,
+      "font": 54812,
+      "requests": 25,
+      "dom": 1429
+    },
+    {
+      "run": 3,
+      "ttfb": 20.9,
+      "fcp": 2084,
+      "lcpMs": 2084,
+      "cls": 0.000049,
+      "htmlTransfer": 35888
+    }
+  ],
+  "mobileHomeCold": [
+    {
+      "run": 1,
+      "ttfb": 87.2,
+      "fcp": 1892,
+      "lcp": "H2 NO RISK BET",
+      "cls": 0.00252,
+      "htmlTransfer": 37147,
+      "js": 257793,
+      "css": 18584,
+      "font": 37820,
+      "img": 14284,
+      "requests": 28,
+      "dom": 2885
+    },
+    {
+      "run": 2,
+      "ttfb": 22.3,
+      "fcp": 2048,
+      "lcp": "H2 NO RISK BET",
+      "cls": 0
+    },
+    {
+      "run": 3,
+      "ttfb": 25.7,
+      "fcp": 1472,
+      "lcp": "H2 NO RISK BET",
+      "cls": 0.00252
+    }
+  ],
+  "hero": {
+    "desktop": {
+      "requestedAtMs": 9538,
+      "url": "/_next/image?...hero...&w=1920&q=75",
+      "transfer": 24002,
+      "encoded": 23702,
+      "natural": [
+        940,
+        161
+      ],
+      "rendered": [
+        1365,
+        248
+      ],
+      "sourceBytes": 73832,
+      "sourcePx": [
+        1440,
+        248
+      ]
+    },
+    "mobile": {
+      "requestedAtMs": 9465,
+      "url": "w=828",
+      "transfer": 9684,
+      "encoded": 9384,
+      "natural": [
+        390,
+        67
+      ],
+      "rendered": [
+        298,
+        248
+      ]
+    }
+  },
+  "crests": {
+    "optimizer": "/_next/image w=32 q=75",
+    "encoded": [
+      320,
+      362,
+      368,
+      374
+    ],
+    "renderedDesktop": [
+      14,
+      16
+    ],
+    "natural": [
+      16,
+      16
+    ]
+  },
+  "fonts": {
+    "home": [
+      "c5f006ccf96c15fe-s.p.0a0h245ktd4x0.woff2 transfer 37820"
+    ],
+    "liveAlso": [
+      "2617c56fc138c6bf-s.42l_3z3944ji5.woff2 transfer 16992"
+    ]
+  },
+  "notes": [
+    "Page.addScriptToEvaluateOnNewDocument did not leave window.__perf06a2 after navigation; LCP/CLS collected with buffered PerformanceObserver after load.",
+    "Cold runs used Network.setCacheDisabled true.",
+    "transferSize includes protocol overhead beyond encodedBodySize.",
+    "RSC bytes inside HTML are not added again; separate _rsc fetches are listed separately."
+  ]
+}

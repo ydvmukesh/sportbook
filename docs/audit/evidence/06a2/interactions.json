@@ -1,0 +1,118 @@
+{
+  "oddsClick": {
+    "slipUpdated": true,
+    "eventTimingEntries": 0,
+    "longtasksMs": [
+      147,
+      72,
+      178
+    ],
+    "layoutShifts": [
+      0.0168,
+      0.0034,
+      0.0142,
+      0.00002
+    ],
+    "oddsCells": 72,
+    "domAfter": 2872
+  },
+  "drawerOpen": {
+    "dom": 3127,
+    "longtasksMs": [
+      127,
+      177
+    ],
+    "layoutShift": 0.0699
+  },
+  "scroll": {
+    "windowScrollWorked": true,
+    "rafFrameDurations": "UNVERIFIED — rAF deltas were 63–1007 ms and are treated as measurement artifacts, not frame times",
+    "longtasksDuringScriptedScroll": []
+  },
+  "leftCollapse1920": {
+    "left": "true",
+    "leftWidthPx": 32,
+    "layoutShift": 0.0964,
+    "longtasksMs": [
+      88,
+      60
+    ]
+  },
+  "rightCollapse1920": {
+    "right": "true",
+    "layoutShifts": [
+      0.0532,
+      0.0027
+    ],
+    "longtasksMs": [
+      255,
+      192
+    ]
+  },
+  "breakpoints": [
+    {
+      "requested": 1280,
+      "inner": 1280,
+      "band": false,
+      "left": "false",
+      "right": "false",
+      "leftW": 254,
+      "note": "after leaving band"
+    },
+    {
+      "requested": 1279,
+      "inner": 1279,
+      "client": 1264,
+      "band": false,
+      "left": "false",
+      "note": "media width stayed above 1279; auto-collapse did not run"
+    },
+    {
+      "requested": 1260,
+      "inner": 1260,
+      "band": true,
+      "left": "true",
+      "right": "true",
+      "leftW": 32
+    },
+    {
+      "requested": 1024,
+      "inner": 1024,
+      "client": 1009,
+      "band": true,
+      "left": "true",
+      "right": "true",
+      "leftW": 32
+    }
+  ],
+  "softNav": {
+    "rsc": "/en/live/ind-sl-odi-2?_rsc=…",
+    "transfer": 17178,
+    "durationMs": 238,
+    "domAfter": 4359,
+    "heroStillPresent": true,
+    "dashboardStillPresent": true,
+    "fullLoadLiveDom": 1429
+  },
+  "slipTen": {
+    "clicked": 10,
+    "slipCount": "10",
+    "longtasks": [],
+    "shifts": [
+      0.0168,
+      0
+    ],
+    "dom": 3082,
+    "elapsedIncludes120msGaps": 1880
+  },
+  "shadow": {
+    "token": "0 .125rem .625rem #0003",
+    "boxShadowIncludes": "rgba(0, 0, 0, 0.2) 0px 2px 10px 0px"
+  },
+  "reactDev": {
+    "url": "http://127.0.0.1:3001/",
+    "commitsAfterOneOddsClick": 2,
+    "renderers": 0,
+    "note": "development only"
+  }
+}
