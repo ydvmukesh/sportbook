@@ -64,6 +64,49 @@
    --palette-game-hot: #ef5350;
    --palette-game-slots: #ab47bc;
    --palette-game-roulette: #66bb6a;
+   /* TOKEN-001 — hero-banner placeholder gradients */
+   --palette-hero-brand-ink: #0a0a0a;
+   --palette-hero-brand-mid: #0d1b3d;
+   --palette-hero-brand-blue: #1a4fa8;
+   --palette-hero-brand-accent: #2bc4f5;
+   --palette-hero-live-ink: #1a0a0a;
+   --palette-hero-live-mid: #8b1c1c;
+   --palette-hero-live-bright: #e53935;
+   /* TOKEN-001 — game-cards-strip gradient stops (per-variant brand artwork) */
+   --palette-game-1xgames-from: #0b3c9d;
+   --palette-game-1xgames-to: #1565c0;
+   /* TOKEN-001 — shared decorative gradient stops (independent per-role aliases below) */
+   --palette-game-strip-amber-accent: #f59e0b;
+   --palette-game-strip-cyan-accent: #06b6d4;
+   --palette-game-strip-indigo-deep: #1e1b4b;
+   --palette-game-crash-from: #3b1708;
+   --palette-game-crash-mid: #9a3412;
+   --palette-game-crash-to: var(--palette-game-strip-amber-accent);
+   --palette-game-crystal-from: #4a044e;
+   --palette-game-crystal-mid: #701a75;
+   --palette-game-crystal-to: var(--palette-game-strip-cyan-accent);
+   --palette-game-hot-from: #1f0a0a;
+   --palette-game-hot-mid: #7f1d1d;
+   --palette-game-hot-to: #ef4444;
+   --palette-game-slots-from: #3b0764;
+   --palette-game-slots-to: #7e22ce;
+   --palette-game-roulette-strip-from: #052e16;
+   --palette-game-roulette-strip-to: #15803d;
+   --palette-game-poker-from: #1c1917;
+   --palette-game-poker-mid: #44403c;
+   --palette-game-poker-to: #1d4ed8;
+   --palette-game-western-from: #451a03;
+   --palette-game-western-mid: #92400e;
+   --palette-game-western-to: #d97706;
+   --palette-game-solitaire-from: var(--palette-game-strip-indigo-deep);
+   --palette-game-solitaire-mid: #be123c;
+   --palette-game-solitaire-to: var(--palette-game-strip-amber-accent);
+   --palette-game-dice-from: #0f172a;
+   --palette-game-dice-mid: #334155;
+   --palette-game-dice-to: #a16207;
+   --palette-game-crash-point-from: var(--palette-game-strip-indigo-deep);
+   --palette-game-crash-point-mid: #4338ca;
+   --palette-game-crash-point-to: var(--palette-game-strip-cyan-accent);
    --palette-modal-question: #43a3fa; /* SCREENSHOT_DERIVED — P8.33 clear-slip question circle */
    --palette-modal-title: #5694c7; /* SCREENSHOT_DERIVED — P8.33 clear-slip title */
    --palette-modal-body: #3a4758; /* SCREENSHOT_DERIVED — P8.33 clear-slip body copy */

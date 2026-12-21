@@ -54,7 +54,7 @@ export function LeftSidebarDeckSection({
       <div
         className={cn(
           "flex items-stretch overflow-hidden bg-sidebar-deck-row",
-          !stacked && "rounded-lg shadow-[inset_0_0_0_1px_rgb(0_0_0_/_12%)]",
+          !stacked && "rounded-lg shadow-[var(--shadow-deck-inset-ring)]",
         )}
       >
         <button

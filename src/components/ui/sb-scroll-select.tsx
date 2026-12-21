@@ -265,15 +265,22 @@ export function SbScrollSelect({
     return () => document.removeEventListener("mousedown", onPointerDown);
   }, [open, close]);
 
+  const wasOpenRef = useRef(false);
+  useLayoutEffect(() => {
+    if (wasOpenRef.current && !open) {
+      rootRef.current
+        ?.querySelector<HTMLElement>('[role="combobox"]')
+        ?.focus({ preventScroll: true });
+    }
+    wasOpenRef.current = open;
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
     function onKeyDown(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
       event.stopPropagation();
       close();
-      rootRef.current
-        ?.querySelector<HTMLElement>('[role="combobox"]')
-        ?.focus({ preventScroll: true });
     }
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);

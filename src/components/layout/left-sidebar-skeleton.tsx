@@ -21,7 +21,7 @@ export function LeftSidebarExpandedSkeleton({ locale }: { locale: Locale }) {
       className={cn("flex flex-col gap-2", pulse)}
     >
       {/* Deck stack: 3 collapsed rows + expanded Top Games card */}
-      <div className="flex flex-col divide-y divide-white/15 overflow-hidden rounded-lg bg-sidebar-deck-row shadow-[0_2px_6px_rgb(0_0_0_/_12%)]">
+      <div className="flex flex-col divide-y divide-white/15 overflow-hidden rounded-lg bg-sidebar-deck-row shadow-[var(--shadow-deck-elevated)]">
         {[0, 1, 2].map((idx) => (
           <div key={idx} className="flex min-h-8 items-center gap-2 p-2">
             <span className="size-4.5 shrink-0 rounded-full bg-white/25" />
@@ -70,7 +70,7 @@ export function LeftSidebarExpandedSkeleton({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div className="flex flex-col overflow-hidden rounded-b-xl bg-sidebar-surface shadow-[0_1px_0_rgb(0_0_0_/_6%)]">
+        <div className="flex flex-col overflow-hidden rounded-b-xl bg-sidebar-surface shadow-[var(--shadow-surface-hairline)]">
           <div className="flex min-h-8 items-center justify-between border-b border-border-list bg-sidebar-menu-section-band px-2 py-1.5">
             <span className="h-3 w-16 rounded bg-sidebar-row-active" />
             <span className="size-4 rounded-full bg-sidebar-row-active" />

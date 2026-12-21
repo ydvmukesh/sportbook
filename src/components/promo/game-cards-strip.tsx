@@ -6,18 +6,18 @@ import { useState } from "react";
 import { t } from "@/lib/i18n";
 import type { GameCard, Locale } from "@/types/sportbook";
 
-const GAME_VAR_GRADIENTS: Record<GameCard["variant"], string> = {
-  "1xgames": "linear-gradient(135deg, #0b3c9d 0%, #1565c0 100%)",
-  crash: "linear-gradient(135deg, #3b1708 0%, #9a3412 55%, #f59e0b 100%)",
-  crystal: "linear-gradient(135deg, #4a044e 0%, #701a75 55%, #06b6d4 100%)",
-  hot: "linear-gradient(135deg, #1f0a0a 0%, #7f1d1d 55%, #ef4444 100%)",
-  slots: "linear-gradient(135deg, #3b0764 0%, #7e22ce 100%)",
-  roulette: "linear-gradient(135deg, #052e16 0%, #15803d 100%)",
-  poker: "linear-gradient(135deg, #1c1917 0%, #44403c 55%, #1d4ed8 100%)",
-  western: "linear-gradient(135deg, #451a03 0%, #92400e 55%, #d97706 100%)",
-  solitaire: "linear-gradient(135deg, #1e1b4b 0%, #be123c 55%, #f59e0b 100%)",
-  dice: "linear-gradient(135deg, #0f172a 0%, #334155 55%, #a16207 100%)",
-  crashPoint: "linear-gradient(135deg, #1e1b4b 0%, #4338ca 55%, #06b6d4 100%)",
+const GAME_GRADIENT_VAR: Record<GameCard["variant"], string> = {
+  "1xgames": "var(--gradient-game-1xgames)",
+  crash: "var(--gradient-game-crash)",
+  crystal: "var(--gradient-game-crystal)",
+  hot: "var(--gradient-game-hot)",
+  slots: "var(--gradient-game-slots)",
+  roulette: "var(--gradient-game-roulette)",
+  poker: "var(--gradient-game-poker)",
+  western: "var(--gradient-game-western)",
+  solitaire: "var(--gradient-game-solitaire)",
+  dice: "var(--gradient-game-dice)",
+  crashPoint: "var(--gradient-game-crashPoint)",
 };
 
 type GameCardsStripProps = {
@@ -62,7 +62,7 @@ export function GameCardsStrip({ locale, games }: GameCardsStripProps) {
                 >
                   <span
                     className="flex aspect-[2] w-full items-center justify-center overflow-hidden"
-                    style={{ background: GAME_VAR_GRADIENTS[game.variant] }}
+                    style={{ background: GAME_GRADIENT_VAR[game.variant] }}
                     aria-hidden
                   >
                     <span className="text-lg font-extrabold tracking-wide text-white/95 uppercase drop-shadow-sm">

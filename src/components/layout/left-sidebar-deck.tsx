@@ -65,7 +65,7 @@ export function LeftSidebarDeck({
 
   return (
     <div
-      className="flex flex-col divide-y divide-white/15 overflow-hidden rounded-lg bg-sidebar-deck-row shadow-[0_2px_6px_rgb(0_0_0_/_12%)]"
+      className="flex flex-col divide-y divide-white/15 overflow-hidden rounded-lg bg-sidebar-deck-row shadow-[var(--shadow-deck-elevated)]"
       data-region="left-sidebar-deck-stack"
     >
       <LeftSidebarDeckSection

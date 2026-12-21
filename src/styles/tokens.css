@@ -106,7 +106,13 @@
   --border-radius-tooltip: 0.5rem;
   --padding-tooltip: 0.5rem;
   --shadow-tooltip: 0 0 0.3125rem var(--palette-shadow-tooltip);
-  --shadow-bet-slip-popover: 0 0.125rem 0.625rem rgba(0, 0, 0, 0.2); /* SCREENSHOT_DERIVED — P8.34 baseline odds card */
+  --shadow-bet-slip-popover: 0 0.125rem 0.625rem rgba(0, 0, 0, 0.2); /* SCREENSHOT_DERIVED — P8.34; neutral elevation */
+  --shadow-deck-elevated: 0 2px 6px rgba(0, 0, 0, 0.12);
+  --shadow-surface-hairline: 0 1px 0 rgba(0, 0, 0, 0.06);
+  --shadow-flyout-panel: 0 4px 16px rgba(0, 0, 0, 0.25);
+  --shadow-qr-thumb: 0 2px 6px rgba(0, 0, 0, 0.25);
+  --shadow-champ-head-stuck: 0 0.25rem 0.75rem rgb(from var(--palette-navy-text) r g b / 0.25);
+  --shadow-deck-inset-ring: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
   --tooltip-arrow-size: 0.5rem;
   --tooltip-arrow-overlap: 0.25rem;
   --tooltip-arrow-position-bottom: 0.46875rem;
@@ -195,6 +201,96 @@
   --game-slots: var(--palette-game-slots);
   --game-roulette: var(--palette-game-roulette);
 
+  /* TOKEN-001 — placeholder hero slides (hero-banner.tsx) */
+  --gradient-hero-brand: linear-gradient(
+    105deg,
+    var(--palette-hero-brand-ink) 0%,
+    var(--palette-hero-brand-ink) 42%,
+    var(--palette-hero-brand-mid) 62%,
+    var(--palette-hero-brand-blue) 78%,
+    var(--palette-hero-brand-accent) 100%
+  );
+  --gradient-hero-live: linear-gradient(
+    105deg,
+    var(--palette-hero-live-ink) 0%,
+    var(--palette-hero-live-mid) 48%,
+    var(--palette-hero-live-bright) 100%
+  );
+  --gradient-hero-brand-shine: linear-gradient(
+    125deg,
+    transparent 30%,
+    color-mix(in srgb, var(--palette-hero-brand-accent) 35%, transparent) 45%,
+    color-mix(in srgb, var(--palette-hero-brand-blue) 55%, transparent) 60%,
+    transparent 72%
+  );
+
+  /* TOKEN-001 — game strip card artwork gradients */
+  --gradient-game-1xgames: linear-gradient(
+    135deg,
+    var(--palette-game-1xgames-from) 0%,
+    var(--palette-game-1xgames-to) 100%
+  );
+  --gradient-game-crash: linear-gradient(
+    135deg,
+    var(--palette-game-crash-from) 0%,
+    var(--palette-game-crash-mid) 55%,
+    var(--palette-game-crash-to) 100%
+  );
+  --gradient-game-crystal: linear-gradient(
+    135deg,
+    var(--palette-game-crystal-from) 0%,
+    var(--palette-game-crystal-mid) 55%,
+    var(--palette-game-crystal-to) 100%
+  );
+  --gradient-game-hot: linear-gradient(
+    135deg,
+    var(--palette-game-hot-from) 0%,
+    var(--palette-game-hot-mid) 55%,
+    var(--palette-game-hot-to) 100%
+  );
+  --gradient-game-slots: linear-gradient(
+    135deg,
+    var(--palette-game-slots-from) 0%,
+    var(--palette-game-slots-to) 100%
+  );
+  --gradient-game-roulette: linear-gradient(
+    135deg,
+    var(--palette-game-roulette-strip-from) 0%,
+    var(--palette-game-roulette-strip-to) 100%
+  );
+  --gradient-game-poker: linear-gradient(
+    135deg,
+    var(--palette-game-poker-from) 0%,
+    var(--palette-game-poker-mid) 55%,
+    var(--palette-game-poker-to) 100%
+  );
+  --gradient-game-western: linear-gradient(
+    135deg,
+    var(--palette-game-western-from) 0%,
+    var(--palette-game-western-mid) 55%,
+    var(--palette-game-western-to) 100%
+  );
+  --gradient-game-solitaire: linear-gradient(
+    135deg,
+    var(--palette-game-solitaire-from) 0%,
+    var(--palette-game-solitaire-mid) 55%,
+    var(--palette-game-solitaire-to) 100%
+  );
+  --gradient-game-dice: linear-gradient(
+    135deg,
+    var(--palette-game-dice-from) 0%,
+    var(--palette-game-dice-mid) 55%,
+    var(--palette-game-dice-to) 100%
+  );
+  --gradient-game-crashPoint: linear-gradient(
+    135deg,
+    var(--palette-game-crash-point-from) 0%,
+    var(--palette-game-crash-point-mid) 55%,
+    var(--palette-game-crash-point-to) 100%
+  );
+
   /* INSPECTED — collapsed left-sidebar hover-peek multi-layer shadow */
-  --shadow-sidebar-hover-peek: rgb(29, 66, 104) -0.9375rem 0 0 0.625rem, rgba(29, 66, 104, 0.7) -0.625rem 0 0 0.625rem, rgba(0, 0, 0, 0.23) 0.3125rem 0 1.125rem 0.3125rem;
+  --shadow-sidebar-hover-peek: rgb(from var(--palette-navy-text) r g b / 1) -0.9375rem 0 0 0.625rem,
+    rgb(from var(--palette-navy-text) r g b / 0.7) -0.625rem 0 0 0.625rem,
+    rgba(0, 0, 0, 0.23) 0.3125rem 0 1.125rem 0.3125rem;
 }

@@ -895,10 +895,14 @@ export function BetSlipPanel({
         locale={locale}
         open={clearConfirmOpen}
         returnFocusRef={clearSlipTriggerRef}
-        onCancel={() => setClearConfirmOpen(false)}
+        onCancel={() => {
+          setClearConfirmOpen(false);
+          queueMicrotask(() => clearSlipTriggerRef.current?.focus({ preventScroll: true }));
+        }}
         onConfirm={() => {
           clearAll();
           setClearConfirmOpen(false);
+          queueMicrotask(() => clearSlipTriggerRef.current?.focus({ preventScroll: true }));
         }}
       />
     </section>

@@ -108,7 +108,7 @@ export function RightRailMobileAppWidget({
             alt=""
             width={52}
             height={52}
-            className="absolute top-1/2 left-1/2 h-13 w-13 -translate-x-1/2 -translate-y-1/2 rounded-sm shadow-[0_2px_6px_rgb(0_0_0/0.25)]"
+            className="absolute top-1/2 left-1/2 h-13 w-13 -translate-x-1/2 -translate-y-1/2 rounded-sm shadow-[var(--shadow-qr-thumb)]"
             aria-hidden
           />
         </button>

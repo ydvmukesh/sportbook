@@ -136,7 +136,7 @@ export function RightRailCollapsedEdge({
             "group-focus-within/slip:pointer-events-auto group-focus-within/slip:visible group-focus-within/slip:opacity-100",
           )}
         >
-          <div className="overflow-hidden rounded-lg shadow-[0_4px_16px_rgb(0_0_0_/_25%)]">
+          <div className="overflow-hidden rounded-lg shadow-[var(--shadow-flyout-panel)]">
             <BetSlipPanel
               locale={locale}
               favoriteBetsFeed={favoriteBetsFeed}
@@ -180,7 +180,7 @@ export function RightRailCollapsedEdge({
             "group-focus-within/app:pointer-events-auto group-focus-within/app:visible group-focus-within/app:opacity-100",
           )}
         >
-          <div className="overflow-hidden rounded-lg shadow-[0_4px_16px_rgb(0_0_0_/_25%)]">
+          <div className="overflow-hidden rounded-lg shadow-[var(--shadow-flyout-panel)]">
             <RightRailMobileAppWidget locale={locale} feed={mobileAppPromo} />
           </div>
         </div>
