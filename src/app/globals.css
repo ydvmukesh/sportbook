@@ -87,7 +87,6 @@
   --width-collapsed-rail: var(--layout-collapsed-rail-width);
   --width-mobile-edge-rail: var(--layout-mobile-edge-rail-width);
   --spacing-column-gap: var(--layout-column-gap);
-  --spacing-column-gap-secondary: var(--layout-column-gap-secondary);
   --spacing-gutter: var(--layout-gutter-width);
   --spacing-0: var(--space-0);
   --spacing-1: var(--space-1);

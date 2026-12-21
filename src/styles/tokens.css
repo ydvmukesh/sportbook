@@ -13,7 +13,7 @@
   --color-primary-emphasis: var(--palette-primary-emphasis);
   --color-button-primary-hover: var(--palette-primary-button-hover);
   --color-button-secondary-hover: var(--palette-reg-submit-hover);
-  /* #92c738 — user secondary button */
+  /* #93c738 — INSPECTED reg submit hover (--palette-reg-submit-hover) */
   --color-nav-mid: var(--color-primary);
   --color-sidebar-column: var(--palette-navy-sidebar);
   --color-sidebar-deck-row: var(--color-primary);
@@ -50,6 +50,7 @@
   --color-registration-legal-link: var(--palette-reg-link);
   --color-score-live: var(--palette-score-live);
   --color-live: var(--palette-live-bad);
+  /* INTENTIONAL_RESERVED — express panels use bg-border-list/bg-primary today; @theme utilities for future theming (DS-021) */
   --color-express-toolbar: var(--palette-express-toolbar);
   --color-express-surface: var(--palette-express-surface);
   --color-express-band: var(--palette-express-band);
@@ -137,6 +138,7 @@
 
   --layout-sidebar-width: 15.875rem;
   --layout-right-rail-width: 15.875rem;
+  /* Desktop grid: both inter-column tracks use this token (0.5rem); no secondary gap (DS-006 / LAY-010) */
   --layout-column-gap: 0.5rem;
   --layout-gutter-width: 0.625rem;
   --layout-mobile-icon-rail-width: 3rem;
@@ -155,14 +157,9 @@
   --layout-match-controls-width: 1.75rem;
   --layout-express-panel-min-height: 12.5rem;
   --layout-control-height: 2rem;
-  --layout-clear-modal-height: 18.25rem; /* INSPECTED — P8.33 292px */
+  /* INSPECTED — P8.33 target height 292px; width is content-driven (~313px @ 1920, audit 04b) — no @theme --width-clear-modal (DS-012) */
+  --layout-clear-modal-height: 18.25rem;
   /* user lock — buttons, tabs, text inputs (border-box) */
-  --fz: 16;
-  --header-height: 96;
-  --header-indent: 0.5rem;
-  --layout-gutter: 0.5rem;
-  --back-link-height: 0;
-  --toolbar-height: 0;
   --sticky-sidebar-top: calc(var(--site-header-actual-height, var(--layout-site-header-height)) + var(--space-2));
   --sidebar-max-height: calc(100vh - var(--site-header-actual-height, var(--layout-site-header-height)) - var(--space-4));
 
@@ -181,6 +178,7 @@
   --radius-xl: 0.75rem;
   --radius-full: 624.9375rem; */
 
+  /* INTENTIONAL_RESERVED — Playwright/manifest compare viewports (AGENTS P1.6); only width used in sportbook-shell today */
   --breakpoint-md: 768px;
   --breakpoint-lg: 1024px;
   --viewport-desktop-compare-width: 1920px;
@@ -189,17 +187,6 @@
   --viewport-mobile-compare-height: 844px;
   --viewport-mobile-file-width: 728px;
   --viewport-mobile-file-height-scale: 1.867;
-
-  --hero-from: var(--palette-hero-from);
-  --hero-to: var(--palette-hero-to);
-  --hero-live-from: var(--palette-live-bad);
-  --hero-live-to: var(--palette-hero-live-to);
-
-  --game-crash: var(--palette-game-crash);
-  --game-crystal: var(--palette-game-crystal);
-  --game-hot: var(--palette-game-hot);
-  --game-slots: var(--palette-game-slots);
-  --game-roulette: var(--palette-game-roulette);
 
   /* TOKEN-001 — placeholder hero slides (hero-banner.tsx) */
   --gradient-hero-brand: linear-gradient(
@@ -289,7 +276,7 @@
     var(--palette-game-crash-point-to) 100%
   );
 
-  /* INSPECTED — collapsed left-sidebar hover-peek multi-layer shadow */
+  /* INTENTIONAL_RESERVED — P3.2 hover-peek shadow; wire in left-sidebar when peek polish adopts token (DS-013) */
   --shadow-sidebar-hover-peek: rgb(from var(--palette-navy-text) r g b / 1) -0.9375rem 0 0 0.625rem,
     rgb(from var(--palette-navy-text) r g b / 0.7) -0.625rem 0 0 0.625rem,
     rgba(0, 0, 0, 0.23) 0.3125rem 0 1.125rem 0.3125rem;

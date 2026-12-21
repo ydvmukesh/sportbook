@@ -1,114 +1,197 @@
 /*
  * Layer 1 — raw paint (hex). One value per --palette-*; theme overrides only here.
  * Layer 2: tokens.css (--color-* semantics). Layer 3: globals.css @theme + body.
+ * Archive: reference-palette.css — gray-20-bg, gray-100-clr-decent, gray--5-sep-alt, bad-0-bg → surface-panel, muted-text, list-surface, live-bad.
  */
- :root,
- [data-theme="default"] {
-   --palette-white: #ffffff;
-   --palette-navy-page: #1c4268;
-   --palette-navy-text: #1d4268;
-   --palette-primary: #276aa5; /* INSPECTED — brand primary (user lock) */
-   --palette-primary-hover: #205583; /* INSPECTED — primary muted surface (user lock) */
-   --palette-primary-emphasis: #246094; /* INSPECTED — hover lift on muted primary controls */
-   --palette-primary-button-hover: #3387d1; /* INSPECTED — primary button hover (user) */
-   --palette-blue-nav: var(--palette-primary);
-   --palette-navy-sidebar: #1a4371;
-   /* legacy archive hues — runtime aliases primary scale */
-   --palette-blue-deck: var(--palette-primary);
-   --palette-blue-tab-live: var(--palette-primary);
-   --palette-blue-tab-idle: var(--palette-primary-hover);
-   --palette-blue-tab-hover: var(--palette-primary-emphasis);
-   --palette-toggle-bg: var(--palette-primary-hover);
-   --palette-toggle-text: #a1bcd4;
-   --palette-toggle-text-hover: #95aec4; /* INSPECTED — flush tab label hover (user) */
-   --palette-toggle-hover: var(--palette-primary-emphasis);
-   --palette-mist-band: #f3f8fc;
-   --palette-row-active: #d4dee8;
-   --palette-subrow-hover: #bfcfde; /* INSPECTED — expanded championship sub-row hover (P8.25 user) */
-   --palette-subrow-active: #658db3; /* INSPECTED — active championship sub-row bg (P8.27 user) */
-   --palette-list-surface: #e9eef2;
-   --palette-deck-border: #e8eef2;
-   --palette-tooltip-border: #c0d0de;
-   --palette-sublink-hover: #dee6ed;
-   --palette-odds-hover: #dde5ec;
-   --palette-label-navy: #224f7c;
-   --palette-link-active: #dbefff;
-   --palette-market-hover: #b8deff;
-   --palette-cta: #7eac2f;
-   --palette-cta-hover: #6f9829;
-   --palette-reg-submit-hover: #93c738;
-   /* TOKEN-004 — single hex for default #7599b8; each name remains independently overridable per brand */
-   --palette-muted-text: #7599b8;
-   --palette-reg-legal: var(--palette-muted-text);
-   --palette-reg-link: #3da5ff;
-   --palette-score-live: #3da4ff; /* INSPECTED — favorite bet live score (P8.12 user) */
-   --palette-scrollbar-thumb: #607a95; /* INSPECTED — bet slip scrollbar thumb (P8.12 user) */
-   --palette-scrollbar-thumb-hover: var(--palette-muted-text);
-   /* archive reference-palette.css — gray-20-bg, gray-100-clr-decent, gray--5-sep-alt, bad-0-bg */
-   --palette-surface-panel: #e2e8ee;
-   --palette-border-subtle: #4f7596;
-   --palette-live-bad: #ff575a;
-   --palette-shadow-tooltip: #1d426833;
-   --palette-hero-from: #183269;
-   --palette-hero-to: #0f2447;
-   --palette-hero-live-to: #b71c1c;
-   --palette-express-toolbar: #163a5e;
-   --palette-express-surface: #e8eef3;
-   --palette-express-band: #dce8f2;
-   --palette-odds-border: #c5d5e5;
-   --palette-booster-bg: #f3fde2;
-   --palette-market-highlight: #f9f5b3;
-   --palette-stream-outer: #132b44;
-   --palette-game-crash: #ff7043;
-   --palette-game-crystal: #26c6da;
-   --palette-game-hot: #ef5350;
-   --palette-game-slots: #ab47bc;
-   --palette-game-roulette: #66bb6a;
-   /* TOKEN-001 — hero-banner placeholder gradients */
-   --palette-hero-brand-ink: #0a0a0a;
-   --palette-hero-brand-mid: #0d1b3d;
-   --palette-hero-brand-blue: #1a4fa8;
-   --palette-hero-brand-accent: #2bc4f5;
-   --palette-hero-live-ink: #1a0a0a;
-   --palette-hero-live-mid: #8b1c1c;
-   --palette-hero-live-bright: #e53935;
-   /* TOKEN-001 — game-cards-strip gradient stops (per-variant brand artwork) */
-   --palette-game-1xgames-from: #0b3c9d;
-   --palette-game-1xgames-to: #1565c0;
-   /* TOKEN-001 — shared decorative gradient stops (independent per-role aliases below) */
-   --palette-game-strip-amber-accent: #f59e0b;
-   --palette-game-strip-cyan-accent: #06b6d4;
-   --palette-game-strip-indigo-deep: #1e1b4b;
-   --palette-game-crash-from: #3b1708;
-   --palette-game-crash-mid: #9a3412;
-   --palette-game-crash-to: var(--palette-game-strip-amber-accent);
-   --palette-game-crystal-from: #4a044e;
-   --palette-game-crystal-mid: #701a75;
-   --palette-game-crystal-to: var(--palette-game-strip-cyan-accent);
-   --palette-game-hot-from: #1f0a0a;
-   --palette-game-hot-mid: #7f1d1d;
-   --palette-game-hot-to: #ef4444;
-   --palette-game-slots-from: #3b0764;
-   --palette-game-slots-to: #7e22ce;
-   --palette-game-roulette-strip-from: #052e16;
-   --palette-game-roulette-strip-to: #15803d;
-   --palette-game-poker-from: #1c1917;
-   --palette-game-poker-mid: #44403c;
-   --palette-game-poker-to: #1d4ed8;
-   --palette-game-western-from: #451a03;
-   --palette-game-western-mid: #92400e;
-   --palette-game-western-to: #d97706;
-   --palette-game-solitaire-from: var(--palette-game-strip-indigo-deep);
-   --palette-game-solitaire-mid: #be123c;
-   --palette-game-solitaire-to: var(--palette-game-strip-amber-accent);
-   --palette-game-dice-from: #0f172a;
-   --palette-game-dice-mid: #334155;
-   --palette-game-dice-to: #a16207;
-   --palette-game-crash-point-from: var(--palette-game-strip-indigo-deep);
-   --palette-game-crash-point-mid: #4338ca;
-   --palette-game-crash-point-to: var(--palette-game-strip-cyan-accent);
-   --palette-modal-question: #43a3fa; /* SCREENSHOT_DERIVED — P8.33 clear-slip question circle */
-   --palette-modal-title: #5694c7; /* SCREENSHOT_DERIVED — P8.33 clear-slip title */
-   --palette-modal-body: #3a4758; /* SCREENSHOT_DERIVED — P8.33 clear-slip body copy */
-   --palette-modal-cancel-text: #466079; /* SCREENSHOT_DERIVED — P8.33 CANCEL label */
- }
+:root,
+[data-theme="default"] {
+
+  /* =====================================================
+     01. BRAND COLORS
+     ===================================================== */
+
+  --palette-primary: #276aa5; /* BRAND — Primary nav/sidebar/deck blue; INSPECTED — brand primary (user lock) */
+  --palette-primary-hover: #205583; /* BRAND — Muted primary surfaces; INSPECTED — primary muted surface (user lock) */
+  --palette-primary-emphasis: #246094; /* BRAND — Stronger primary hover lift; INSPECTED — hover lift on muted primary controls */
+  --palette-primary-button-hover: #3387d1; /* BUTTON-HOVER — Primary submit/actions; INSPECTED — primary button hover (user) */
+
+  /* =====================================================
+     02. PAGE BACKGROUNDS
+     ===================================================== */
+
+  --palette-navy-page: #1c4268; /* BACKGROUND — Page gutter and site chrome (--color-page-bg) */
+  --palette-navy-sidebar: #1a4371; /* BACKGROUND — Left/right column shell inset (--color-sidebar-column) */
+  --palette-stream-outer: #132b44; /* BACKGROUND — Stream widget outer frame (--color-stream-outer) */
+
+  /* =====================================================
+     03. SURFACE BACKGROUNDS
+     ===================================================== */
+
+  --palette-white: #ffffff; /* SHARED — Main cards, odds cells, on-nav text source (--color-surface-main, --color-text-on-nav) */
+  --palette-surface-panel: #e2e8ee; /* SURFACE — Main column panel tone (--color-surface-panel) */
+  --palette-list-surface: #e9eef2; /* SURFACE — List rows, registration panel, odds idle (--color-border-list) */
+  --palette-mist-band: #f3f8fc; /* SURFACE — Sidebar section bands, tooltips (--color-sidebar-menu-section-band) */
+  --palette-express-surface: #e8eef3; /* SURFACE — Express panel body (--color-express-surface; @theme reserved) */
+  --palette-express-band: #dce8f2; /* SURFACE — Express leg band (--color-express-band; @theme reserved) */
+  --palette-booster-bg: #f3fde2; /* SURFACE — Booster/highlight chips (--color-booster-bg) */
+  --palette-market-highlight: #f9f5b3; /* SURFACE — Market emphasis highlight (--color-market-highlight) */
+
+  /* =====================================================
+     04. NAVIGATION BACKGROUNDS
+     ===================================================== */
+
+  --palette-express-toolbar: #163a5e; /* BACKGROUND — Express header bar (--color-express-toolbar; @theme reserved) */
+  --palette-blue-nav: var(--palette-primary); /* SHARED — Archive alias → primary; UNUSED-CANDIDATE — no tokens.css consumer */
+  --palette-blue-deck: var(--palette-primary); /* SHARED — Archive alias → primary; UNUSED-CANDIDATE — deck uses semantic --color-primary */
+  --palette-blue-tab-live: var(--palette-primary); /* SHARED — Archive alias → primary; UNUSED-CANDIDATE — LIVE tab uses --color-sidebar-tab-live */
+  --palette-blue-tab-idle: var(--palette-primary-hover); /* SHARED — Archive alias → primary-hover; UNUSED-CANDIDATE */
+  --palette-blue-tab-hover: var(--palette-primary-emphasis); /* SHARED — Archive alias → primary-emphasis; UNUSED-CANDIDATE */
+  --palette-toggle-bg: var(--palette-primary-hover); /* SHARED — Archive alias → primary-hover; UNUSED-CANDIDATE — uses --color-nav-toggle-bg */
+  --palette-toggle-hover: var(--palette-primary-emphasis); /* SHARED — Archive alias → primary-emphasis; UNUSED-CANDIDATE */
+
+  /* =====================================================
+     05. TEXT COLORS
+     ===================================================== */
+
+  --palette-navy-text: #1d4268; /* TEXT — Primary body copy (--color-text-primary); SHADOW — champ-head stuck tint source */
+  --palette-label-navy: #224f7c; /* TEXT — Sidebar section labels, odds values (--color-sidebar-menu-section-label) */
+  --palette-toggle-text: #a1bcd4; /* TEXT — Collapse/flush tab idle labels (--color-nav-toggle-text) */
+
+  /* =====================================================
+     06. MUTED AND SECONDARY TEXT
+     ===================================================== */
+
+  --palette-muted-text: #7599b8; /* TEXT-MUTED — Legal/secondary copy; TOKEN-004 — single hex for default #7599b8; each name remains independently overridable per brand */
+  --palette-reg-legal: var(--palette-muted-text); /* TEXT-MUTED — Registration legal paragraph (--color-registration-legal-text) */
+
+  /* =====================================================
+     07. HOVER STATES
+     ===================================================== */
+
+  --palette-odds-hover: #dde5ec; /* HOVER-BG — Odds cell hover (--color-surface-odds-hover) */
+  --palette-sublink-hover: #dee6ed; /* HOVER-BG — Sidebar sport sublink hover (--color-sidebar-sport-sublink-bg-hover) */
+  --palette-subrow-hover: #bfcfde; /* HOVER-BG — Championship sub-row hover; bet-slip stake divider; INSPECTED — expanded championship sub-row hover (P8.25 user) */
+  --palette-market-hover: #b8deff; /* HOVER-BG — Market toggle hover (--color-market-toggle-hover) */
+  --palette-toggle-text-hover: #95aec4; /* HOVER-TEXT — Segmented tab label hover; INSPECTED — flush tab label hover (user) */
+  --palette-cta-hover: #6f9829; /* BUTTON-HOVER — Green CTA hover (--color-accent-cta-hover) */
+  --palette-reg-submit-hover: #93c738; /* BUTTON-HOVER — Registration/register secondary hover (--color-registration-submit-hover) */
+  --palette-scrollbar-thumb-hover: var(--palette-muted-text); /* HOVER-BG — Scrollbar thumb hover (--color-scrollbar-thumb-hover) */
+
+  /* =====================================================
+     08. ACTIVE AND SELECTED STATES
+     ===================================================== */
+
+  --palette-row-active: #d4dee8; /* ACTIVE-BG — Sidebar/menu row hover+active, champ head (--color-sidebar-row-active) */
+  --palette-subrow-active: #658db3; /* SELECTED — Active championship sub-row; INSPECTED — active championship sub-row bg (P8.27 user) */
+  --palette-link-active: #dbefff; /* ACTIVE-BG — Deck match link selected (--color-deck-match-link-active) */
+
+  /* =====================================================
+     09. BORDERS AND DIVIDERS
+     ===================================================== */
+
+  --palette-deck-border: #e8eef2; /* BORDER — Featured match card inset (--color-deck-match-border) */
+  --palette-tooltip-border: #c0d0de; /* BORDER — Tooltip outline (--color-tooltip-border) */
+  --palette-odds-border: #c5d5e5; /* BORDER — Odds cell outline (--color-odds-cell-border) */
+  --palette-border-subtle: #4f7596; /* BORDER — Subtle containers/chrome (--color-border-subtle) */
+
+  /* =====================================================
+     10. BUTTONS AND CTA
+     ===================================================== */
+
+  --palette-cta: #7eac2f; /* BUTTON-BG — Register/place-bet green CTA (--color-accent-cta) */
+
+  /* =====================================================
+     11. FORM AND INPUT COLORS
+     ===================================================== */
+
+  --palette-reg-link: #3da5ff; /* LINK — Registration legal inline links (--color-registration-legal-link) */
+
+  /* =====================================================
+     12. STATUS AND LIVE INDICATORS
+     ===================================================== */
+
+  --palette-live-bad: #ff575a; /* STATUS — Live badge/minute (--color-live) */
+  --palette-score-live: #3da4ff; /* STATUS — Favorite-bet live score accent; INSPECTED — favorite bet live score (P8.12 user) */
+
+  /* =====================================================
+     13. SCROLLBAR
+     ===================================================== */
+
+  --palette-scrollbar-thumb: #607a95; /* BACKGROUND — Scrollbar thumb; INSPECTED — bet slip scrollbar thumb (P8.12 user) */
+
+  /* =====================================================
+     14. SHADOWS AND OVERLAYS
+     ===================================================== */
+
+  --palette-shadow-tooltip: #1d426833; /* SHADOW — Tooltip elevation (--shadow-tooltip) */
+
+  /* =====================================================
+     15. HERO AND GRADIENTS
+     ===================================================== */
+
+  --palette-hero-from: #183269; /* GRADIENT — Legacy hero endpoints; UNUSED-CANDIDATE — superseded by --gradient-hero-* stops; THEME-001 probe reference */
+  --palette-hero-to: #0f2447; /* GRADIENT — Legacy hero endpoints; UNUSED-CANDIDATE — no runtime consumer */
+  --palette-hero-live-to: #b71c1c; /* GRADIENT — Legacy live hero; UNUSED-CANDIDATE — no runtime consumer */
+  /* TOKEN-001 — hero-banner placeholder gradients */
+  --palette-hero-brand-ink: #0a0a0a; /* GRADIENT — Hero brand slide dark stop (--gradient-hero-brand) */
+  --palette-hero-brand-mid: #0d1b3d; /* GRADIENT — Hero brand slide mid stop */
+  --palette-hero-brand-blue: #1a4fa8; /* GRADIENT — Hero brand slide blue stop */
+  --palette-hero-brand-accent: #2bc4f5; /* GRADIENT — Hero brand slide accent; shine color-mix in --gradient-hero-brand-shine */
+  --palette-hero-live-ink: #1a0a0a; /* GRADIENT — Hero live slide dark stop (--gradient-hero-live) */
+  --palette-hero-live-mid: #8b1c1c; /* GRADIENT — Hero live slide mid stop */
+  --palette-hero-live-bright: #e53935; /* GRADIENT — Hero live slide bright stop */
+
+  /* =====================================================
+     16. GAME-SPECIFIC COLORS
+     ===================================================== */
+
+  --palette-game-crash: #ff7043; /* GRADIENT — Legacy single-stop accent; UNUSED-CANDIDATE — strip uses --palette-game-crash-* gradient */
+  --palette-game-crystal: #26c6da; /* GRADIENT — Legacy single-stop accent; UNUSED-CANDIDATE */
+  --palette-game-hot: #ef5350; /* GRADIENT — Legacy single-stop accent; UNUSED-CANDIDATE */
+  --palette-game-slots: #ab47bc; /* GRADIENT — Legacy single-stop accent; UNUSED-CANDIDATE */
+  --palette-game-roulette: #66bb6a; /* GRADIENT — Legacy single-stop accent; UNUSED-CANDIDATE */
+  /* TOKEN-001 — game-cards-strip gradient stops (per-variant brand artwork) */
+  --palette-game-1xgames-from: #0b3c9d; /* GRADIENT — 1xGames card strip from-stop (--gradient-game-1xgames) */
+  --palette-game-1xgames-to: #1565c0; /* GRADIENT — 1xGames card strip to-stop */
+  /* TOKEN-001 — shared decorative gradient stops (independent per-role aliases below) */
+  --palette-game-strip-amber-accent: #f59e0b; /* GRADIENT — Shared amber accent (crash/solitaire/crashPoint aliases) */
+  --palette-game-strip-cyan-accent: #06b6d4; /* GRADIENT — Shared cyan accent (crystal/crashPoint aliases) */
+  --palette-game-strip-indigo-deep: #1e1b4b; /* GRADIENT — Shared indigo deep (solitaire/crashPoint from aliases) */
+  --palette-game-crash-from: #3b1708; /* GRADIENT — Crash card from-stop (--gradient-game-crash) */
+  --palette-game-crash-mid: #9a3412; /* GRADIENT — Crash card mid-stop */
+  --palette-game-crash-to: var(--palette-game-strip-amber-accent); /* GRADIENT — Crash card to-stop; SHARED — override stop for brand theming */
+  --palette-game-crystal-from: #4a044e; /* GRADIENT — Crystal card from-stop */
+  --palette-game-crystal-mid: #701a75; /* GRADIENT — Crystal card mid-stop */
+  --palette-game-crystal-to: var(--palette-game-strip-cyan-accent); /* GRADIENT — Crystal card to-stop */
+  --palette-game-hot-from: #1f0a0a; /* GRADIENT — Hot card from-stop */
+  --palette-game-hot-mid: #7f1d1d; /* GRADIENT — Hot card mid-stop */
+  --palette-game-hot-to: #ef4444; /* GRADIENT — Hot card to-stop */
+  --palette-game-slots-from: #3b0764; /* GRADIENT — Slots card from-stop */
+  --palette-game-slots-to: #7e22ce; /* GRADIENT — Slots card to-stop */
+  --palette-game-roulette-strip-from: #052e16; /* GRADIENT — Roulette card from-stop */
+  --palette-game-roulette-strip-to: #15803d; /* GRADIENT — Roulette card to-stop */
+  --palette-game-poker-from: #1c1917; /* GRADIENT — Poker card from-stop */
+  --palette-game-poker-mid: #44403c; /* GRADIENT — Poker card mid-stop */
+  --palette-game-poker-to: #1d4ed8; /* GRADIENT — Poker card to-stop */
+  --palette-game-western-from: #451a03; /* GRADIENT — Western card from-stop */
+  --palette-game-western-mid: #92400e; /* GRADIENT — Western card mid-stop */
+  --palette-game-western-to: #d97706; /* GRADIENT — Western card to-stop */
+  --palette-game-solitaire-from: var(--palette-game-strip-indigo-deep); /* GRADIENT — Solitaire from-stop */
+  --palette-game-solitaire-mid: #be123c; /* GRADIENT — Solitaire mid-stop */
+  --palette-game-solitaire-to: var(--palette-game-strip-amber-accent); /* GRADIENT — Solitaire to-stop */
+  --palette-game-dice-from: #0f172a; /* GRADIENT — Dice card from-stop */
+  --palette-game-dice-mid: #334155; /* GRADIENT — Dice card mid-stop */
+  --palette-game-dice-to: #a16207; /* GRADIENT — Dice card to-stop */
+  --palette-game-crash-point-from: var(--palette-game-strip-indigo-deep); /* GRADIENT — Crash point from-stop */
+  --palette-game-crash-point-mid: #4338ca; /* GRADIENT — Crash point mid-stop */
+  --palette-game-crash-point-to: var(--palette-game-strip-cyan-accent); /* GRADIENT — Crash point to-stop */
+
+  /* =====================================================
+     17. MODAL AND DIALOG
+     ===================================================== */
+
+  --palette-modal-question: #43a3fa; /* ICON — Clear-slip question circle fill; SCREENSHOT_DERIVED — P8.33 clear-slip question circle */
+  --palette-modal-title: #5694c7; /* TEXT — Clear-slip title; SCREENSHOT_DERIVED — P8.33 clear-slip title */
+  --palette-modal-body: #3a4758; /* TEXT — Clear-slip dialog body; SCREENSHOT_DERIVED — P8.33 clear-slip body copy */
+  --palette-modal-cancel-text: #466079; /* TEXT — Clear-slip CANCEL label; SCREENSHOT_DERIVED — P8.33 CANCEL label */
+}
