@@ -389,6 +389,461 @@
       ]
     },
     {
+      "id": "world-cup-2027-qualifiers",
+      "slug": "1852101-world-cup-2027-qualification",
+      "nameKey": "champ.normal.worldCup2027Qualifiers",
+      "sportId": "cricket",
+      "isLive": true,
+      "events": [
+        {
+          "id": "evt-wc27-1",
+          "slug": "780839001-canada-uganda",
+          "championshipId": "world-cup-2027-qualifiers",
+          "startTime": "2026-12-21T08:00:00.000Z",
+          "isLive": true,
+          "streamAvailable": true,
+          "home": { "id": "can", "nameKey": "team.normal.royalPalms" },
+          "away": { "id": "uga", "nameKey": "team.normal.greenPark" },
+          "scoreText": { "home": "264/9", "away": "109/6 (20.0)" },
+          "battingTeam": "away",
+          "statusTextKey": "match.normal.eventInProgress",
+          "markets": [{ "id": "mkt-1x2", "outcomes": [{ "id": "w1", "labelKey": "outcome.normal.w1", "odds": 1.62 }, { "id": "x", "labelKey": "outcome.normal.x", "odds": 14.0 }, { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 2.35 }] }],
+          "extraMarketsCount": 18
+        }
+      ]
+    },
+    {
+      "id": "vijay-hazare-elite",
+      "slug": "1852102-trophy-vijay-hazare-elite",
+      "nameKey": "champ.normal.vijayHazareElite",
+      "sportId": "cricket",
+      "isLive": true,
+      "events": [
+        {
+          "id": "evt-vh-1",
+          "championshipId": "vijay-hazare-elite",
+          "startTime": "2026-12-21T04:00:00.000Z",
+          "isLive": true,
+          "streamAvailable": false,
+          "home": { "id": "goa", "nameKey": "team.normal.goa" },
+          "away": { "id": "raj", "nameKey": "team.normal.rajasthan" },
+          "scoreText": { "home": "330/3", "away": "140/5 (27.2)" },
+          "battingTeam": "away",
+          "statusTextKey": "match.normal.eventInProgressOdi",
+          "markets": [{ "id": "mkt-1x2", "outcomes": [{ "id": "w1", "labelKey": "outcome.normal.w1", "odds": 1.32 }, { "id": "x", "labelKey": "outcome.normal.x", "odds": 22.0 }, { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 3.45 }] }],
+          "extraMarketsCount": 12
+        },
+        {
+          "id": "evt-vh-2",
+          "championshipId": "vijay-hazare-elite",
+          "startTime": "2026-12-21T04:00:00.000Z",
+          "isLive": true,
+          "streamAvailable": false,
+          "home": { "id": "jk", "nameKey": "team.normal.jammuKashmir" },
+          "away": { "id": "hyd", "nameKey": "team.normal.hyderabad" },
+          "scoreText": { "home": "321/10", "away": "82/5 (17.5)" },
+          "battingTeam": "away",
+          "statusTextKey": "match.normal.eventInProgressOdi",
+          "markets": [{ "id": "mkt-1x2", "outcomes": [{ "id": "w1", "labelKey": "outcome.normal.w1", "odds": 1.24 }, { "id": "x", "labelKey": "outcome.normal.x", "odds": 25.0 }, { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 4.1 }] }],
+          "extraMarketsCount": 10
+        },
+        {
+          "id": "evt-vh-3",
+          "championshipId": "vijay-hazare-elite",
+          "startTime": "2026-12-21T04:00:00.000Z",
+          "isLive": true,
+          "streamAvailable": false,
+          "home": { "id": "kar", "nameKey": "team.normal.karnataka" },
+          "away": { "id": "ker", "nameKey": "team.normal.kerala" },
+          "scoreText": { "home": "103/1 (27.0)", "away": "221/10" },
+          "battingTeam": "home",
+          "statusTextKey": "match.normal.eventInProgressOdi",
+          "markets": [{ "id": "mkt-1x2", "outcomes": [{ "id": "w1", "labelKey": "outcome.normal.w1", "odds": 1.41 }, { "id": "x", "labelKey": "outcome.normal.x", "odds": 19.0 }, { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 2.88 }] }],
+          "extraMarketsCount": 11
+        },
+        {
+          "id": "evt-vh-4",
+          "championshipId": "vijay-hazare-elite",
+          "startTime": "2026-12-21T04:00:00.000Z",
+          "isLive": true,
+          "streamAvailable": false,
+          "home": { "id": "pon", "nameKey": "team.normal.pondicherry" },
+          "away": { "id": "ben", "nameKey": "team.normal.bengal" },
+          "scoreText": { "home": "107/1 (26.1)", "away": "285/8" },
+          "battingTeam": "home",
+          "statusTextKey": "match.normal.eventInProgressOdi",
+          "markets": [{ "id": "mkt-1x2", "outcomes": [{ "id": "w1", "labelKey": "outcome.normal.w1", "odds": 2.18 }, { "id": "x", "labelKey": "outcome.normal.x", "odds": 18.0 }, { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 1.68 }] }],
+          "extraMarketsCount": 9
+        },
+        {
+          "id": "evt-vh-5",
+          "championshipId": "vijay-hazare-elite",
+          "startTime": "2026-12-21T04:00:00.000Z",
+          "isLive": true,
+          "streamAvailable": false,
+          "home": { "id": "mumb", "nameKey": "team.normal.mumbai" },
+          "away": { "id": "del", "nameKey": "team.normal.delhi" },
+          "scoreText": { "home": "214/4 (38.2)", "away": "0/0" },
+          "battingTeam": "home",
+          "statusTextKey": "match.normal.eventInProgressOdi",
+          "markets": [{ "id": "mkt-1x2", "outcomes": [{ "id": "w1", "labelKey": "outcome.normal.w1", "odds": 1.55 }, { "id": "x", "labelKey": "outcome.normal.x", "odds": 18.0 }, { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 2.48 }] }],
+          "extraMarketsCount": 8
+        },
+        {
+          "id": "evt-vh-6",
+          "championshipId": "vijay-hazare-elite",
+          "startTime": "2026-12-21T04:00:00.000Z",
+          "isLive": true,
+          "streamAvailable": false,
+          "home": { "id": "vh-6a", "nameKey": "team.normal.royalPalms" },
+          "away": { "id": "vh-6b", "nameKey": "team.normal.greenPark" },
+          "scoreText": { "home": "195/6 (41.0)", "away": "0/0" },
+          "battingTeam": "home",
+          "statusTextKey": "match.normal.eventInProgressOdi",
+          "markets": [{ "id": "mkt-1x2", "outcomes": [{ "id": "w1", "labelKey": "outcome.normal.w1", "odds": 1.72 }, { "id": "x", "labelKey": "outcome.normal.x", "odds": 16.0 }, { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 2.12 }] }],
+          "extraMarketsCount": 7
+        },
+        {
+          "id": "evt-vh-7",
+          "championshipId": "vijay-hazare-elite",
+          "startTime": "2026-12-21T04:00:00.000Z",
+          "isLive": true,
+          "streamAvailable": false,
+          "home": { "id": "vh-7a", "nameKey": "team.normal.timelessTitans" },
+          "away": { "id": "vh-7b", "nameKey": "team.normal.surgujaRoyals" },
+          "scoreText": { "home": "244/7", "away": "98/3 (19.4)" },
+          "battingTeam": "away",
+          "statusTextKey": "match.normal.eventInProgressOdi",
+          "markets": [{ "id": "mkt-1x2", "outcomes": [{ "id": "w1", "labelKey": "outcome.normal.w1", "odds": 1.84 }, { "id": "x", "labelKey": "outcome.normal.x", "odds": 15.0 }, { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 1.98 }] }],
+          "extraMarketsCount": 6
+        },
+        {
+          "id": "evt-vh-8",
+          "championshipId": "vijay-hazare-elite",
+          "startTime": "2026-12-21T04:00:00.000Z",
+          "isLive": true,
+          "streamAvailable": false,
+          "home": { "id": "vh-8a", "nameKey": "team.normal.sikkimU19" },
+          "away": { "id": "vh-8b", "nameKey": "team.normal.nagalandU19" },
+          "scoreText": { "home": "162/5 (34.1)", "away": "0/0" },
+          "battingTeam": "home",
+          "statusTextKey": "match.normal.eventInProgressOdi",
+          "markets": [{ "id": "mkt-1x2", "outcomes": [{ "id": "w1", "labelKey": "outcome.normal.w1", "odds": 1.61 }, { "id": "x", "labelKey": "outcome.normal.x", "odds": 17.0 }, { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 2.31 }] }],
+          "extraMarketsCount": 5
+        },
+        {
+          "id": "evt-vh-9",
+          "championshipId": "vijay-hazare-elite",
+          "startTime": "2026-12-21T04:00:00.000Z",
+          "isLive": true,
+          "streamAvailable": false,
+          "home": { "id": "vh-9a", "nameKey": "team.normal.biharU23" },
+          "away": { "id": "vh-9b", "nameKey": "team.normal.nagalandU23" },
+          "scoreText": { "home": "275/9", "away": "112/4 (24.0)" },
+          "battingTeam": "away",
+          "statusTextKey": "match.normal.eventInProgressOdi",
+          "markets": [{ "id": "mkt-1x2", "outcomes": [{ "id": "w1", "labelKey": "outcome.normal.w1", "odds": 1.49 }, { "id": "x", "labelKey": "outcome.normal.x", "odds": 19.0 }, { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 2.65 }] }],
+          "extraMarketsCount": 6
+        },
+        {
+          "id": "evt-vh-10",
+          "championshipId": "vijay-hazare-elite",
+          "startTime": "2026-12-21T04:00:00.000Z",
+          "isLive": true,
+          "streamAvailable": false,
+          "home": { "id": "vh-10a", "nameKey": "team.normal.chemoilAdvance" },
+          "away": { "id": "vh-10b", "nameKey": "team.normal.supernovaVadodara" },
+          "scoreText": { "home": "188/4 (36.5)", "away": "0/0" },
+          "battingTeam": "home",
+          "statusTextKey": "match.normal.eventInProgressOdi",
+          "markets": [{ "id": "mkt-1x2", "outcomes": [{ "id": "w1", "labelKey": "outcome.normal.w1", "odds": 1.67 }, { "id": "x", "labelKey": "outcome.normal.x", "odds": 16.0 }, { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 2.21 }] }],
+          "extraMarketsCount": 4
+        },
+        {
+          "id": "evt-vh-11",
+          "championshipId": "vijay-hazare-elite",
+          "startTime": "2026-12-21T04:00:00.000Z",
+          "isLive": true,
+          "streamAvailable": false,
+          "home": { "id": "vh-11a", "nameKey": "team.normal.shaniShignapur" },
+          "away": { "id": "vh-11b", "nameKey": "team.normal.almoraCricket" },
+          "scoreText": { "home": "256/8", "away": "64/1 (13.2)" },
+          "battingTeam": "away",
+          "statusTextKey": "match.normal.eventInProgressOdi",
+          "markets": [{ "id": "mkt-1x2", "outcomes": [{ "id": "w1", "labelKey": "outcome.normal.w1", "odds": 1.79 }, { "id": "x", "labelKey": "outcome.normal.x", "odds": 17.0 }, { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 2.02 }] }],
+          "extraMarketsCount": 5
+        }
+      ]
+    },
+    {
+      "id": "tri-nation-series",
+      "slug": "1852103-tri-nation-series",
+      "nameKey": "champ.normal.triNationSeries",
+      "sportId": "cricket",
+      "isLive": true,
+      "events": [
+        {
+          "id": "evt-tri-1",
+          "championshipId": "tri-nation-series",
+          "startTime": "2026-12-21T07:00:00.000Z",
+          "isLive": true,
+          "streamAvailable": true,
+          "home": { "id": "tri-a", "nameKey": "team.normal.timelessTitans" },
+          "away": { "id": "tri-b", "nameKey": "team.normal.surgujaRoyals" },
+          "scoreText": { "home": "176/5 (18.4)", "away": "0/0" },
+          "battingTeam": "home",
+          "statusTextKey": "match.normal.eventInProgressT20",
+          "markets": [{ "id": "mkt-1x2", "outcomes": [{ "id": "w1", "labelKey": "outcome.normal.w1", "odds": 1.85 }, { "id": "x", "labelKey": "outcome.normal.x", "odds": 16.0 }, { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 1.98 }] }],
+          "extraMarketsCount": 9
+        }
+      ]
+    },
+    {
+      "id": "india-one-day-women",
+      "slug": "1852104-india-one-day-trophy-women",
+      "nameKey": "champ.normal.indiaOneDayWomen",
+      "sportId": "cricket",
+      "isLive": true,
+      "events": [
+        {
+          "id": "evt-iodw-1",
+          "championshipId": "india-one-day-women",
+          "startTime": "2026-12-21T04:30:00.000Z",
+          "isLive": true,
+          "streamAvailable": false,
+          "home": { "id": "iodw-a", "nameKey": "team.normal.sikkimU19" },
+          "away": { "id": "iodw-b", "nameKey": "team.normal.nagalandU19" },
+          "scoreText": { "home": "142/6 (31.0)", "away": "0/0" },
+          "battingTeam": "home",
+          "statusTextKey": "match.normal.eventInProgress",
+          "markets": [{ "id": "mkt-1x2", "outcomes": [{ "id": "w1", "labelKey": "outcome.normal.w1", "odds": 1.72 }, { "id": "x", "labelKey": "outcome.normal.x", "odds": 15.0 }, { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 2.15 }] }],
+          "extraMarketsCount": 6
+        }
+      ]
+    },
+    {
+      "id": "pakistan-cup-silver",
+      "slug": "1852105-pakistan-cup-silver",
+      "nameKey": "champ.normal.pakistanCupSilver",
+      "sportId": "cricket",
+      "isLive": true,
+      "events": [
+        {
+          "id": "evt-pcs-1",
+          "championshipId": "pakistan-cup-silver",
+          "startTime": "2026-12-21T05:00:00.000Z",
+          "isLive": true,
+          "streamAvailable": true,
+          "home": { "id": "pcs-a", "nameKey": "team.normal.biharU23" },
+          "away": { "id": "pcs-b", "nameKey": "team.normal.nagalandU23" },
+          "scoreText": { "home": "198/7", "away": "84/2 (12.3)" },
+          "battingTeam": "away",
+          "statusTextKey": "match.normal.eventInProgress",
+          "markets": [{ "id": "mkt-1x2", "outcomes": [{ "id": "w1", "labelKey": "outcome.normal.w1", "odds": 2.05 }, { "id": "x", "labelKey": "outcome.normal.x", "odds": 12.0 }, { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 1.78 }] }],
+          "extraMarketsCount": 8
+        }
+      ]
+    },
+    {
+      "id": "india-ssmvpl",
+      "slug": "1852106-india-ssmvpl",
+      "nameKey": "champ.normal.indiaSsmvpl",
+      "sportId": "cricket",
+      "isLive": true,
+      "events": [
+        {
+          "id": "evt-ssmvpl-1",
+          "championshipId": "india-ssmvpl",
+          "startTime": "2026-12-21T06:00:00.000Z",
+          "isLive": true,
+          "streamAvailable": true,
+          "home": { "id": "ss-a", "nameKey": "team.normal.royalPalms" },
+          "away": { "id": "ss-b", "nameKey": "team.normal.greenPark" },
+          "scoreText": { "home": "121/3 (14.2)", "away": "0/0" },
+          "battingTeam": "home",
+          "statusTextKey": "match.normal.eventInProgressT20",
+          "markets": [{ "id": "mkt-1x2", "outcomes": [{ "id": "w1", "labelKey": "outcome.normal.w1", "odds": 1.66 }, { "id": "x", "labelKey": "outcome.normal.x", "odds": 19.0 }, { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 2.22 }] }],
+          "extraMarketsCount": 5
+        }
+      ]
+    },
+    {
+      "id": "haridwar-league",
+      "slug": "1852107-haridwar-league",
+      "nameKey": "champ.normal.haridwarLeague",
+      "sportId": "cricket",
+      "isLive": true,
+      "events": [
+        {
+          "id": "evt-har-1",
+          "championshipId": "haridwar-league",
+          "startTime": "2026-12-21T06:30:00.000Z",
+          "isLive": true,
+          "streamAvailable": false,
+          "home": { "id": "har-a", "nameKey": "team.normal.chemoilAdvance" },
+          "away": { "id": "har-b", "nameKey": "team.normal.supernovaVadodara" },
+          "scoreText": { "home": "154/8", "away": "62/1 (7.4)" },
+          "battingTeam": "away",
+          "statusTextKey": "match.normal.eventInProgressT20",
+          "markets": [{ "id": "mkt-1x2", "outcomes": [{ "id": "w1", "labelKey": "outcome.normal.w1", "odds": 2.15 }, { "id": "x", "labelKey": "outcome.normal.x", "odds": 17.0 }, { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 1.71 }] }],
+          "extraMarketsCount": 4
+        }
+      ]
+    },
+    {
+      "id": "india-all-star",
+      "slug": "1852108-india-all-star-tournament",
+      "nameKey": "champ.normal.indiaAllStar",
+      "sportId": "cricket",
+      "isLive": true,
+      "events": [
+        {
+          "id": "evt-ias-1",
+          "championshipId": "india-all-star",
+          "startTime": "2026-12-21T07:00:00.000Z",
+          "isLive": true,
+          "streamAvailable": true,
+          "home": { "id": "ias-a", "nameKey": "team.normal.timelessTitans" },
+          "away": { "id": "ias-b", "nameKey": "team.normal.surgujaRoyals" },
+          "scoreText": { "home": "92/2 (10.1)", "away": "0/0" },
+          "battingTeam": "home",
+          "statusTextKey": "match.normal.eventInProgressT20",
+          "markets": [{ "id": "mkt-1x2", "outcomes": [{ "id": "w1", "labelKey": "outcome.normal.w1", "odds": 1.81 }, { "id": "x", "labelKey": "outcome.normal.x", "odds": 15.0 }, { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 2.01 }] }],
+          "extraMarketsCount": 4
+        }
+      ]
+    },
+    {
+      "id": "india-jain-champ",
+      "slug": "1852109-india-jain-championship",
+      "nameKey": "champ.normal.indiaJainChamp",
+      "sportId": "cricket",
+      "isLive": true,
+      "events": [
+        {
+          "id": "evt-ijc-1",
+          "championshipId": "india-jain-champ",
+          "startTime": "2026-12-21T07:15:00.000Z",
+          "isLive": true,
+          "streamAvailable": false,
+          "home": { "id": "ijc-a", "nameKey": "team.normal.sikkimU19" },
+          "away": { "id": "ijc-b", "nameKey": "team.normal.nagalandU19" },
+          "scoreText": { "home": "165/5", "away": "44/2 (5.3)" },
+          "battingTeam": "away",
+          "statusTextKey": "match.normal.eventInProgressT20",
+          "markets": [{ "id": "mkt-1x2", "outcomes": [{ "id": "w1", "labelKey": "outcome.normal.w1", "odds": 1.58 }, { "id": "x", "labelKey": "outcome.normal.x", "odds": 18.0 }, { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 2.38 }] }],
+          "extraMarketsCount": 3
+        }
+      ]
+    },
+    {
+      "id": "agra-district-women",
+      "slug": "1852110-agra-district-womens-league",
+      "nameKey": "champ.normal.agraDistrictWomen",
+      "sportId": "cricket",
+      "isLive": true,
+      "events": [
+        {
+          "id": "evt-adw-1",
+          "championshipId": "agra-district-women",
+          "startTime": "2026-12-21T07:30:00.000Z",
+          "isLive": true,
+          "streamAvailable": true,
+          "home": { "id": "adw-a", "nameKey": "team.normal.biharU23" },
+          "away": { "id": "adw-b", "nameKey": "team.normal.nagalandU23" },
+          "scoreText": { "home": "101/0", "away": "0/0" },
+          "battingTeam": "home",
+          "statusTextKey": "match.normal.eventInProgressT20",
+          "markets": [{ "id": "mkt-1x2", "outcomes": [{ "id": "w1", "labelKey": "outcome.normal.w1", "odds": 1.44 }, { "id": "x", "labelKey": "outcome.normal.x", "odds": 21.0 }, { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 2.75 }] }],
+          "extraMarketsCount": 4
+        }
+      ]
+    },
+    {
+      "id": "chandigarh-league",
+      "slug": "1852111-chandigarh-league",
+      "nameKey": "champ.normal.chandigarhLeague",
+      "sportId": "cricket",
+      "isLive": true,
+      "events": [
+        {
+          "id": "evt-chd-1",
+          "slug": "780839011-shani-shignapur-almora-cricket",
+          "championshipId": "chandigarh-league",
+          "startTime": "2026-12-21T07:45:00.000Z",
+          "isLive": true,
+          "streamAvailable": true,
+          "home": { "id": "chd-a", "nameKey": "team.normal.shaniShignapur" },
+          "away": { "id": "chd-b", "nameKey": "team.normal.almoraCricket" },
+          "scoreText": { "home": "185", "away": "53/2 (6.5)" },
+          "battingTeam": "away",
+          "statusTextKey": "match.normal.eventInProgressT20",
+          "markets": [{ "id": "mkt-1x2", "outcomes": [{ "id": "w1", "labelKey": "outcome.normal.w1", "odds": 1.39 }, { "id": "x", "labelKey": "outcome.normal.x", "odds": 24.0 }, { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 2.92 }] }],
+          "extraMarketsCount": 6
+        }
+      ]
+    },
+    {
+      "id": "chennai-daily-cricket",
+      "slug": "1852112-chennai-daily-cricket",
+      "nameKey": "champ.normal.chennaiDailyCricket",
+      "sportId": "cricket",
+      "isLive": true,
+      "events": [
+        {
+          "id": "evt-cdc-1",
+          "championshipId": "chennai-daily-cricket",
+          "startTime": "2026-12-21T08:15:00.000Z",
+          "isLive": true,
+          "streamAvailable": true,
+          "home": { "id": "cdc-a", "nameKey": "team.normal.royalPalms" },
+          "away": { "id": "cdc-b", "nameKey": "team.normal.greenPark" },
+          "scoreText": { "home": "112/4 (11.2)", "away": "0/0" },
+          "battingTeam": "home",
+          "statusTextKey": "match.normal.eventInProgressT20",
+          "markets": [{ "id": "mkt-1x2", "outcomes": [{ "id": "w1", "labelKey": "outcome.normal.w1", "odds": 1.77 }, { "id": "x", "labelKey": "outcome.normal.x", "odds": 16.0 }, { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 2.04 }] }],
+          "extraMarketsCount": 5
+        },
+        {
+          "id": "evt-cdc-2",
+          "championshipId": "chennai-daily-cricket",
+          "startTime": "2026-12-21T08:45:00.000Z",
+          "isLive": true,
+          "streamAvailable": false,
+          "home": { "id": "cdc-c", "nameKey": "team.normal.timelessTitans" },
+          "away": { "id": "cdc-d", "nameKey": "team.normal.surgujaRoyals" },
+          "scoreText": { "home": "88/2 (9.0)", "away": "0/0" },
+          "battingTeam": "home",
+          "statusTextKey": "match.normal.eventInProgressT20",
+          "markets": [{ "id": "mkt-1x2", "outcomes": [{ "id": "w1", "labelKey": "outcome.normal.w1", "odds": 1.91 }, { "id": "x", "labelKey": "outcome.normal.x", "odds": 14.0 }, { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 1.91 }] }],
+          "extraMarketsCount": 4
+        }
+      ]
+    },
+    {
+      "id": "cricket-24-cyber-league",
+      "slug": "1852113-cricket-24-cyber-league",
+      "nameKey": "champ.normal.cricket24CyberLeague",
+      "sportId": "cricket",
+      "isLive": true,
+      "events": [
+        {
+          "id": "evt-c24-1",
+          "championshipId": "cricket-24-cyber-league",
+          "startTime": "2026-12-21T09:00:00.000Z",
+          "isLive": true,
+          "streamAvailable": true,
+          "home": { "id": "c24-a", "nameKey": "team.normal.chemoilAdvance" },
+          "away": { "id": "c24-b", "nameKey": "team.normal.supernovaVadodara" },
+          "scoreText": { "home": "134/3 (10.0)", "away": "0/0" },
+          "battingTeam": "home",
+          "statusTextKey": "match.normal.eventInProgressT20",
+          "markets": [{ "id": "mkt-1x2", "outcomes": [{ "id": "w1", "labelKey": "outcome.normal.w1", "odds": 1.65 }, { "id": "x", "labelKey": "outcome.normal.x", "odds": 20.0 }, { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 2.25 }] }],
+          "extraMarketsCount": 3
+        }
+      ]
+    },
+    {
       "id": "serie-a",
       "nameKey": "champ.normal.serieA",
       "sportId": "tennis",

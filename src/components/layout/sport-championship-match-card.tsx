@@ -94,7 +94,7 @@ export function SportChampionshipMatchCard({
                 className="pointer-events-auto cursor-pointer border-0 bg-transparent p-0 text-nav-mid hover:opacity-80"
               >
                 <IconBrandYoutube
-                  className="size-3 shrink-0"
+                  className="size-3.5 shrink-0"
                   stroke={1.75}
                   aria-hidden
                 />
@@ -114,9 +114,9 @@ export function SportChampionshipMatchCard({
               onClick={() => setStarred((s) => !s)}
             >
               {starred ? (
-                <IconStarFilled className="size-3 shrink-0" aria-hidden />
+                <IconStarFilled className="size-3.5 shrink-0" aria-hidden />
               ) : (
-                <IconStar className="size-3 shrink-0" stroke={1.75} aria-hidden />
+                <IconStar className="size-3.5 shrink-0" stroke={1.75} aria-hidden />
               )}
             </button>
           </SbTooltip>

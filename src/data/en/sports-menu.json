@@ -263,6 +263,69 @@
               "statusKey": "sidebar.normal.status2ndHalf45"
             }
           ]
+        },
+        {
+          "id": "top-football-indonesia",
+          "labelKey": "sidebar.normal.champIndonesia",
+          "iconToken": "world",
+          "eventCount": 8,
+          "children": [
+            {
+              "id": "top-football-id-super",
+              "labelKey": "sidebar.normal.champIndonesiaSuperLeague",
+              "iconToken": "world",
+              "eventCount": 1,
+              "matches": [
+                {
+                  "id": "top-fb-id-s1",
+                  "sportIconToken": "sports:1",
+                  "titleKey": "sidebar.normal.champIndonesiaSuperLeague",
+                  "homeNameKey": "sidebar.normal.teamPekanbaru",
+                  "homeFlagToken": "world",
+                  "homeScore": "1",
+                  "awayNameKey": "sidebar.normal.teamPersikotas",
+                  "awayFlagToken": "world",
+                  "awayScore": "0",
+                  "hasStream": false,
+                  "statusKey": "sidebar.normal.status2ndHalf67"
+                }
+              ]
+            },
+            {
+              "id": "top-football-id-nusantara",
+              "labelKey": "sidebar.normal.champIndonesiaLigaNusantara",
+              "iconToken": "world",
+              "eventCount": 7,
+              "matches": [
+                {
+                  "id": "top-fb-id-n1",
+                  "sportIconToken": "sports:1",
+                  "titleKey": "sidebar.normal.champIndonesiaLigaNusantara",
+                  "homeNameKey": "sidebar.normal.teamPekanbaru",
+                  "homeFlagToken": "world",
+                  "homeScore": "0 0",
+                  "awayNameKey": "sidebar.normal.teamPersikotas",
+                  "awayFlagToken": "world",
+                  "awayScore": "0 0",
+                  "hasStream": false,
+                  "statusKey": "sidebar.normal.status2ndHalf67"
+                },
+                {
+                  "id": "top-fb-id-n2",
+                  "sportIconToken": "sports:1",
+                  "titleKey": "sidebar.normal.champIndonesiaLigaNusantara",
+                  "homeNameKey": "sidebar.normal.teamPasuruanUnited",
+                  "homeFlagToken": "world",
+                  "homeScore": "0 0",
+                  "awayNameKey": "sidebar.normal.teamPersedenDenpasar",
+                  "awayFlagToken": "world",
+                  "awayScore": "0 0",
+                  "hasStream": false,
+                  "statusKey": "sidebar.normal.status2ndHalf68"
+                }
+              ]
+            }
+          ]
         }
       ]
     },

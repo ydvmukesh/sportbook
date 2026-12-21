@@ -1,0 +1,25 @@
+{
+  "step": "07A",
+  "date": "2026-12-21",
+  "gitHead": "9a01362464f4eef7269f153aaa80121c1fe49f82",
+  "evidenceFolder": "docs/audit/evidence/07",
+  "files": [
+    { "name": "lint.txt", "valid": true, "claim": "eslint exit 0, 3 warnings" },
+    { "name": "typecheck.txt", "valid": true, "claim": "tsc --noEmit exit 0" },
+    { "name": "check-css-vars.txt", "valid": true, "claim": "check:css-vars OK" },
+    { "name": "playwright-list.txt", "valid": true, "claim": "Total: 632 tests in 47 files", "line": 642 },
+    { "name": "test-integration.txt", "valid": true, "claim": "first run browser missing" },
+    { "name": "test-integration-rerun.txt", "valid": true, "claim": "3 pass 1 fail 8 skipped" },
+    { "name": "integration-summary.json", "valid": true, "claim": "structured summary" },
+    { "name": "toolbar-cdp-snapshot.json", "valid": true, "claim": "toolbar count 1 @ :3000" },
+    { "name": "foundation-responsive-desktop.txt", "valid": true, "claim": "responsive-viewports pass; foundation skip" },
+    { "name": "playwright-install-chromium.txt", "valid": true, "claim": "chromium install during 07" },
+    { "name": "p7-failure-rerun-07a.txt", "valid": true, "claim": "07A isolated P7 failure reproduced" },
+    { "name": "bet-slip-save-load-07a.txt", "valid": true, "claim": "save/load pass without express Lakers leg" }
+  ],
+  "reportMetrics": {
+    "path": "docs/audit/07-testing-quality-assurance.md",
+    "sections": 17,
+    "note": "07A adds §18 and updates footer; pre-07A line count 259"
+  }
+}

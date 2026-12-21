@@ -1,0 +1,31 @@
+{
+  "command": "npm run test:integration",
+  "projects": ["desktop-reference", "mobile-reference", "tablet-chrome"],
+  "firstRun": {
+    "exitCode": 1,
+    "outcome": "TEST_INFRASTRUCTURE_LIMITATION",
+    "detail": "chromium_headless_shell executable missing in sandbox cache before npx playwright install chromium"
+  },
+  "secondRun": {
+    "exitCode": 1,
+    "passed": 3,
+    "failed": 1,
+    "skipped": 8,
+    "failures": [
+      {
+        "test": "p7-integration.spec.ts — odds, express bundle, and coupon save/load share bet slip state",
+        "project": "desktop-reference",
+        "expectedSubstring": "Los Angeles Lakers",
+        "classification": "LIKELY_MOCK_DATA_DRIFT",
+        "note": "Express panel copy in running app no longer includes Lakers; concurrent express-day / feed edits. Not classified as new functional defect in this audit."
+      }
+    ]
+  },
+  "optionalSubset": {
+    "command": "npx playwright test tests/foundation.spec.ts tests/responsive-viewports.spec.ts --project=desktop-reference",
+    "exitCode": 0,
+    "passed": 1,
+    "skipped": 1,
+    "note": "foundation.spec.ts skips non-chromium projects"
+  }
+}

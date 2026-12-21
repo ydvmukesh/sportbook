@@ -4,17 +4,19 @@ import { useMemo } from "react";
 import { t } from "@/lib/i18n";
 import { filterDashboardBySport } from "@/lib/filter-dashboard";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
-import type { DashboardFeed, Locale } from "@/types/sportbook";
+import type { DashboardFeed, Locale, SportsMenuFeed } from "@/types/sportbook";
 import { MatchDashboardShell } from "./match-dashboard-shell";
 
 type FilteredBettingDashboardProps = {
   locale: Locale;
   feed: DashboardFeed;
+  sportsMenu?: SportsMenuFeed;
 };
 
 export function FilteredBettingDashboard({
   locale,
   feed,
+  sportsMenu,
 }: FilteredBettingDashboardProps) {
   const { selectedSportId, liveCoverage } = useSportsNav();
   const filtered = useMemo(
@@ -33,5 +35,11 @@ export function FilteredBettingDashboard({
     );
   }
 
-  return <MatchDashboardShell locale={locale} feed={filtered} />;
+  return (
+    <MatchDashboardShell
+      locale={locale}
+      feed={filtered}
+      sportsMenu={sportsMenu}
+    />
+  );
 }

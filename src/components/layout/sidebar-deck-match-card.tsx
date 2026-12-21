@@ -1,37 +1,15 @@
 "use client";
 
-import {
-  IconBrandYoutube,
-  IconChevronDown,
-  IconCricket,
-  IconStar,
-} from "@tabler/icons-react";
-import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { IconChevronDown } from "@tabler/icons-react";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
+import { CompactMatchCard } from "@/components/ui/compact-match-card";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale, SidebarDeckMatchCard as MatchCard } from "@/types/sportbook";
-import Link from "next/link";
 import { useState } from "react";
 
 function deckMatchHref(match: MatchCard): string {
   return match.href ?? `#event-${match.id}`;
-}
-
-function CricketSportIcon() {
-  return <IconCricket className="size-4 shrink-0 text-nav-mid" stroke={1.75} aria-hidden />;
-}
-
-function StreamPlayIcon() {
-  return <IconBrandYoutube className="h-3 w-3 shrink-0 text-nav-mid" stroke={1.75} aria-hidden />;
-}
-
-function HollowStarIcon() {
-  return <IconStar className="h-3 w-3 shrink-0 text-accent-cta" stroke={1.75} aria-hidden />;
-}
-
-function BattingIcon() {
-  return <IconCricket className="h-3 w-3 shrink-0 text-nav-mid" stroke={1.75} aria-hidden />;
 }
 
 function ChevronDownSmall({ expanded }: { expanded: boolean }) {
@@ -73,83 +51,20 @@ export function SidebarDeckMatchCard({
       : []);
   const href = deckMatchHref(match);
   const isActive = match.active === true;
-  const eventLabel = `${home} ${t(locale, "match.normal.vs")} ${away}`;
 
   return (
-    <article
-      className={cn(
-        "relative flex flex-col overflow-hidden transition-colors",
-        isActive ? "bg-deck-match-link-active" : "hover:bg-sidebar-row-hover",
-      )}
-      data-ui="sidebar-deck-match-card"
-      data-active={isActive ? "true" : undefined}
+    <CompactMatchCard
+      locale={locale}
+      href={href}
+      headerLabel={t(locale, match.headerKey)}
+      showFavoriteStar={showFavoriteStar}
+      home={{ name: home, score: match.homeScore }}
+      away={{ name: away, score: match.awayScore, isBatting: hasLiveScores }}
+      statusText={t(locale, match.metaKey)}
+      statusPosition="belowHeader"
+      isActive={isActive}
+      dataUi="sidebar-deck-match-card"
     >
-      <div className="relative">
-        <Link
-          href={href}
-          className="absolute inset-0 z-0 rounded-[inherit] focus-visible:outline-2 focus-visible:outline-offset-[-0.125rem] focus-visible:outline-nav-mid"
-          aria-current={isActive ? "page" : undefined}
-          aria-label={eventLabel}
-        />
-        <div className="pointer-events-none relative z-10 flex flex-col gap-1 p-2 pb-0">
-          <div className="flex items-start gap-1.5" data-region="game-teams-details-header">
-            <CricketSportIcon />
-            <p className="m-0 block min-w-0 flex-1 truncate text-sm text-nav-mid">
-              {t(locale, match.headerKey)}
-            </p>
-            <SbTooltip content={t(locale, "match.normal.stream")} side="top" align="end">
-              <button
-                type="button"
-                className="pointer-events-auto shrink-0 cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid"
-                aria-label={t(locale, "match.normal.stream")}
-              >
-                <StreamPlayIcon />
-              </button>
-            </SbTooltip>
-            {showFavoriteStar ? (
-              <SbTooltip content={t(locale, "sidebar.normal.addToFavorites")} side="top" align="end">
-                <button
-                  type="button"
-                  className="pointer-events-auto shrink-0 cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid"
-                  aria-label={t(locale, "sidebar.normal.addToFavorites")}
-                >
-                  <HollowStarIcon />
-                </button>
-              </SbTooltip>
-            ) : null}
-          </div>
-          <p className="game__label m-0 line-clamp-2 text-xs leading-tooltip text-accent-cta">
-            {t(locale, match.metaKey)}
-          </p>
-          <ul className="m-0 flex list-none flex-col gap-1 p-0">
-            <li className="flex items-center gap-1.5 text-sm text-text-primary">
-              <span
-                className="size-3 shrink-0 rounded-full border border-border-subtle bg-surface-odds"
-                aria-hidden
-              />
-              <span className="min-w-0 flex-1 truncate">{home}</span>
-              {match.homeScore ? (
-                <span className="scores__num shrink-0 text-sm font-bold tabular-nums text-text-primary">
-                  {match.homeScore}
-                </span>
-              ) : null}
-            </li>
-            <li className="flex items-center gap-1.5 text-sm text-text-primary">
-              <span
-                className="size-3 shrink-0 rounded-full border border-border-subtle bg-surface-odds"
-                aria-hidden
-              />
-              <span className="min-w-0 flex-1 truncate">{away}</span>
-              {match.awayScore ? (
-                <span className="scores__num flex shrink-0 items-center gap-0.5 text-sm font-bold tabular-nums text-text-primary">
-                  {hasLiveScores ? <BattingIcon /> : null}
-                  {match.awayScore}
-                </span>
-              ) : null}
-            </li>
-          </ul>
-        </div>
-      </div>
       {hasLiveScores ? (
         <div className="relative z-10 flex flex-col px-2 py-1.5">
           <button
@@ -220,6 +135,6 @@ export function SidebarDeckMatchCard({
           );
         })}
       </div>
-    </article>
+    </CompactMatchCard>
   );
 }

@@ -1,0 +1,9 @@
+{
+  "capturedAt": "2026-12-21",
+  "url": "http://127.0.0.1:3000/",
+  "documentReadyState": "complete",
+  "dataUiMatchDashboardToolbarCount": 1,
+  "toolbarVisible": true,
+  "method": "cursor-ide-browser Runtime.evaluate",
+  "note": "Confirms toolbar mount for P8.37 concurrent work; does not assert dropdown/flyout behavior."
+}

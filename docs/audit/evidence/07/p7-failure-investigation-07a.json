@@ -1,0 +1,37 @@
+{
+  "finding": "QA-004",
+  "test": "tests/p7-integration.spec.ts — odds, express bundle, and coupon save/load share bet slip state",
+  "project": "desktop-reference",
+  "classification": "STALE_TEST_ASSERTION",
+  "productDefect": false,
+  "expressAddToSlipWorks": true,
+  "investigation": {
+    "specLines": "63-67 — clicks [data-kind=\"sports\"] Add to bet slip; expects panel text Los Angeles Lakers",
+    "currentExpressData": "src/data/en/express-day.json @ HEAD — sports panel legs use cricket/reference teams (India A Women, Tea Tree Gully, Amucc, Peshawar Blues); no team.normal.lakers",
+    "gitHistory": {
+      "lakersInExpressDay": "present in commit 87f0c6e (team.normal.lakers); absent from HEAD and 7df95f6 express-day.json",
+      "conclusion": "Mock data diverged from test copy before current HEAD; failure is not caused solely by unstaged dashboard-feed.json edits in working tree"
+    },
+    "receivedPanelAfterClick": [
+      "England - Germany",
+      "India A (Women) - England A (Women)",
+      "Tea Tree Gully - Northern Districts",
+      "Amucc - Westside Falcons",
+      "Peshawar Blues - Sialkot Blues"
+    ],
+    "ux006Observed": {
+      "id": "UX-006",
+      "inFailureDump": true,
+      "note": "Panel text includes both multiple LIVE selections and substring Your bet slip is empty — corroborates 06C.2 defect during same Playwright run; not separately asserted"
+    },
+    "relatedStaleSpecs": [
+      "tests/phase3-interactions.spec.ts:26 — same Lakers expectation"
+    ],
+    "passingRelatedSpec": "tests/bet-slip-save-load.spec.ts — odds-only path; no express Lakers assertion (07A: 1 passed)"
+  },
+  "recommendedFix": "Assert first express leg label from fixture (data-ui express-leg) or stable outcome id; avoid marketing team names removed from JSON",
+  "reruns": [
+    { "command": "npx playwright test tests/p7-integration.spec.ts:43 --project=desktop-reference", "exitCode": 1, "log": "p7-failure-rerun-07a.txt" },
+    { "command": "npx playwright test tests/bet-slip-save-load.spec.ts --project=desktop-reference", "exitCode": 0, "log": "bet-slip-save-load-07a.txt" }
+  ]
+}

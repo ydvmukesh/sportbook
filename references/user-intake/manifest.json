@@ -609,6 +609,67 @@
         "p8-36-stake-gear-hover.png",
         "p8-36-stake-settings-card.png"
       ]
+    },
+    {
+      "id": "P8.37",
+      "received": "2026-12-21",
+      "viewport": "1920x1080",
+      "region": "match-dashboard-toolbar-hover-dropdown",
+      "file": "p8-37-toolbar-sport-hover-dropdown.jpg",
+      "componentTargets": [
+        "src/components/dashboard/match-dashboard-toolbar.tsx",
+        "src/components/dashboard/championship-group.tsx",
+        "src/data/en/dashboard-feed.json",
+        "src/data/en/sports-menu.json"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "Hovering sport chip (Cricket) in match-dashboard-toolbar opens white dropdown menu of championships (flag/globe icon + name + event count right-aligned + right scrollbar); hovering a championship row (#d4dee8 highlight) opens a nested right flyout card of live events (sport icon + champ + video/star icons, team flags + names + live score + batting icon, green status line). SCREENSHOT_DERIVED.",
+      "relatedFiles": [
+        "p8-37-toolbar-sport-hover-dropdown.jpg",
+        "p8-37-toolbar-champ-events-flyout.jpg"
+      ]
+    },
+    {
+      "id": "P8.38",
+      "received": "2026-12-21",
+      "viewport": "1920x1080",
+      "region": "toolbar-all-sports-dropdown",
+      "file": "p8-38-toolbar-all-sports-dropdown.png",
+      "componentTargets": [
+        "src/components/ui/toolbar-dropdown.tsx",
+        "src/components/dashboard/match-dashboard-toolbar.tsx",
+        "src/components/dashboard/match-dashboard-shell.tsx",
+        "src/components/layout/sportbook-shell.tsx"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "Reusable dropdown panel (218px / 13.625rem wide, rounded-md, viewport + main-section clamped, custom rounded-full #d4dee8 scrollbar track) reused for the toolbar right-side list-menu button: Search input + IconSearch, Top section band (#f3f8fc, #224f7c), sport icon + name (#276aa5) + count, Categories from A to Z band, bottom/top caret arrow, active trigger chevron rotation. SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.39",
+      "received": "2026-12-21",
+      "viewport": "1920x1080",
+      "region": "toolbar-all-sports-deep-nesting",
+      "file": "p8-39-toolbar-deep-nesting.jpg",
+      "componentTargets": [
+        "src/components/ui/toolbar-dropdown.tsx",
+        "src/components/dashboard/match-dashboard-toolbar.tsx",
+        "src/data/en/sports-menu.json"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "4-level left-cascading hover flyouts from All-Sports dropdown: Sport (Football) -> Country/Champ list (Indonesia 8) -> Sub-leagues (Indonesia. Super League 1, Indonesia. Liga Nusantara 7) -> CompactMatchCard events list. Each level 218px (13.625rem) wide, #ffffff bg, #d4dee8 active/hover row, aligned to hovered row & clamped inside main section. SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.40",
+      "received": "2026-12-21",
+      "viewport": "1920x1080",
+      "region": "toolbar-esports-dropdown",
+      "file": "p8-40-toolbar-esports-dropdown.jpg",
+      "componentTargets": [
+        "src/components/dashboard/match-dashboard-toolbar.tsx",
+        "src/messages/en.json"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "Tooltips Other (IconList button) and Esports (IconDeviceGamepad2 button) on top; Esports button has white rounded-md hover/open state with #276aa5 icon + rotated chevron, opening reusable 218px ToolbarDropdown with Search header + eSports Live items from sportsMenu.additionalSections + left-cascading ToolbarNestedFlyout. SCREENSHOT_DERIVED."
     }
   ],
   "entrySchema": {

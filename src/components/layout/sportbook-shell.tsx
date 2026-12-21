@@ -91,7 +91,11 @@ export function SportbookShell({
                   {mainContent ?? (
                     <>
                       <HomeHeroBlock locale={locale} feed={homeHero} />
-                      <FilteredBettingDashboard locale={locale} feed={dashboard} />
+                      <FilteredBettingDashboard
+                        locale={locale}
+                        feed={dashboard}
+                        sportsMenu={sportsMenu}
+                      />
                       <ExpressDaySection locale={locale} feed={expressDay} />
                     </>
                   )}

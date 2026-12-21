@@ -1,0 +1,1347 @@
+{
+  "generatedAt": "2026-12-21",
+  "gitHead": "9a01362464f4eef7269f153aaa80121c1fe49f82",
+  "originalFindingCount": 191,
+  "masterCount": 153,
+  "originalToMaster": {
+    "DATA-009": "MASTER-001",
+    "SEC-003": "MASTER-001",
+    "SEC-004": "MASTER-001",
+    "SEC-011": "MASTER-001",
+    "ARCH-018": "MASTER-001",
+    "ARCH-010": "MASTER-002",
+    "SEC-013": "MASTER-002",
+    "ARCH-009": "MASTER-003",
+    "SEC-005": "MASTER-003",
+    "LAY-020": "MASTER-003",
+    "ARCH-011": "MASTER-004",
+    "SEC-009": "MASTER-004",
+    "SEC-010": "MASTER-004",
+    "SEC-014": "MASTER-004",
+    "SEC-007": "MASTER-005",
+    "QA-002": "MASTER-005",
+    "QA-004": "MASTER-006",
+    "SEO-003": "MASTER-007",
+    "A11Y-005": "MASTER-007",
+    "SEC-006": "MASTER-008",
+    "ARCH-013": "MASTER-008",
+    "QA-006": "MASTER-008",
+    "ARCH-002": "MASTER-009",
+    "DATA-007": "MASTER-009",
+    "LAY-002": "MASTER-010",
+    "DS-011": "MASTER-010",
+    "A11Y-006": "MASTER-011",
+    "A11Y-007": "MASTER-011",
+    "UX-006": "MASTER-012",
+    "QA-007": "MASTER-012",
+    "A11Y-001": "MASTER-013",
+    "A11Y-002": "MASTER-014",
+    "A11Y-003": "MASTER-015",
+    "A11Y-004": "MASTER-016",
+    "A11Y-008": "MASTER-017",
+    "A11Y-009": "MASTER-018",
+    "A11Y-010": "MASTER-019",
+    "A11Y-011": "MASTER-020",
+    "A11Y-012": "MASTER-021",
+    "A11Y-013": "MASTER-022",
+    "A11Y-014": "MASTER-013",
+    "A11Y-015": "MASTER-023",
+    "A11Y-016": "MASTER-024",
+    "A11Y-017": "MASTER-013",
+    "A11Y-018": "MASTER-025",
+    "A11Y-019": "MASTER-026",
+    "A11Y-020": "MASTER-027",
+    "A11Y-021": "MASTER-028",
+    "A11Y-022": "MASTER-029",
+    "A11Y-023": "MASTER-030",
+    "A11Y-024": "MASTER-031",
+    "ARCH-001": "MASTER-013",
+    "ARCH-003": "MASTER-032",
+    "ARCH-004": "MASTER-033",
+    "ARCH-005": "MASTER-034",
+    "ARCH-006": "MASTER-035",
+    "ARCH-007": "MASTER-036",
+    "ARCH-008": "MASTER-037",
+    "ARCH-012": "MASTER-038",
+    "ARCH-014": "MASTER-039",
+    "ARCH-015": "MASTER-040",
+    "ARCH-016": "MASTER-041",
+    "ARCH-017": "MASTER-042",
+    "ARCH-019": "MASTER-043",
+    "ARCH-020": "MASTER-044",
+    "ARCH-021": "MASTER-013",
+    "ARCH-022": "MASTER-045",
+    "DATA-001": "MASTER-046",
+    "DATA-002": "MASTER-047",
+    "DATA-003": "MASTER-048",
+    "DATA-004": "MASTER-049",
+    "DATA-005": "MASTER-050",
+    "DATA-006": "MASTER-051",
+    "DATA-008": "MASTER-052",
+    "DATA-010": "MASTER-053",
+    "DATA-011": "MASTER-054",
+    "DATA-012": "MASTER-055",
+    "DATA-013": "MASTER-056",
+    "DATA-014": "MASTER-057",
+    "DATA-015": "MASTER-058",
+    "DATA-016": "MASTER-059",
+    "DATA-017": "MASTER-060",
+    "DATA-018": "MASTER-061",
+    "DATA-019": "MASTER-062",
+    "DATA-020": "MASTER-013",
+    "DATA-021": "MASTER-063",
+    "DATA-022": "MASTER-013",
+    "DATA-023": "MASTER-013",
+    "DS-001": "MASTER-013",
+    "DS-002": "MASTER-064",
+    "DS-003": "MASTER-065",
+    "DS-004": "MASTER-066",
+    "DS-005": "MASTER-067",
+    "DS-006": "MASTER-068",
+    "DS-007": "MASTER-069",
+    "DS-008": "MASTER-070",
+    "DS-009": "MASTER-071",
+    "DS-010": "MASTER-072",
+    "DS-012": "MASTER-073",
+    "DS-013": "MASTER-074",
+    "DS-014": "MASTER-075",
+    "DS-015": "MASTER-076",
+    "DS-016": "MASTER-077",
+    "DS-017": "MASTER-078",
+    "DS-018": "MASTER-079",
+    "DS-019": "MASTER-080",
+    "DS-020": "MASTER-081",
+    "DS-021": "MASTER-082",
+    "DS-022": "MASTER-083",
+    "LAY-001": "MASTER-013",
+    "LAY-003": "MASTER-084",
+    "LAY-004": "MASTER-013",
+    "LAY-005": "MASTER-085",
+    "LAY-006": "MASTER-086",
+    "LAY-007": "MASTER-087",
+    "LAY-008": "MASTER-088",
+    "LAY-009": "MASTER-089",
+    "LAY-010": "MASTER-090",
+    "LAY-011": "MASTER-091",
+    "LAY-012": "MASTER-092",
+    "LAY-013": "MASTER-093",
+    "LAY-014": "MASTER-094",
+    "LAY-015": "MASTER-095",
+    "LAY-016": "MASTER-096",
+    "LAY-017": "MASTER-097",
+    "LAY-018": "MASTER-098",
+    "LAY-019": "MASTER-099",
+    "PERF-001": "MASTER-100",
+    "PERF-002": "MASTER-101",
+    "PERF-003": "MASTER-102",
+    "PERF-004": "MASTER-103",
+    "PERF-005": "MASTER-013",
+    "PERF-006": "MASTER-104",
+    "PERF-007": "MASTER-105",
+    "PERF-008": "MASTER-106",
+    "PERF-009": "MASTER-107",
+    "PERF-010": "MASTER-108",
+    "PERF-011": "MASTER-109",
+    "PERF-012": "MASTER-110",
+    "PERF-013": "MASTER-111",
+    "PERF-014": "MASTER-013",
+    "PERF-015": "MASTER-112",
+    "PERF-016": "MASTER-113",
+    "PERF-017": "MASTER-114",
+    "PERF-018": "MASTER-013",
+    "PERF-019": "MASTER-115",
+    "PERF-020": "MASTER-116",
+    "QA-001": "MASTER-117",
+    "QA-003": "MASTER-118",
+    "QA-005": "MASTER-119",
+    "QA-008": "MASTER-120",
+    "QA-009": "MASTER-121",
+    "QA-010": "MASTER-122",
+    "QA-011": "MASTER-123",
+    "QA-012": "MASTER-124",
+    "QA-013": "MASTER-125",
+    "QA-014": "MASTER-126",
+    "QA-015": "MASTER-127",
+    "SEC-001": "MASTER-128",
+    "SEC-002": "MASTER-129",
+    "SEC-008": "MASTER-130",
+    "SEC-012": "MASTER-131",
+    "SEC-015": "MASTER-132",
+    "SEC-016": "MASTER-133",
+    "SEC-017": "MASTER-134",
+    "SEC-018": "MASTER-135",
+    "SEC-019": "MASTER-136",
+    "SEC-020": "MASTER-137",
+    "SEC-021": "MASTER-013",
+    "SEC-022": "MASTER-013",
+    "SEC-023": "MASTER-013",
+    "SEC-024": "MASTER-013",
+    "SEC-025": "MASTER-013",
+    "SEC-026": "MASTER-138",
+    "SEC-027": "MASTER-139",
+    "SEO-001": "MASTER-140",
+    "SEO-002": "MASTER-141",
+    "SEO-004": "MASTER-142",
+    "SEO-005": "MASTER-143",
+    "SEO-006": "MASTER-144",
+    "SEO-007": "MASTER-145",
+    "SEO-008": "MASTER-146",
+    "SEO-009": "MASTER-147",
+    "SEO-010": "MASTER-148",
+    "UX-001": "MASTER-149",
+    "UX-002": "MASTER-150",
+    "UX-003": "MASTER-151",
+    "UX-004": "MASTER-152",
+    "UX-005": "MASTER-153",
+    "UX-007": "MASTER-013",
+    "UX-008": "MASTER-013"
+  },
+  "findings": [
+    {
+      "id": "A11Y-001",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-013"
+    },
+    {
+      "id": "A11Y-002",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-014"
+    },
+    {
+      "id": "A11Y-003",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-015"
+    },
+    {
+      "id": "A11Y-004",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-016"
+    },
+    {
+      "id": "A11Y-005",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-007"
+    },
+    {
+      "id": "A11Y-006",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-011"
+    },
+    {
+      "id": "A11Y-007",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-011"
+    },
+    {
+      "id": "A11Y-008",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-017"
+    },
+    {
+      "id": "A11Y-009",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-018"
+    },
+    {
+      "id": "A11Y-010",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-019"
+    },
+    {
+      "id": "A11Y-011",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-020"
+    },
+    {
+      "id": "A11Y-012",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-021"
+    },
+    {
+      "id": "A11Y-013",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-022"
+    },
+    {
+      "id": "A11Y-014",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-013"
+    },
+    {
+      "id": "A11Y-015",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-023"
+    },
+    {
+      "id": "A11Y-016",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-024"
+    },
+    {
+      "id": "A11Y-017",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-013"
+    },
+    {
+      "id": "A11Y-018",
+      "title": "04B “two Escape” on odds-change",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-025"
+    },
+    {
+      "id": "A11Y-019",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-026"
+    },
+    {
+      "id": "A11Y-020",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-027"
+    },
+    {
+      "id": "A11Y-021",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-028"
+    },
+    {
+      "id": "A11Y-022",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-029"
+    },
+    {
+      "id": "A11Y-023",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-030"
+    },
+    {
+      "id": "A11Y-024",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-031"
+    },
+    {
+      "id": "ARCH-001",
+      "title": "Page → service → repository → JSON direction",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-013"
+    },
+    {
+      "id": "ARCH-002",
+      "title": "Direct JSON imports in client modules",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-009"
+    },
+    {
+      "id": "ARCH-003",
+      "title": "Live route loads unused home-main feeds",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-032"
+    },
+    {
+      "id": "ARCH-004",
+      "title": "Shell owns home-feature composition",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-033"
+    },
+    {
+      "id": "ARCH-005",
+      "title": "Bet slip depends on right-rail layout widgets",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-034"
+    },
+    {
+      "id": "ARCH-006",
+      "title": "Match row opens right-rail streams",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-035"
+    },
+    {
+      "id": "ARCH-007",
+      "title": "Shared lib imports a client provider type",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-036"
+    },
+    {
+      "id": "ARCH-008",
+      "title": "Collapse state mirrored through DOM attributes",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-037"
+    },
+    {
+      "id": "ARCH-009",
+      "title": "Mobile app promo hydration from localStorage",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-003"
+    },
+    {
+      "id": "ARCH-010",
+      "title": "Saved coupon snapshot initialized from localStorage",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-002"
+    },
+    {
+      "id": "ARCH-011",
+      "title": "Markets drawer restores localStorage on mount",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-004"
+    },
+    {
+      "id": "ARCH-012",
+      "title": "Providers remount on route change",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-038"
+    },
+    {
+      "id": "ARCH-013",
+      "title": "Live Suspense fallback is null; no route error/loading files",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-008"
+    },
+    {
+      "id": "ARCH-014",
+      "title": "Repository JSON assertions and en-only guard",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-039"
+    },
+    {
+      "id": "ARCH-015",
+      "title": "Shared types in one file",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-040"
+    },
+    {
+      "id": "ARCH-016",
+      "title": "Deprecated ExpressDayBundle unused",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-041"
+    },
+    {
+      "id": "ARCH-017",
+      "title": "Presentational modules marked client without client APIs",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-042"
+    },
+    {
+      "id": "ARCH-018",
+      "title": "Coupon write lacks storage failure handling",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-001"
+    },
+    {
+      "id": "ARCH-019",
+      "title": "Hardcoded locale `\"en\"` at both routes",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-043"
+    },
+    {
+      "id": "ARCH-020",
+      "title": "cacheComponents enabled without local use cache",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-044"
+    },
+    {
+      "id": "ARCH-021",
+      "title": "No circular dependency found on audited paths",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-013"
+    },
+    {
+      "id": "ARCH-022",
+      "title": "API client absent",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-045"
+    },
+    {
+      "id": "DATA-001",
+      "title": "Live counts are a separate static pair, duplicated in client UI",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-046"
+    },
+    {
+      "id": "DATA-002",
+      "title": "SPORTS header event count is hardcoded in JSX",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-047"
+    },
+    {
+      "id": "DATA-003",
+      "title": "Live match detail resolves sports-menu nodes, not dashboard events",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-048"
+    },
+    {
+      "id": "DATA-004",
+      "title": "Markets drawer owns hardcoded mock markets outside repositories",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-049"
+    },
+    {
+      "id": "DATA-005",
+      "title": "Odds display formatting is duplicated and inconsistent",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-050"
+    },
+    {
+      "id": "DATA-006",
+      "title": "`getHomePageData` `Promise.all` fails the whole route",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-051"
+    },
+    {
+      "id": "DATA-007",
+      "title": "ARCH-002 smallest ownership correction",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-009"
+    },
+    {
+      "id": "DATA-008",
+      "title": "Registration lists have no shared types",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-052"
+    },
+    {
+      "id": "DATA-009",
+      "title": "Saved coupon restore trusts asserted selection objects",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-001"
+    },
+    {
+      "id": "DATA-010",
+      "title": "Event row invents default sub-games when feed omits them",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-053"
+    },
+    {
+      "id": "DATA-011",
+      "title": "Live fallback copy bypasses i18n",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-054"
+    },
+    {
+      "id": "DATA-012",
+      "title": "Identifier namespaces differ across feeds",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-055"
+    },
+    {
+      "id": "DATA-013",
+      "title": "Score and date representations are mixed",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-056"
+    },
+    {
+      "id": "DATA-014",
+      "title": "Slip money uses hardcoded INR and mock max stake",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-057"
+    },
+    {
+      "id": "DATA-015",
+      "title": "Registration validation messages exist but are unused",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-058"
+    },
+    {
+      "id": "DATA-016",
+      "title": "Load-coupon code field does not load by code",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-059"
+    },
+    {
+      "id": "DATA-017",
+      "title": "Express add-to-slip stores market key as outcome key",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-060"
+    },
+    {
+      "id": "DATA-018",
+      "title": "Hero empty state also hides game cards",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-061"
+    },
+    {
+      "id": "DATA-019",
+      "title": "Sports time filter does not filter data",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-062"
+    },
+    {
+      "id": "DATA-020",
+      "title": "Current repository / service seam is suitable for mock data",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-013"
+    },
+    {
+      "id": "DATA-021",
+      "title": "Runtime validation is absent and deferred",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-063"
+    },
+    {
+      "id": "DATA-022",
+      "title": "Caching and real-time strategy deferred",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-013"
+    },
+    {
+      "id": "DATA-023",
+      "title": "Place-bet action is not wired",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-013"
+    },
+    {
+      "id": "DS-001",
+      "title": "Three-layer token pipeline for the current brand",
+      "source": "03-design-system.md",
+      "master": "MASTER-013"
+    },
+    {
+      "id": "DS-002",
+      "title": "`data-theme=\"default\"` does not isolate a theme",
+      "source": "03-design-system.md",
+      "master": "MASTER-064"
+    },
+    {
+      "id": "DS-003",
+      "title": "Semantic tokens declared only on `:root`",
+      "source": "03-design-system.md",
+      "master": "MASTER-065"
+    },
+    {
+      "id": "DS-004",
+      "title": "`bg-white` / `text-white` bypass tokens",
+      "source": "03-design-system.md",
+      "master": "MASTER-066"
+    },
+    {
+      "id": "DS-005",
+      "title": "Raw hex gradients in TSX",
+      "source": "03-design-system.md",
+      "master": "MASTER-067"
+    },
+    {
+      "id": "DS-006",
+      "title": "Undefined secondary column-gap mapping",
+      "source": "03-design-system.md",
+      "master": "MASTER-068"
+    },
+    {
+      "id": "DS-007",
+      "title": "Primary emphasis documentation mismatch",
+      "source": "03-design-system.md",
+      "master": "MASTER-069"
+    },
+    {
+      "id": "DS-008",
+      "title": "`text-lg` not remapped to 16px",
+      "source": "03-design-system.md",
+      "master": "MASTER-070"
+    },
+    {
+      "id": "DS-009",
+      "title": "`SbButton` `sm` is 28px",
+      "source": "03-design-system.md",
+      "master": "MASTER-071"
+    },
+    {
+      "id": "DS-010",
+      "title": "Header and collapsed-rail documentation drift",
+      "source": "03-design-system.md",
+      "master": "MASTER-072"
+    },
+    {
+      "id": "DS-011",
+      "title": "Scrollbar comment and unverified 3px gap",
+      "source": "03-design-system.md",
+      "master": "MASTER-010"
+    },
+    {
+      "id": "DS-012",
+      "title": "Clear-slip width utility unmapped",
+      "source": "03-design-system.md",
+      "master": "MASTER-073"
+    },
+    {
+      "id": "DS-013",
+      "title": "Dead or unused theme tokens",
+      "source": "03-design-system.md",
+      "master": "MASTER-074"
+    },
+    {
+      "id": "DS-014",
+      "title": "Hardcoded elevation shadows and navy RGB",
+      "source": "03-design-system.md",
+      "master": "MASTER-075"
+    },
+    {
+      "id": "DS-015",
+      "title": "Validation does not protect theme rules",
+      "source": "03-design-system.md",
+      "master": "MASTER-076"
+    },
+    {
+      "id": "DS-016",
+      "title": "No shared input primitive",
+      "source": "03-design-system.md",
+      "master": "MASTER-077"
+    },
+    {
+      "id": "DS-017",
+      "title": "Status color set is incomplete",
+      "source": "03-design-system.md",
+      "master": "MASTER-078"
+    },
+    {
+      "id": "DS-018",
+      "title": "`cn()` merge groups omit custom utilities",
+      "source": "03-design-system.md",
+      "master": "MASTER-079"
+    },
+    {
+      "id": "DS-019",
+      "title": "Portal theme scope is html-only",
+      "source": "03-design-system.md",
+      "master": "MASTER-080"
+    },
+    {
+      "id": "DS-020",
+      "title": "Fixed SVG asset colors",
+      "source": "03-design-system.md",
+      "master": "MASTER-081"
+    },
+    {
+      "id": "DS-021",
+      "title": "Express color tokens unused by express UI",
+      "source": "03-design-system.md",
+      "master": "MASTER-082"
+    },
+    {
+      "id": "DS-022",
+      "title": "Comment drift on secondary hover hex",
+      "source": "03-design-system.md",
+      "master": "MASTER-083"
+    },
+    {
+      "id": "LAY-001",
+      "title": "Responsive three-contract shell",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-013"
+    },
+    {
+      "id": "LAY-002",
+      "title": "Scrollbar gap is not 3px",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-010"
+    },
+    {
+      "id": "LAY-003",
+      "title": "Scrollbar size token is 4px",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-084"
+    },
+    {
+      "id": "LAY-004",
+      "title": "Shared Radix ScrollArea",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-013"
+    },
+    {
+      "id": "LAY-005",
+      "title": "Grid collapse sync after paint",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-085"
+    },
+    {
+      "id": "LAY-006",
+      "title": "Auto-collapse after mount and media overwrite",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-086"
+    },
+    {
+      "id": "LAY-007",
+      "title": "Document-global grid querySelector",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-087"
+    },
+    {
+      "id": "LAY-008",
+      "title": "100vh height model",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-088"
+    },
+    {
+      "id": "LAY-009",
+      "title": "Header measurement on documentElement",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-089"
+    },
+    {
+      "id": "LAY-010",
+      "title": "Stale 12px / 8px gap comment",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-090"
+    },
+    {
+      "id": "LAY-011",
+      "title": "Left/right scrollbar compensation asymmetry",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-091"
+    },
+    {
+      "id": "LAY-012",
+      "title": "Nested bet-slip ScrollArea",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-092"
+    },
+    {
+      "id": "LAY-013",
+      "title": "Sidebar skeletons unreachable",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-093"
+    },
+    {
+      "id": "LAY-014",
+      "title": "Live Suspense fallback null",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-094"
+    },
+    {
+      "id": "LAY-015",
+      "title": "No main-column skeleton",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-095"
+    },
+    {
+      "id": "LAY-016",
+      "title": "Iframe not blocked, not contracted",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-096"
+    },
+    {
+      "id": "LAY-017",
+      "title": "Mobile icon rail bypasses SbScrollArea",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-097"
+    },
+    {
+      "id": "LAY-018",
+      "title": "Tablet interim widths",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-098"
+    },
+    {
+      "id": "LAY-019",
+      "title": "Collapsed rail token 32px",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-099"
+    },
+    {
+      "id": "LAY-020",
+      "title": "Promo hydration still open",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-003"
+    },
+    {
+      "id": "PERF-001",
+      "title": "`priority` hero image is not in the initial render — **CONFIRMED INEFFICIENCY**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-100"
+    },
+    {
+      "id": "PERF-002",
+      "title": "One WebP is 63.5 % of runtime source bytes — **MEASUREMENT REQUIRED**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-101"
+    },
+    {
+      "id": "PERF-003",
+      "title": "25 runtime SVGs have no literal reference — **OPTIONAL IMPROVEMENT** (hygiene)",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-102"
+    },
+    {
+      "id": "PERF-004",
+      "title": "Raster crests use the `next/image` optimizer path — **MEASUREMENT REQUIRED**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-103"
+    },
+    {
+      "id": "PERF-005",
+      "title": "Sport icons use native `<img>` — **SUITABLE IMPLEMENTATION**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-013"
+    },
+    {
+      "id": "PERF-006",
+      "title": "Sports-menu data serialized into a Client Component prop — **MEASUREMENT REQUIRED**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-104"
+    },
+    {
+      "id": "PERF-007",
+      "title": "Entire message catalog reachable from client chunks — **POTENTIAL PERFORMANCE RISK**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-105"
+    },
+    {
+      "id": "PERF-008",
+      "title": "Per-group always-on scroll listener with layout reads — **POTENTIAL PERFORMANCE RISK**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-106"
+    },
+    {
+      "id": "PERF-009",
+      "title": "Capture-phase scroll listener on the collapsed right-rail edge — **POTENTIAL PERFORMANCE RISK**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-107"
+    },
+    {
+      "id": "PERF-010",
+      "title": "Bet-slip context fan-out — **POTENTIAL PERFORMANCE RISK**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-108"
+    },
+    {
+      "id": "PERF-011",
+      "title": "A Radix `Tooltip.Root` per control/odds cell — **MEASUREMENT REQUIRED**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-109"
+    },
+    {
+      "id": "PERF-012",
+      "title": "Eagerly imported, conditionally rendered features — **OPTIONAL IMPROVEMENT**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-110"
+    },
+    {
+      "id": "PERF-013",
+      "title": "Layout-affecting animations in the bet slip and collapses — **POTENTIAL PERFORMANCE RISK**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-111"
+    },
+    {
+      "id": "PERF-014",
+      "title": "Shadows, gradients, filters, reduced motion — **SUITABLE IMPLEMENTATION**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-013"
+    },
+    {
+      "id": "PERF-015",
+      "title": "Roboto configuration and unloaded weights — **SUITABLE IMPLEMENTATION / MEASUREMENT REQUIRED**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-112"
+    },
+    {
+      "id": "PERF-016",
+      "title": "CSS `mask-image` icons fetched at first paint — **MEASUREMENT REQUIRED**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-113"
+    },
+    {
+      "id": "PERF-017",
+      "title": "Caching/prefetch configuration effect unverifiable — **INSUFFICIENT EVIDENCE**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-114"
+    },
+    {
+      "id": "PERF-018",
+      "title": "Dependency set — **SUITABLE IMPLEMENTATION**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-013"
+    },
+    {
+      "id": "PERF-019",
+      "title": "Sidebar-collapse state→DOM-attribute synchronization — **MEASUREMENT REQUIRED**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-115"
+    },
+    {
+      "id": "PERF-020",
+      "title": "List/virtualization — **INSUFFICIENT EVIDENCE**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-116"
+    },
+    {
+      "id": "QA-001",
+      "title": "(07 register table)",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-117"
+    },
+    {
+      "id": "QA-002",
+      "title": "(07 register table)",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-005"
+    },
+    {
+      "id": "QA-003",
+      "title": "(07 register table)",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-118"
+    },
+    {
+      "id": "QA-004",
+      "title": "(07 register table)",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-006"
+    },
+    {
+      "id": "QA-005",
+      "title": "(07 register table)",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-119"
+    },
+    {
+      "id": "QA-006",
+      "title": "(07 register table)",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-008"
+    },
+    {
+      "id": "QA-007",
+      "title": "(07 register table)",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-012"
+    },
+    {
+      "id": "QA-008",
+      "title": "(07 register table)",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-120"
+    },
+    {
+      "id": "QA-009",
+      "title": "(07 register table)",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-121"
+    },
+    {
+      "id": "QA-010",
+      "title": "(07 register table)",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-122"
+    },
+    {
+      "id": "QA-011",
+      "title": "(07 register table)",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-123"
+    },
+    {
+      "id": "QA-012",
+      "title": "(07 register table)",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-124"
+    },
+    {
+      "id": "QA-013",
+      "title": "(07 register table)",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-125"
+    },
+    {
+      "id": "QA-014",
+      "title": "(07 register table)",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-126"
+    },
+    {
+      "id": "QA-015",
+      "title": "(07 register table)",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-127"
+    },
+    {
+      "id": "SEC-001",
+      "title": "Repository does not configure security headers",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-128"
+    },
+    {
+      "id": "SEC-002",
+      "title": "Framing and embed policy are undecided",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-129"
+    },
+    {
+      "id": "SEC-003",
+      "title": "Saved coupon restore trusts asserted selection objects",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-001"
+    },
+    {
+      "id": "SEC-004",
+      "title": "Coupon write and clear lack storage failure handling",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-001"
+    },
+    {
+      "id": "SEC-005",
+      "title": "Promo dismiss reads localStorage during render",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-003"
+    },
+    {
+      "id": "SEC-006",
+      "title": "App Router error and not-found files are absent",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-008"
+    },
+    {
+      "id": "SEC-007",
+      "title": "CI omits lint, typecheck, and CSS-var checks",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-005"
+    },
+    {
+      "id": "SEC-008",
+      "title": "Dependency advisory status is unverified",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-130"
+    },
+    {
+      "id": "SEC-009",
+      "title": "Markets drawer restore validates persisted state only in part",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-004"
+    },
+    {
+      "id": "SEC-010",
+      "title": "Drawer storage key does not use the sportbook prefix",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-004"
+    },
+    {
+      "id": "SEC-011",
+      "title": "Typed slip code does not drive Load",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-001"
+    },
+    {
+      "id": "SEC-012",
+      "title": "Feed URLs and image sources are not allowlisted",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-131"
+    },
+    {
+      "id": "SEC-013",
+      "title": "Coupon snapshot initializes from localStorage",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-002"
+    },
+    {
+      "id": "SEC-014",
+      "title": "Markets drawer restores localStorage on mount",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-004"
+    },
+    {
+      "id": "SEC-015",
+      "title": "Node engine and package manager are unpinned",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-132"
+    },
+    {
+      "id": "SEC-016",
+      "title": "No dependency update automation",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-133"
+    },
+    {
+      "id": "SEC-017",
+      "title": "Production deployment and header config are unknown",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-134"
+    },
+    {
+      "id": "SEC-018",
+      "title": "Cross-origin iframe storage is unverified",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-135"
+    },
+    {
+      "id": "SEC-019",
+      "title": "Sidebar and rail error UI is unreachable on current routes",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-136"
+    },
+    {
+      "id": "SEC-020",
+      "title": "Application runtime config validation is absent",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-137"
+    },
+    {
+      "id": "SEC-021",
+      "title": "Backend auth, real registration, and wagering are absent",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-013"
+    },
+    {
+      "id": "SEC-022",
+      "title": "React text rendering and absence of HTML sinks",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-013"
+    },
+    {
+      "id": "SEC-023",
+      "title": "Env files are ignored and none are present",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-013"
+    },
+    {
+      "id": "SEC-024",
+      "title": "Lockfile and CI npm ci",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-013"
+    },
+    {
+      "id": "SEC-025",
+      "title": "TypeScript strict mode",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-013"
+    },
+    {
+      "id": "SEC-026",
+      "title": "Blank-target rel helper",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-138"
+    },
+    {
+      "id": "SEC-027",
+      "title": "Promo and drawer storage writes fail soft",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-139"
+    },
+    {
+      "id": "SEO-001",
+      "title": "Shared root title and description on every route",
+      "source": "06c1-seo-internationalization.md",
+      "master": "MASTER-140"
+    },
+    {
+      "id": "SEO-002",
+      "title": "No robots, sitemap, canonical, or social metadata",
+      "source": "06c1-seo-internationalization.md",
+      "master": "MASTER-141"
+    },
+    {
+      "id": "SEO-003",
+      "title": "Home route has no h1",
+      "source": "06c1-seo-internationalization.md",
+      "master": "MASTER-007"
+    },
+    {
+      "id": "SEO-004",
+      "title": "Crawlable links target missing or mis-captured routes",
+      "source": "06c1-seo-internationalization.md",
+      "master": "MASTER-142"
+    },
+    {
+      "id": "SEO-005",
+      "title": "Unknown matchId renders fallback instead of not-found",
+      "source": "06c1-seo-internationalization.md",
+      "master": "MASTER-143"
+    },
+    {
+      "id": "SEO-006",
+      "title": "Brand and metadata are not centrally configurable",
+      "source": "06c1-seo-internationalization.md",
+      "master": "MASTER-144"
+    },
+    {
+      "id": "SEO-007",
+      "title": "Indexing ownership for standalone vs iframe is undecided",
+      "source": "06c1-seo-internationalization.md",
+      "master": "MASTER-145"
+    },
+    {
+      "id": "SEO-008",
+      "title": "Mock preventDefault links remain in HTML",
+      "source": "06c1-seo-internationalization.md",
+      "master": "MASTER-146"
+    },
+    {
+      "id": "SEO-009",
+      "title": "Decorative empty image alt text",
+      "source": "06c1-seo-internationalization.md",
+      "master": "MASTER-147"
+    },
+    {
+      "id": "SEO-010",
+      "title": "Structured data absent",
+      "source": "06c1-seo-internationalization.md",
+      "master": "MASTER-148"
+    },
+    {
+      "id": "UX-001",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-149"
+    },
+    {
+      "id": "UX-002",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-150"
+    },
+    {
+      "id": "UX-003",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-151"
+    },
+    {
+      "id": "UX-004",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-152"
+    },
+    {
+      "id": "UX-005",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-153"
+    },
+    {
+      "id": "UX-006",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-012"
+    },
+    {
+      "id": "UX-007",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-013"
+    },
+    {
+      "id": "UX-008",
+      "title": "(06c2 register table)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-013"
+    }
+  ]
+}
