@@ -937,8 +937,30 @@ When a task field below says **Default**, it means the matching default from thi
 
 ---
 
+## Follow-up tasks (outside the 44-task baseline)
+
+These items are **approved remediation work** discovered after PH-02 closure. They are **not** counted in the phase totals or priority rollup below. IDs are stable; do not renumber canonical tasks.
+
+### FOLLOWUP-001 — Bet-slip last selection remove control pointer obstruction
+- **Primary:** SP-06. **Supporting:** SP-08, SP-09, SP-13.
+- **Audit IDs:** S-006 session finding (post ACCESS-001). **MASTER:** none.
+- **Classification:** IMPLEMENTATION. **Priority:** P2. **Effort:** XS. **Regression risk:** Low (bet-slip panel layout gate only).
+- **Evidence status:** VERIFIED_CURRENT (2026-12-21, Playwright pointer + hit-test).
+- **Verified problem:** With one logical selection but two painted slip rows during leave animation, `open={!hasTicket}` expanded the embedded favorite band and blocked pointer hits on the remaining remove control (`elementFromPoint` → `div.pt-2`); keyboard remove still worked.
+- **Source paths:** [`src/components/bet-slip/bet-slip-panel.tsx`](../../src/components/bet-slip/bet-slip-panel.tsx); [`tests/bet-slip-empty-state-visibility.spec.ts`](../../tests/bet-slip-empty-state-visibility.spec.ts) (FOLLOWUP-001 describe).
+- **Proposed approach:** Gate embedded favorite visibility on active + rendered selection counts and `leavingIds`; minor slip tabpanel spacing; pointer regression spec (no `force`, no JS click forwarding).
+- **Scope / Exclusions:** No `SmoothCollapse` inert changes; no z-index escalation; no hiding favorite widget; mobile/tablet sheets without `favoriteBetsFeed` — pointer remove only there.
+- **Dependencies:** ACCESS-001 ✔, TEST-002 ✔ (stage 1 baseline preserved).
+- **Required tests:** `bet-slip-empty-state-visibility` FOLLOWUP-001 @ desktop / tablet / mobile-reference; scenario E pointer path @ desktop.
+- **Browser verification:** 1920×1080 (favorite band + pointer); 768×1024 and 390×844 sheet remove path; normal motion in FOLLOWUP describe; reduced motion covered by TEST-002 serial suite.
+- **Acceptance criteria:** Last selection removable via normal Playwright `click()` with favorite band visible on desktop; two-remove flow stable; keyboard remove preserved; no unrelated visual/token changes.
+- **Rollback / Definition of Done:** Default.
+
+---
+
 ## Register summary
 
 - **Phases:** PH-01 7 · PH-02 5 · PH-03 9 · PH-04 6 · PH-05 2 · PH-06 6 · PH-07 9 · **total 44**.
+- **Follow-up (additive):** FOLLOWUP-001 (see above; **not** included in 44).
 - **Priority:** P0 0 · P1 8 · P2 21 · P3 15.
 - **Classification:** 35 IMPLEMENTATION · 9 VERIFICATION. The verification tasks are TEST-002, UIUX-001, THEME-001, TOKEN-005, ARC-001, CSS-001, OPT-002, ACCESS-006 and REL-003.

@@ -79,6 +79,7 @@ Every role shares these responsibilities:
 
 ### SP-06 — CSS / Layout Engineer
 - **Responsibilities:** layout geometry; scroll behaviour; collapse behaviour; responsive verification.
+- **Follow-up (outside 44-task baseline):** primary owner of **FOLLOWUP-001** (bet-slip favorite-band vs slip-list pointer gate).
 - **Primary:** CSS-001.
 - **Supporting:** UIUX-001 (evidence for the collapse-precedence decision).
 - **Audit categories:** LAY, DS-011, QA-009.

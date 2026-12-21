@@ -10,7 +10,7 @@ import {
   IconTrash,
   IconX,
 } from "@tabler/icons-react";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { SbButton } from "@/components/ui/sb-button";
 import { SmoothCollapse } from "@/components/ui/smooth-collapse";
@@ -113,6 +113,7 @@ export function BetSlipPanel({
   const [baselineOdds, setBaselineOdds] = useState("");
   const [cancelOnScoreChange, setCancelOnScoreChange] = useState(false);
   const [clearConfirmOpen, setClearConfirmOpen] = useState(false);
+  const clearSlipTriggerRef = useRef<HTMLButtonElement>(null);
   const [stake, setStake] = useState(300);
   const [stakeStep, setStakeStep] = useState("100");
   const [quickAmounts, setQuickAmounts] = useState<[string, string, string]>([
@@ -163,6 +164,11 @@ export function BetSlipPanel({
 
   const hasTicket = selections.length > 1;
   const isTicket = hasTicket || (renderedSelections.length > 1 && leavingIds.length > 0);
+  /** Hide while multiple rows are painted (incl. leave animation) so the band does not stack on list rows. */
+  const showEmbeddedFavoriteBet =
+    !hasTicket &&
+    renderedSelections.length <= 1 &&
+    leavingIds.length === 0;
   const isSinglesMode = hasTicket && multiBetType === "singles";
   const potentialWinnings = Number((stake * totalOdds).toFixed(2));
 
@@ -559,8 +565,8 @@ export function BetSlipPanel({
                 </SmoothCollapse>
 
                 {favoriteBetsFeed ? (
-                  <SmoothCollapse open={!hasTicket}>
-                    <div className="pt-2">
+                  <SmoothCollapse open={showEmbeddedFavoriteBet}>
+                    <div className="mt-2">
                       <RightRailFavoriteBetWidget
                         locale={locale}
                         feed={favoriteBetsFeed}
@@ -571,7 +577,7 @@ export function BetSlipPanel({
                 ) : null}
 
                 <SmoothCollapse open={selections.length > 0}>
-                  <div className="flex flex-col gap-2 pt-3">
+                  <div className="flex flex-col gap-2 pt-2">
                     <div className="flex items-center gap-1">
                       <div className="min-w-0 flex-1">
                         <SbScrollSelect
@@ -593,6 +599,7 @@ export function BetSlipPanel({
                         align="end"
                       >
                         <button
+                          ref={clearSlipTriggerRef}
                           type="button"
                           onClick={() => setClearConfirmOpen(true)}
                           aria-label={t(locale, "betSlip.normal.clearAll")}
@@ -887,6 +894,7 @@ export function BetSlipPanel({
       <ClearBetSlipDialog
         locale={locale}
         open={clearConfirmOpen}
+        returnFocusRef={clearSlipTriggerRef}
         onCancel={() => setClearConfirmOpen(false)}
         onConfirm={() => {
           clearAll();

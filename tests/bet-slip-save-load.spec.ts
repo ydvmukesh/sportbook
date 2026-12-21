@@ -30,7 +30,32 @@ test("P4.6 save and load bet slip via localStorage", async ({ page }) => {
   await saveBtn.click();
   await expect(panel.getByRole("status")).toContainText("saved");
 
-  await panel.getByRole("button", { name: "Clear bet slip" }).click();
+  const clearTrigger = panel.getByRole("button", { name: "Clear bet slip" });
+  await clearTrigger.click();
+  const dialog = page.locator('[data-ui="clear-bet-slip-dialog"] [role="dialog"]');
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Tab");
+  const trappedInDialog = await page.evaluate(() => {
+    const panel = document.querySelector(
+      '[data-ui="clear-bet-slip-dialog"] [role="dialog"]',
+    );
+    return Boolean(panel && panel.contains(document.activeElement));
+  });
+  expect(trappedInDialog).toBe(true);
+  await page.getByRole("button", { name: "Cancel" }).click();
+  await expect(dialog).toBeHidden();
+  await expect(async () => {
+    const focused = await page.evaluate((label) => {
+      const active = document.activeElement;
+      return (
+        active instanceof HTMLButtonElement &&
+        active.getAttribute("aria-label") === label
+      );
+    }, "Clear bet slip");
+    expect(focused).toBe(true);
+  }).toPass();
+
+  await clearTrigger.click();
   await page.getByRole("button", { name: "Clear", exact: true }).click();
   await expect(panel).toContainText("Your bet slip is empty");
 

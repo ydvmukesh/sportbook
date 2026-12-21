@@ -1,17 +1,28 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  type RefObject,
+} from "react";
 import { createPortal } from "react-dom";
 import { SbButton } from "@/components/ui/sb-button";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
 
+const TABBABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 type ClearBetSlipDialogProps = {
   locale: Locale;
   open: boolean;
   onCancel: () => void;
   onConfirm: () => void;
+  /** Restores keyboard focus when the dialog closes (Cancel, Confirm, Escape). */
+  returnFocusRef?: RefObject<HTMLElement | null>;
 };
 
 function TimesIcon({ className }: { className?: string }) {
@@ -39,14 +50,29 @@ export function ClearBetSlipDialog({
   open,
   onCancel,
   onConfirm,
+  returnFocusRef,
 }: ClearBetSlipDialogProps) {
   const titleId = useId();
   const bodyId = useId();
   const onCancelRef = useRef(onCancel);
+  const dialogPanelRef = useRef<HTMLDivElement>(null);
+  const returnFocusRefRef = useRef(returnFocusRef);
 
   useEffect(() => {
     onCancelRef.current = onCancel;
   }, [onCancel]);
+
+  useEffect(() => {
+    returnFocusRefRef.current = returnFocusRef;
+  }, [returnFocusRef]);
+
+  const wasOpenRef = useRef(false);
+  useLayoutEffect(() => {
+    if (wasOpenRef.current && !open) {
+      returnFocusRefRef.current?.current?.focus({ preventScroll: true });
+    }
+    wasOpenRef.current = open;
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -54,11 +80,50 @@ export function ClearBetSlipDialog({
       '[data-ui="clear-bet-slip-confirm"]',
     );
     confirm?.focus();
+
+    const inertSaved = new Map<HTMLElement, boolean>();
+    for (const child of Array.from(document.body.children)) {
+      if (!(child instanceof HTMLElement)) continue;
+      if (child.matches('[data-ui="clear-bet-slip-dialog"]')) continue;
+      inertSaved.set(child, child.inert);
+      child.inert = true;
+    }
+
     function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") onCancelRef.current();
+      if (event.key === "Escape") {
+        onCancelRef.current();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const panel = dialogPanelRef.current;
+      if (!panel) return;
+      const tabbables = Array.from(
+        panel.querySelectorAll<HTMLElement>(TABBABLE_SELECTOR),
+      ).filter((el) => {
+        const style = window.getComputedStyle(el);
+        return style.visibility !== "hidden" && style.display !== "none";
+      });
+      if (tabbables.length === 0) return;
+      const first = tabbables[0];
+      const last = tabbables[tabbables.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey) {
+        if (active === first || !panel.contains(active)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (active === last || !panel.contains(active)) {
+        event.preventDefault();
+        first.focus();
+      }
     }
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      for (const [el, prev] of inertSaved) {
+        el.inert = prev;
+      }
+    };
   }, [open]);
 
   if (!open || typeof document === "undefined") return null;
@@ -75,6 +140,7 @@ export function ClearBetSlipDialog({
         onClick={onCancel}
       />
       <div
+        ref={dialogPanelRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}

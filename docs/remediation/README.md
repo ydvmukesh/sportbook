@@ -15,6 +15,8 @@ The goal is to remediate the verified audit findings for the Sportbook reference
 
 The roadmap these tasks come from is the [Step 08 consolidated roadmap](../audit/08-consolidated-remediation-roadmap.md). The reconciled backlog is the [master task register](master-task-register.md).
 
+**Execution strategy (Step 08D):** Specialist workstreams, batches, and ordering corrections are in [execution-strategy-08d.md](execution-strategy-08d.md). Status remains in [implementation-progress.md](implementation-progress.md).
+
 ## 2. Project requirements and constraints
 
 - **Preserve the existing reference-based design.** `references/USER-CORRECTIONS.md` and the P8 locks always win.

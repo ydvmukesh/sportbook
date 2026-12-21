@@ -152,6 +152,7 @@ Even within a parallel-safe stream, tasks are **executed one at a time per sessi
 ## 7. Verification dependencies
 
 - TEST-002 stage 2 is an acceptance criterion of ACCESS-001.
+- **FOLLOWUP-001** (post-backlog): depends on ACCESS-001 + TEST-002 stage 1 only for sequencing; does not block any of the 44 canonical tasks. Regression: FOLLOWUP-001 describe in `bet-slip-empty-state-visibility.spec.ts`.
 - The THEME-001 probe is re-run as the acceptance check of each THEME-002 batch.
 - `token-computed-baseline` and `test:reference-compare` are acceptance checks for TOKEN-001, TOKEN-003, TOKEN-004 and THEME-002.
 - OPT-001 and OPT-002 can only be verified with a production build after the owner says yes.

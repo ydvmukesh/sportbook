@@ -88,3 +88,23 @@ test("SbScrollSelect country listbox visible after right-rail scroll", async ({
   expect(vp).not.toBeNull();
   expectBoxInsideViewport(await panel.boundingBox(), vp!.height);
 });
+
+test("SbScrollSelect Escape closes list and restores combobox focus", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("tab", { name: "By phone" }).click();
+  const country = page.locator(
+    '[data-ui="sb-scroll-select"][data-name="country"]',
+  );
+  const combobox = country.getByRole("combobox");
+  await country.locator('[data-ui="sb-scroll-select-caret"]').click();
+  await expect(
+    page.locator('[data-ui="sb-scroll-select-panel"]'),
+  ).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(
+    page.locator('[data-ui="sb-scroll-select-panel"]'),
+  ).toBeHidden();
+  await expect(combobox).toBeFocused();
+});

@@ -9,6 +9,100 @@ const REPORT_PATH = path.join(
   "p-7-integration-report.json",
 );
 
+type ExpressLegFixture = {
+  eventId: string;
+  outcomeId: string;
+  homeNameKey: string;
+  awayNameKey: string;
+};
+
+type ExpressPanelFixture = {
+  kind: string;
+  legs: ExpressLegFixture[];
+};
+
+type DashboardFeedFixture = {
+  championships: Array<{
+    id: string;
+    events: Array<{
+      id: string;
+      home: { id: string };
+      away: { id: string };
+      markets: Array<{
+        outcomes: Array<{ id: string; odds: number | null }>;
+      }>;
+    }>;
+  }>;
+};
+
+function resolveMessage(
+  messages: Record<string, unknown>,
+  dottedKey: string,
+): string {
+  let cursor: unknown = messages;
+  for (const part of dottedKey.split(".")) {
+    if (cursor && typeof cursor === "object" && part in cursor) {
+      cursor = (cursor as Record<string, unknown>)[part];
+    } else {
+      throw new Error(`Missing message key in en.json: ${dottedKey}`);
+    }
+  }
+  if (typeof cursor !== "string") {
+    throw new Error(`Message key is not a string: ${dottedKey}`);
+  }
+  return cursor;
+}
+
+function loadExpressIntegrationFixtures() {
+  const root = process.cwd();
+  const expressDay = JSON.parse(
+    fs.readFileSync(path.join(root, "src/data/en/express-day.json"), "utf8"),
+  ) as { panels: ExpressPanelFixture[] };
+  const dashboardFeed = JSON.parse(
+    fs.readFileSync(path.join(root, "src/data/en/dashboard-feed.json"), "utf8"),
+  ) as DashboardFeedFixture;
+  const messages = JSON.parse(
+    fs.readFileSync(path.join(root, "src/messages/en.json"), "utf8"),
+  ) as Record<string, unknown>;
+
+  const sportsPanel = expressDay.panels.find((p) => p.kind === "sports");
+  if (!sportsPanel) {
+    throw new Error('Missing "sports" panel in express-day.json');
+  }
+
+  const uefaEvent = dashboardFeed.championships
+    .flatMap((c) => c.events)
+    .find((e) => e.home.id === "eng" && e.away.id === "ger");
+  const w1Outcome = uefaEvent?.markets
+    .flatMap((m) => m.outcomes)
+    .find((o) => o.id === "w1");
+  if (!uefaEvent || !w1Outcome || w1Outcome.odds === null) {
+    throw new Error("Missing England vs Germany W1 outcome in dashboard-feed.json");
+  }
+
+  const initialSelectionId = `${uefaEvent.id}-${w1Outcome.id}`;
+  const expressSelectionIds = sportsPanel.legs.map(
+    (leg) => `${leg.eventId}-${leg.outcomeId}`,
+  );
+  const expectedSelectionIds = Array.from(
+    new Set([initialSelectionId, ...expressSelectionIds]),
+  );
+  const expectedLegLabels = sportsPanel.legs.map((leg) => ({
+    home: resolveMessage(messages, leg.homeNameKey),
+    away: resolveMessage(messages, leg.awayNameKey),
+  }));
+
+  return {
+    initialOdds: String(w1Outcome.odds),
+    expectedSelectionIds,
+    expectedLegLabels,
+    removeSelectionLabel: resolveMessage(
+      messages,
+      "betSlip.normal.removeSelection",
+    ),
+  };
+}
+
 const DESKTOP_LANDMARKS = [
   '[data-ui="left-sidebar"]',
   '[data-ui="right-rail"]',
@@ -43,6 +137,13 @@ test.describe("P7 integration — desktop shell @ desktop-reference", () => {
   test("odds, express bundle, and coupon save/load share bet slip state", async ({
     page,
   }) => {
+    const {
+      initialOdds,
+      expectedSelectionIds,
+      expectedLegLabels,
+      removeSelectionLabel,
+    } = loadExpressIntegrationFixtures();
+
     await page.goto("/");
     await page.evaluate(() => localStorage.removeItem("sportbook:coupon:v1"));
 
@@ -50,6 +151,9 @@ test.describe("P7 integration — desktop shell @ desktop-reference", () => {
     const saveLoad = panel.locator('[data-ui="coupon-save-load"]');
     const saveBtn = saveLoad.getByRole("button", { name: "Save" });
     const loadBtn = saveLoad.getByRole("button", { name: "Load" });
+    const removeButtons = panel.getByRole("button", {
+      name: removeSelectionLabel,
+    });
 
     const uefaEvent = page
       .getByRole("article")
@@ -58,21 +162,50 @@ test.describe("P7 integration — desktop shell @ desktop-reference", () => {
     await uefaEvent
       .getByRole("button", { name: /England vs Germany, W1/ })
       .click();
-    await expect(panel).toContainText("1.92");
+    await expect(panel).toContainText(initialOdds);
+    await expect(removeButtons).toHaveCount(1);
 
     await page
       .locator('[data-kind="sports"]')
       .getByRole("button", { name: "Add to bet slip" })
       .click();
-    await expect(panel).toContainText("Los Angeles Lakers");
+
+    await expect(removeButtons).toHaveCount(expectedSelectionIds.length);
+    for (const leg of expectedLegLabels) {
+      await expect(panel).toContainText(leg.home);
+      await expect(panel).toContainText(leg.away);
+    }
 
     await saveBtn.click();
     await expect(panel.getByRole("status")).toContainText("saved");
+
+    const savedIds = await page.evaluate(() => {
+      const raw = localStorage.getItem("sportbook:coupon:v1");
+      if (!raw) return [] as string[];
+      const parsed = JSON.parse(raw) as {
+        selections?: Array<{ id?: string }>;
+      };
+      return (parsed.selections ?? [])
+        .map((s) => s.id ?? "")
+        .filter(Boolean);
+    });
+    expect([...savedIds].sort()).toEqual([...expectedSelectionIds].sort());
+
     await panel.getByRole("button", { name: "Clear bet slip" }).click();
     await page.getByRole("button", { name: "Clear", exact: true }).click();
+    await expect(removeButtons).toHaveCount(0);
+
+    await saveLoad.getByRole("tab", { name: "Load" }).click();
+    await expect(loadBtn).toBeEnabled();
     await loadBtn.click();
+    await expect(panel.getByRole("status")).toContainText("loaded");
+    await expect(removeButtons).toHaveCount(expectedSelectionIds.length);
     await expect(panel).toContainText("England");
-    await expect(panel).toContainText("Lakers");
+    await expect(panel).toContainText(initialOdds);
+    for (const leg of expectedLegLabels) {
+      await expect(panel).toContainText(leg.home);
+      await expect(panel).toContainText(leg.away);
+    }
   });
 });
 

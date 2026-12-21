@@ -40,3 +40,17 @@ test("P5.5 live row has reference action bar + controls + live minute", async ({
     .locator('[data-ui="match-champ-head"]');
   await expect(champHead.locator('[data-ui="match-champ-icon"]')).toBeVisible();
 });
+
+test("ACCESS-003 championship markets head is not aria-hidden while interactive", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const marketsHead = page.locator('[data-ui="match-champ-markets-head"]').first();
+  await expect(marketsHead).toBeVisible();
+  await expect(marketsHead).not.toHaveAttribute("aria-hidden", "true");
+  const exposedTabbable = await marketsHead
+    .getByRole("button")
+    .first()
+    .evaluate((btn) => btn.closest("[aria-hidden=true]") === null);
+  expect(exposedTabbable).toBe(true);
+});

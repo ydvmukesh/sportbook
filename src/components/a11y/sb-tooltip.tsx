@@ -26,14 +26,26 @@ const TOOLTIP_ARROW_PX = 8;
 export type SbTooltipSide = "top" | "bottom";
 export type SbTooltipSideProp = SbTooltipSide | "auto";
 
-/** Prefer top (reference deck / rail controls); bottom only when top is cramped. */
-export function computePreferredVerticalSide(rect: DOMRect): SbTooltipSide {
-  const spaceTop = rect.top;
-  const minTopComfort = 40;
+/** Prefer top (reference deck / rail controls); bottom when top is cramped below sticky header. */
+export function computePreferredVerticalSide(
+  rect: DOMRect,
+  topBoundary = 0,
+): SbTooltipSide {
+  const spaceTop = rect.top - topBoundary;
+  const minTopComfort = 48;
   if (spaceTop < minTopComfort) {
     return "bottom";
   }
   return "top";
+}
+
+function getStickyHeaderBottom(): number {
+  if (typeof document === "undefined") return 0;
+  const header = document.querySelector('[data-layout="site-chrome"]');
+  if (!header) return 0;
+  const pos = getComputedStyle(header).position;
+  if (pos !== "sticky" && pos !== "fixed") return 0;
+  return Math.max(0, header.getBoundingClientRect().bottom);
 }
 
 /** @deprecated Use computePreferredVerticalSide — vertical-only tooltips. */
@@ -69,17 +81,23 @@ export function SbTooltip({
 }: SbTooltipProps) {
   const triggerRef = useRef<HTMLElement>(null);
   const [autoSide, setAutoSide] = useState<SbTooltipSide>("top");
+  const [topCollisionPadding, setTopCollisionPadding] = useState(8);
 
   const resolvedSide = side === "auto" ? autoSide : side;
 
   const handleOpenChange = useCallback(
     (open: boolean) => {
-      if (open && side === "auto" && triggerRef.current) {
-        setAutoSide(
-          computePreferredVerticalSide(
-            triggerRef.current.getBoundingClientRect(),
-          ),
-        );
+      if (open && triggerRef.current) {
+        const headerBottom = getStickyHeaderBottom();
+        setTopCollisionPadding(Math.round(headerBottom) + 8);
+        if (side === "auto") {
+          setAutoSide(
+            computePreferredVerticalSide(
+              triggerRef.current.getBoundingClientRect(),
+              headerBottom,
+            ),
+          );
+        }
       }
     },
     [side],
@@ -106,7 +124,7 @@ export function SbTooltip({
           sideOffset={4}
           arrowPadding={TOOLTIP_ARROW_PADDING}
           avoidCollisions
-          collisionPadding={8}
+          collisionPadding={{ top: topCollisionPadding, bottom: 8, left: 8, right: 8 }}
           className={cn(
             "z-[60] max-w-[13.75rem] select-none overflow-visible",
             "motion-reduce:animate-none",

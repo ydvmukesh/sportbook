@@ -251,7 +251,6 @@ export function ChampionshipGroup({
         </div>
         <div
           className="hidden shrink-0 items-stretch text-sm font-normal text-text-primary lg:flex"
-          aria-hidden="true"
           data-ui="match-champ-markets-head"
         >
           <div
