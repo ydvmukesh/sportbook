@@ -1,0 +1,54 @@
+{
+  "capturedAt": "2026-12-21T16:14:33.200Z",
+  "method": "drawer open; chrome via addStyleTag; text via setProperty on fresh load",
+  "baseline": {
+    "hairline": {
+      "color": "rgb(255, 255, 255)",
+      "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)"
+    },
+    "header": {
+      "color": "rgb(255, 255, 255)",
+      "borderLeft": "oklab(0 0 0 / 0.5)"
+    },
+    "sidebarTab": {
+      "color": "rgb(255, 255, 255)",
+      "borderLeft": "rgb(255, 255, 255)"
+    }
+  },
+  "chromeOnly": {
+    "hairline": {
+      "color": "rgb(255, 255, 255)",
+      "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)"
+    },
+    "header": {
+      "color": "rgb(255, 255, 255)",
+      "borderLeft": "oklab(0 0 0 / 0.5)"
+    },
+    "sidebarTab": {
+      "color": "rgb(255, 255, 255)",
+      "borderLeft": "rgb(255, 255, 255)"
+    }
+  },
+  "textOnly": {
+    "hairline": {
+      "color": "rgb(255, 255, 255)",
+      "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)"
+    },
+    "header": {
+      "color": "rgb(102, 255, 102)",
+      "borderLeft": "oklab(0 0 0 / 0.5)"
+    },
+    "sidebarTab": {
+      "color": "rgb(102, 255, 102)",
+      "borderLeft": "rgb(102, 255, 102)"
+    }
+  },
+  "verificationGate": "tests/remediation/theme-002-batch-c-drawer-probe.spec.ts — 3/3 pass @ desktop-reference (2026-12-21)",
+  "assertions": {
+    "hairlineChromeChanged": false,
+    "hairlineStableOnText": true,
+    "headerUnchangedOnChrome": true,
+    "headerChangedOnText": true,
+    "sidebarChangedOnText": true
+  }
+}

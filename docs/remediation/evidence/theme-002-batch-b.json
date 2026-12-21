@@ -1,0 +1,101 @@
+{
+  "taskId": "THEME-002",
+  "batch": "B",
+  "status": "ACCEPTANCE_REVIEWED",
+  "completedAt": "2026-12-21",
+  "acceptanceReviewAt": "2026-12-21",
+  "scope": [
+    "src/components/layout/right-rail-stream-widget.tsx",
+    "src/components/layout/right-rail-mobile-app-widget.tsx",
+    "src/components/layout/right-rail-collapsed-edge.tsx",
+    "src/components/layout/right-rail-favorite-bet-widget.tsx",
+    "src/components/layout/right-rail-skeleton.tsx",
+    "src/components/bet-slip/bet-slip-panel.tsx",
+    "src/components/registration/registration-phone-mega-field.tsx"
+  ],
+  "whiteUtilityCount": {
+    "before": 32,
+    "after": 0
+  },
+  "tokens": {
+    "addedInAcceptance": [
+      {
+        "name": "--color-rail-chrome-fg",
+        "default": "var(--palette-white)",
+        "reason": "Right-rail decorative chrome independent from --color-text-on-nav and left --color-nav-chrome-fg"
+      }
+    ]
+  },
+  "semanticCouplingDecisions": [
+    {
+      "pattern": "bg-surface-main / border on slip inputs",
+      "coupling": "surface-main only",
+      "labelOverride": "unchanged on muted text; panels recolor"
+    },
+    {
+      "pattern": "text-text-on-nav on nav-mid tabs, stream widget, CTA badges, blocked overlay copy",
+      "coupling": "text-on-nav",
+      "labelOverride": "intentionally follows nav/CTA foreground role"
+    },
+    {
+      "pattern": "bg-rail-chrome-fg/* skeleton, border-rail-chrome-fg/*",
+      "coupling": "rail-chrome-fg",
+      "labelOverride": "must not move when only text-on-nav changes"
+    }
+  ],
+  "acceptanceCorrections": [
+    "Replaced bg-text-on-nav/* and border-text-on-nav/10 on right rail with rail-chrome-fg utilities"
+  ],
+  "regressionClassifications": [
+    {
+      "test": "bet-slip-empty-state-visibility › scenario B — single selection hides empty-state message",
+      "file": "tests/bet-slip-empty-state-visibility.spec.ts:299",
+      "classification": "INTERMITTENT",
+      "evidence": "6/6 pass @ workers=1 isolated re-run post-review"
+    },
+    {
+      "test": "TEST-002 stage 2 › Tab forward skips closed collapse descendants",
+      "file": "tests/bet-slip-empty-state-visibility.spec.ts:437",
+      "classification": "INTERMITTENT",
+      "evidence": "pass isolated @ workers=1"
+    },
+    {
+      "test": "TEST-002 stage 2 › Shift+Tab skips closed collapse descendants",
+      "file": "tests/bet-slip-empty-state-visibility.spec.ts:461",
+      "classification": "INTERMITTENT",
+      "evidence": "pass isolated @ workers=1"
+    },
+    {
+      "test": "TEST-002 stage 2 › nested closed booster is skipped with a single selection",
+      "file": "tests/bet-slip-empty-state-visibility.spec.ts:501",
+      "classification": "INTERMITTENT",
+      "evidence": "pass isolated @ workers=1"
+    },
+    {
+      "test": "FOLLOWUP-001 › pointer removes one selection then the other with favorite band visible",
+      "file": "tests/bet-slip-empty-state-visibility.spec.ts:539",
+      "classification": "INTERMITTENT",
+      "evidence": "pass isolated @ workers=1"
+    },
+    {
+      "test": "P4.4 Bet slip tab shows tooltip on focus",
+      "file": "tests/bet-slip-panel-chrome.spec.ts:24",
+      "assertion": "expect(getByRole('tooltip', { name: 'Bet slip' })).toBeVisible()",
+      "classification": "INTERMITTENT",
+      "evidence": "pass in first isolated 6-pack; fails repeat-each=3 and some mixed runs — not color diff; no Batch B code fix"
+    }
+  ],
+  "themeProbe": "docs/remediation/evidence/theme-002-batch-b-acceptance-probe.json",
+  "verification": {
+    "checkCssVars": "exit 0",
+    "lint": "pass",
+    "typecheck": "pass",
+    "testTokenBaseline": "1/1 pass",
+    "targetedSixPackWorkers1": "5-6/6 pass depending on run order (tooltip flake)"
+  },
+  "limitations": [
+    "right-rail-skeleton UNVERIFIED at runtime on home load",
+    "registration submit hidden when slip has selection during probe",
+    "collapsed rail badge not measured @ expanded desktop"
+  ]
+}

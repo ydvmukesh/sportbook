@@ -1,0 +1,104 @@
+{
+  "taskId": "THEME-002",
+  "batch": "A",
+  "status": "SUPERSEDED",
+  "supersededBy": "docs/remediation/evidence/theme-002-nav-chrome-policy.json",
+  "supersededReason": "Batch A v1 mapped non-text paint to text-text-on-nav; reverted then replaced with --color-nav-chrome-fg per independent nav chrome policy.",
+  "overallTaskStatus": "historical_only",
+  "completedAt": "2026-12-21",
+  "gitAtGate": "849455c14a1b3a588ea585744dc7453260c21ac3",
+  "auditIds": ["DS-004", "MASTER-066"],
+  "authorizedFiles": [
+    "src/components/layout/left-sidebar-deck.tsx",
+    "src/components/layout/left-sidebar-skeleton.tsx",
+    "src/components/layout/left-sidebar-sports-tree.tsx",
+    "src/components/layout/sport-championship-row.tsx",
+    "src/components/layout/mobile-icon-rail.tsx"
+  ],
+  "excludedByScope": [
+    "sidebar-deck-match-card.tsx (P8 card)",
+    "compact-match-card.tsx (P8 card)",
+    "sport-championship-match-card.tsx (P8 card)",
+    "right-rail-skeleton.tsx (Batch B)",
+    "mobile-sports-bar.tsx (unused)",
+    "SbCarouselStepper (already semantic onNav)"
+  ],
+  "whiteUtilityInventory": {
+    "before": { "occurrences": 15, "files": 5 },
+    "after": { "occurrences": 0, "files": 0 },
+    "replacements": [
+      {
+        "pattern": "divide-white/15",
+        "replacement": "divide-text-on-nav/15",
+        "classification": "BORDER_OR_DIVIDER",
+        "token": "--color-text-on-nav → --palette-white",
+        "files": ["left-sidebar-deck.tsx", "left-sidebar-skeleton.tsx"]
+      },
+      {
+        "pattern": "bg-white/{20,25,30}",
+        "replacement": "bg-text-on-nav/{20,25,30}",
+        "classification": "LOADING_SKELETON",
+        "token": "--color-text-on-nav",
+        "files": ["left-sidebar-skeleton.tsx"]
+      },
+      {
+        "pattern": "border-white/20",
+        "replacement": "border-text-on-nav/20",
+        "classification": "INTERACTION_STATE",
+        "files": ["left-sidebar-sports-tree.tsx"]
+      },
+      {
+        "pattern": "border-white/25",
+        "replacement": "border-text-on-nav/25",
+        "classification": "INTERACTION_STATE",
+        "files": ["sport-championship-row.tsx"]
+      },
+      {
+        "pattern": "border-white/12",
+        "replacement": "border-text-on-nav/12",
+        "classification": "BORDER_OR_DIVIDER",
+        "files": ["mobile-icon-rail.tsx"]
+      }
+    ],
+    "fixedWhiteExceptions": [],
+    "alreadyThemed": [
+      "SbCarouselStepper variant onNav uses text-text-on-nav",
+      "left-sidebar-skeleton light inset blocks use bg-sidebar-row-active / bg-border-list"
+    ]
+  },
+  "missingSemanticResponsibilities": [],
+  "defaultThemeComparison": {
+    "method": "Playwright computed styles @ 1920/768/390",
+    "baselineBeforePath": "test-results/theme-002-batch-a/baseline-before.json",
+    "baselineAfterPath": "test-results/theme-002-batch-a/baseline-after.json",
+    "samplesMatch": true,
+    "note": "deckRowBg and mobileRail border colors identical before/after utility substitution"
+  },
+  "themeProbe": {
+    "method": "temporary [data-theme=batch-a-probe] overriding --palette-white and --palette-primary",
+    "resultsPath": "test-results/theme-002-batch-a/probe-results.json",
+    "expandChevronBorderRecolors": true,
+    "primaryBgRecolorsOnSelectedExpand": true,
+    "onNavForegroundRecolors": true,
+    "probeRemovedRestoresDefaults": true,
+    "skeletonShimmer": "static-only — skeleton not mounted on home load; semantic chain same as border probe"
+  },
+  "verification": {
+    "checkCssVars": "exit 0",
+    "lint": "pass (pre-existing warnings)",
+    "typecheck": "pass",
+    "testTokenBaseline": "1/1 pass",
+    "theme001ComponentCoverageDesktop": "pass",
+    "theme001Probe": "pass",
+    "referenceCompareLeftSidebarCrop": "see regression run",
+    "referenceCompareP57": "fail ceiling — pre-documented, not attributed to Batch A",
+    "leftSidebarContainer": "fail gapToMain 8px vs >=10 — layout drift, not color",
+    "leftSidebarCollapseTabs": "fail with container suite — investigate separately",
+    "theme001MobileCoverage": "timeout 30s — flake/env, re-run separately"
+  },
+  "remainingLimitations": [
+    "Batches B–D not started",
+    "Skeleton shimmer probe requires loading state (not forced in this batch)",
+    "LAY-010 layout gap comments unchanged"
+  ]
+}

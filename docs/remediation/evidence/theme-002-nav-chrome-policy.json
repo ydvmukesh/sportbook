@@ -1,0 +1,32 @@
+{
+  "taskId": "THEME-002",
+  "topic": "nav-chrome-semantic-split",
+  "approvedAt": "2026-12-21",
+  "ownerPolicy": "independent",
+  "summary": "Nav labels (--color-text-on-nav) and nav chrome accent (hairs/dividers/skeleton on primary) must be independently brand-overridable.",
+  "tokenAdded": {
+    "semantic": "--color-nav-chrome-fg: var(--palette-white)",
+    "file": "src/styles/tokens.css",
+    "theme": "--color-nav-chrome-fg in src/app/globals.css @theme inline",
+    "utilities": "bg-nav-chrome-fg, border-nav-chrome-fg, divide-nav-chrome-fg with opacity modifiers"
+  },
+  "supersedes": "docs/remediation/evidence/theme-002-batch-a.json (text-on-nav coupling experiment)",
+  "batchAFiles": [
+    "src/components/layout/left-sidebar-deck.tsx",
+    "src/components/layout/left-sidebar-skeleton.tsx",
+    "src/components/layout/left-sidebar-sports-tree.tsx",
+    "src/components/layout/sport-championship-row.tsx",
+    "src/components/layout/mobile-icon-rail.tsx"
+  ],
+  "verification": {
+    "checkCssVars": "exit 0",
+    "testTokenBaseline": "1/1 pass @ desktop-reference",
+    "independentOverrideProbe": "docs/remediation/evidence/theme-002-batch-a-v2-probe.json",
+    "probeSummary": {
+      "chromeOnly": "expandBorderChanged true, labelUnchanged true",
+      "textOnly": "labelChanged true, expandBorderUnchanged true",
+      "restored": true,
+      "skeleton": "UNVERIFIED (not mounted on home)"
+    }
+  }
+}

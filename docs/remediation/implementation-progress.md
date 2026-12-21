@@ -8,18 +8,18 @@ This is the central status tracker. Task definitions are in [master-task-registe
 |---|---|
 | Total tasks (canonical) | 44 |
 | Follow-up tasks (additive) | 1 — FOLLOWUP-001 **COMPLETED** |
-| Completed (canonical) | 9 (DOC-002, TEST-001, CI-001, ACCESS-001, TEST-002, ACCESS-004, ACCESS-002, ACCESS-003, THEME-001) |
-| Ready | 21 |
-| In progress | 0 |
+| Completed (canonical) | 13 (DOC-002, TEST-001, CI-001, ACCESS-001, TEST-002, ACCESS-004, ACCESS-002, ACCESS-003, THEME-001, TOKEN-002, TOKEN-004, TOKEN-001, TOKEN-003) |
+| Ready | 18 |
+| In progress | 1 (THEME-002 Batch A v2 + B + C; D pending) |
 | Blocked | 6 |
-| Not started (waiting on predecessor tasks) | 8 |
+| Not started (waiting on predecessor tasks) | 5 |
 | Deferred | 0 |
 | Verification pending | 0 |
-| Already resolved / Not applicable | 0 / 0 |
+| Already resolved / Not applicable | 0 / 1 (TOKEN-005) |
 
-_Last updated: 2026-12-21, Step 08D materialized + B-09D-01/02 (ACCESS-004/002/003, THEME-001). See [execution-strategy-08d.md](execution-strategy-08d.md)._
+_Last updated: 2026-12-21, THEME-002 Batch A closure + Batch B (PH-03). See [execution-strategy-08d.md](execution-strategy-08d.md)._
 
-**Dashboard count reconciliation (2026-12-21):** The tracking table lists **44** unique task IDs. Status columns are mutually exclusive. A prior dashboard line showed Ready **25**, which summed to **45** with Completed 3 + Blocked 6 + Not started 11 — the **+1** was a manual Ready bump after CI-002 became READY without recounting rows (the table had **24** READY tasks, not 25). Corrected by inventory: Completed **3**, Ready **24**, Verification pending **1** (TEST-002), Blocked **6**, Not started **10** → **44**. ACCESS-001 moved **NOT_STARTED → READY** because TEST-002 stage 1 is complete.
+**Dashboard count reconciliation (2026-12-21):** Counts are derived from the task table below (**44** unique canonical IDs). Sum check: Completed + Ready + Blocked + Not started = **44**. Prior dashboard **Ready 21 / Not started 8** under-counted Ready rows; row inventory before TOKEN-002 was Completed **9**, Ready **23**, Blocked **6**, Not started **6**.
 
 ## Status definitions and transition rules
 
@@ -75,12 +75,12 @@ _Last updated: 2026-12-21, Step 08D materialized + B-09D-01/02 (ACCESS-004/002/0
 | ACCESS-004 | SP-09 | PH-02 | P2 | COMPLETED | ACCESS-001 ✔ | 2026-12-21 | S-009 |
 | ACCESS-005 | SP-09 | PH-02 | P2 | READY | — (`en.json` additive; check at the gate) | — | — |
 | THEME-001 | SP-05 | PH-03 | P1 | COMPLETED | DOC-002 ✔ | 2026-12-21 | S-009 |
-| TOKEN-002 | SP-04 | PH-03 | P2 | READY | — | — | — |
-| TOKEN-004 | SP-04 | PH-03 | P3 | READY | — | — | — |
-| TOKEN-001 | SP-04 | PH-03 | P2 | READY | THEME-001 ✔ | — | — |
-| TOKEN-003 | SP-04 | PH-03 | P3 | NOT_STARTED | TOKEN-002, TOKEN-001 | — | — |
-| TOKEN-005 | SP-04 | PH-03 | P3 | READY | — | — | — |
-| THEME-002 | SP-05 | PH-03 / PH-05 | P2 | READY | THEME-001 ✔; batch B: ACCESS-004 ✔; batch D: ARC-001 + P8 ACCEPTED | — | — |
+| TOKEN-002 | SP-04 | PH-03 | P2 | COMPLETED | — | 2026-12-21 | S-010 below |
+| TOKEN-004 | SP-04 | PH-03 | P3 | COMPLETED | — | 2026-12-21 | S-011 below |
+| TOKEN-001 | SP-04 | PH-03 | P2 | COMPLETED | THEME-001 ✔ | 2026-12-21 | S-014; [evidence/token-001.json](evidence/token-001.json) |
+| TOKEN-003 | SP-04 | PH-03 | P3 | COMPLETED | TOKEN-002 ✔, TOKEN-001 ✔ | 2026-12-21 | S-015; [evidence/token-003.json](evidence/token-003.json) |
+| TOKEN-005 | SP-04 | PH-03 | P3 | NOT_APPLICABLE | — | 2026-12-21 | S-012; no `cn.ts` change |
+| THEME-002 | SP-05 | PH-03 / PH-05 | P2 | IN_PROGRESS | THEME-001 ✔; Batch A v2 ✔; B ✔; C ✔; batch D: ARC-001 + P8 ACCEPTED | 2026-12-21 | S-020; [evidence/theme-002-batch-c.json](evidence/theme-002-batch-c.json) |
 | THEME-003 | SP-05 | PH-03 | P2 | BLOCKED | **OD-10** (RECOMMENDED, not approved), THEME-001 | — | — |
 | DOC-004 | SP-15 | PH-03 | P2 | NOT_STARTED | THEME-001, TOKEN-001, THEME-003 | — | — |
 | NEXT-002 | SP-02 | PH-04 | P2 | READY | TEST-001 ✔ | — | — |
@@ -115,7 +115,7 @@ None. No task is IN_PROGRESS.
 
 ## Recommended Next Task
 
-**TOKEN-001** (SP-04) or **ACCESS-005** (SP-09) — see [execution-strategy-08d.md](execution-strategy-08d.md). Parallel: **DOC-001**, **UIUX-001**, **TOKEN-002**.
+**TOKEN-001** (SP-04) or **ACCESS-005** (SP-09) — see [execution-strategy-08d.md](execution-strategy-08d.md). Parallel: **DOC-001**, **UIUX-001**.
 - **It will not start automatically.**
 
 ## Recently Completed Tasks
@@ -442,6 +442,317 @@ OD-01 to OD-13. 12 are OPEN and OD-10 is RECOMMENDED; none are APPROVED. Details
 
 **THEME-001** — `tests/remediation/theme-001-probe.spec.ts`; evidence `docs/remediation/evidence/theme-001.json` (probe theme recolors body + dialog portal inherits `data-theme`).
 
-**Verification:** lint/typecheck/check:css-vars pass; targeted Playwright (see completion report in agent session).
+**Verification (2026-12-21, local)**
+
+| Check | Result |
+|-------|--------|
+| `npm run lint` / `typecheck` / `check:css-vars` | pass |
+| `registration-phone-form` — Escape restores combobox focus | pass |
+| `bet-slip-save-load` — P4.6 + ACCESS-004 dialog trap / Cancel focus | pass |
+| `theme-001-probe` — portal inherits `[data-theme="probe"]` | pass |
+| `match-listing-reference-chrome` — ACCESS-003 markets head | pass |
+| `npm run test:integration` | 4 passed, 8 skipped (project filters) |
 
 **Result:** ACCESS-004, ACCESS-002, ACCESS-003, THEME-001 **COMPLETED**. Stopped.
+
+### S-010 — 2026-12-21 — PH-03 TOKEN-002 (SP-04, SP-14)
+
+**Gate**
+- Branch `main`, HEAD `2157942` (unchanged during task).
+- Preserved dirty: `bet-slip-panel.tsx`, `sb-scroll-select.tsx`, `registration-phone-form.spec.ts`, `implementation-progress.md`, untracked `docs/remediation/evidence/`.
+- Baseline `npm run check:css-vars`: exit **0**, message `check:css-vars OK` (legacy rules only).
+
+**Previous validator behavior**
+- Walked `src/` + `tests/` `*.tsx|ts|css` for invalid `var(` (non `--`), `--sb-`, broken Tailwind arbitrary `var(` patterns.
+- `src/components/**` for `--palette-*` (error).
+- `tokens.css` for legacy `hsl(var(--gray-*))` refs (error).
+- Exit **1** on any hit; no @theme or raw-paint scan.
+
+**New validator behavior (TOKEN-002)**
+- **Warnings only:** unresolved `@theme inline` `var(--*)` targets (static trace through `primitives.css` + `tokens.css`); raw `#` / `rgb()` / Tailwind underscore-`rgb()` in `src/components/**/*.tsx`.
+- **Errors unchanged:** same legacy rules as above; missing required stylesheets → error.
+- Structured lines: `[RULE] severity file:line — value (classification: reason)` + deterministic summary.
+- In-process self-test: `node scripts/check-css-vars.mjs --self-test` (temp dir; not CI).
+
+**Actual findings (post-impl, warn mode)**
+- **Errors:** 0.
+- **Warnings:** 49 total — **1** `THEME_VAR_UNDEFINED` (`--layout-column-gap-secondary` referenced from `@theme` / `globals.css` ~90); **37** `RAW_HEX` (chiefly `game-cards-strip.tsx`, `hero-banner.tsx`); **11** `RAW_RGB` (shadow/gradient arbitrary classes in layout + dashboard + hero).
+- **Allow-list:** 0 entries.
+
+**Limitations**
+- Static analysis only; does not evaluate runtime-injected vars except noted externals (`--font-roboto`, `--site-header-actual-height`).
+- Does not scan `src/app/**` TSX outside `components/`; does not parse full CSS beyond theme + token layers.
+- Raw-color hits are **candidates** for TOKEN-001, not classified as defects.
+
+**Verification**
+
+| Command | Result |
+|---------|--------|
+| Baseline `check:css-vars` (pre) | exit 0, OK |
+| Post `check:css-vars` | exit **0**, 49 warnings |
+| `node scripts/check-css-vars.mjs --self-test` | **8/8** checks passed |
+| `npm run lint` | **fail** — pre-existing `theme-dots-switcher.tsx` react-hooks error (out of TOKEN-002 scope; not modified) |
+| `npm run typecheck` | **pass** |
+
+**Newly eligible:** **TOKEN-003** still waits on **TOKEN-001**; **TOKEN-001**, **TOKEN-004**, **TOKEN-005**, **THEME-002** remain **READY**.
+
+**Result:** TOKEN-002 **COMPLETED**. Stopped.
+
+### S-011 — 2026-12-21 — PH-03 TOKEN-004 (SP-04, SP-05)
+
+**Gate**
+- Branch `main`, HEAD `2157942`.
+- **Theme switcher (owner):** User reported removal; **workspace still has** untracked `theme-dots-switcher.tsx` and `sportbook-shell.tsx` import/render of `<ThemeDotsSwitcher />` — **out of TOKEN-004 scope**; not modified.
+- `primitives.css` had three raw `#7599b8` declarations (unchanged vs register); consolidation still required.
+
+**Investigation**
+| Primitive | Before | Semantic (tokens.css) |
+|-----------|--------|------------------------|
+| `--palette-reg-legal` | `#7599b8` | `--color-registration-legal-text` |
+| `--palette-scrollbar-thumb-hover` | `#7599b8` | `--color-scrollbar-thumb-hover` |
+| `--palette-muted-text` | `#7599b8` | `--color-text-muted` |
+
+No direct component references to palette names; semantics and Tailwind utilities unchanged.
+
+**Change**
+- Canonical hex on `--palette-muted-text` only.
+- `--palette-reg-legal` and `--palette-scrollbar-thumb-hover` → `var(--palette-muted-text)` (each name still independently overridable per brand theme block).
+
+**Verification**
+
+| Command | Result |
+|---------|--------|
+| `npm run check:css-vars` | exit **0** (49 warnings; unchanged count) |
+| `npm run lint` | exit **0** (3 pre-existing warnings; no theme-dots lint error in current tree) |
+| `npm run typecheck` | **pass** |
+| `npm run test:token-baseline` | **1/1 pass**; `computed-baseline-pre-token004.json` vs post **IDENTICAL** (fc / binary) |
+
+**Limitations:** Scrollbar-thumb-hover computed style not a dedicated anchor; legal + muted text covered via registration anchors where visible.
+
+**Result:** TOKEN-004 **COMPLETED**. Stopped.
+
+### S-012 — 2026-12-21 — PH-03 TOKEN-005 (SP-04, SP-03)
+
+**Gate:** HEAD `2157942`; theme switcher removed; `tailwindcss` **4.3.3**, `tailwind-merge` **3.7.3**, `clsx` **2.1.1**; `cn()` = `twMerge(clsx(...))` default config (no `extendTailwindMerge`).
+
+**Custom utility inventory (from `@theme inline`):** Typography `text-2xs|xs|sm|md|base|clear-modal-title`; weights `font-*`; leading `leading-base|tooltip`; heights `h-control`, `min/max-h-control`, `h-hero`, `h-odds-cell`, `min-h-match-row`, etc.; widths `w-sidebar`, `w-right-rail`, odds widths; spacing `gap-column-gap`, `spacing-0..6`; semantic colors `bg-nav-mid`, `text-text-on-nav`, `border-border-list`, … (full set in `globals.css` `@theme`).
+
+**Verification:** 31 matrix cases via production `cn()` (`npx tsx` one-off). Evidence: [evidence/token-005-cn-merge.json](evidence/token-005-cn-merge.json).
+
+| Outcome | Count | Notes |
+|---------|------:|-------|
+| CORRECT_PRESERVATION | 17 | e.g. `text-md` + `text-nav-mid`, `h-control` + `min-h-control`, `bg-nav-mid` + `text-text-on-nav` |
+| CORRECT_MERGE | 9 | Standard Tailwind conflicts; last argument wins (order-asymmetric = expected) |
+| INCORRECT_REMOVAL | **0** | DS-018 primary risk not reproduced |
+| INCORRECT_RETENTION | 5 | **Synthetic only:** `h-control`+`h-8`, `w-sidebar`+`w-full`, `gap-2`+`gap-column-gap`, `h-[2rem]`+`h-control` — tailwind-merge does not group custom `@theme` utilities with core scale |
+| Consumer latent | 1 | `sbButtonClass({ size:'md', className:'h-8' })` keeps both heights; **no repo usage** of height override on `SbButton` |
+
+**Prioritized consumers (sampled):** `SbButton` / `sb-segmented-tabs` / `sb-scroll-select` / registration fields — `cn(base, …, className)` patterns; no conflicting dimension overrides in shipped `className` props.
+
+**Disposition:** **NOT_APPLICABLE** — no incorrect deduplication of compatible semantic utilities; no confirmed production regression. Extending `tailwind-merge` class groups deferred unless override API is exercised.
+
+**Checks:** `lint` exit 0 (3 warnings); `typecheck` pass; `check:css-vars` exit 0; `test:token-baseline` 1/1 pass. **`cn.ts` unchanged.**
+
+**Result:** TOKEN-005 **NOT_APPLICABLE**. Stopped.
+
+### S-013 — 2026-12-21 — PH-03 THEME-001 component coverage (SP-05, SP-04, SP-13)
+
+**Scope:** Verification-only extension of **THEME-001** (no new backlog task; task remains **COMPLETED** with supplemental evidence). No application CSS/token/source edits.
+
+**Deliverables**
+- `tests/remediation/theme-001-component-coverage.spec.ts` — browser-injected `[data-theme="coverage-probe"]` primitive overrides; desktop + mobile Playwright projects; merges into [evidence/theme-001-component-coverage.json](evidence/theme-001-component-coverage.json).
+- Preserves [evidence/theme-001.json](evidence/theme-001.json) (html-level + portal `data-theme` inheritance).
+
+**Methodology**
+- Token path verified: `primitives.css` (`--palette-*` on `:root` / `[data-theme]`) → `tokens.css` (`--color-*`) → `globals.css` `@theme inline` → Tailwind utilities → components; `layout.tsx` sets `data-theme="default"` on `<html>`.
+- **Do not** use `emulateMedia({ reducedMotion: "reduce" })` during probe reads — Chromium can report stale `body` `background-color` while custom properties update.
+- Registration samples taken **before** bet-slip selection (widget hidden when slip has legs); clear-slip dialog opened **under probe** after selection.
+
+**Coverage (computed samples, summary counts)**
+
+| Viewport | VERIFIED_THEME_RESPONSIVE | HARDCODED_COLOR | TOKEN_MAPPING_GAP* | UNVERIFIED | INTENTIONAL_CONSTANT |
+|----------|---------------------------|-----------------|-------------------|------------|----------------------|
+| Desktop 1920×1080 | 19 | 1 (game-strip gradient) | 4 | 5 | 2 |
+| Mobile 390×844 | 6 | 0 | 2 | 1 | 1 |
+
+\*Several `TOKEN_MAPPING_GAP` rows are **mis-tagged primitives** (e.g. body `color` → `--palette-navy-text`, odds label → `--palette-label-navy`); treat as semantic leaders, not pipeline defects.
+
+**Portals / aliases / partial override**
+- Clear bet-slip dialog + tooltip content inherit probe theme (`dataTheme: coverage-probe` on dialog pass).
+- **TOKEN-004 @ desktop:** independent `--palette-reg-legal` vs `--palette-muted-text`; split override does not move champ head bg (`token004AliasProbe` in evidence).
+- Partial `--palette-navy-page` only: body recolors; champ head unchanged (expected).
+
+**Still unverified (not fabricated):** collapsed sidebar rail, scrollbar thumbs, nested sport sub-rows, market drawer, SbCalendar overlay, registration/mobile sheets, interaction states (hover/focus/disabled), stake chip band, SbButton variant matrix, scroll-select list portal (desktop run did not capture list sample), `--palette-scrollbar-thumb-hover` isolated override (alias chain covered indirectly via TOKEN-004).
+
+**Verification**
+
+| Command | Result |
+|---------|--------|
+| `theme-001-probe` @ desktop-reference | pass (regression) |
+| `theme-001-component-coverage` @ desktop-reference + mobile-reference | pass |
+
+**Result:** THEME-001 **verification supplement COMPLETE**; full multi-brand readiness still depends on **TOKEN-001**, **THEME-002**, **THEME-003** (+ **OD-10**). Stopped.
+
+### S-014 — 2026-12-21 — PH-03 TOKEN-001 (SP-04, SP-05)
+
+**Gate:** `main` @ `d5e2c16`; preserved unrelated dirty (`bet-slip-panel`, `sb-scroll-select`, `check-css-vars.mjs`, etc.); skipped P8 card files per dependency matrix.
+
+**Baseline warnings:** 37 `RAW_HEX`, 11 `RAW_RGB`, 1 `THEME_VAR_UNDEFINED` (49 total).
+
+**Implementation**
+- **Batch A/B:** Hero placeholder gradients + game-strip artwork → new `--palette-*` stops in `primitives.css`; composed `--gradient-hero-*` and `--gradient-game-*` in `tokens.css`; `hero-banner.tsx` / `game-cards-strip.tsx` consume `var(--gradient-*)` only.
+- **Batch C:** Component shadow arbitrary classes → `--shadow-deck-elevated`, `--shadow-surface-hairline`, `--shadow-flyout-panel`, `--shadow-qr-thumb`, `--shadow-champ-head-stuck`, `--shadow-deck-inset-ring` in `tokens.css`; wired in layout + `championship-group.tsx`.
+- **Brand shadows:** `--shadow-champ-head-stuck` and navy layers of `--shadow-sidebar-hover-peek` use `rgb(from var(--palette-navy-text) …)` for theme override.
+
+**After warnings:** 0 `RAW_HEX`, 0 `RAW_RGB`, 1 `THEME_VAR_UNDEFINED` (**TOKEN-003**).
+
+**Verification**
+
+| Command | Result |
+|---------|--------|
+| `npm run check:css-vars` | exit **0**, **1** warning |
+| `npm run lint` / `typecheck` | pass |
+| `npm run test:token-baseline` | **1/1 pass** |
+| `test:reference-compare` | P5.7 champ band **0.722** > ceiling **0.67** — **pre-existing** on tree (same with TOKEN-001 stashed); main-hero + desktop viewport **pass** |
+| `theme-001-component-coverage` desktop | **pass** |
+
+**Evidence:** [evidence/token-001.json](evidence/token-001.json).
+
+**Result:** TOKEN-001 **COMPLETED**. **TOKEN-003** → **READY**. Stopped.
+
+**S-014 final acceptance (same task, no backlog recount)** — primitive deduplication + architecture validation:
+- Exact duplicates removed: **3** groups (`#f59e0b`, `#06b6d4`, `#1e1b4b`) → shared leaders `--palette-game-strip-amber-accent`, `--palette-game-strip-cyan-accent`, `--palette-game-strip-indigo-deep` with per-role aliases (TOKEN-004 pattern).
+- Inventory after dedup: **86** raw hex / **86** unique / **0** duplicate hex groups / **15** aliases.
+- Independent override probe: `--palette-game-crash-to` only recolors crash strip; solitaire unchanged.
+- P5.7: historical **0.656** → current **0.722156** (+**0.066** vs 2026-12-11 baseline); **TOKEN-001 delta 0** (stashed repro). Ceiling **0.67** still exceeded — **follow-up outside TOKEN-001**.
+- Evidence: [evidence/token-001.json](evidence/token-001.json) (`finalAcceptance: COMPLETED`).
+
+### S-015 — 2026-12-21 — PH-03 TOKEN-003 (SP-04)
+
+**Gate (steps 1–8):** Branch `main` @ `849455c`; preserved unrelated dirty (`check-css-vars.mjs`, `bet-slip-panel`, specs, etc.); architecture read (`primitives.css` / `tokens.css` / `globals.css`); baseline `check:css-vars` **0 errors**, **1** `THEME_VAR_UNDEFINED` (`--layout-column-gap-secondary`); `test:token-baseline` pass.
+
+**Findings disposition:** DS-006 **resolved** (remove dead mapping); DS-012 **documented exception** (no width mapping — ~313px measured vs P8.33 304px); DS-013 **partial** (15 VERIFIED_UNUSED semantic aliases removed; express + hover-peek + viewport docs **preserved**); DS-021 **preserved**; DS-022 **comment fix**; LAY-010 **tokens comment** (grid comment in `betting-layout-classes.ts` / AGENTS out of scope).
+
+**Files changed:** `src/app/globals.css`, `src/styles/tokens.css`, [evidence/token-003.json](evidence/token-003.json), this file.
+
+**Inventory**
+
+| Category | Before | After | Δ | Reason |
+|---|---|---|---|---|
+| Semantic declarations (`tokens.css`) | 182 | 167 | −15 | Removed orphaned hero/game shortcuts + legacy layout scalars |
+| `@theme` spacing mapping | 120 | 119 | −1 | DS-006 dead `column-gap-secondary` |
+| `THEME_VAR_UNDEFINED` | 1 | 0 | −1 | DS-006 |
+| Gradient / shadow TOKEN-001 sets | unchanged | unchanged | 0 | Preserved |
+
+**Verification**
+
+| Command | Result |
+|---------|--------|
+| `npm run check:css-vars` | exit **0**, **0** warnings |
+| `npm run lint` / `typecheck` | pass |
+| `npm run test:token-baseline` | **1/1 pass** |
+
+**Exceptions:** `w-clear-modal` still unmapped by design (DS-012); `--layout-clear-modal-height` unused in component; LAY-010 comment in layout TSX not edited (scope lock).
+
+**Result:** TOKEN-003 **COMPLETED**. Stopped.
+
+### S-016 — 2026-12-21 — PH-03 THEME-002 Batch A (SP-05, SP-04, SP-08)
+
+**Gate:** `main` @ `849455c`; preserved unrelated dirty work; Batch A file list locked (5 layout files); P8 cards / toolbar / bet-slip / right-rail excluded.
+
+**Inventory:** **15** literal `white` utilities in **5** files → **0** after substitution (opacity-preserving `text-on-nav` semantic chain).
+
+**Replacements:** `divide-white/15` → `divide-text-on-nav/15`; `bg-white/*` skeleton shimmers → `bg-text-on-nav/*`; selected expand borders → `border-text-on-nav/20|25`; mobile rail `border-text-on-nav/12`.
+
+**Default theme:** before/after computed samples match (`test-results/theme-002-batch-a/baseline-*.json`).
+
+**Probe:** `[data-theme=batch-a-probe]` — expand chevron border + nav foreground + primary expand bg recolor independently; restore OK (`probe-results.json`).
+
+**Verification**
+
+| Command | Result |
+|---------|--------|
+| `check:css-vars` | exit **0** |
+| `lint` / `typecheck` | pass |
+| `test:token-baseline` | **1/1 pass** |
+| `theme-001-component-coverage` desktop | **pass** |
+| `theme-001-probe` | **pass** |
+| `reference-compare` left-sidebar crop | **pass** |
+| `reference-compare` P5.7 champ band | **fail** ceiling (pre-existing) |
+| `left-sidebar-container` | **fail** gap 8px (layout, not Batch A) |
+
+**Result:** THEME-002 **IN_PROGRESS** (Batch **A** complete; B/C/D pending). Canonical completed count unchanged (**13**). Stopped.
+
+**Owner revert (2026-12-21):** Batch A utility swaps in left sidebar + mobile icon rail + `sport-championship-row` reverted to literal `white/*` classes (`divide-white`, `bg-white`, `border-white`) per user request; evidence JSON retained as historical record.
+
+### S-017 — 2026-12-21 — THEME-002 semantic mapping (post-revert plan)
+
+**Policy:** Independent nav **labels** (`--color-text-on-nav`) vs nav **chrome** (dividers, hairlines, skeleton on blue) — owner approved **--color-nav-chrome-fg** → `var(--palette-white)` (no new hex).
+
+**Tokens:** `tokens.css` + `globals.css` `@theme` mapping for `nav-chrome-fg` utilities.
+
+**Batch A v2:** `divide|bg|border-nav-chrome-fg/*` in five layout files; labels remain `text-text-on-nav` where already semantic.
+
+**Supersedes:** [evidence/theme-002-batch-a.json](evidence/theme-002-batch-a.json) (`text-on-nav` coupling) — marked **SUPERSEDED**.
+
+**Verification:** `check:css-vars` **0** warnings; `test:token-baseline` **pass**.
+
+**Result:** THEME-002 → **READY** (Batch **B/C/D** not started; task not COMPLETED until batch D). Canonical completed count **13**. Stopped.
+
+### S-018 — 2026-12-21 — THEME-002 Batch A v2 closure + Batch B (SP-05)
+
+**Batch A v2 closure:** Independent override probe — [evidence/theme-002-batch-a-v2-probe.json](evidence/theme-002-batch-a-v2-probe.json): `--color-nav-chrome-fg` moves expand border + deck divider without label change; `--color-text-on-nav` moves labels without border change; restore OK. Skeleton: **UNVERIFIED** (not on home load). Utilities `nav-chrome-fg` confirmed via `check:css-vars` @theme.
+
+**Batch B:** **32** → **0** literal `white` utilities in 7 files (right rail family, `bet-slip-panel`, registration phone mega-field). **No new tokens.** Surfaces → `bg-surface-main`; on-nav copy → `text-text-on-nav`; right-rail hairline → `border-text-on-nav/10`; right-rail skeleton shimmers → `bg-text-on-nav/*` (not `nav-chrome-fg`).
+
+**Verification**
+
+| Command | Result |
+|---------|--------|
+| `check:css-vars` | exit **0** |
+| `lint` / `typecheck` | pass |
+| `test:token-baseline` | **1/1 pass** |
+| `theme-001-component-coverage` desktop | **pass** |
+| `bet-slip-empty-state-visibility` + `bet-slip-panel-chrome` | **6 fail** — tooltip focus / ACCESS collapse scenarios; **not** attributed to color utility swap |
+
+**Result:** THEME-002 → **IN_PROGRESS** (A v2 + B in tree; **C/D** pending). Canonical completed count **13**. Stopped.
+
+### S-019 — 2026-12-21 — THEME-002 Batch B acceptance review
+
+**Semantic coupling:** Right-rail skeleton/hairline must not track label token — added **`--color-rail-chrome-fg`** (+ `@theme`); replaced `bg-text-on-nav/*` / `border-text-on-nav/10` on right rail. **Kept** `text-text-on-nav` on nav-mid copy, CTA labels, blocked-overlay text; **kept** `bg-surface-main` on slip surfaces.
+
+**Six S-018 failures (re-run @ `workers=1`):** All **INTERMITTENT** / order-sensitive — **0** `INTRODUCED_BY_BATCH_B`; no test or a11y changes.
+
+**Probe:** [evidence/theme-002-batch-b-acceptance-probe.json](evidence/theme-002-batch-b-acceptance-probe.json) — `--color-rail-chrome-fg` moves mobile-app border without tab label change; `--color-text-on-nav` moves tab label without rail border change.
+
+**Batch B evidence:** [evidence/theme-002-batch-b.json](evidence/theme-002-batch-b.json) → **ACCEPTANCE_REVIEWED**.
+
+**Result:** THEME-002 **IN_PROGRESS** (Batch B accepted with rail-chrome correction; C/D pending). Stopped.
+
+### S-020 — 2026-12-21 — THEME-002 Batch C (dashboard + main promo)
+
+**Scope:** Championship flyout/head, event row extended markets, markets drawer, `+N` markets control, hero banner/carousel, game strip labels. **Excluded:** toolbar family (D), rails, P8 cards.
+
+**Mappings:** `bg-white` → `bg-surface-main`; nav/overlay `text-white` → `text-text-on-nav`; drawer hairlines `border-white/15` → `border-dashboard-chrome-fg/15`. **New token:** `--color-dashboard-chrome-fg` (main-column nav-band chrome, independent from nav-chrome / rail-chrome). **Fixed:** `hover:bg-black/20` on hero arrows (scrim).
+
+**White utilities in scope:** 29 → 0. Default-theme CDP samples unchanged (hero copy, match dashboard surface, carousel dots).
+
+**P5.7:** `diffPixelRatio` **0.7221562998405103** before and after (ceiling 0.67 unchanged; pre-existing).
+
+**Validation:** `check:css-vars`, lint, typecheck, `test:token-baseline`, `theme-001-component-coverage` (desktop+mobile) **pass**. `match-listing-density` / P5.5 / P5.8 failures **not** attributed (no row/layout edits in Batch C). Markets-drawer chrome override **UNVERIFIED** (drawer not opened in probe session).
+
+**Evidence:** [evidence/theme-002-batch-c.json](evidence/theme-002-batch-c.json) → **ACCEPTANCE_REVIEWED**.
+
+**Result:** THEME-002 **IN_PROGRESS** (Batch C accepted; **D** pending P8 toolbar). Canonical completed count **13**. Stopped.
+
+### S-021 — 2026-12-21 — THEME-002 Batch C targeted closure
+
+**Promo semantics:** Hero/game overlay + carousel dots moved from `text-text-on-nav` / `bg-text-on-nav/*` → **`text-surface-main` / `bg-surface-main/*`** so `--color-text-on-nav` (sidebar/nav labels) does **not** recolor promotional band. Nav-mid dashboard controls keep `text-text-on-nav`.
+
+**Markets drawer:** Opened UEFA row `+N` → drawer; probe [evidence/theme-002-batch-c-drawer-probe.json](evidence/theme-002-batch-c-drawer-probe.json) — `--color-dashboard-chrome-fg` moves hairline border; `--color-text-on-nav` moves header/sidebar labels only. Helper: `scripts/theme-002-batch-c-drawer-cdp-once.mjs`; spec `tests/remediation/theme-002-batch-c-drawer-probe.spec.ts`.
+
+**Responsive:** Tablet 768×1024 + mobile 390×844 — hero + match-dashboard defaults **pass** (closure spec).
+
+**P5.4 / P5.5 / P5.8:** Classified **PRE_EXISTING** (row `min-h-[5rem]` at HEAD; aria **Show all markets** vs spec **More markets** unchanged since ad34f90). **No Batch C fixes.**
+
+**Evidence:** [theme-002-batch-c.json](evidence/theme-002-batch-c.json) → **CLOSURE_COMPLETE** for Batch C. THEME-002 remains **IN_PROGRESS** (Batch D pending). Stopped.

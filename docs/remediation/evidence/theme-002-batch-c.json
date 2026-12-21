@@ -1,0 +1,147 @@
+{
+  "taskId": "THEME-002",
+  "batch": "C",
+  "status": "CLOSURE_COMPLETE",
+  "completedAt": "2026-12-21",
+  "scope": [
+    "src/components/dashboard/championship-group.tsx",
+    "src/components/dashboard/event-row.tsx",
+    "src/components/dashboard/event-markets-drawer.tsx",
+    "src/components/dashboard/match-more-markets.tsx",
+    "src/components/promo/hero-banner.tsx",
+    "src/components/promo/game-cards-strip.tsx",
+    "src/components/promo/hero-carousel.tsx"
+  ],
+  "excluded": [
+    "src/components/dashboard/match-dashboard-toolbar.tsx (Batch D)",
+    "src/components/dashboard/toolbar-nested-flyout.tsx (Batch D)",
+    "P8 card components per dependency-matrix.md",
+    "left sidebar / right rail (Batches A/B)"
+  ],
+  "whiteUtilityCount": {
+    "before": 29,
+    "after": 0,
+    "method": "ripgrep \\\\bwhite in scope files only (toolbar family excluded)"
+  },
+  "tokens": {
+    "added": [
+      {
+        "name": "--color-dashboard-chrome-fg",
+        "default": "var(--palette-white)",
+        "reason": "Main-column markets-drawer nav-band hairlines (border-white/15); independent from text-on-nav, nav-chrome-fg, rail-chrome-fg"
+      }
+    ],
+    "reused": [
+      "--color-surface-main",
+      "--color-text-on-nav"
+    ]
+  },
+  "classifications": [
+    {
+      "pattern": "bg-white / bg-white/75 on panels, toggles, flyouts",
+      "decision": "REUSE_EXISTING_SEMANTIC",
+      "utility": "bg-surface-main(/75)"
+    },
+    {
+      "pattern": "text-white on nav-mid controls, extended-market toggle, markets drawer copy",
+      "decision": "REUSE_EXISTING_SEMANTIC",
+      "utility": "text-text-on-nav (opacity modifiers preserved)",
+      "note": "Navigation/on-nav-mid label role; sidebar --color-text-on-nav override must affect these"
+    },
+    {
+      "pattern": "hero/game promotional overlay copy and carousel affordances",
+      "decision": "REUSE_EXISTING_SEMANTIC",
+      "utility": "text-surface-main(/opacity), bg-surface-main(/opacity) on dots",
+      "note": "Closure S-021: decoupled from --color-text-on-nav so nav label theming does not recolor promo band"
+    },
+    {
+      "pattern": "border-white/15 on markets-drawer nav band",
+      "decision": "NEW_SEMANTIC_JUSTIFIED",
+      "utility": "border-dashboard-chrome-fg/15"
+    },
+    {
+      "pattern": "hero-carousel hover:bg-black/20",
+      "decision": "INTENTIONAL_FIXED_WHITE",
+      "note": "Dark scrim on promo arrows; not a brand white utility"
+    }
+  ],
+  "computedBaseline": {
+    "viewport": "desktop 1920×1080 (browser CDP @ localhost:3000)",
+    "beforeImplementation": {
+      "heroText": { "color": "rgb(255, 255, 255)" },
+      "matchDash": { "backgroundColor": "rgb(255, 255, 255)" },
+      "carouselDot": { "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35)" }
+    },
+    "afterImplementation": {
+      "heroText": { "color": "rgb(255, 255, 255)" },
+      "matchDash": { "backgroundColor": "rgb(255, 255, 255)" },
+      "carouselDot": { "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35)" },
+      "carouselDotActive": { "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.92)" },
+      "defaultThemeDelta": "none observed on sampled painted elements"
+    },
+    "tablet768x1024": "PASS — theme-002-batch-c-drawer-probe.spec.ts hero + match-dashboard sample",
+    "mobile390x844": "PASS — same spec"
+  },
+  "independentOverrideProbe": {
+    "promoVsNavLabels": {
+      "evidence": "tests/remediation/theme-002-batch-c-drawer-probe.spec.ts › promo surfaces independent",
+      "override": "--color-text-on-nav:#66ff66",
+      "heroHeadlineUnchanged": true,
+      "carouselDotFillUnchanged": true,
+      "tokens": "promo uses text-surface-main / bg-surface-main on dots"
+    },
+    "marketsDrawer": {
+      "evidence": "docs/remediation/evidence/theme-002-batch-c-drawer-probe.json",
+      "helper": "scripts/theme-002-batch-c-drawer-cdp-once.mjs",
+      "chromeOverride": ":root { --color-dashboard-chrome-fg: #ff00ff }",
+      "hairlineBorderChanged": true,
+      "hairlineBorderStableOnTextOnly": true,
+      "drawerHeaderColorUnchangedOnChromeOnly": true,
+      "drawerHeaderColorChangesOnTextOnNav": true,
+      "sidebarTabChangesOnTextOnNav": true
+    }
+  },
+  "failedTestClassification": {
+    "P5.4_matchListingDensity": {
+      "classification": "PRE_EXISTING",
+      "evidence": "event-row min-h-[5rem] (80px) at git ad34f90 unchanged; Batch C diff on event-row is text-white→text-text-on-nav only",
+      "failure": "rowMinHeight Expected 52px Received 80px"
+    },
+    "P5.5_matchListingReferenceChrome": {
+      "classification": "PRE_EXISTING",
+      "evidence": "getByRole('button', { name: 'More markets' }) missing; MatchMoreMarkets aria-label is showAllMarkets at ad34f90 — unchanged by Batch C",
+      "failure": "More markets button not found"
+    },
+    "P5.8_matchListingExtendedMarkets": {
+      "classification": "PRE_EXISTING",
+      "evidence": "Same accessible name mismatch as P5.5; visible control is aria-label Show all markets",
+      "failure": "getByRole More markets +5"
+    }
+  },
+  "p57MatchChampBand": {
+    "harness": "tests/reference-compare/match-champ-band-crop.spec.ts",
+    "ceiling": 0.67,
+    "beforeBatchC": { "diffPixelRatio": 0.7221562998405103 },
+    "afterBatchC": { "diffPixelRatio": 0.7221562998405103 },
+    "note": "Pre-existing exceed; threshold and reference PNG unchanged"
+  },
+  "regressionResults": {
+    "checkCssVars": "pass (0 warnings)",
+    "lint": "pass (0 errors; pre-existing warnings)",
+    "typecheck": "pass",
+    "testTokenBaseline": "1/1 pass @ desktop-reference",
+    "theme001ComponentCoverage": "desktop + mobile pass @ workers=1",
+    "mainHeroReferenceChrome": "pass",
+    "matchListingDensity": "FAIL — PRE_EXISTING (see failedTestClassification)",
+    "matchListingExtendedMarkets": "FAIL — PRE_EXISTING",
+    "matchListingReferenceChrome": "FAIL — PRE_EXISTING",
+    "batchCClosureProbes": "3/3 pass @ desktop-reference (drawer + responsive + promo independence)",
+    "matchChampBandCrop": "FAIL exceeds ceiling — unchanged ratio vs pre-batch"
+  },
+  "batchAcceptance": {
+    "defaultComputedColors": "PASS",
+    "probeRecolorsBatch": "PASS (promo vs nav; drawer chrome vs text)",
+    "whiteUtilitiesInScope": "PASS (0 remaining)",
+    "closureAt": "2026-12-21 S-021"
+  }
+}

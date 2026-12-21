@@ -1,0 +1,64 @@
+{
+  "capturedAt": "2026-12-21T15:41:06.015Z",
+  "base": {
+    "expandBorder": {
+      "color": "rgb(255, 255, 255)",
+      "backgroundColor": "rgb(39, 106, 165)",
+      "borderLeftColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.2)"
+    },
+    "sportLabel": {
+      "color": "rgb(255, 255, 255)",
+      "backgroundColor": "rgb(39, 106, 165)",
+      "borderLeftColor": "rgb(255, 255, 255)"
+    },
+    "deckDividerChild": {
+      "color": "rgb(255, 255, 255)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderLeftColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)"
+    }
+  },
+  "chromeOnlyOverride": {
+    "samples": {
+      "expandBorder": {
+        "color": "rgb(255, 255, 255)",
+        "backgroundColor": "rgb(39, 106, 165)",
+        "borderLeftColor": "oklab(0.778892 0.095802 0.10117 / 0.2)"
+      },
+      "sportLabel": {
+        "color": "rgb(255, 255, 255)",
+        "backgroundColor": "rgb(39, 106, 165)",
+        "borderLeftColor": "rgb(255, 255, 255)"
+      },
+      "deckDividerChild": {
+        "color": "rgb(255, 255, 255)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderLeftColor": "oklab(0.778892 0.095802 0.10117 / 0.15)"
+      }
+    },
+    "expandBorderChanged": true,
+    "labelUnchanged": true
+  },
+  "textOnlyOverride": {
+    "samples": {
+      "expandBorder": {
+        "color": "rgb(102, 255, 102)",
+        "backgroundColor": "rgb(39, 106, 165)",
+        "borderLeftColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.2)"
+      },
+      "sportLabel": {
+        "color": "rgb(102, 255, 102)",
+        "backgroundColor": "rgb(39, 106, 165)",
+        "borderLeftColor": "rgb(102, 255, 102)"
+      },
+      "deckDividerChild": {
+        "color": "rgb(102, 255, 102)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderLeftColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)"
+      }
+    },
+    "labelChanged": true,
+    "expandBorderUnchanged": true
+  },
+  "restoredMatchesBase": true,
+  "skeletonCoverage": "UNVERIFIED — left-sidebar-skeleton not mounted on home load"
+}

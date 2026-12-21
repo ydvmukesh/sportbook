@@ -1,0 +1,124 @@
+{
+  "task": "TOKEN-001",
+  "finalAcceptance": "COMPLETED",
+  "updated": "2026-12-21T15:00:00.000Z",
+  "gitHead": "d5e2c16295412ba7a44ade0aee7eec6cfa5727d8",
+  "primitiveInventory": {
+    "beforeDeduplication": {
+      "totalDeclarations": 98,
+      "rawHexDeclarations": 89,
+      "aliasDeclarations": 9,
+      "uniqueNormalizedHex": 86,
+      "duplicateHexGroups": 3
+    },
+    "afterDeduplication": {
+      "totalDeclarations": 101,
+      "rawHexDeclarations": 86,
+      "aliasDeclarations": 15,
+      "uniqueNormalizedHex": 86,
+      "duplicateHexGroups": 0
+    }
+  },
+  "duplicateResolutionTable": [
+    {
+      "rawColor": "#f59e0b",
+      "primitiveNamesBefore": ["--palette-game-crash-to", "--palette-game-solitaire-to"],
+      "semanticPurpose": "DECORATIVE_GRADIENT — shared amber accent stop (crash + solitaire artwork)",
+      "consumers": ["--gradient-game-crash", "--gradient-game-solitaire"],
+      "resolution": "Leader --palette-game-strip-amber-accent: #f59e0b; role aliases --palette-game-crash-to and --palette-game-solitaire-to: var(--palette-game-strip-amber-accent)"
+    },
+    {
+      "rawColor": "#06b6d4",
+      "primitiveNamesBefore": ["--palette-game-crystal-to", "--palette-game-crash-point-to"],
+      "semanticPurpose": "DECORATIVE_GRADIENT — shared cyan accent stop",
+      "consumers": ["--gradient-game-crystal", "--gradient-game-crashPoint"],
+      "resolution": "Leader --palette-game-strip-cyan-accent: #06b6d4; aliases on crystal-to and crash-point-to"
+    },
+    {
+      "rawColor": "#1e1b4b",
+      "primitiveNamesBefore": ["--palette-game-solitaire-from", "--palette-game-crash-point-from"],
+      "semanticPurpose": "DECORATIVE_GRADIENT — shared deep indigo stop",
+      "consumers": ["--gradient-game-solitaire", "--gradient-game-crashPoint"],
+      "resolution": "Leader --palette-game-strip-indigo-deep: #1e1b4b; aliases on solitaire-from and crash-point-from"
+    }
+  ],
+  "warningInventory": {
+    "beforeTOKEN001": { "RAW_HEX": 37, "RAW_RGB": 11, "THEME_VAR_UNDEFINED": 1, "totalWarnings": 49 },
+    "afterTOKEN001": { "RAW_HEX": 0, "RAW_RGB": 0, "THEME_VAR_UNDEFINED": 1, "totalWarnings": 1 },
+    "afterDeduplication": { "RAW_HEX": 0, "RAW_RGB": 0, "THEME_VAR_UNDEFINED": 1, "totalWarnings": 1 }
+  },
+  "tokenNecessityReview": {
+    "gradientSemantics": {
+      "count": 14,
+      "consumers": ["game-cards-strip.tsx (11)", "hero-banner.tsx (3)"],
+      "verdict": "Required — sole consumers of per-variant / per-slide artwork"
+    },
+    "shadowSemantics": {
+      "tokens": [
+        "--shadow-deck-elevated",
+        "--shadow-surface-hairline",
+        "--shadow-flyout-panel",
+        "--shadow-qr-thumb",
+        "--shadow-champ-head-stuck",
+        "--shadow-deck-inset-ring"
+      ],
+      "verdict": "Required — distinct geometry; flyout vs qr-thumb not interchangeable",
+      "note": "--shadow-flyout-panel (0 4px 16px) ≠ --shadow-qr-thumb (0 2px 6px)"
+    },
+    "legacyHeroGameAccents": {
+      "tokens": ["--hero-from", "--game-crash", "etc."],
+      "verdict": "Pre-existing; not obsolete — different roles from strip gradients"
+    },
+    "unusedNewTokens": []
+  },
+  "architectureNotes": {
+    "layers": "primitives.css (--palette-*) → tokens.css (--gradient-*, --shadow-*) → components (var only, no palette in TSX)",
+    "shadowNavyText": "REQUIRES_OWNER_DECISION resolved as intentional: --shadow-champ-head-stuck and sidebar-peek navy layers use --palette-navy-text because default tint matches brand page text hue; elevation is brand-tinted, not body copy. Independent --palette-champ-shadow-tint deferred to THEME-002/owner if decoupling required.",
+    "circularRefs": "none detected"
+  },
+  "independentOverrideProbe": {
+    "method": "Browser-only [data-theme] override --palette-game-crash-to:#ff2200",
+    "crashGradientChanged": true,
+    "solitaireGradientUnchanged": true,
+    "restoredAfterProbe": true,
+    "sample": {
+      "before": {
+        "crashBg": "linear-gradient(135deg, rgb(59, 23, 8) 0%, rgb(154, 52, 18) 55%, rgb(245, 158, 11) 100%)",
+        "solitaireBg": "linear-gradient(135deg, rgb(30, 27, 75) 0%, rgb(190, 18, 60) 55%, rgb(245, 158, 11) 100%)"
+      },
+      "afterCrashToOnly": {
+        "crashBg": "linear-gradient(135deg, rgb(59, 23, 8) 0%, rgb(154, 52, 18) 55%, rgb(255, 34, 0) 100%)",
+        "solitaireBg": "linear-gradient(135deg, rgb(30, 27, 75) 0%, rgb(190, 18, 60) 55%, rgb(245, 158, 11) 100%)"
+      }
+    }
+  },
+  "p57ReferenceReconciliation": {
+    "historicalMeasuredBaseline": 0.656,
+    "measuredPostTOKEN001_2026_12_21": 0.7221562998405103,
+    "regressionCeiling": 0.67,
+    "deltaFromHistoricalBaseline": 0.0661562998405103,
+    "canonicalTOKEN001MaxIncrease": 0.005,
+    "exceedsCanonicalVsHistorical": true,
+    "token001AttributedDelta": 0,
+    "token001AttributedEvidence": "Same ratio 0.7221562998405103 with TOKEN-001 file set stashed (2026-12-21); dedup did not change ratio",
+    "followUp": "Independent P5.7/dashboard crop investigation — not in TOKEN-001 scope; do not change thresholds or baselines"
+  },
+  "verification": {
+    "checkCssVars": "pass (1 THEME_VAR_UNDEFINED)",
+    "lint": "pass (3 pre-existing warnings)",
+    "typecheck": "pass",
+    "testTokenBaseline": "pass after dedup",
+    "rawTsxScan": "RAW_HEX 0, RAW_RGB 0"
+  },
+  "intentionalExceptions": [
+    "sb-checkbox.tsx P8.35 comment hex",
+    "THEME-002 text-white/* on hero/game labels",
+    "tokens.css neutral rgba shadows",
+    "TOKEN-003 --layout-column-gap-secondary"
+  ],
+  "limitations": [
+    "P5.7 match-champ-band crop exceeds ceiling vs current tree; not worsened by TOKEN-001 dedup",
+    "Production hero uses WEBP; placeholder gradients verified via token chain + probe",
+    "--gradient-hero-brand-shine uses color-mix()"
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "capturedAt": "2026-12-21T15:49:36.082Z",
+  "base": {
+    "slipTabActive": {
+      "color": "rgb(255, 255, 255)",
+      "backgroundColor": "rgb(39, 106, 165)",
+      "borderLeftColor": "rgb(255, 255, 255)"
+    },
+    "slipStakeSelect": {
+      "color": "rgb(117, 153, 184)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderLeftColor": "rgb(233, 238, 242)"
+    },
+    "regSubmit": {
+      "missing": "[data-region=\"registration-widget\"] button[type=\"submit\"]"
+    },
+    "collapsedBadge": {
+      "missing": "[data-ui=\"right-rail\"] [data-region=\"right-rail-collapsed\"] .bg-surface-main"
+    },
+    "mobileAppBorder": {
+      "color": "rgb(161, 188, 212)",
+      "backgroundColor": "rgb(32, 85, 131)",
+      "borderLeftColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.1)"
+    }
+  },
+  "textOnNavOverride": {
+    "slipTabActive": {
+      "color": "rgb(85, 238, 85)",
+      "backgroundColor": "rgb(39, 106, 165)",
+      "borderLeftColor": "rgb(85, 238, 85)"
+    },
+    "slipStakeSelect": {
+      "color": "rgb(117, 153, 184)",
+      "backgroundColor": "rgb(85, 238, 85)",
+      "borderLeftColor": "rgb(233, 238, 242)"
+    },
+    "regSubmit": {
+      "missing": "[data-region=\"registration-widget\"] button[type=\"submit\"]"
+    },
+    "collapsedBadge": {
+      "missing": "[data-ui=\"right-rail\"] [data-region=\"right-rail-collapsed\"] .bg-surface-main"
+    },
+    "mobileAppBorder": {
+      "color": "rgb(161, 188, 212)",
+      "backgroundColor": "rgb(32, 85, 131)",
+      "borderLeftColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.1)"
+    }
+  },
+  "surfaceMainOverride": {
+    "slipTabActive": {
+      "color": "rgb(221, 238, 255)",
+      "backgroundColor": "rgb(39, 106, 165)",
+      "borderLeftColor": "rgb(221, 238, 255)"
+    },
+    "slipStakeSelect": {
+      "color": "rgb(117, 153, 184)",
+      "backgroundColor": "rgb(221, 238, 255)",
+      "borderLeftColor": "rgb(233, 238, 242)"
+    },
+    "regSubmit": {
+      "missing": "[data-region=\"registration-widget\"] button[type=\"submit\"]"
+    },
+    "collapsedBadge": {
+      "missing": "[data-ui=\"right-rail\"] [data-region=\"right-rail-collapsed\"] .bg-surface-main"
+    },
+    "mobileAppBorder": {
+      "color": "rgb(161, 188, 212)",
+      "backgroundColor": "rgb(32, 85, 131)",
+      "borderLeftColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.1)"
+    }
+  },
+  "railChromeFgOverride": {
+    "slipTabActive": {
+      "color": "rgb(255, 255, 255)",
+      "backgroundColor": "rgb(39, 106, 165)",
+      "borderLeftColor": "rgb(255, 255, 255)"
+    },
+    "slipStakeSelect": {
+      "color": "rgb(117, 153, 184)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderLeftColor": "rgb(233, 238, 242)"
+    },
+    "regSubmit": {
+      "missing": "[data-region=\"registration-widget\"] button[type=\"submit\"]"
+    },
+    "collapsedBadge": {
+      "missing": "[data-ui=\"right-rail\"] [data-region=\"right-rail-collapsed\"] .bg-surface-main"
+    },
+    "mobileAppBorder": {
+      "color": "rgb(161, 188, 212)",
+      "backgroundColor": "rgb(32, 85, 131)",
+      "borderLeftColor": "oklab(0.747478 0.110994 0.122794 / 0.1)"
+    }
+  },
+  "restored": {
+    "slipTabActive": {
+      "color": "rgb(255, 255, 255)",
+      "backgroundColor": "rgb(39, 106, 165)",
+      "borderLeftColor": "rgb(255, 255, 255)"
+    },
+    "slipStakeSelect": {
+      "color": "rgb(117, 153, 184)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderLeftColor": "rgb(233, 238, 242)"
+    },
+    "regSubmit": {
+      "missing": "[data-region=\"registration-widget\"] button[type=\"submit\"]"
+    },
+    "collapsedBadge": {
+      "missing": "[data-ui=\"right-rail\"] [data-region=\"right-rail-collapsed\"] .bg-surface-main"
+    },
+    "mobileAppBorder": {
+      "color": "rgb(161, 188, 212)",
+      "backgroundColor": "rgb(32, 85, 131)",
+      "borderLeftColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.1)"
+    }
+  },
+  "notes": {
+    "skeleton": "UNVERIFIED — right-rail-skeleton not mounted on loaded home",
+    "streamWidget": "not probed — widget optional mock"
+  }
+}

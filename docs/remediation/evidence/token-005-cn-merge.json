@@ -1,0 +1,416 @@
+{
+  "task": "TOKEN-005",
+  "tailwindcss": "4.3.3",
+  "tailwindMerge": "3.7.3",
+  "cnImplementation": "clsx + twMerge (default config)",
+  "totalCases": 31,
+  "passedCases": 19,
+  "failedCases": 12,
+  "incorrectRemoval": 0,
+  "incorrectRetention": 5,
+  "results": [
+    {
+      "category": "typography+semantic-text",
+      "inputClasses": [
+        "text-md",
+        "text-nav-mid"
+      ],
+      "expectedResult": "preserve: text-md + text-nav-mid",
+      "actualResult": "text-md text-nav-mid",
+      "actualReverse": "text-nav-mid text-md",
+      "orderSymmetric": false,
+      "classification": "CORRECT_PRESERVATION",
+      "pass": true
+    },
+    {
+      "category": "typography+semantic-text",
+      "inputClasses": [
+        "text-base",
+        "text-text-primary"
+      ],
+      "expectedResult": "preserve: text-base + text-text-primary",
+      "actualResult": "text-base text-text-primary",
+      "actualReverse": "text-text-primary text-base",
+      "orderSymmetric": false,
+      "classification": "CORRECT_PRESERVATION",
+      "pass": true
+    },
+    {
+      "category": "typography+semantic-text",
+      "inputClasses": [
+        "text-2xs",
+        "text-text-muted"
+      ],
+      "expectedResult": "preserve: text-2xs + text-text-muted",
+      "actualResult": "text-2xs text-text-muted",
+      "actualReverse": "text-text-muted text-2xs",
+      "orderSymmetric": false,
+      "classification": "CORRECT_PRESERVATION",
+      "pass": true
+    },
+    {
+      "category": "typography+semantic-text",
+      "inputClasses": [
+        "text-sm",
+        "text-odds-value"
+      ],
+      "expectedResult": "preserve: text-sm + text-odds-value",
+      "actualResult": "text-sm text-odds-value",
+      "actualReverse": "text-odds-value text-sm",
+      "orderSymmetric": false,
+      "classification": "CORRECT_PRESERVATION",
+      "pass": true
+    },
+    {
+      "category": "conflict-font-size",
+      "inputClasses": [
+        "text-md",
+        "text-sm"
+      ],
+      "expectedResult": "merge winner: text-sm",
+      "actualResult": "text-sm",
+      "actualReverse": "text-md",
+      "orderSymmetric": false,
+      "classification": "CORRECT_MERGE",
+      "pass": false
+    },
+    {
+      "category": "conflict-font-size",
+      "inputClasses": [
+        "text-sm",
+        "text-md"
+      ],
+      "expectedResult": "merge winner: text-md",
+      "actualResult": "text-md",
+      "actualReverse": "text-sm",
+      "orderSymmetric": false,
+      "classification": "CORRECT_MERGE",
+      "pass": false
+    },
+    {
+      "category": "conflict-text-color",
+      "inputClasses": [
+        "text-nav-mid",
+        "text-text-on-nav"
+      ],
+      "expectedResult": "merge winner: text-text-on-nav",
+      "actualResult": "text-text-on-nav",
+      "actualReverse": "text-nav-mid",
+      "orderSymmetric": false,
+      "classification": "CORRECT_MERGE",
+      "pass": false
+    },
+    {
+      "category": "weight+leading",
+      "inputClasses": [
+        "font-medium",
+        "leading-base"
+      ],
+      "expectedResult": "preserve: font-medium + leading-base",
+      "actualResult": "font-medium leading-base",
+      "actualReverse": "leading-base font-medium",
+      "orderSymmetric": false,
+      "classification": "CORRECT_PRESERVATION",
+      "pass": true
+    },
+    {
+      "category": "size+weight",
+      "inputClasses": [
+        "text-md",
+        "font-semibold"
+      ],
+      "expectedResult": "preserve: text-md + font-semibold",
+      "actualResult": "text-md font-semibold",
+      "actualReverse": "font-semibold text-md",
+      "orderSymmetric": false,
+      "classification": "CORRECT_PRESERVATION",
+      "pass": true
+    },
+    {
+      "category": "control-height-stack",
+      "inputClasses": [
+        "h-control",
+        "min-h-control"
+      ],
+      "expectedResult": "preserve: h-control + min-h-control",
+      "actualResult": "h-control min-h-control",
+      "actualReverse": "min-h-control h-control",
+      "orderSymmetric": false,
+      "classification": "CORRECT_PRESERVATION",
+      "pass": true
+    },
+    {
+      "category": "conflict-height",
+      "inputClasses": [
+        "h-control",
+        "h-8"
+      ],
+      "expectedResult": "merge winner: h-8",
+      "actualResult": "h-control h-8",
+      "actualReverse": "h-8 h-control",
+      "orderSymmetric": false,
+      "classification": "INCORRECT_RETENTION",
+      "pass": false
+    },
+    {
+      "category": "conflict-height",
+      "inputClasses": [
+        "h-8",
+        "h-control"
+      ],
+      "expectedResult": "merge winner: h-control",
+      "actualResult": "h-8 h-control",
+      "actualReverse": "h-control h-8",
+      "orderSymmetric": false,
+      "classification": "INCORRECT_RETENTION",
+      "pass": false
+    },
+    {
+      "category": "max+h-control",
+      "inputClasses": [
+        "max-h-control",
+        "h-control"
+      ],
+      "expectedResult": "preserve: max-h-control + h-control",
+      "actualResult": "max-h-control h-control",
+      "actualReverse": "h-control max-h-control",
+      "orderSymmetric": false,
+      "classification": "CORRECT_PRESERVATION",
+      "pass": true
+    },
+    {
+      "category": "conflict-width",
+      "inputClasses": [
+        "w-sidebar",
+        "w-full"
+      ],
+      "expectedResult": "merge winner: w-full",
+      "actualResult": "w-sidebar w-full",
+      "actualReverse": "w-full w-sidebar",
+      "orderSymmetric": false,
+      "classification": "INCORRECT_RETENTION",
+      "pass": false
+    },
+    {
+      "category": "custom-min-h+h",
+      "inputClasses": [
+        "min-h-match-row",
+        "h-control"
+      ],
+      "expectedResult": "preserve: min-h-match-row + h-control",
+      "actualResult": "min-h-match-row h-control",
+      "actualReverse": "h-control min-h-match-row",
+      "orderSymmetric": false,
+      "classification": "CORRECT_PRESERVATION",
+      "pass": true
+    },
+    {
+      "category": "bg+text-semantic",
+      "inputClasses": [
+        "bg-nav-mid",
+        "text-text-on-nav"
+      ],
+      "expectedResult": "preserve: bg-nav-mid + text-text-on-nav",
+      "actualResult": "bg-nav-mid text-text-on-nav",
+      "actualReverse": "text-text-on-nav bg-nav-mid",
+      "orderSymmetric": false,
+      "classification": "CORRECT_PRESERVATION",
+      "pass": true
+    },
+    {
+      "category": "bg+hover-bg",
+      "inputClasses": [
+        "bg-primary",
+        "hover:bg-primary-hover"
+      ],
+      "expectedResult": "preserve: bg-primary + hover:bg-primary-hover",
+      "actualResult": "bg-primary hover:bg-primary-hover",
+      "actualReverse": "hover:bg-primary-hover bg-primary",
+      "orderSymmetric": false,
+      "classification": "CORRECT_PRESERVATION",
+      "pass": true
+    },
+    {
+      "category": "conflict-bg",
+      "inputClasses": [
+        "bg-surface-main",
+        "bg-white"
+      ],
+      "expectedResult": "merge winner: bg-white",
+      "actualResult": "bg-white",
+      "actualReverse": "bg-surface-main",
+      "orderSymmetric": false,
+      "classification": "CORRECT_MERGE",
+      "pass": false
+    },
+    {
+      "category": "border-color+width",
+      "inputClasses": [
+        "border-border-list",
+        "border"
+      ],
+      "expectedResult": "preserve: border-border-list + border",
+      "actualResult": "border-border-list border",
+      "actualReverse": "border border-border-list",
+      "orderSymmetric": false,
+      "classification": "CORRECT_PRESERVATION",
+      "pass": true
+    },
+    {
+      "category": "ring-size+color",
+      "inputClasses": [
+        "ring-2",
+        "ring-nav-mid"
+      ],
+      "expectedResult": "preserve: ring-2 + ring-nav-mid",
+      "actualResult": "ring-2 ring-nav-mid",
+      "actualReverse": "ring-nav-mid ring-2",
+      "orderSymmetric": false,
+      "classification": "CORRECT_PRESERVATION",
+      "pass": true
+    },
+    {
+      "category": "placeholder+text",
+      "inputClasses": [
+        "placeholder:text-text-muted",
+        "text-md"
+      ],
+      "expectedResult": "preserve: placeholder:text-text-muted + text-md",
+      "actualResult": "placeholder:text-text-muted text-md",
+      "actualReverse": "text-md placeholder:text-text-muted",
+      "orderSymmetric": false,
+      "classification": "CORRECT_PRESERVATION",
+      "pass": true
+    },
+    {
+      "category": "opacity-text",
+      "inputClasses": [
+        "text-nav-mid/80",
+        "text-nav-mid"
+      ],
+      "expectedResult": "merge winner: text-nav-mid",
+      "actualResult": "text-nav-mid",
+      "actualReverse": "text-nav-mid/80",
+      "orderSymmetric": false,
+      "classification": "CORRECT_MERGE",
+      "pass": false
+    },
+    {
+      "category": "gap-token",
+      "inputClasses": [
+        "gap-2",
+        "gap-column-gap"
+      ],
+      "expectedResult": "merge winner: gap-column-gap",
+      "actualResult": "gap-2 gap-column-gap",
+      "actualReverse": "gap-column-gap gap-2",
+      "orderSymmetric": false,
+      "classification": "INCORRECT_RETENTION",
+      "pass": false
+    },
+    {
+      "category": "hover+base-bg",
+      "inputClasses": [
+        "hover:bg-primary-emphasis",
+        "bg-nav-mid"
+      ],
+      "expectedResult": "preserve: hover:bg-primary-emphasis + bg-nav-mid",
+      "actualResult": "hover:bg-primary-emphasis bg-nav-mid",
+      "actualReverse": "bg-nav-mid hover:bg-primary-emphasis",
+      "orderSymmetric": false,
+      "classification": "CORRECT_PRESERVATION",
+      "pass": true
+    },
+    {
+      "category": "focus-outline",
+      "inputClasses": [
+        "focus-visible:outline-nav-mid",
+        "focus-visible:outline-2"
+      ],
+      "expectedResult": "preserve: focus-visible:outline-nav-mid + focus-visible:outline-2",
+      "actualResult": "focus-visible:outline-nav-mid focus-visible:outline-2",
+      "actualReverse": "focus-visible:outline-2 focus-visible:outline-nav-mid",
+      "orderSymmetric": false,
+      "classification": "CORRECT_PRESERVATION",
+      "pass": true
+    },
+    {
+      "category": "responsive+base-text",
+      "inputClasses": [
+        "md:text-md",
+        "text-sm"
+      ],
+      "expectedResult": "preserve: md:text-md + text-sm",
+      "actualResult": "md:text-md text-sm",
+      "actualReverse": "text-sm md:text-md",
+      "orderSymmetric": false,
+      "classification": "CORRECT_PRESERVATION",
+      "pass": true
+    },
+    {
+      "category": "disabled+opacity",
+      "inputClasses": [
+        "disabled:opacity-60",
+        "opacity-100"
+      ],
+      "expectedResult": "preserve: disabled:opacity-60 + opacity-100",
+      "actualResult": "disabled:opacity-60 opacity-100",
+      "actualReverse": "opacity-100 disabled:opacity-60",
+      "orderSymmetric": false,
+      "classification": "CORRECT_PRESERVATION",
+      "pass": true
+    },
+    {
+      "category": "sb-button-override",
+      "inputClasses": [
+        "inline-flex h-control max-h-control min-h-control px-3 text-md bg-primary text-text-on-nav",
+        "text-sm"
+      ],
+      "expectedResult": "merge winner: text-sm",
+      "actualResult": "inline-flex h-control max-h-control min-h-control px-3 bg-primary text-text-on-nav text-sm",
+      "actualReverse": "inline-flex h-control max-h-control min-h-control px-3 text-md bg-primary text-text-on-nav",
+      "orderSymmetric": false,
+      "classification": "CORRECT_MERGE",
+      "pass": false
+    },
+    {
+      "category": "sb-button-height-override",
+      "inputClasses": [
+        "inline-flex h-control max-h-control min-h-control px-3 text-md bg-primary text-text-on-nav",
+        "h-9"
+      ],
+      "expectedResult": "merge winner: h-9",
+      "actualResult": "inline-flex h-control max-h-control min-h-control px-3 text-md bg-primary text-text-on-nav h-9",
+      "actualReverse": "h-9 inline-flex h-control max-h-control min-h-control px-3 text-md bg-primary text-text-on-nav",
+      "orderSymmetric": false,
+      "classification": "CORRECT_MERGE",
+      "pass": true
+    },
+    {
+      "category": "arbitrary-vs-token-h",
+      "inputClasses": [
+        "h-[2rem]",
+        "h-control"
+      ],
+      "expectedResult": "merge winner: h-control",
+      "actualResult": "h-[2rem] h-control",
+      "actualReverse": "h-control h-[2rem]",
+      "orderSymmetric": false,
+      "classification": "INCORRECT_RETENTION",
+      "pass": false
+    },
+    {
+      "category": "arbitrary-var-bg",
+      "inputClasses": [
+        "bg-[var(--color-page)]",
+        "bg-page"
+      ],
+      "expectedResult": "merge winner: bg-page",
+      "actualResult": "bg-page",
+      "actualReverse": "bg-[var(--color-page)]",
+      "orderSymmetric": false,
+      "classification": "CORRECT_MERGE",
+      "pass": false
+    }
+  ]
+}

@@ -93,7 +93,7 @@ test("SbScrollSelect Escape closes list and restores combobox focus", async ({
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("tab", { name: "By phone" }).click();
+  await page.getByRole("tab", { name: "One-click" }).click();
   const country = page.locator(
     '[data-ui="sb-scroll-select"][data-name="country"]',
   );

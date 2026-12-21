@@ -1,0 +1,97 @@
+{
+  "taskId": "TOKEN-003",
+  "status": "COMPLETED",
+  "completedAt": "2026-12-21",
+  "git": {
+    "branch": "main",
+    "commitAtGate": "849455c14a1b3a588ea585744dc7453260c21ac3",
+    "note": "Dirty tree preserved; TOKEN-003 touched only globals.css + tokens.css + this evidence/progress docs."
+  },
+  "auditFindings": {
+    "DS-006": {
+      "disposition": "RESOLVED",
+      "action": "Removed dead @theme --spacing-column-gap-secondary mapping (no --layout-column-gap-secondary, no TSX consumers).",
+      "files": ["src/app/globals.css"]
+    },
+    "DS-012": {
+      "disposition": "DOCUMENTED_EXCEPTION",
+      "action": "Did not add --width-clear-modal @theme mapping: measured dialog width ~313px @ 1920 (audit 04b 312.74px); P8.33 target 304px would shrink modal. w-clear-modal remains inert; width content-driven.",
+      "measurement": {
+        "selector": "[data-ui=\"clear-bet-slip-dialog\"] [role=\"dialog\"]",
+        "viewport": "1920x1080",
+        "widthPx": 312.734375,
+        "heightPx": 211.890625
+      },
+      "followUp": "Component-scope mapping when owner accepts 304px vs measured width."
+    },
+    "DS-013": {
+      "disposition": "PARTIAL_CLEANUP",
+      "removed": [
+        "--hero-from",
+        "--hero-to",
+        "--hero-live-from",
+        "--hero-live-to",
+        "--game-crash",
+        "--game-crystal",
+        "--game-hot",
+        "--game-slots",
+        "--game-roulette",
+        "--fz",
+        "--header-height",
+        "--header-indent",
+        "--layout-gutter",
+        "--back-link-height",
+        "--toolbar-height"
+      ],
+      "preservedReserved": [
+        "--shadow-sidebar-hover-peek",
+        "--color-express-toolbar",
+        "--color-express-surface",
+        "--color-express-band",
+        "--viewport-mobile-compare-width",
+        "--viewport-mobile-compare-height",
+        "--viewport-mobile-file-width",
+        "--viewport-mobile-file-height-scale",
+        "--breakpoint-md",
+        "--breakpoint-lg",
+        "--layout-clear-modal-height",
+        "--gradient-hero-*",
+        "--gradient-game-*"
+      ]
+    },
+    "DS-021": {
+      "disposition": "PRESERVED_INTENTIONAL_RESERVED",
+      "action": "Express @theme color utilities kept; panels use bg-border-list/bg-primary. Comment added in tokens.css."
+    },
+    "DS-022": {
+      "disposition": "RESOLVED",
+      "action": "Comment #92c738 corrected to #93c738 (matches --palette-reg-submit-hover)."
+    },
+    "LAY-010": {
+      "disposition": "PARTIAL_IN_SCOPE",
+      "action": "Documented in tokens.css that both grid gutters use --layout-column-gap (0.5rem). betting-layout-grid.tsx 12px|8px comment out of authorized scope."
+    }
+  },
+  "inventoryCounts": {
+    "semanticDeclarations": { "before": 182, "after": 167, "delta": -15 },
+    "themeInlineMappings": { "before": 120, "after": 119, "delta": -1 },
+    "validator": {
+      "before": { "errors": 0, "warnings": 1, "THEME_VAR_UNDEFINED": 1 },
+      "after": { "errors": 0, "warnings": 0, "THEME_VAR_UNDEFINED": 0 }
+    }
+  },
+  "verification": {
+    "checkCssVars": "exit 0, 0 warnings",
+    "lint": "pass (3 pre-existing no-img warnings)",
+    "typecheck": "pass",
+    "testTokenBaseline": "1/1 pass @ desktop-reference",
+    "visualRegression": "No layout geometry changes; clear-modal width unchanged (mapping not added)."
+  },
+  "preservedArchitecture": [
+    "primitives.css untouched",
+    "TOKEN-001 gradients/shadows untouched",
+    "TOKEN-004 primitive dedup untouched",
+    "TOKEN-005 NOT_APPLICABLE unchanged",
+    "default theme colors unchanged"
+  ]
+}
