@@ -670,6 +670,25 @@
       ],
       "status": "IN_PROGRESS",
       "evidenceNotes": "Tooltips Other (IconList button) and Esports (IconDeviceGamepad2 button) on top; Esports button has white rounded-md hover/open state with #276aa5 icon + rotated chevron, opening reusable 218px ToolbarDropdown with Search header + eSports Live items from sportsMenu.additionalSections + left-cascading ToolbarNestedFlyout. SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.41",
+      "received": "2026-12-21",
+      "viewport": "1920x1080",
+      "region": "express-panels",
+      "file": "p8-41-express-panels.png",
+      "componentTargets": [
+        "src/components/dashboard/express-day-section.tsx",
+        "src/components/dashboard/express-day-panel.tsx",
+        "src/data/en/express-day.json",
+        "src/messages/en.json"
+      ],
+      "compareTarget": {
+        "dataUi": "express-panel",
+        "regressionCeiling": 0.64
+      },
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "Dual Accumulator Of The Day (1/12) & Live Accumulator Of The Day (1/4) panels side-by-side: #276aa5 header with < 1/12 > stepper, title, X; #e9eef2 body bg; 3 leg cards per panel with date/time (#276aa5), team crests + names (#1d4268), #e9eef2 odds pill (#1d4268), football sport icon + champ (#276aa5), right-aligned market (#276aa5); Bonus from 1xBet & Overall odds white cards (#276aa5 label, bold #1d4268 value); green ADD TO BET SLIP button (#7eac2f, h-32px). SCREENSHOT_DERIVED."
     }
   ],
   "entrySchema": {

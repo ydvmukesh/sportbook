@@ -8,9 +8,9 @@ type ExpressDaySectionProps = {
 
 export function ExpressDaySection({ locale, feed }: ExpressDaySectionProps) {
   return (
-    <section className="mt-3" data-ui="express-panels" aria-label="Express day">
+    <section className="mt-2" data-ui="express-panels" aria-label="Express day">
       <div
-        className="grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-3"
+        className="grid grid-cols-1 items-start gap-2 lg:grid-cols-2"
         data-ui="express-panels-grid"
       >
         {feed.panels.map((panel) => (

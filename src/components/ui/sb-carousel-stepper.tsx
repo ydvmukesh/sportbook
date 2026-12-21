@@ -44,10 +44,10 @@ export function SbCarouselStepper({
   const isOnNav = variant === "onNav";
 
   const btnClass = cn(
-    "flex cursor-pointer items-center justify-center rounded-sm border-0 bg-transparent p-1",
+    "flex cursor-pointer items-center justify-center rounded-sm border-0 bg-transparent p-0",
     "focus-visible:outline-2 focus-visible:outline-offset-1",
     isOnNav
-      ? "text-text-on-nav hover:bg-black/15 focus-visible:outline-text-on-nav"
+      ? "text-text-on-nav hover:text-text-on-nav/65 focus-visible:outline-text-on-nav"
       : "text-nav-control hover:text-nav-mid focus-visible:outline-accent-cta",
     "disabled:cursor-not-allowed disabled:opacity-35",
     !isOnNav && "disabled:hover:text-nav-control",
@@ -72,18 +72,21 @@ export function SbCarouselStepper({
             aria-label={t(locale, "common.normal.previous")}
             onClick={onPrev}
           >
-            <IconChevronLeft className="h-3.5 w-3.5" stroke={2} aria-hidden />
+            <IconChevronLeft className="h-4 w-4" stroke={2.5} aria-hidden />
           </button>
         </span>
       </SbTooltip>
       <span
         className={cn(
           "tabular-nums",
-          isOnNav ? "min-w-10 text-center text-xs text-text-on-nav" : "text-sm",
+          isOnNav ? "text-center text-sm" : "text-sm",
         )}
       >
         {isOnNav ? (
-          `${current} / ${total}`
+          <>
+            <span className="text-text-on-nav">{current}</span>
+            <span className="text-text-on-nav/60">/{total}</span>
+          </>
         ) : (
           <>
             <span className="text-nav-control">{current}</span>
@@ -100,7 +103,7 @@ export function SbCarouselStepper({
             aria-label={t(locale, "common.normal.next")}
             onClick={onNext}
           >
-            <IconChevronRight className="h-3.5 w-3.5" stroke={2} aria-hidden />
+            <IconChevronRight className="h-4 w-4" stroke={2.5} aria-hidden />
           </button>
         </span>
       </SbTooltip>
