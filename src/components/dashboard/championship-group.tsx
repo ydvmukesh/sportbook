@@ -87,7 +87,7 @@ function MarketHeaderCell({
               "mt-0.5 inline-flex h-[0.8125rem] w-[1.0625rem] cursor-pointer items-center justify-center rounded-full transition-colors",
               isOpen
                 ? "bg-sidebar-subrow-hover text-nav-mid"
-                : "bg-scrollbar-thumb-hover text-white hover:bg-sidebar-subrow-hover hover:text-nav-mid",
+                : "bg-scrollbar-thumb-hover text-text-on-nav hover:bg-sidebar-subrow-hover hover:text-nav-mid",
             )}
           >
             <IconChevronDown
@@ -318,7 +318,7 @@ export function ChampionshipGroup({
               top: `${openDropdown.top}px`,
               left: `${openDropdown.left}px`,
             }}
-            className="fixed z-40 w-[12.75rem] rounded-lg border border-border-list bg-white shadow-lg"
+            className="fixed z-40 w-[12.75rem] rounded-lg border border-border-list bg-surface-main shadow-lg"
           >
             <span
               aria-hidden="true"
@@ -326,7 +326,7 @@ export function ChampionshipGroup({
                 "pointer-events-none absolute -top-[0.3125rem] left-1/2 size-2.5 -translate-x-1/2 rotate-45 border-l border-t border-border-list",
                 selectedGroups[openDropdown.id] === MARKET_GROUP_OPTIONS[0].id
                   ? "bg-sidebar-menu-section-band"
-                  : "bg-white",
+                  : "bg-surface-main",
               )}
             />
             <ul className="relative m-0 list-none overflow-hidden rounded-lg p-0">
@@ -352,7 +352,7 @@ export function ChampionshipGroup({
                         "w-full cursor-pointer px-3 py-2 text-left text-md text-nav-mid transition-colors",
                         isSelected
                           ? "bg-sidebar-menu-section-band"
-                          : "bg-white hover:bg-sidebar-menu-section-band",
+                          : "bg-surface-main hover:bg-sidebar-menu-section-band",
                       )}
                     >
                       {t(locale, option.labelKey)}

@@ -213,8 +213,8 @@ export function EventRow({
                 className={cn(
                   "-mb-1.5 inline-flex h-[1.375rem] w-[1.625rem] shrink-0 cursor-pointer items-center justify-center border-0 transition-colors",
                   showSubGames
-                    ? "bg-nav-mid text-white"
-                    : "bg-transparent text-nav-mid hover:bg-nav-mid hover:text-white",
+                    ? "bg-nav-mid text-text-on-nav"
+                    : "bg-transparent text-nav-mid hover:bg-nav-mid hover:text-text-on-nav",
                 )}
               >
                 <IconChevronDown

@@ -33,8 +33,8 @@ export function MatchMoreMarkets({
           "border-0 p-0 transition-colors",
           "text-sm font-medium underline",
           expanded
-            ? "bg-nav-mid text-white"
-            : "bg-transparent text-nav-mid hover:bg-nav-mid hover:text-white",
+            ? "bg-nav-mid text-text-on-nav"
+            : "bg-transparent text-nav-mid hover:bg-nav-mid hover:text-text-on-nav",
           "rounded-none",
         )}
       >
@@ -45,7 +45,7 @@ export function MatchMoreMarkets({
               aria-hidden="true"
               className={cn(
                 "absolute -right-2 -top-1 size-1.5 rounded-full",
-                expanded ? "bg-white" : "bg-score-live group-hover:bg-white",
+                expanded ? "bg-surface-main" : "bg-score-live group-hover:bg-surface-main",
               )}
             />
           ) : null}

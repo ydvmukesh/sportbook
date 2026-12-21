@@ -65,7 +65,7 @@ export function GameCardsStrip({ locale, games }: GameCardsStripProps) {
                     style={{ background: GAME_GRADIENT_VAR[game.variant] }}
                     aria-hidden
                   >
-                    <span className="text-lg font-extrabold tracking-wide text-white/95 uppercase drop-shadow-sm">
+                    <span className="text-lg font-extrabold tracking-wide text-surface-main/95 uppercase drop-shadow-sm">
                       {label}
                     </span>
                   </span>

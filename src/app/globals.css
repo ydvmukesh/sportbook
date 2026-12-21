@@ -44,6 +44,7 @@
   --color-text-on-nav: var(--color-text-on-nav);
   --color-nav-chrome-fg: var(--color-nav-chrome-fg);
   --color-rail-chrome-fg: var(--color-rail-chrome-fg);
+  --color-dashboard-chrome-fg: var(--color-dashboard-chrome-fg);
   --color-text-muted: var(--color-text-muted);
   --color-border-subtle: var(--color-border-subtle);
   --color-border-list: var(--color-border-list);

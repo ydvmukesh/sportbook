@@ -95,6 +95,8 @@
   --color-nav-chrome-fg: var(--palette-white);
   /* THEME-002 — right-rail chrome on nav-mid (skeleton shimmer, widget hairlines); not --color-nav-chrome-fg */
   --color-rail-chrome-fg: var(--palette-white);
+  /* THEME-002 — main-column nav-band hairlines (markets drawer); not nav-chrome-fg / rail-chrome-fg */
+  --color-dashboard-chrome-fg: var(--palette-white);
   /* list surface */
   --color-registration-panel: var(--color-border-list);
   --color-surface-odds: var(--color-border-list);

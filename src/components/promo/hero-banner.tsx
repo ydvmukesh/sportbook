@@ -26,7 +26,7 @@ export function HeroBannerSlide({ locale, hero }: HeroBannerSlideProps) {
 
   if (hero.imageSrc) {
     return (
-      <div className="relative flex h-full overflow-hidden rounded-md p-0 text-white">
+      <div className="relative flex h-full overflow-hidden rounded-md p-0 text-surface-main">
         <Image
           src={hero.imageSrc}
           alt=""
@@ -46,7 +46,7 @@ export function HeroBannerSlide({ locale, hero }: HeroBannerSlideProps) {
   return (
     <div
       className={cn(
-        "relative flex h-full items-center overflow-hidden rounded-md px-12 py-5 text-white",
+        "relative flex h-full items-center overflow-hidden rounded-md px-12 py-5 text-surface-main",
         hero.variant === "brand" && slideBrandAfter,
       )}
       style={{ background: HERO_GRADIENT_VAR[hero.variant] }}
@@ -55,7 +55,7 @@ export function HeroBannerSlide({ locale, hero }: HeroBannerSlideProps) {
         <h2 className="m-0 text-[clamp(1.5rem,2vw,1.875rem)] leading-[1.15] font-bold tracking-tight uppercase">
           {title}
         </h2>
-        <p className="mt-1.5 mb-0 text-md leading-[1.35] text-white/90">{subtitle}</p>
+        <p className="mt-1.5 mb-0 text-md leading-[1.35] text-surface-main/90">{subtitle}</p>
         <SbButton
           type="button"
           variant="secondary"

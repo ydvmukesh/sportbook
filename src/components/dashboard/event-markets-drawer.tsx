@@ -510,12 +510,12 @@ export function EventMarketsDrawer({
                   className={cn(
                     "flex items-center justify-between gap-2 rounded-md border-0 px-2.5 py-1.5 text-sm transition-colors",
                     outcome.locked
-                      ? "cursor-not-allowed bg-white/75 text-scrollbar-thumb-hover"
+                      ? "cursor-not-allowed bg-surface-main/75 text-scrollbar-thumb-hover"
                       : isSelected
                         ? "cursor-pointer bg-market-toggle-hover text-odds-value"
                         : outcome.highlighted
                           ? "cursor-pointer bg-market-highlight hover:bg-market-toggle-hover"
-                          : "cursor-pointer bg-white hover:bg-market-toggle-hover",
+                          : "cursor-pointer bg-surface-main hover:bg-market-toggle-hover",
                   )}
                 >
                   <span
@@ -583,7 +583,7 @@ export function EventMarketsDrawer({
       data-ui="match-markets-drawer"
       className="border-b border-border-list bg-border-list"
     >
-      <div className="flex min-h-[2.5rem] items-stretch justify-between gap-2 bg-nav-mid pl-3 pr-0 text-white border-black/50 border-t-1">
+      <div className="flex min-h-[2.5rem] items-stretch justify-between gap-2 bg-nav-mid pl-3 pr-0 text-text-on-nav border-black/50 border-t-1">
           <div className="flex items-start gap-4">
             {(
               [
@@ -608,8 +608,8 @@ export function EventMarketsDrawer({
                 className={cn(
                   "cursor-pointer border-0 border-b-2 bg-transparent py-2 text-md font-medium transition-colors",
                   activeTab === tab.id
-                    ? "border-accent-cta text-white"
-                    : "border-transparent text-nav-toggle-text hover:text-white",
+                    ? "border-accent-cta text-text-on-nav"
+                    : "border-transparent text-nav-toggle-text hover:text-text-on-nav",
                 )}
               >
                 {tab.label}
@@ -624,14 +624,14 @@ export function EventMarketsDrawer({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={t(locale, "match.normal.searchMarketsPlaceholder")}
-                  className="h-6 w-40 rounded border-0 bg-white px-2 text-sm text-text-primary outline-none"
+                  className="h-6 w-40 rounded border-0 bg-surface-main px-2 text-sm text-text-primary outline-none"
                 />
               ) : null}
               <button
                 type="button"
                 aria-label={t(locale, "match.normal.searchMarketsPlaceholder")}
                 onClick={() => setSearchOpen((prev) => !prev)}
-                className="inline-flex size-7 cursor-pointer items-center justify-center rounded-md border-0 bg-page/50 text-white transition-colors hover:bg-page/75"
+                className="inline-flex size-7 cursor-pointer items-center justify-center rounded-md border-0 bg-page/50 text-text-on-nav transition-colors hover:bg-page/75"
               >
                 <IconSearch className="size-4" stroke={2} aria-hidden />
               </button>
@@ -651,7 +651,7 @@ export function EventMarketsDrawer({
                     : t(locale, "match.normal.collapseAllMarkets")
                 }
                 onClick={handleToggleAll}
-                className="inline-flex w-10 cursor-pointer items-center justify-center border-0 border-l border-white/15 bg-transparent text-white transition-colors hover:bg-button-primary-hover"
+                className="inline-flex w-10 cursor-pointer items-center justify-center border-0 border-l border-dashboard-chrome-fg/15 bg-transparent text-text-on-nav transition-colors hover:bg-button-primary-hover"
               >
                 {allCollapsed ? (
                   <IconChevronsDown className="size-5" stroke={2} aria-hidden />
@@ -680,10 +680,10 @@ export function EventMarketsDrawer({
                   type="button"
                   aria-expanded={quickEventsOpen}
                   onClick={() => setQuickEventsOpen((prev) => !prev)}
-                  className="group flex h-8 w-full cursor-pointer items-center justify-between border-0 bg-nav-mid pl-3 pr-0 text-md font-medium text-white transition-colors"
+                  className="group flex h-8 w-full cursor-pointer items-center justify-between border-0 bg-nav-mid pl-3 pr-0 text-md font-medium text-text-on-nav transition-colors"
                 >
                   <span>{t(locale, "match.normal.subGameQuickEvents")}</span>
-                  <span className="flex h-full w-9 items-center justify-center border-l border-white/15 transition-colors group-hover:bg-button-primary-hover">
+                  <span className="flex h-full w-9 items-center justify-center border-l border-dashboard-chrome-fg/15 transition-colors group-hover:bg-button-primary-hover">
                     {quickEventsOpen ? (
                       <IconChevronsUp className="size-4" stroke={2} aria-hidden />
                     ) : (
@@ -699,10 +699,10 @@ export function EventMarketsDrawer({
                   type="button"
                   aria-expanded={statsOpen}
                   onClick={() => setStatsOpen((prev) => !prev)}
-                  className="group flex h-8 w-full cursor-pointer items-center justify-between border-0 bg-nav-mid pl-3 pr-0 text-md font-medium text-white transition-colors"
+                  className="group flex h-8 w-full cursor-pointer items-center justify-between border-0 bg-nav-mid pl-3 pr-0 text-md font-medium text-text-on-nav transition-colors"
                 >
                   <span>{t(locale, "match.normal.subGameStats")}</span>
-                  <span className="flex h-full w-9 items-center justify-center border-l border-white/15 transition-colors group-hover:bg-button-primary-hover">
+                  <span className="flex h-full w-9 items-center justify-center border-l border-dashboard-chrome-fg/15 transition-colors group-hover:bg-button-primary-hover">
                     {statsOpen ? (
                       <IconChevronsUp className="size-4" stroke={2} aria-hidden />
                     ) : (

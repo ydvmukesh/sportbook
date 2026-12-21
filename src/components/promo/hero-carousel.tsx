@@ -9,8 +9,8 @@ import { HeroBannerSlide } from "./hero-banner";
 
 const navBtnClass = cn(
   "absolute top-1/2 z-[2] flex size-9 h-12 -translate-y-1/2 cursor-pointer items-center justify-center",
-  "border-0 bg-transparent p-0 text-white/80",
-  "rounded-sm hover:bg-black/20 hover:text-white",
+  "border-0 bg-transparent p-0 text-surface-main/80",
+  "rounded-sm hover:bg-black/20 hover:text-surface-main",
   "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
 );
 
@@ -81,9 +81,9 @@ export function HeroCarousel({ locale, heroes }: HeroCarouselProps) {
                 aria-selected={i === index}
                 onClick={() => goTo(i)}
                 className={cn(
-                  "h-1.5 cursor-pointer border-0 rounded-full bg-white/35 p-0",
+                  "h-1.5 cursor-pointer border-0 rounded-full bg-surface-main/35 p-0",
                   "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
-                  i === index ? "w-[1.125rem] bg-white/92" : "w-1.5",
+                  i === index ? "w-[1.125rem] bg-surface-main/92" : "w-1.5",
                 )}
               />
             ))}
