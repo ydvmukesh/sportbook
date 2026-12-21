@@ -2,69 +2,70 @@
  * Layer 1 — raw paint (hex). One value per --palette-*; theme overrides only here.
  * Layer 2: tokens.css (--color-* semantics). Layer 3: globals.css @theme + body.
  */
-:root,
-[data-theme="default"] {
-  --palette-white: #ffffff;
-  --palette-navy-page: #1c4268;
-  --palette-navy-text: #1d4268;
-  --palette-primary: #276aa5; /* INSPECTED — brand primary (user lock) */
-  --palette-primary-hover: #205583; /* INSPECTED — primary muted surface (user lock) */
-  --palette-primary-emphasis: #246094; /* INSPECTED — hover lift on muted primary controls */
-  --palette-primary-button-hover: #3387d1; /* INSPECTED — primary button hover (user) */
-  --palette-blue-nav: var(--palette-primary);
-  --palette-navy-sidebar: #1a4371;
-  /* legacy archive hues — runtime aliases primary scale */
-  --palette-blue-deck: var(--palette-primary);
-  --palette-blue-tab-live: var(--palette-primary);
-  --palette-blue-tab-idle: var(--palette-primary-hover);
-  --palette-blue-tab-hover: var(--palette-primary-emphasis);
-  --palette-toggle-bg: var(--palette-primary-hover);
-  --palette-toggle-text: #a1bcd4;
-  --palette-toggle-text-hover: #95aec4; /* INSPECTED — flush tab label hover (user) */
-  --palette-toggle-hover: var(--palette-primary-emphasis);
-  --palette-mist-band: #f3f8fc;
-  --palette-row-active: #d4dee8;
-  --palette-subrow-hover: #bfcfde; /* INSPECTED — expanded championship sub-row hover (P8.25 user) */
-  --palette-subrow-active: #658db3; /* INSPECTED — active championship sub-row bg (P8.27 user) */
-  --palette-list-surface: #e9eef2;
-  --palette-deck-border: #e8eef2;
-  --palette-tooltip-border: #c0d0de;
-  --palette-sublink-hover: #dee6ed;
-  --palette-odds-hover: #dde5ec;
-  --palette-label-navy: #224f7c;
-  --palette-link-active: #dbefff;
-  --palette-market-hover: #b8deff;
-  --palette-cta: #7eac2f;
-  --palette-cta-hover: #6f9829;
-  --palette-reg-submit-hover: #93c738;
-  --palette-reg-legal: #7599b8;
-  --palette-reg-link: #3da5ff;
-  --palette-score-live: #3da4ff; /* INSPECTED — favorite bet live score (P8.12 user) */
-  --palette-scrollbar-thumb: #607a95; /* INSPECTED — bet slip scrollbar thumb (P8.12 user) */
-  --palette-scrollbar-thumb-hover: #7599b8; /* muted blue-grey hover */
-  /* archive reference-palette.css — gray-20-bg, gray-100-clr-decent, gray--5-sep-alt, bad-0-bg */
-  --palette-surface-panel: #e2e8ee;
-  --palette-muted-text: #7599b8;
-  --palette-border-subtle: #4f7596;
-  --palette-live-bad: #ff575a;
-  --palette-shadow-tooltip: #1d426833;
-  --palette-hero-from: #183269;
-  --palette-hero-to: #0f2447;
-  --palette-hero-live-to: #b71c1c;
-  --palette-express-toolbar: #163a5e;
-  --palette-express-surface: #e8eef3;
-  --palette-express-band: #dce8f2;
-  --palette-odds-border: #c5d5e5;
-  --palette-booster-bg: #f3fde2;
-  --palette-market-highlight: #f9f5b3;
-  --palette-stream-outer: #132b44;
-  --palette-game-crash: #ff7043;
-  --palette-game-crystal: #26c6da;
-  --palette-game-hot: #ef5350;
-  --palette-game-slots: #ab47bc;
-  --palette-game-roulette: #66bb6a;
-  --palette-modal-question: #43a3fa; /* SCREENSHOT_DERIVED — P8.33 clear-slip question circle */
-  --palette-modal-title: #5694c7; /* SCREENSHOT_DERIVED — P8.33 clear-slip title */
-  --palette-modal-body: #3a4758; /* SCREENSHOT_DERIVED — P8.33 clear-slip body copy */
-  --palette-modal-cancel-text: #466079; /* SCREENSHOT_DERIVED — P8.33 CANCEL label */
-}
+ :root,
+ [data-theme="default"] {
+   --palette-white: #ffffff;
+   --palette-navy-page: #1c4268;
+   --palette-navy-text: #1d4268;
+   --palette-primary: #276aa5; /* INSPECTED — brand primary (user lock) */
+   --palette-primary-hover: #205583; /* INSPECTED — primary muted surface (user lock) */
+   --palette-primary-emphasis: #246094; /* INSPECTED — hover lift on muted primary controls */
+   --palette-primary-button-hover: #3387d1; /* INSPECTED — primary button hover (user) */
+   --palette-blue-nav: var(--palette-primary);
+   --palette-navy-sidebar: #1a4371;
+   /* legacy archive hues — runtime aliases primary scale */
+   --palette-blue-deck: var(--palette-primary);
+   --palette-blue-tab-live: var(--palette-primary);
+   --palette-blue-tab-idle: var(--palette-primary-hover);
+   --palette-blue-tab-hover: var(--palette-primary-emphasis);
+   --palette-toggle-bg: var(--palette-primary-hover);
+   --palette-toggle-text: #a1bcd4;
+   --palette-toggle-text-hover: #95aec4; /* INSPECTED — flush tab label hover (user) */
+   --palette-toggle-hover: var(--palette-primary-emphasis);
+   --palette-mist-band: #f3f8fc;
+   --palette-row-active: #d4dee8;
+   --palette-subrow-hover: #bfcfde; /* INSPECTED — expanded championship sub-row hover (P8.25 user) */
+   --palette-subrow-active: #658db3; /* INSPECTED — active championship sub-row bg (P8.27 user) */
+   --palette-list-surface: #e9eef2;
+   --palette-deck-border: #e8eef2;
+   --palette-tooltip-border: #c0d0de;
+   --palette-sublink-hover: #dee6ed;
+   --palette-odds-hover: #dde5ec;
+   --palette-label-navy: #224f7c;
+   --palette-link-active: #dbefff;
+   --palette-market-hover: #b8deff;
+   --palette-cta: #7eac2f;
+   --palette-cta-hover: #6f9829;
+   --palette-reg-submit-hover: #93c738;
+   /* TOKEN-004 — single hex for default #7599b8; each name remains independently overridable per brand */
+   --palette-muted-text: #7599b8;
+   --palette-reg-legal: var(--palette-muted-text);
+   --palette-reg-link: #3da5ff;
+   --palette-score-live: #3da4ff; /* INSPECTED — favorite bet live score (P8.12 user) */
+   --palette-scrollbar-thumb: #607a95; /* INSPECTED — bet slip scrollbar thumb (P8.12 user) */
+   --palette-scrollbar-thumb-hover: var(--palette-muted-text);
+   /* archive reference-palette.css — gray-20-bg, gray-100-clr-decent, gray--5-sep-alt, bad-0-bg */
+   --palette-surface-panel: #e2e8ee;
+   --palette-border-subtle: #4f7596;
+   --palette-live-bad: #ff575a;
+   --palette-shadow-tooltip: #1d426833;
+   --palette-hero-from: #183269;
+   --palette-hero-to: #0f2447;
+   --palette-hero-live-to: #b71c1c;
+   --palette-express-toolbar: #163a5e;
+   --palette-express-surface: #e8eef3;
+   --palette-express-band: #dce8f2;
+   --palette-odds-border: #c5d5e5;
+   --palette-booster-bg: #f3fde2;
+   --palette-market-highlight: #f9f5b3;
+   --palette-stream-outer: #132b44;
+   --palette-game-crash: #ff7043;
+   --palette-game-crystal: #26c6da;
+   --palette-game-hot: #ef5350;
+   --palette-game-slots: #ab47bc;
+   --palette-game-roulette: #66bb6a;
+   --palette-modal-question: #43a3fa; /* SCREENSHOT_DERIVED — P8.33 clear-slip question circle */
+   --palette-modal-title: #5694c7; /* SCREENSHOT_DERIVED — P8.33 clear-slip title */
+   --palette-modal-body: #3a4758; /* SCREENSHOT_DERIVED — P8.33 clear-slip body copy */
+   --palette-modal-cancel-text: #466079; /* SCREENSHOT_DERIVED — P8.33 CANCEL label */
+ }
