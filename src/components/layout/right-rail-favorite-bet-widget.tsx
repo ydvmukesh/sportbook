@@ -124,7 +124,7 @@ export function RightRailFavoriteBetWidget({
                     </span>
                   </Link>
                   {item.isLive ? (
-                    <span className="shrink-0 rounded-sm bg-accent-cta px-1 py-0.25 text-[.5rem] font-medium tracking-wide text-white uppercase">
+                    <span className="shrink-0 rounded-sm bg-accent-cta px-1 py-0.25 text-[.5rem] font-medium tracking-wide text-text-on-nav uppercase">
                       {t(locale, item.statusKey)}
                     </span>
                   ) : null}

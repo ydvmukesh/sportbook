@@ -140,7 +140,7 @@ function SportMenuRow({
               className={cn(
                 "flex w-8 shrink-0 cursor-pointer items-center justify-center border-0 border-l",
                 selected
-                  ? "border-white/20 bg-nav-mid text-text-on-nav hover:bg-primary-emphasis"
+                  ? "border-nav-chrome-fg/20 bg-nav-mid text-text-on-nav hover:bg-primary-emphasis"
                   : "border-border-list bg-sidebar-surface text-text-primary hover:bg-sidebar-row-active",
                 "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid",
               )}

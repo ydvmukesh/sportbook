@@ -21,19 +21,19 @@ export function LeftSidebarExpandedSkeleton({ locale }: { locale: Locale }) {
       className={cn("flex flex-col gap-2", pulse)}
     >
       {/* Deck stack: 3 collapsed rows + expanded Top Games card */}
-      <div className="flex flex-col divide-y divide-white/15 overflow-hidden rounded-lg bg-sidebar-deck-row shadow-[var(--shadow-deck-elevated)]">
+      <div className="flex flex-col divide-y divide-nav-chrome-fg/15 overflow-hidden rounded-lg bg-sidebar-deck-row shadow-[var(--shadow-deck-elevated)]">
         {[0, 1, 2].map((idx) => (
           <div key={idx} className="flex min-h-8 items-center gap-2 p-2">
-            <span className="size-4.5 shrink-0 rounded-full bg-white/25" />
-            <span className="h-3.5 w-28 rounded bg-white/25" />
-            <span className="ml-auto size-4 shrink-0 rounded bg-white/20" />
+            <span className="size-4.5 shrink-0 rounded-full bg-nav-chrome-fg/25" />
+            <span className="h-3.5 w-28 rounded bg-nav-chrome-fg/25" />
+            <span className="ml-auto size-4 shrink-0 rounded bg-nav-chrome-fg/20" />
           </div>
         ))}
         <div className="flex flex-col">
           <div className="flex min-h-8 items-center gap-2 p-2">
-            <span className="size-4.5 shrink-0 rounded-full bg-white/25" />
-            <span className="h-3.5 w-20 rounded bg-white/25" />
-            <span className="ml-auto h-3.5 w-14 rounded bg-white/20" />
+            <span className="size-4.5 shrink-0 rounded-full bg-nav-chrome-fg/25" />
+            <span className="h-3.5 w-20 rounded bg-nav-chrome-fg/25" />
+            <span className="ml-auto h-3.5 w-14 rounded bg-nav-chrome-fg/20" />
           </div>
           <div className="flex flex-col gap-1.5 rounded-b-lg bg-surface-main p-2">
             <div className="flex items-center gap-1.5">
@@ -63,10 +63,10 @@ export function LeftSidebarExpandedSkeleton({ locale }: { locale: Locale }) {
       <div className="flex flex-col">
         <div className="grid grid-cols-2 overflow-hidden rounded-t-xl">
           <div className="flex min-h-8 items-center justify-center bg-nav-mid px-2">
-            <span className="h-3 w-12 rounded bg-white/30" />
+            <span className="h-3 w-12 rounded bg-nav-chrome-fg/30" />
           </div>
           <div className="flex min-h-8 items-center justify-center bg-nav-toggle-bg px-2">
-            <span className="h-3 w-14 rounded bg-white/20" />
+            <span className="h-3 w-14 rounded bg-nav-chrome-fg/20" />
           </div>
         </div>
 
@@ -117,13 +117,13 @@ export function LeftSidebarCollapsedSkeleton({ locale }: { locale: Locale }) {
           key={idx}
           className="flex min-h-8 w-full items-center justify-center rounded-lg bg-sidebar-deck-row"
         >
-          <span className="size-4.5 rounded-full bg-white/25" />
+          <span className="size-4.5 rounded-full bg-nav-chrome-fg/25" />
         </div>
       ))}
 
       <div className="flex w-full flex-col overflow-hidden rounded-lg bg-nav-mid">
         <div className="flex min-h-8 items-center justify-center">
-          <span className="size-4.5 rounded-full bg-white/25" />
+          <span className="size-4.5 rounded-full bg-nav-chrome-fg/25" />
         </div>
         <div className="flex h-6 items-center justify-center bg-sidebar-row-active">
           <span className="h-2.5 w-5 rounded bg-nav-mid/25" />

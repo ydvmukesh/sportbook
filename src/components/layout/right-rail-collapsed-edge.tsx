@@ -101,7 +101,7 @@ export function RightRailCollapsedEdge({
                 <span>{betSlipLabel}</span>
                 {selections.length > 0 ? (
                   <span
-                    className="inline-flex min-w-[1.125rem] items-center justify-center rounded bg-white px-1 py-0.5 text-sm font-semibold leading-none text-nav-mid tabular-nums"
+                    className="inline-flex min-w-[1.125rem] items-center justify-center rounded bg-surface-main px-1 py-0.5 text-sm font-semibold leading-none text-nav-mid tabular-nums"
                     aria-hidden
                   >
                     {selections.length}

@@ -31,7 +31,7 @@ export function RightRailStreamWidget({
     <section
       data-region="right-rail-stream-widget"
       aria-label={t(locale, "match.normal.stream")}
-      className="overflow-hidden rounded-lg bg-nav-mid text-white"
+      className="overflow-hidden rounded-lg bg-nav-mid text-text-on-nav"
     >
       <div className="flex items-center justify-between gap-2 px-2.5 py-1.5">
         <a
@@ -42,7 +42,7 @@ export function RightRailStreamWidget({
           onFocus={() => setTitleHovered(true)}
           onBlur={() => setTitleHovered(false)}
           className={cn(
-            "truncate text-sm font-medium text-white",
+            "truncate text-sm font-medium text-text-on-nav",
             titleHovered ? "underline" : "no-underline",
           )}
         >
@@ -58,7 +58,7 @@ export function RightRailStreamWidget({
             type="button"
             title={t(locale, "match.normal.streamMoveWindow")}
             aria-label={t(locale, "match.normal.streamMoveWindow")}
-            className="inline-flex cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-white/90 hover:text-white"
+            className="inline-flex cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-text-on-nav/90 hover:text-text-on-nav"
           >
             <IconArrowsMove className="size-3.5" stroke={2} aria-hidden />
           </button>
@@ -66,7 +66,7 @@ export function RightRailStreamWidget({
             type="button"
             title={t(locale, "match.normal.streamReturnWindow")}
             aria-label={t(locale, "match.normal.streamReturnWindow")}
-            className="inline-flex cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-white/90 hover:text-white"
+            className="inline-flex cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-text-on-nav/90 hover:text-text-on-nav"
           >
             <IconArrowBackUp className="size-3.5" stroke={2} aria-hidden />
           </button>
@@ -75,7 +75,7 @@ export function RightRailStreamWidget({
             title={t(locale, "match.normal.streamClose")}
             aria-label={t(locale, "match.normal.streamClose")}
             onClick={() => onClose(stream.id)}
-            className="inline-flex cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-white/90 hover:text-white"
+            className="inline-flex cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-text-on-nav/90 hover:text-text-on-nav"
           >
             <IconX className="size-4" stroke={2} aria-hidden />
           </button>
@@ -83,21 +83,21 @@ export function RightRailStreamWidget({
       </div>
 
       <div className="mx-1.5 flex min-h-[9.5rem] flex-col items-center justify-center gap-2.5 bg-[radial-gradient(50%_50%,var(--color-text-primary)_0,var(--color-stream-outer)_100%)] px-3 py-4 text-center">
-        <p className="m-0 text-sm font-medium text-white">
+        <p className="m-0 text-sm font-medium text-text-on-nav">
           {t(locale, "match.normal.streamLoginPrompt")}
         </p>
         <button
           type="button"
-          className="cursor-pointer rounded border-0 bg-accent-cta px-4 py-1.5 text-sm font-semibold text-white uppercase transition-colors hover:bg-accent-cta-hover"
+          className="cursor-pointer rounded border-0 bg-accent-cta px-4 py-1.5 text-sm font-semibold text-text-on-nav uppercase transition-colors hover:bg-accent-cta-hover"
         >
           {t(locale, "match.normal.streamLoginButton")}
         </button>
       </div>
 
       <div className="flex items-center justify-end gap-2 px-2.5 py-1">
-        <IconBrandAndroid className="size-3.5 text-white" aria-hidden />
-        <IconBrandApple className="size-3.5 text-white" aria-hidden />
-        <IconBrandWindows className="size-3.5 text-white" aria-hidden />
+        <IconBrandAndroid className="size-3.5 text-text-on-nav" aria-hidden />
+        <IconBrandApple className="size-3.5 text-text-on-nav" aria-hidden />
+        <IconBrandWindows className="size-3.5 text-text-on-nav" aria-hidden />
       </div>
     </section>
   );

@@ -27,7 +27,7 @@ export function MobileIconRail({ locale, items }: MobileIconRailProps) {
       data-region="mobile-icon-rail"
       className={cn(
         layoutColumnMobileLeft,
-        "flex min-h-0 w-mobile-icon-rail max-w-mobile-icon-rail shrink-0 flex-col border-r border-white/12 bg-nav-mid text-text-on-nav",
+        "flex min-h-0 w-mobile-icon-rail max-w-mobile-icon-rail shrink-0 flex-col border-r border-nav-chrome-fg/12 bg-nav-mid text-text-on-nav",
       )}
     >
       <nav

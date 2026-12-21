@@ -91,6 +91,10 @@
   /* white */
   --color-sidebar-surface: var(--color-surface-main);
   --color-text-on-nav: var(--color-surface-main);
+  /* THEME-002 — left nav chrome (dividers, hairlines, skeleton on deck/sidebar); independent from --color-text-on-nav */
+  --color-nav-chrome-fg: var(--palette-white);
+  /* THEME-002 — right-rail chrome on nav-mid (skeleton shimmer, widget hairlines); not --color-nav-chrome-fg */
+  --color-rail-chrome-fg: var(--palette-white);
   /* list surface */
   --color-registration-panel: var(--color-border-list);
   --color-surface-odds: var(--color-border-list);

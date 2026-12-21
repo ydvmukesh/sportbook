@@ -79,7 +79,7 @@ export function RightRailMobileAppWidget({
         <button
           type="button"
           className={cn(
-            "flex h-control min-h-control w-8 shrink-0 cursor-pointer items-center justify-center border-0 border-l border-white/10",
+            "flex h-control min-h-control w-8 shrink-0 cursor-pointer items-center justify-center border-0 border-l border-rail-chrome-fg/10",
             "bg-primary-hover text-nav-toggle-text hover:bg-primary-emphasis hover:text-text-on-nav",
             "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
           )}

@@ -25,7 +25,7 @@ export function RightRailExpandedSkeleton({ locale }: { locale: Locale }) {
         <span className="mx-auto h-4 w-28 rounded bg-sidebar-row-active" />
         <div className="grid grid-cols-2 overflow-hidden rounded-md">
           <div className="flex h-8 items-center justify-center bg-nav-mid">
-            <span className="h-3 w-14 rounded bg-white/30" />
+            <span className="h-3 w-14 rounded bg-rail-chrome-fg/30" />
           </div>
           <div className="flex h-8 items-center justify-center bg-sidebar-row-active">
             <span className="h-3 w-14 rounded bg-nav-mid/25" />
@@ -47,7 +47,7 @@ export function RightRailExpandedSkeleton({ locale }: { locale: Locale }) {
           <span className="h-2.5 w-3/5 rounded bg-sidebar-row-active" />
         </div>
         <div className="-mx-2.5 -mb-2.5 flex h-8 items-center justify-center bg-nav-toggle-bg">
-          <span className="h-3 w-36 rounded bg-white/25" />
+          <span className="h-3 w-36 rounded bg-rail-chrome-fg/25" />
         </div>
       </div>
 
@@ -55,10 +55,10 @@ export function RightRailExpandedSkeleton({ locale }: { locale: Locale }) {
       <div className="flex flex-col overflow-hidden rounded-lg bg-surface-main">
         <div className="grid grid-cols-2">
           <div className="flex h-8 items-center justify-center bg-nav-mid">
-            <span className="h-3 w-14 rounded bg-white/30" />
+            <span className="h-3 w-14 rounded bg-rail-chrome-fg/30" />
           </div>
           <div className="flex h-8 items-center justify-center bg-nav-toggle-bg">
-            <span className="h-3 w-14 rounded bg-white/20" />
+            <span className="h-3 w-14 rounded bg-rail-chrome-fg/20" />
           </div>
         </div>
         <div className="flex flex-col items-center gap-2 p-3">

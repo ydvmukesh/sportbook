@@ -255,7 +255,7 @@ export function BetSlipPanel({
                 id === "slip" && selections.length > 0 ? (
                   <span className="inline-flex items-center gap-1.5">
                     <span>{t(locale, tabLabelKey[id])}</span>
-                    <span className="inline-flex min-w-[1.125rem] items-center justify-center rounded bg-white px-1 text-xs font-semibold leading-snug text-nav-mid tabular-nums">
+                    <span className="inline-flex min-w-[1.125rem] items-center justify-center rounded bg-surface-main px-1 text-xs font-semibold leading-snug text-nav-mid tabular-nums">
                       {selections.length}
                     </span>
                   </span>
@@ -336,7 +336,7 @@ export function BetSlipPanel({
                             >
                               <div
                                 className={cn(
-                                  "relative origin-center bg-white p-2.5 text-xs transition-all duration-200",
+                                  "relative origin-center bg-surface-main p-2.5 text-xs transition-all duration-200",
                                   isLeaving
                                     ? "animate-[sb-slip-card-exit_320ms_cubic-bezier(0.16,1,0.3,1)_forwards]"
                                     : "animate-[sb-slip-card-enter_320ms_cubic-bezier(0.16,1,0.3,1)]",
@@ -375,7 +375,7 @@ export function BetSlipPanel({
                                     data-ui="bet-slip-event-blocked"
                                     className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-text-primary/75"
                                   >
-                                    <span className="text-sm font-semibold text-white">
+                                    <span className="text-sm font-semibold text-text-on-nav">
                                       {t(
                                         locale,
                                         sel.expired
@@ -386,7 +386,7 @@ export function BetSlipPanel({
                                   </div>
                                 ) : null}
                                 {sel.isLive ? (
-                                  <span className="absolute top-0 left-2.5 rounded-b bg-accent-cta px-1.5 py-0.5 text-2xs font-semibold leading-none text-white uppercase">
+                                  <span className="absolute top-0 left-2.5 rounded-b bg-accent-cta px-1.5 py-0.5 text-2xs font-semibold leading-none text-text-on-nav uppercase">
                                     {t(locale, "betSlip.normal.liveBadge")}
                                   </span>
                                 ) : null}
@@ -405,7 +405,7 @@ export function BetSlipPanel({
                                       className={cn(
                                         "relative z-20 shrink-0 cursor-pointer border-0 bg-transparent p-0 transition-colors",
                                         isUnavailable
-                                          ? "text-white hover:text-white/80"
+                                          ? "text-text-on-nav hover:text-text-on-nav/80"
                                           : "text-text-muted hover:text-live",
                                       )}
                                     >
@@ -431,7 +431,7 @@ export function BetSlipPanel({
                                           ? "bg-accent-cta/15 text-accent-cta"
                                           : isTicket
                                             ? "bg-border-list text-nav-mid"
-                                            : "border border-border-list bg-white text-nav-mid",
+                                            : "border border-border-list bg-surface-main text-nav-mid",
                                     )}
                                   >
                                     {Number(sel.odds.toFixed(3)).toString()}
@@ -445,7 +445,7 @@ export function BetSlipPanel({
                                     <span className="text-xs text-nav-mid">
                                       {t(locale, "betSlip.normal.betOnThisEvent")}
                                     </span>
-                                    <div className="flex h-6 items-center overflow-hidden rounded-md border border-odds-cell-border bg-white">
+                                    <div className="flex h-6 items-center overflow-hidden rounded-md border border-odds-cell-border bg-surface-main">
                                       <SbTooltip content={t(locale, "betSlip.normal.stakeUnder")}>
                                         <button
                                           type="button"
@@ -456,7 +456,7 @@ export function BetSlipPanel({
                                               [sel.id]: Math.max(10, (prev[sel.id] ?? 1610) - 50),
                                             }))
                                           }
-                                          className="flex size-6 shrink-0 cursor-pointer items-center justify-center border-0 border-r border-odds-cell-border bg-white text-nav-mid transition-colors hover:bg-sidebar-menu-section-band"
+                                          className="flex size-6 shrink-0 cursor-pointer items-center justify-center border-0 border-r border-odds-cell-border bg-surface-main text-nav-mid transition-colors hover:bg-sidebar-menu-section-band"
                                         >
                                           <IconMinus className="size-3" stroke={2} aria-hidden />
                                         </button>
@@ -486,7 +486,7 @@ export function BetSlipPanel({
                                               [sel.id]: (prev[sel.id] ?? 1610) + 50,
                                             }))
                                           }
-                                          className="flex size-6 shrink-0 cursor-pointer items-center justify-center border-0 border-l border-odds-cell-border bg-white text-nav-mid transition-colors hover:bg-sidebar-menu-section-band"
+                                          className="flex size-6 shrink-0 cursor-pointer items-center justify-center border-0 border-l border-odds-cell-border bg-surface-main text-nav-mid transition-colors hover:bg-sidebar-menu-section-band"
                                         >
                                           <IconPlus className="size-3" stroke={2} aria-hidden />
                                         </button>
@@ -685,7 +685,7 @@ export function BetSlipPanel({
                       ) : (
                         <>
                           <div className="flex items-center gap-1.5">
-                            <div className="flex h-6 flex-1 items-center overflow-hidden rounded-md border border-bet-slip-divider bg-white">
+                            <div className="flex h-6 flex-1 items-center overflow-hidden rounded-md border border-bet-slip-divider bg-surface-main">
                               <SbTooltip content={t(locale, "betSlip.normal.stakeUnder")}>
                                 <button
                                   type="button"
@@ -695,7 +695,7 @@ export function BetSlipPanel({
                                       Math.max(10, prev - parsedStakeStep),
                                     )
                                   }
-                                  className="flex size-6 shrink-0 cursor-pointer items-center justify-center border-0 border-r border-bet-slip-divider bg-white text-nav-mid transition-colors hover:bg-sidebar-menu-section-band"
+                                  className="flex size-6 shrink-0 cursor-pointer items-center justify-center border-0 border-r border-bet-slip-divider bg-surface-main text-nav-mid transition-colors hover:bg-sidebar-menu-section-band"
                                 >
                                   <IconMinus className="size-3" stroke={2} aria-hidden />
                                 </button>
@@ -716,7 +716,7 @@ export function BetSlipPanel({
                                   type="button"
                                   aria-label={t(locale, "betSlip.normal.increaseStake")}
                                   onClick={() => setStake((prev) => prev + parsedStakeStep)}
-                                  className="flex size-6 shrink-0 cursor-pointer items-center justify-center border-0 border-l border-bet-slip-divider bg-white text-nav-mid transition-colors hover:bg-sidebar-menu-section-band"
+                                  className="flex size-6 shrink-0 cursor-pointer items-center justify-center border-0 border-l border-bet-slip-divider bg-surface-main text-nav-mid transition-colors hover:bg-sidebar-menu-section-band"
                                 >
                                   <IconPlus className="size-3" stroke={2} aria-hidden />
                                 </button>
@@ -792,7 +792,7 @@ export function BetSlipPanel({
                         type="button"
                         aria-expanded={promoOpen}
                         onClick={() => setPromoOpen((prev) => !prev)}
-                        className="flex h-8 w-full cursor-pointer items-center justify-between rounded-md border border-border-list bg-white px-2.5 text-sm text-text-muted"
+                        className="flex h-8 w-full cursor-pointer items-center justify-between rounded-md border border-border-list bg-surface-main px-2.5 text-sm text-text-muted"
                       >
                         <span>{t(locale, "betSlip.normal.promoCode")}</span>
                         <IconChevronDown
@@ -810,7 +810,7 @@ export function BetSlipPanel({
                           value={promoCode}
                           onChange={(e) => setPromoCode(e.target.value)}
                           placeholder={t(locale, "betSlip.normal.promoCode")}
-                          className="h-8 w-full rounded-md border border-border-list bg-white px-2.5 text-sm text-nav-mid outline-none focus-visible:border-nav-mid"
+                          className="h-8 w-full rounded-md border border-border-list bg-surface-main px-2.5 text-sm text-nav-mid outline-none focus-visible:border-nav-mid"
                         />
                       ) : null}
                     </div>

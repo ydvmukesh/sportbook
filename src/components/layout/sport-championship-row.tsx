@@ -96,7 +96,7 @@ export function SportChampionshipRow({
             className={cn(
               "flex w-8 shrink-0 cursor-pointer items-center justify-center border-0 border-l bg-transparent",
               isSelected
-                ? "border-white/25 text-text-on-nav"
+                ? "border-nav-chrome-fg/25 text-text-on-nav"
                 : "border-border-list text-text-primary hover:bg-sidebar-subrow-hover",
               "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-nav-mid",
             )}

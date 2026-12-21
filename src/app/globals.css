@@ -42,6 +42,8 @@
   --color-surface-odds-hover: var(--color-surface-odds-hover);
   --color-text-primary: var(--color-text-primary);
   --color-text-on-nav: var(--color-text-on-nav);
+  --color-nav-chrome-fg: var(--color-nav-chrome-fg);
+  --color-rail-chrome-fg: var(--color-rail-chrome-fg);
   --color-text-muted: var(--color-text-muted);
   --color-border-subtle: var(--color-border-subtle);
   --color-border-list: var(--color-border-list);

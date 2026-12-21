@@ -83,7 +83,7 @@ export function RegistrationPhoneMegaField({ locale }: RegistrationPhoneMegaFiel
         disabled={!canSendSms}
         className={cn(
           "w-full rounded-md font-medium uppercase",
-          !canSendSms && "bg-text-muted/85 text-white opacity-100",
+          !canSendSms && "bg-text-muted/85 text-text-on-nav opacity-100",
         )}
       >
         {t(locale, "signup.normal.sendViaSms")}
@@ -120,7 +120,7 @@ export function RegistrationPhoneMegaField({ locale }: RegistrationPhoneMegaFiel
           disabled={!canConfirm}
           aria-label={t(locale, "signup.normal.confirmCode")}
           className={cn(
-            "flex w-10 shrink-0 cursor-pointer items-center justify-center border-0 text-white",
+            "flex w-10 shrink-0 cursor-pointer items-center justify-center border-0 text-text-on-nav",
             canConfirm ? "bg-primary hover:bg-button-primary-hover" : "cursor-not-allowed bg-text-muted/85",
           )}
         >
