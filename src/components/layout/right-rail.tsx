@@ -61,7 +61,7 @@ export function RightRail({
         layoutColumnRight,
         "min-h-0 shrink-0 self-stretch",
         "w-full max-w-right-rail text-text-on-nav",
-        "lg:self-start lg:sticky lg:top-[var(--sticky-sidebar-top)] lg:z-20 lg:max-h-[var(--sidebar-max-height)]",
+        "lg:fixed lg:right-[calc(var(--layout-page-gutter-desktop)+var(--layout-scrollbar-gutter))] lg:top-[var(--sticky-sidebar-top)] lg:z-30 lg:max-h-[var(--sidebar-max-height)] lg:w-right-rail",
         "data-[collapsed=true]:w-collapsed-rail data-[collapsed=true]:max-w-collapsed-rail",
         "lg:data-[collapsed=true]:overflow-visible",
       )}

@@ -144,8 +144,26 @@
 
   --layout-sidebar-width: 15.875rem;
   --layout-right-rail-width: 15.875rem;
-  /* Desktop grid: both inter-column tracks use this token (0.5rem); no secondary gap (DS-006 / LAY-010) */
+  /* Desktop grid: legacy alias; prefer gap-left / gap-right (P1.5 / P1.2) */
   --layout-column-gap: 0.5rem;
+  /* MEASURED — desktop crop x=12; P1.5 left–main 12px, main–right 8px */
+  --layout-page-gutter-desktop: var(--space-2);
+  --layout-column-gap-left: var(--space-3);
+  --layout-column-gap-right: var(--space-2);
+  /* SCREENSHOT_DERIVED — main content band 333→1587 (1254px) @ 1920; scrollport starts @ 278 */
+  --layout-main-scrollport-left: calc(
+    var(--layout-page-gutter-desktop) + var(--layout-sidebar-width) +
+      var(--layout-column-gap-left)
+  );
+  --layout-main-content-width: 78.375rem;
+  --layout-main-content-inset-left: 0rem;
+  --layout-main-content-inner-gutter-right: 0rem;
+  --layout-scrollbar-gutter: 0.9375rem;
+  /* Main track ends before page+rail+gap (8px column gutter visible @ lg) */
+  --layout-main-track-margin-right: calc(
+    var(--layout-page-gutter-desktop) + var(--layout-right-rail-width) +
+      var(--layout-column-gap-right)
+  );
   --layout-gutter-width: 0.625rem;
   --layout-mobile-icon-rail-width: 3rem;
   --layout-collapsed-rail-width: 2rem;

@@ -227,7 +227,7 @@ export function ChampionshipGroup({
 
   return (
     <section
-      className="overflow-x-clip bg-surface-main"
+      className="overflow-x-clip bg-surface-main last:overflow-hidden last:rounded-b-lg"
       data-ui="match-champ"
       data-extended-markets={extendedMarkets ? "true" : "false"}
       aria-labelledby={`champ-${championship.id}`}

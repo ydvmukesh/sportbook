@@ -78,7 +78,7 @@ export function LeftSidebarShell({
       aria-label={t(locale, "nav.normal.sidePanel")}
       className={cn(
         layoutColumnLeft,
-        "group/ls min-h-0 shrink-0 self-stretch lg:self-start lg:sticky lg:top-[var(--sticky-sidebar-top)] lg:max-h-[var(--sidebar-max-height)] text-text-on-nav text-sm leading-base",
+        "group/ls min-h-0 shrink-0 self-stretch lg:fixed lg:left-[var(--layout-page-gutter-desktop)] lg:top-[var(--sticky-sidebar-top)] lg:z-30 lg:max-h-[var(--sidebar-max-height)] lg:w-sidebar text-text-on-nav text-sm leading-base",
         "md:w-44 md:max-w-44 lg:w-full lg:max-w-none",
         "data-[collapsed=true]:w-collapsed-rail data-[collapsed=true]:max-w-collapsed-rail",
         "lg:data-[collapsed=true]:overflow-visible lg:data-[collapsed=true]:data-[hover-peek=true]:z-40 lg:data-[collapsed=true]:focus-within:z-40",

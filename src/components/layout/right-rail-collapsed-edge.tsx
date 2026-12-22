@@ -7,6 +7,7 @@ import { BetSlipPanel } from "@/components/bet-slip/bet-slip-panel";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
 import { RightRailMobileAppWidget } from "@/components/layout/right-rail-mobile-app-widget";
 import { useRightRail } from "@/components/layout/right-rail-provider";
+import { addVerticalScrollListener } from "@/lib/desktop-scroll-parent";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type {
@@ -49,11 +50,11 @@ export function RightRailCollapsedEdge({
 
   useEffect(() => {
     measureSlipTop();
+    const removeScroll = addVerticalScrollListener(measureSlipTop);
     window.addEventListener("resize", measureSlipTop);
-    window.addEventListener("scroll", measureSlipTop, true);
     return () => {
+      removeScroll();
       window.removeEventListener("resize", measureSlipTop);
-      window.removeEventListener("scroll", measureSlipTop, true);
     };
   }, [measureSlipTop]);
   const mobileAppLabel = t(locale, "rightRail.normal.mobileApp.title");

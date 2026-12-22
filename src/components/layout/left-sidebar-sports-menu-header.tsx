@@ -14,6 +14,7 @@ import { createPortal } from "react-dom";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { SbCalendar } from "@/components/ui/sb-calendar";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
+import { addVerticalScrollListener } from "@/lib/desktop-scroll-parent";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import { getViewportSafeTop } from "@/lib/viewport-bounds";
@@ -164,11 +165,11 @@ function SportsTimeFilterDropdown({ locale }: { locale: Locale }) {
       });
     };
     update();
+    const removeScroll = addVerticalScrollListener(update);
     window.addEventListener("resize", update);
-    window.addEventListener("scroll", update, true);
     return () => {
+      removeScroll();
       window.removeEventListener("resize", update);
-      window.removeEventListener("scroll", update, true);
     };
   }, [open]);
 
@@ -204,11 +205,11 @@ function SportsTimeFilterDropdown({ locale }: { locale: Locale }) {
       setCalendarCoords({ top, left });
     };
     updateCal();
+    const removeScroll = addVerticalScrollListener(updateCal);
     window.addEventListener("resize", updateCal);
-    window.addEventListener("scroll", updateCal, true);
     return () => {
+      removeScroll();
       window.removeEventListener("resize", updateCal);
-      window.removeEventListener("scroll", updateCal, true);
     };
   }, [open, activeGroupId, activeField]);
 

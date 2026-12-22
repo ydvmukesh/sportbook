@@ -6,7 +6,7 @@
     "dpr": 1,
     "playwrightProject": "desktop-reference"
   },
-  "nextId": "P8.43",
+  "nextId": "P8.44",
   "entries": [
     {
       "id": "P8.0",
@@ -708,6 +708,25 @@
         "p8-42-main-scrollbar-current.png",
         "p8-42-main-scrollbar-reference.png"
       ]
+    },
+    {
+      "id": "P8.43",
+      "received": "2026-12-22",
+      "viewport": "1920x1080",
+      "region": "column-gutters",
+      "file": "p8-43-column-gutters-reference.png",
+      "relatedFiles": [
+        "p8-43-column-gutters-reference.png",
+        "p8-43-column-gutters-own.png"
+      ],
+      "componentTargets": [
+        "src/styles/tokens.css",
+        "src/lib/betting-layout-classes.ts",
+        "src/components/layout/betting-layout-grid.tsx",
+        "src/components/layout/sportbook-shell.tsx"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "User green overlays on left/right navy gutters between side rails and main; compare own vs 1xBet reference. SCREENSHOT_DERIVED gap ~12px left, ~8–12px right between column panels (not white-card inset)."
     }
   ],
   "entrySchema": {

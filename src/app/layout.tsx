@@ -21,7 +21,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-theme="default"
       className={`h-full lg:h-dvh lg:overflow-hidden ${roboto.variable}`}
     >
-      <body className="flex min-h-full flex-col lg:h-dvh lg:min-h-0 lg:overflow-hidden">
+      <body className="flex min-h-full flex-col bg-page lg:h-dvh lg:min-h-0 lg:overflow-hidden">
         {children}
       </body>
     </html>

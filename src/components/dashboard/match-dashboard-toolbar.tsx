@@ -26,6 +26,7 @@ import {
   computeToolbarDropdownLayout,
   type ToolbarDropdownPlacement,
 } from "@/components/ui/toolbar-dropdown";
+import { addVerticalScrollListener } from "@/lib/desktop-scroll-parent";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type {
@@ -198,10 +199,10 @@ export function MatchDashboardToolbar({
   useEffect(() => {
     if (!hoveredSportId && !allSportsOpen && !esportsOpen) return;
     const syncHeight = () => updateDropdownLayout();
-    window.addEventListener("scroll", syncHeight, { passive: true });
+    const removeScroll = addVerticalScrollListener(syncHeight, { passive: true });
     window.addEventListener("resize", syncHeight, { passive: true });
     return () => {
-      window.removeEventListener("scroll", syncHeight);
+      removeScroll();
       window.removeEventListener("resize", syncHeight);
     };
   }, [hoveredSportId, allSportsOpen, esportsOpen]);

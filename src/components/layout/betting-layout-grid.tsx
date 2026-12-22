@@ -6,9 +6,7 @@ type BettingLayoutGridProps = {
 };
 
 /**
- * P2.2 — desktop: 5-track grid (sidebar | 12px | main | 8px | right rail).
- * Gutter tracks show page background between columns.
- * Page scroll stays on the window so the desktop scrollbar sits at the viewport edge.
+ * P2.2 — mobile/tablet grid/flex; @lg fixed side rails + main scrollport to viewport right edge.
  */
 export function BettingLayoutGrid({ children }: BettingLayoutGridProps) {
   return (

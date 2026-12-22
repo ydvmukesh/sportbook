@@ -24,9 +24,7 @@ export function MatchDashboardShell({
         championships={feed.championships}
         sportsMenu={sportsMenu}
       />
-      <div className="overflow-clip rounded-b-lg">
-        <BettingDashboard locale={locale} feed={feed} />
-      </div>
+      <BettingDashboard locale={locale} feed={feed} />
     </div>
   );
 }
