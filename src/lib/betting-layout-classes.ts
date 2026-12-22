@@ -10,7 +10,6 @@ const desktopMainScrollPort = [
   "[&_[data-layout-column=main]]:lg:overscroll-y-contain",
   "[&_[data-layout-column=main]]:lg:[scrollbar-gutter:stable]",
   "[&_[data-layout-column=main]]:lg:px-0",
-  "[&_[data-layout-column=main]]:lg:pt-2",
   "[&_[data-layout-column=main]]:lg:pb-2",
   "[&_[data-layout-column=main]]:lg:left-[var(--layout-main-scrollport-left)]",
   "[&_[data-layout-column=main]_[data-region=main-column-track]]:lg:mr-[var(--layout-main-track-margin-right)]",

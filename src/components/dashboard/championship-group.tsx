@@ -235,7 +235,7 @@ export function ChampionshipGroup({
       <header
         ref={headerRef}
         className={cn(
-          "sticky top-0 z-20 flex h-[3.125rem] items-stretch justify-between gap-2 bg-champ-head pl-3 transition-shadow lg:top-[var(--site-header-actual-height,var(--layout-site-header-height))]",
+          "sticky top-0 z-20 flex h-[3.125rem] items-stretch justify-between gap-2 bg-champ-head pl-3 transition-shadow will-change-transform lg:top-[var(--sticky-sidebar-top)]",
           isStuck && "shadow-[var(--shadow-champ-head-stuck)]",
         )}
         data-ui="match-champ-head"

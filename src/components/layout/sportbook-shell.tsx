@@ -88,6 +88,10 @@ export function SportbookShell({
                       )}
                     >
                       <div
+                        aria-hidden="true"
+                        className="pointer-events-none hidden lg:sticky lg:top-0 lg:z-30 lg:block lg:h-2 lg:w-full lg:bg-page"
+                      />
+                      <div
                         data-region="main-column-track"
                         className={mainColumnTrackClassName}
                       >
