@@ -46,4 +46,15 @@ trigger: always_on
 
 ## Mandatory Pre-Edit & Post-Edit Guard
 
-Before **every** edit: check whether it affects scroll containers, `overflow-*`, `sticky`/`fixed`, `z-index`, `calc()`, or `localStorage`, and preserve all locks above. After **every** edit: run `npm run check:css-vars`, `npm run lint`, and `npm run typecheck`.
+- **Targeted registry lookup (only when editing these exact files):** Read only the matching lines in `docs/reference-discovery/10-existing-fixes-and-regression-protection.md` before editing:
+  - `FIX-001` (L7–20): `layout.tsx`, `sportbook-shell.tsx`, `betting-layout-classes.ts`
+  - `FIX-002` (L21–34): `tokens.css`, `right-rail.tsx`, `betting-layout-classes.ts`
+  - `FIX-003` (L35–48): `sportbook-shell.tsx`, `championship-group.tsx`, `tokens.css`
+  - `FIX-004` (L49–62): `match-dashboard-shell.tsx`, `betting-dashboard.tsx`, `championship-group.tsx`
+  - `FIX-005` (L63–76): `right-rail.tsx`, `sb-scroll-select.tsx`
+  - `FIX-006` (L77–90): `sb-tooltip.tsx`, `bet-slip-panel.tsx`
+  - `FIX-007` (L91–104): `express-day-section.tsx`, `express-day-panel.tsx`, `sb-carousel-stepper.tsx`
+  - `FIX-008` (L105–119): `next.config.ts`, `safe-storage.ts`, `embed-bridge.ts`, `embed-bridge-sync.tsx`, `primitives.css`
+- **Live-file priority:** If a live file on disk differs from `10-existing-fixes-and-regression-protection.md`, the live file wins — never revert manual user edits.
+- **Skip ceremony:** Do not run `git log`, before/after captures, or doc updates for routine edits; only update `10-existing-fixes-and-regression-protection.md` when a new scroll/layout/regression bug is solved.
+- **Post-edit verification:** Run `npm run check:css-vars`, `npm run lint`, and `npm run typecheck` after code edits.
