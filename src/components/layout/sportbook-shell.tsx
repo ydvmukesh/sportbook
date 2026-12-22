@@ -58,7 +58,7 @@ export function SportbookShell({
         <LeftSidebarProvider>
           <RightRailProvider>
           <SbTooltipProvider>
-            <div className="relative mx-auto flex min-h-full w-full max-w-[var(--viewport-desktop-compare-width)] flex-col bg-page pb-0 md:pb-14 lg:h-full lg:min-h-0 lg:overflow-hidden lg:pb-0">
+            <div className="relative mx-auto flex min-h-full w-full max-w-[var(--viewport-desktop-compare-width)] flex-col bg-page pb-0 md:pb-14">
               <SkipLink locale={locale} />
               <SiteChrome>
                 <header className="flex items-center justify-between gap-2 bg-nav-deep px-4 py-2 text-sm text-text-on-nav">
@@ -91,7 +91,7 @@ export function SportbookShell({
                   tabIndex={-1}
                   className={cn(
                     layoutColumnMain,
-                    "overflow-x-clip lg:min-h-0 lg:overflow-y-auto",
+                    "overflow-x-clip",
                   )}
                 >
                   {mainContent ?? (

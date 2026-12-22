@@ -242,8 +242,8 @@ export function MatchDashboardToolbar({
   };
 
   return (
-    <div data-ui="match-dashboard-toolbar" className="overflow-clip rounded-t-lg">
-      <div className="flex min-h-8 items-center gap-3 bg-primary px-3 text-text-on-nav">
+    <div data-ui="match-dashboard-toolbar" className="rounded-t-lg">
+      <div className="flex min-h-8 items-center gap-3 bg-primary px-3 text-text-on-nav rounded-t-md">
         <nav
           className="flex shrink-0 items-center gap-1.5 border-r border-white/15 pr-3"
           aria-label={t(locale, "matchDashboard.normal.breadcrumbs")}

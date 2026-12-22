@@ -6,7 +6,7 @@
     "dpr": 1,
     "playwrightProject": "desktop-reference"
   },
-  "nextId": "P8.37",
+  "nextId": "P8.43",
   "entries": [
     {
       "id": "P8.0",
@@ -689,6 +689,25 @@
       },
       "status": "IN_PROGRESS",
       "evidenceNotes": "Dual Accumulator Of The Day (1/12) & Live Accumulator Of The Day (1/4) panels side-by-side: #276aa5 header with < 1/12 > stepper, title, X; #e9eef2 body bg; 3 leg cards per panel with date/time (#276aa5), team crests + names (#1d4268), #e9eef2 odds pill (#1d4268), football sport icon + champ (#276aa5), right-aligned market (#276aa5); Bonus from 1xBet & Overall odds white cards (#276aa5 label, bold #1d4268 value); green ADD TO BET SLIP button (#7eac2f, h-32px). SCREENSHOT_DERIVED."
+    },
+    {
+      "id": "P8.42",
+      "received": "2026-12-22",
+      "viewport": "1920x1080",
+      "region": "main-scrollbar",
+      "file": "p8-42-main-scrollbar-reference.png",
+      "componentTargets": [
+        "src/app/layout.tsx",
+        "src/components/layout/sportbook-shell.tsx",
+        "src/components/layout/betting-layout-grid.tsx",
+        "src/lib/betting-layout-classes.ts"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "Current intake shows the desktop scrollbar on the right edge of the main column, between the listing and the right rail. Reference intake shows the scrollbar on the far right of the viewport, outside the right rail. SCREENSHOT_DERIVED. Related current capture: p8-42-main-scrollbar-current.png.",
+      "relatedFiles": [
+        "p8-42-main-scrollbar-current.png",
+        "p8-42-main-scrollbar-reference.png"
+      ]
     }
   ],
   "entrySchema": {

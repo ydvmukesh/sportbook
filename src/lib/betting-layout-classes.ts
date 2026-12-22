@@ -6,7 +6,7 @@ export function bettingLayoutGridClassName() {
     "min-h-0 flex-1 bg-page px-2 pb-2 pt-2",
     "max-md:grid max-md:grid-cols-[var(--layout-mobile-icon-rail-width)_minmax(0,1fr)_var(--layout-mobile-edge-rail-width)] max-md:gap-0 max-md:items-stretch max-md:px-0 max-md:pb-0",
     "md:max-lg:flex md:max-lg:flex-row md:max-lg:items-stretch md:max-lg:gap-[var(--layout-column-gap)]",
-    "lg:grid lg:min-h-0 lg:gap-0 lg:overflow-hidden lg:items-stretch",
+    "lg:grid lg:gap-0 lg:items-stretch",
     "lg:[grid-template-columns:var(--layout-sidebar-width)_var(--layout-column-gap)_minmax(0,1fr)_var(--layout-column-gap)_var(--layout-right-rail-width)]",
     "lg:data-[left-collapsed=true]:[grid-template-columns:var(--layout-collapsed-rail-width)_var(--layout-column-gap)_minmax(0,1fr)_var(--layout-column-gap)_var(--layout-right-rail-width)]",
     "lg:data-[right-collapsed=true]:[grid-template-columns:var(--layout-sidebar-width)_var(--layout-column-gap)_minmax(0,1fr)_var(--layout-column-gap)_var(--layout-collapsed-rail-width)]",
