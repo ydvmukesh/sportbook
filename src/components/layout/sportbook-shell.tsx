@@ -6,7 +6,6 @@ import { FilteredBettingDashboard } from "@/components/dashboard/filtered-bettin
 import { ExpressDaySection } from "@/components/dashboard/express-day-section";
 import { HomeHeroBlock } from "@/components/promo/home-hero-block";
 import { SportsNavProvider } from "@/components/sports/sports-nav-provider";
-import { t } from "@/lib/i18n";
 import type { HomePageData, SidebarLoadState } from "@/types/sportbook";
 import { layoutColumnMain } from "@/lib/betting-layout-classes";
 import { cn } from "@/lib/cn";
@@ -14,13 +13,12 @@ import { BettingLayoutGrid } from "./betting-layout-grid";
 import { FloatingSupportButton } from "./floating-support-button";
 import { LeftSidebarGridSync } from "./left-sidebar-grid-sync";
 import { LeftSidebarProvider } from "./left-sidebar-provider";
-import { MobileBottomBar, MobileHeaderActions } from "./mobile-chrome";
+import { MobileBottomBar } from "./mobile-chrome";
 import { MobileEdgeRail } from "./mobile-edge-rail";
 import { MobileIconRail } from "./mobile-icon-rail";
 import { RightRailGridSync } from "./right-rail-grid-sync";
 import { RightRailProvider } from "./right-rail-provider";
 import { RightRail } from "./right-rail";
-import { SiteChrome } from "./site-chrome";
 import { SportsSidebar } from "./sports-sidebar";
 
 type SportbookShellProps = {
@@ -62,19 +60,8 @@ export function SportbookShell({
               data-layout="sportbook-shell"
               className="relative flex min-h-full w-full flex-col bg-page pb-0 md:pb-14 lg:h-dvh lg:min-h-0 lg:overflow-y-auto lg:pb-0"
             >
-              <div className="mx-auto flex w-full max-w-[var(--viewport-desktop-compare-width)] flex-1 flex-col">
+              <div className="mx-auto flex w-full flex-1 flex-col">
               <SkipLink locale={locale} />
-              <SiteChrome>
-                <header className="flex items-center justify-between gap-2 bg-nav-deep px-4 py-2 text-sm text-text-on-nav">
-                  <div className="min-w-0">
-                    <span className="font-semibold">{t(locale, "app.normal.brand")}</span>
-                  </div>
-                  <MobileHeaderActions
-                    locale={locale}
-                    registrationReference={registrationReference}
-                  />
-                </header>
-              </SiteChrome>
               <BettingLayoutGrid>
                 <LeftSidebarGridSync />
                 <RightRailGridSync />

@@ -17,6 +17,7 @@ import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import { cn } from "@/lib/cn";
 import { formatDisplayOdds } from "@/lib/format-display-odds";
 import { t } from "@/lib/i18n";
+import { safeGetItem, safeSetItem } from "@/lib/safe-storage";
 import type { Locale, SportEvent } from "@/types/sportbook";
 
 type DrawerOutcome = {
@@ -325,7 +326,7 @@ function readPersistedDrawerState(): PersistedDrawerState {
     };
   }
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = safeGetItem(STORAGE_KEY);
     if (!raw) {
       return {
         collapsedGroups: {},
@@ -381,7 +382,7 @@ export function EventMarketsDrawer({
         quickEventsOpen,
         statsOpen,
       };
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      safeSetItem(STORAGE_KEY, JSON.stringify(payload));
     } catch {
       // Ignore storage quota / private mode errors
     }

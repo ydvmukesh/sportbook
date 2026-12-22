@@ -1,3 +1,4 @@
+import { safeGetItem, safeRemoveItem, safeSetItem } from "@/lib/safe-storage";
 import type { BetSelection } from "@/types/sportbook";
 
 const STORAGE_KEY = "sportbook:coupon:v1";
@@ -17,12 +18,7 @@ export function notifySavedCouponChanged(): void {
 
 /** Stable string snapshot for useSyncExternalStore (server returns empty). */
 export function readSavedCouponStorageRaw(): string {
-  if (typeof window === "undefined") return "";
-  try {
-    return window.localStorage.getItem(STORAGE_KEY) ?? "";
-  } catch {
-    return "";
-  }
+  return safeGetItem(STORAGE_KEY) ?? "";
 }
 
 export function getServerSavedCouponStorageRaw(): string {
@@ -35,9 +31,8 @@ export type SavedCouponSnapshot = {
 };
 
 export function readSavedCoupon(): SavedCouponSnapshot | null {
-  if (typeof window === "undefined") return null;
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = safeGetItem(STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as SavedCouponSnapshot;
     if (!Array.isArray(parsed.selections)) return null;
@@ -53,12 +48,12 @@ export function writeSavedCoupon(selections: BetSelection[]): void {
     savedAt: new Date().toISOString(),
     selections,
   };
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
+  safeSetItem(STORAGE_KEY, JSON.stringify(snapshot));
   notifySavedCouponChanged();
 }
 
 export function clearSavedCoupon(): void {
   if (typeof window === "undefined") return;
-  window.localStorage.removeItem(STORAGE_KEY);
+  safeRemoveItem(STORAGE_KEY);
   notifySavedCouponChanged();
 }

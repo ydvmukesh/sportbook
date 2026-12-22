@@ -166,6 +166,7 @@
   /* INSPECTED — P8.33 target height 292px; width is content-driven (~313px @ 1920, audit 04b) — no @theme --width-clear-modal (DS-012) */
   --layout-clear-modal-height: 18.25rem;
   /* user lock — buttons, tabs, text inputs (border-box) */
+  --site-header-actual-height: 0px;
   --sticky-sidebar-top: calc(var(--site-header-actual-height, var(--layout-site-header-height)) + var(--space-2));
   --sidebar-max-height: calc(100vh - var(--site-header-actual-height, var(--layout-site-header-height)) - var(--space-4));
 
