@@ -32,7 +32,7 @@ export function BettingDashboard({ locale, feed }: BettingDashboardProps) {
 
   return (
     <div
-      className="flex flex-col gap-0 bg-surface-main p-0 text-sm"
+      className="flex flex-col gap-0 rounded-b-lg bg-surface-main p-0 text-sm"
       data-ui="match-feed"
     >
       {orderedChampionships.map((championship) => (

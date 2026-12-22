@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { SkipLink } from "@/components/a11y/skip-link";
 import { SbTooltipProvider } from "@/components/a11y/sb-tooltip";
 import { BetSlipProvider } from "@/components/bet-slip/bet-slip-provider";
 import { FilteredBettingDashboard } from "@/components/dashboard/filtered-betting-dashboard";
@@ -63,7 +62,6 @@ export function SportbookShell({
                 className="relative flex min-h-full w-full flex-col bg-page pb-0 md:pb-14 lg:h-dvh lg:min-h-0 lg:overflow-hidden lg:pb-0"
               >
                 <div className="mx-auto flex w-full flex-1 flex-col lg:min-h-0">
-                  <SkipLink locale={locale} />
                   <BettingLayoutGrid>
                     <LeftSidebarGridSync />
                     <RightRailGridSync />

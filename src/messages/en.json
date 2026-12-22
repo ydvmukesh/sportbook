@@ -788,13 +788,5 @@
     "success": {},
     "error": {},
     "validation": {}
-  },
-  "a11y": {
-    "normal": {
-      "skipToMain": "Skip to main content"
-    },
-    "success": {},
-    "error": {},
-    "validation": {}
   }
 }

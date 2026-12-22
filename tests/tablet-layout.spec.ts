@@ -7,7 +7,6 @@ test.beforeEach(({}, testInfo) => {
 test("tablet shows sidebar and bottom bet slip, not mobile chips", async ({ page }) => {
   await page.goto("/");
 
-  await expect(page.getByRole("link", { name: "Skip to main content" })).toBeAttached();
   await expect(page.getByRole("navigation", { name: "Sports filter" })).toBeHidden();
 
   await expect(page.locator("aside").getByRole("navigation", { name: "Sports" })).toBeVisible();
