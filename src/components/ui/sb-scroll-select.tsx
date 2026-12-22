@@ -315,14 +315,14 @@ export function SbScrollSelect({
 
   const triggerClosed = cn(
     fieldBorder,
-    "relative flex w-full cursor-pointer items-center gap-2 rounded-lg",
-    "py-1.5 pr-9 text-left",
+    "relative flex h-control w-full cursor-pointer items-center gap-2 rounded-lg",
+    "pr-9 text-left",
     hasLeading ? "pl-9" : "pl-3",
   );
 
   const triggerOpen = cn(
     fieldBorder,
-    "relative flex w-full items-center rounded-lg",
+    "relative flex h-control w-full items-center rounded-lg",
     hasLeading ? "pl-9 pr-9" : "px-3 pr-9",
   );
 
@@ -385,7 +385,7 @@ export function SbScrollSelect({
           ref={panelRef}
           data-ui="sb-scroll-select-panel"
           data-placement={listPanel.placement}
-          className="fixed z-20 overflow-hidden rounded-lg border border-dropdown-row-border bg-surface-main shadow-sm"
+          className="fixed z-50 overflow-hidden rounded-lg border border-dropdown-row-border bg-surface-main shadow-sm"
           style={{
             top: listPanel.top,
             left: listPanel.left,
@@ -474,7 +474,7 @@ export function SbScrollSelect({
             aria-controls={listId}
             aria-autocomplete="list"
             role="combobox"
-            className="w-full border-0 bg-transparent py-2 text-md text-nav-mid outline-none placeholder:text-nav-mid"
+            className="h-full w-full border-0 bg-transparent py-0 text-md leading-none text-nav-mid outline-none placeholder:text-nav-mid"
           />
           <CaretToggle
             open

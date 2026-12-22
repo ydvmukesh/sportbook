@@ -129,3 +129,30 @@
 | ID | Region | Notes |
 |----|--------|-------|
 | — | — | User has not written **ACCEPTED** on latest bands yet; corrections above still apply as **implemented baseline**. |
+
+---
+
+## Resolved Layout, Scroll & Component Locks (2026-12-22 — Do Not Regress)
+
+| Area | Locked Behavior / Fix | Files |
+|------|-----------------------|-------|
+| **Scroll flash & GPU backdrop** | `<body>` has `bg-page`; `SportbookShell` has static `fixed inset-0 -z-10 bg-page transform-gpu` behind a `bg-transparent` scroller; `main` owns scroll (`lg:inset-y-0 lg:right-0 lg:overflow-y-auto lg:[scrollbar-gutter:stable]`). Never move `bg-page` solely onto the scrolling layer. | `layout.tsx`, `sportbook-shell.tsx`, `betting-layout-classes.ts` |
+| **Desktop gutters & `calc()`** | `--layout-page-gutter-desktop`, `--layout-column-gap-left`, and `--layout-column-gap-right` are all `var(--space-2)` (`8px`); `--layout-main-content-inset-left` & `--layout-main-content-inner-gutter-right` are `0rem`. `RightRail` uses `lg:right-[var(--layout-right-rail-right)]` (`calc(var(--layout-page-gutter-desktop) + var(--layout-scrollbar-gutter))`). Always put spaces around `+`/`-` in CSS `calc()`. | `tokens.css`, `right-rail.tsx` |
+| **No header / no SkipLink / top sticky mask** | No placeholder `SiteChrome` header (`--site-header-actual-height: 0px`) and no `SkipLink`. `<main>` uses an `8px` sticky navy mask (`lg:sticky lg:top-0 lg:z-30 lg:h-2 lg:w-full lg:bg-page`) instead of `lg:pt-2`; `ChampionshipGroup` sticky header uses `lg:top-[var(--sticky-sidebar-top)]` + `will-change-transform` so scrolled rows never peek above `y = 0..8px`. | `sportbook-shell.tsx`, `betting-layout-classes.ts`, `championship-group.tsx`, `tokens.css` |
+| **Bottom border-radius + sticky** | Never wrap `BettingDashboard` in `overflow-clip` or `overflow-hidden` (hurts scroll / breaks sticky). Keep `rounded-b-lg` on `[data-ui="match-feed"]` and `last:overflow-clip last:rounded-b-lg` on `ChampionshipGroup`. | `match-dashboard-shell.tsx`, `betting-dashboard.tsx`, `championship-group.tsx` |
+| **Stacking & tooltips** | `RightRail` keeps `lg:z-30` so collapsed flyouts (`z-50`) stay above sticky championship headers (`z-20`). `SbTooltip` `side="auto"` + `collisionPadding` respect `[data-layout="site-chrome"]` sticky height. | `right-rail.tsx`, `sb-tooltip.tsx` |
+| **Bet slip spacing** | Never put `flex gap-2` on a container with closed `SmoothCollapse` children (adds phantom gaps); use `mt-2`/`pt-2` on inner wrappers. | `bet-slip-panel.tsx` |
+| **Express panels & stepper** | `items-start`, `mt-2` + `gap-2` equal spacing, `2.75rem` date col with `border-r border-border-list pr-2`, `group/teams` + `group-hover/teams:underline`, `h-odds-cell min-w-[3.75rem]` interactive button wired to `useBetSlip()`, `SbTooltip` on odds/champ/market, `Delete` tooltip + `stroke={2.5}` on `IconX`. `SbCarouselStepper` (`onNav`): `h-4 w-4`, `stroke={2.5}`, `text-text-on-nav hover:text-text-on-nav/65`, no hover bg box, tight `current/total`. | `express-day-section.tsx`, `express-day-panel.tsx`, `sb-carousel-stepper.tsx` |
+| **Iframe readiness & theming** | `Content-Security-Policy: frame-ancestors *`, `safeGetItem`/`safeSetItem`/`safeRemoveItem` instead of raw `window.localStorage`, `EmbedBridgeSync` `postMessage` bridge. Themes are set directly via `<html data-theme="...">` in `layout.tsx` (no `localStorage` theme override, no boot script, no `ThemeDotsSwitcher`). | `next.config.ts`, `safe-storage.ts`, `embed-bridge.ts`, `embed-bridge-sync.tsx`, `layout.tsx`, `primitives.css` |
+
+---
+
+## Mandatory Pre-Edit & Post-Edit Regression Guard (Every AI Agent Must Follow)
+
+1. **Before editing:** Read the target file + its layout/token dependencies (`tokens.css`, `betting-layout-classes.ts`, `sportbook-shell.tsx`) and check whether the change touches scroll containers, `overflow-*`, `sticky`/`fixed`, `z-index`, `calc()`, or `localStorage`.
+2. **Never break locked invariants:**
+   - Do not add `overflow-hidden`/`overflow-clip` around multi-sticky feeds (`BettingDashboard`).
+   - Do not reintroduce `lg:pt-2` on `<main>`, `SiteChrome` header, `SkipLink`, or `localStorage` theme overrides.
+   - Do not write `calc(a+b)` without spaces in CSS or Tailwind arbitrary values — define a token in `tokens.css`.
+   - Do not use `window.localStorage` directly — always use `@/lib/safe-storage`.
+3. **After editing:** Run `npm run check:css-vars`, `npm run lint`, and `npm run typecheck` (all must exit `0` with zero new errors/warnings) before replying.
