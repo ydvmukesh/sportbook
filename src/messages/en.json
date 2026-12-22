@@ -8,7 +8,8 @@
       "support": "Support",
       "loading": "Loading",
       "retry": "Retry",
-      "noData": "No data available"
+      "noData": "No data available",
+      "routeInfrastructurePlaceholder": "Live listing for this route is not built yet. Navigation and URL shape are active."
     },
     "success": {},
     "error": {

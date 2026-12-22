@@ -12,12 +12,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: lts/*
+          node-version: "22"
           cache: npm
       - name: Install dependencies
         run: npm ci
       - name: Validate CSS variables
         run: npm run check:css-vars
+      - name: Import boundaries
+        run: npm run check:import-boundaries
       - name: Lint
         run: npm run lint
       - name: Typecheck

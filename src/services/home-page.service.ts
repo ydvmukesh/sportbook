@@ -1,5 +1,4 @@
 import { cache } from "react";
-import { recommendedRepository } from "@/repositories/recommended.repository";
 import { topCompetitionsRepository } from "@/repositories/top-competitions.repository";
 import { topGamesRepository } from "@/repositories/top-games.repository";
 import { dashboardRepository } from "@/repositories/dashboard.repository";
@@ -11,50 +10,56 @@ import { rightRailMobileAppRepository } from "@/repositories/right-rail-mobile-a
 import { sportsMenuLiveMetaRepository } from "@/repositories/sports-menu-live-meta.repository";
 import { sportsMenuRepository } from "@/repositories/sports-menu.repository";
 import { loadFavoriteMatchesResource } from "@/services/favorite-matches.service";
+import { loadRecommendedResource } from "@/services/recommended.service";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/locale";
 import type { ResourceState } from "@/lib/ui-state";
-import type { FavoriteMatchesFeed, HomePageData } from "@/types/sportbook";
+import type {
+  BettingShellData,
+  FavoriteMatchesFeed,
+  HomePageData,
+  RecommendedFeed,
+} from "@/types/sportbook";
 
 const EMPTY_FAVORITES: FavoriteMatchesFeed = { items: [] };
+const EMPTY_RECOMMENDED: RecommendedFeed = { items: [] };
 
 export type HomePageLoaders = {
   loadFavoriteMatches: (
     locale: Locale,
   ) => Promise<ResourceState<FavoriteMatchesFeed>>;
+  loadRecommended: (
+    locale: Locale,
+  ) => Promise<ResourceState<RecommendedFeed>>;
 };
 
 const defaultLoaders: HomePageLoaders = {
   loadFavoriteMatches: loadFavoriteMatchesResource,
+  loadRecommended: loadRecommendedResource,
 };
 
-export async function loadHomePageData(
+export async function loadBettingShellData(
   locale: Locale = DEFAULT_LOCALE,
   loaders: HomePageLoaders = defaultLoaders,
-): Promise<HomePageData> {
-  const favoriteMatchesResource = await loaders.loadFavoriteMatches(locale);
+): Promise<BettingShellData> {
+  const [favoriteMatchesResource, recommendedResource] = await Promise.all([
+    loaders.loadFavoriteMatches(locale),
+    loaders.loadRecommended(locale),
+  ]);
 
   const [
     sportsMenu,
     sportsMenuLiveMeta,
     registrationReference,
-    recommended,
     topCompetitions,
     topGames,
-    dashboard,
-    expressDay,
-    homeHero,
     rightRailFavoriteBets,
     rightRailMobileAppPromo,
   ] = await Promise.all([
     sportsMenuRepository.getSportsMenu(locale),
     sportsMenuLiveMetaRepository.getSportsMenuLiveMeta(locale),
     registrationReferenceRepository.getRegistrationReference(locale),
-    recommendedRepository.getRecommended(locale),
     topCompetitionsRepository.getTopCompetitions(locale),
     topGamesRepository.getTopGames(locale),
-    dashboardRepository.getDashboardFeed(locale),
-    expressDayRepository.getExpressDay(locale),
-    homeHeroRepository.getHomeHero(locale),
     rightRailFavoriteBetsRepository.getRightRailFavoriteBets(locale),
     rightRailMobileAppRepository.getRightRailMobileAppPromo(locale),
   ]);
@@ -66,18 +71,53 @@ export async function loadHomePageData(
     registrationReference,
     favoriteMatches: favoriteMatchesResource.data ?? EMPTY_FAVORITES,
     favoriteMatchesResource,
-    recommended,
+    recommended: recommendedResource.data ?? EMPTY_RECOMMENDED,
+    recommendedResource,
     topCompetitions,
     topGames,
-    dashboard,
-    expressDay,
-    homeHero,
     rightRailFavoriteBets,
     rightRailMobileAppPromo,
   };
 }
 
+export async function loadHomePageData(
+  locale: Locale = DEFAULT_LOCALE,
+  loaders: HomePageLoaders = defaultLoaders,
+): Promise<HomePageData> {
+  const [shell, dashboard, expressDay, homeHero] = await Promise.all([
+    loadBettingShellData(locale, loaders),
+    dashboardRepository.getDashboardFeed(locale),
+    expressDayRepository.getExpressDay(locale),
+    homeHeroRepository.getHomeHero(locale),
+  ]);
+
+  return {
+    ...shell,
+    dashboard,
+    expressDay,
+    homeHero,
+  };
+}
+
+export const getBettingShellData = cache(
+  async (locale: Locale = DEFAULT_LOCALE): Promise<BettingShellData> =>
+    loadBettingShellData(locale),
+);
+
 export const getHomePageData = cache(
-  async (locale: Locale = DEFAULT_LOCALE): Promise<HomePageData> =>
-    loadHomePageData(locale),
+  async (locale: Locale = DEFAULT_LOCALE): Promise<HomePageData> => {
+    const [shell, dashboard, expressDay, homeHero] = await Promise.all([
+      getBettingShellData(locale),
+      dashboardRepository.getDashboardFeed(locale),
+      expressDayRepository.getExpressDay(locale),
+      homeHeroRepository.getHomeHero(locale),
+    ]);
+
+    return {
+      ...shell,
+      dashboard,
+      expressDay,
+      homeHero,
+    };
+  },
 );

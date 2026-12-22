@@ -17,7 +17,11 @@ import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import { cn } from "@/lib/cn";
 import { formatDisplayOdds } from "@/lib/format-display-odds";
 import { t } from "@/lib/i18n";
-import { safeGetItem, safeSetItem } from "@/lib/safe-storage";
+import {
+  readMarketsDrawerState,
+  writeMarketsDrawerState,
+  type PersistedMarketsDrawerState,
+} from "@/lib/markets-drawer-storage";
 import type { Locale, SportEvent } from "@/types/sportbook";
 
 type DrawerOutcome = {
@@ -307,16 +311,7 @@ type EventMarketsDrawerProps = {
   hideSubSections?: boolean;
 };
 
-const STORAGE_KEY = "sb_markets_drawer_state_v1";
-
-type PersistedDrawerState = {
-  collapsedGroups: Record<string, boolean>;
-  pinnedGroups: string[];
-  quickEventsOpen: boolean;
-  statsOpen: boolean;
-};
-
-function readPersistedDrawerState(): PersistedDrawerState {
+function readPersistedDrawerState(): PersistedMarketsDrawerState {
   if (typeof window === "undefined") {
     return {
       collapsedGroups: {},
@@ -325,31 +320,7 @@ function readPersistedDrawerState(): PersistedDrawerState {
       statsOpen: false,
     };
   }
-  try {
-    const raw = safeGetItem(STORAGE_KEY);
-    if (!raw) {
-      return {
-        collapsedGroups: {},
-        pinnedGroups: [],
-        quickEventsOpen: false,
-        statsOpen: false,
-      };
-    }
-    const parsed = JSON.parse(raw) as Partial<PersistedDrawerState>;
-    return {
-      collapsedGroups: parsed.collapsedGroups ?? {},
-      pinnedGroups: Array.isArray(parsed.pinnedGroups) ? parsed.pinnedGroups : [],
-      quickEventsOpen: Boolean(parsed.quickEventsOpen),
-      statsOpen: Boolean(parsed.statsOpen),
-    };
-  } catch {
-    return {
-      collapsedGroups: {},
-      pinnedGroups: [],
-      quickEventsOpen: false,
-      statsOpen: false,
-    };
-  }
+  return readMarketsDrawerState();
 }
 
 export function EventMarketsDrawer({
@@ -375,17 +346,12 @@ export function EventMarketsDrawer({
   );
 
   useEffect(() => {
-    try {
-      const payload: PersistedDrawerState = {
-        collapsedGroups,
-        pinnedGroups,
-        quickEventsOpen,
-        statsOpen,
-      };
-      safeSetItem(STORAGE_KEY, JSON.stringify(payload));
-    } catch {
-      // Ignore storage quota / private mode errors
-    }
+    writeMarketsDrawerState({
+      collapsedGroups,
+      pinnedGroups,
+      quickEventsOpen,
+      statsOpen,
+    });
   }, [collapsedGroups, pinnedGroups, quickEventsOpen, statsOpen]);
 
   const allCollapsed =

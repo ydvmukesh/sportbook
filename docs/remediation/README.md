@@ -2,6 +2,8 @@
 
 This folder is the source of truth for specialist-wise remediation after the audit series (01–08). Start every remediation session here. Do **not** reload all 13 audit reports. Open an audit only at the section a task cites.
 
+For day-to-day architecture orientation (layers, routes, data flow), read [`../architecture-blueprint.md`](../architecture-blueprint.md) first.
+
 Created in Step 08C on 2026-12-21 from the approved Step 08B plan. It covers **documentation only**: no application changes were made when it was created.
 
 ---
@@ -60,7 +62,7 @@ The roadmap these tasks come from is the [Step 08 consolidated roadmap](../audit
 - TEST-002 has two stages around ACCESS-001.
 - Git protection replaces the earlier "one commit per task" approach.
 
-All corrections are listed in [audit-traceability.md](audit-traceability.md#4-specific-reconciliations). The historical v1 files stay unchanged until [DOC-001](master-task-register.md#doc-001--step-08-erratum-and-traceability-v2) runs.
+All corrections are listed in [audit-traceability.md](audit-traceability.md#4-specific-reconciliations). v1 audit artifacts stay historical; [DOC-001](master-task-register.md#doc-001--step-08-erratum-and-traceability-v2) adds [`traceability.v2.json`](../audit/evidence/08/traceability.v2.json) and Step 08 §26 errata (complete 2026-12-22).
 
 ## 5. Specialists and phases
 
@@ -210,7 +212,7 @@ Status definitions and transition rules are in [implementation-progress.md](impl
 | [specialist-ownership.md](specialist-ownership.md) | 15 roles: primary and supporting tasks |
 | [audit-traceability.md](audit-traceability.md) | 191 findings mapped to MASTER, task and disposition |
 | [decisions.md](decisions.md) | OD-01 … OD-13 and owner requirements |
-| [../audit/08-consolidated-remediation-roadmap.md](../audit/08-consolidated-remediation-roadmap.md) | Historical Step 08 roadmap (v1; errata pending DOC-001) |
+| [../audit/08-consolidated-remediation-roadmap.md](../audit/08-consolidated-remediation-roadmap.md) | Step 08 roadmap (§1–25 historical v1; §26 DOC-001 errata + v2 pointer) |
 | [../audit/evidence/08/traceability.json](../audit/evidence/08/traceability.json) | Historical v1 traceability (do not edit) |
 
 ## 12. How to resume work in a new Cursor session

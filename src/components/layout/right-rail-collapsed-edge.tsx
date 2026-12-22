@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { IconDeviceMobile } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
-import { BetSlipPanel } from "@/components/bet-slip/bet-slip-panel";
+import { RightRailBetSlipBand } from "@/components/layout/right-rail-bet-slip-band";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
 import { RightRailMobileAppWidget } from "@/components/layout/right-rail-mobile-app-widget";
 import { useRightRail } from "@/components/layout/right-rail-provider";
@@ -138,7 +138,7 @@ export function RightRailCollapsedEdge({
           )}
         >
           <div className="overflow-hidden rounded-lg shadow-[var(--shadow-flyout-panel)]">
-            <BetSlipPanel
+            <RightRailBetSlipBand
               locale={locale}
               favoriteBetsFeed={favoriteBetsFeed}
               hideTabs

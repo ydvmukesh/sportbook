@@ -66,7 +66,7 @@ _Last updated: 2026-12-21, THEME-002 Batch A closure + Batch B (PH-03). See [exe
 | TEST-001 | SP-13 | PH-01 | P1 | COMPLETED | DOC-002 ✔ | 2026-12-21 | Session S-002 below |
 | CI-001 | SP-14 | PH-01 | P1 | COMPLETED | DOC-002 ✔ | 2026-12-21 | Session S-003 below |
 | TEST-002 | SP-13 | PH-01 / PH-02 | P2 | COMPLETED | TEST-001 ✔; ACCESS-001 ✔ | 2026-12-21 | S-004 + S-005 |
-| DOC-001 | SP-15 | PH-01 | P1 | READY | DOC-002 ✔ | — | — (generator and errata **not** executed) |
+| DOC-001 | SP-15 | PH-01 | P1 | COMPLETED | DOC-002 ✔ | 2026-12-22 | `traceability.v2.json`, Step 08 §26, generator fix; `node scripts/validate-traceability-v2.mjs` |
 | TEST-005 | SP-13 | PH-01 | P3 | READY | — | — | — |
 | UIUX-001 | SP-08 | PH-01 | P2 | READY | DOC-002 ✔ | — | — |
 | ACCESS-002 | SP-09 | PH-02 | P1 | COMPLETED | TEST-001 ✔ | 2026-12-21 | S-009 |
@@ -85,7 +85,7 @@ _Last updated: 2026-12-21, THEME-002 Batch A closure + Batch B (PH-03). See [exe
 | DOC-004 | SP-15 | PH-03 | P2 | NOT_STARTED | THEME-001, TOKEN-001, THEME-003 | — | — |
 | NEXT-002 | SP-02 | PH-04 | P2 | COMPLETED | TEST-001 ✔ | 2026-12-21 | S-022; [evidence/next-002.json](evidence/next-002.json) |
 | REL-001 | SP-11 | PH-04 | P2 | READY | NEXT-002 ✔ | — | — |
-| REL-002 | SP-11 | PH-04 | P3 | READY | — | — | — |
+| REL-002 | SP-11 | PH-04 | P3 | COMPLETED | — | 2026-12-22 | `markets-drawer-storage.ts` + `tests/rel-002-markets-drawer-storage.spec.ts` |
 | NEXT-001 | SP-02 | PH-04 | P2 | COMPLETED | — | 2026-12-21 | S-025; [evidence/next-001.json](evidence/next-001.json) |
 | I18N-001 | SP-12 | PH-04 | P2 | READY | `en.json` and express section not edited by P8 (check at the gate) | — | — |
 | OPT-001 | SP-10 | PH-04 | P2 | READY | Owner build approval needed for verification | — | — |
@@ -93,7 +93,7 @@ _Last updated: 2026-12-21, THEME-002 Batch A closure + Batch B (PH-03). See [exe
 | TEST-003 | SP-13 | PH-05 | P2 | BLOCKED | ARC-001 | — | — |
 | FDATA-001 | SP-07 | PH-06 | P2 | COMPLETED | — | 2026-12-21 | S-031; [evidence/fdata-001.json](evidence/fdata-001.json) |
 | FDATA-002 | SP-07 | PH-06 | P2 | COMPLETED | — | 2026-12-21 | S-030; [evidence/fdata-002.json](evidence/fdata-002.json) |
-| FDATA-003 | SP-07 | PH-06 | P2 | NOT_STARTED | TEST-001; P8.41 settled | — | — |
+| FDATA-003 | SP-07 | PH-06 | P2 | COMPLETED | TEST-001; P8.41 settled | 2026-12-22 | `express-slip-mapping.ts` + `tests/fdata-003-express-outcome.spec.ts` |
 | NEXT-003 | SP-02 | PH-06 | P3 | COMPLETED | — | 2026-12-21 | S-027; [evidence/next-003.json](evidence/next-003.json) |
 | REACT-001 | SP-03 | PH-06 | P3 | COMPLETED | — | 2026-12-21 | S-029; [evidence/react-001.json](evidence/react-001.json) |
 | OPT-003 | SP-10 | PH-06 | P3 | READY | — | — | — |
@@ -103,9 +103,9 @@ _Last updated: 2026-12-21, THEME-002 Batch A closure + Batch B (PH-03). See [exe
 | ACCESS-007 | SP-09 | PH-07 | P3 | READY | ACCESS-001 ✔ | — | — |
 | TEST-004 | SP-13 | PH-07 | P3 | READY | — (data part: OD-03) | — | — |
 | REL-003 | SP-11 | PH-07 | P3 | READY | — | — | — |
-| CI-002 | SP-14 | PH-07 | P3 | READY | CI-001 ✔ | — | — (owner observes CI after push) |
-| DOC-003 | SP-15 | PH-07 | P2 | BLOCKED | **OD-07**; owner approval for `AGENTS.md` | — | — |
-| DOC-005 | SP-15 | PH-07 | P3 | NOT_STARTED | DOC-001 | — | — |
+| CI-002 | SP-14 | PH-07 | P3 | COMPLETED | CI-001 ✔ | 2026-12-22 | `engines` + `.nvmrc` 22; workflow `node-version: "22"` |
+| DOC-003 | SP-15 | PH-07 | P2 | PARTIAL | **OD-07** (hex line only) | 2026-12-22 | Git/CI/checkpoint/header note in `AGENTS.md`; OD-07 OPEN documented |
+| DOC-005 | SP-15 | PH-07 | P3 | COMPLETED | DOC-001 ✔ | 2026-12-22 | `scripts/audit/` + README; npm `check:traceability-v2` path |
 
 **Note:** READY does not override phase order. Pick tasks in the phase order given in [dependency-matrix.md §1](dependency-matrix.md#1-phases), unless the owner says otherwise.
 

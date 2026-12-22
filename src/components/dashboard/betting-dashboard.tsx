@@ -1,15 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import type { DashboardFeed, Locale } from "@/types/sportbook";
+import type { DashboardFeed, Locale, RightRailStreamTarget } from "@/types/sportbook";
 import { ChampionshipGroup } from "./championship-group";
 
 type BettingDashboardProps = {
   locale: Locale;
   feed: DashboardFeed;
+  onOpenStream?: (item: RightRailStreamTarget) => void;
 };
 
-export function BettingDashboard({ locale, feed }: BettingDashboardProps) {
+export function BettingDashboard({
+  locale,
+  feed,
+  onOpenStream,
+}: BettingDashboardProps) {
   const [pinnedEventIds, setPinnedEventIds] = useState<string[]>([]);
 
   const handleTogglePin = (eventId: string) => {
@@ -42,6 +47,7 @@ export function BettingDashboard({ locale, feed }: BettingDashboardProps) {
           championship={championship}
           pinnedEventIds={pinnedEventIds}
           onTogglePin={handleTogglePin}
+          onOpenStream={onOpenStream}
         />
       ))}
     </div>

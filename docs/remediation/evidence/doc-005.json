@@ -1,0 +1,17 @@
+{
+  "taskId": "DOC-005",
+  "completedAt": "2026-12-22",
+  "scope": "Step 08 generator tooling ownership",
+  "location": "scripts/audit/",
+  "files": [
+    "generate-step08-roadmap.mjs",
+    "step08-roadmap-template.md",
+    "emit-traceability-v2.mjs",
+    "validate-traceability-v2.mjs",
+    "step08-findings.mjs",
+    "step08-masters.mjs",
+    "parse-audit-register.mjs",
+    "README.md"
+  ],
+  "npm": "check:traceability-v2 → scripts/audit/validate-traceability-v2.mjs"
+}

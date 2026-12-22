@@ -4,8 +4,8 @@ import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 import { cn } from "@/lib/cn";
 import { useEffect, useState } from "react";
 import { t } from "@/lib/i18n";
-import type { HeroBanner, Locale } from "@/types/sportbook";
-import { HeroBannerSlide } from "./hero-banner";
+import type { HeroBanner as HeroBannerData, Locale } from "@/types/sportbook";
+import { HeroBanner } from "./hero-banner";
 
 const navBtnClass = cn(
   "absolute top-1/2 z-[2] flex size-9 h-12 -translate-y-1/2 cursor-pointer items-center justify-center",
@@ -16,7 +16,7 @@ const navBtnClass = cn(
 
 type HeroCarouselProps = {
   locale: Locale;
-  heroes: HeroBanner[];
+  heroes: HeroBannerData[];
 };
 
 export function HeroCarousel({ locale, heroes }: HeroCarouselProps) {
@@ -48,7 +48,7 @@ export function HeroCarousel({ locale, heroes }: HeroCarouselProps) {
       data-ui="main-hero-carousel"
       data-carousel-index={index}
     >
-      <HeroBannerSlide locale={locale} hero={hero} />
+      <HeroBanner locale={locale} hero={hero} />
       {count > 1 ? (
         <>
           <button

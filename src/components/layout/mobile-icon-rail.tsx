@@ -1,7 +1,7 @@
 "use client";
 
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
-import { SidebarSportIcon } from "@/components/layout/sidebar-sport-icon";
+import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import { cn } from "@/lib/cn";
 import { layoutColumnMobileLeft } from "@/lib/betting-layout-classes";

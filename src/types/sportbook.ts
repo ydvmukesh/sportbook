@@ -5,6 +5,12 @@ export type { Locale };
 
 export type SidebarLoadState = "loaded" | "loading" | "empty" | "error";
 
+/** Right-rail stream panel target (dashboard → shell callback; decoupled from provider types). */
+export type RightRailStreamTarget = {
+  id: string;
+  href: string;
+};
+
 export type SidebarFavoriteMatch = {
   id: string;
   homeNameKey: string;
@@ -335,7 +341,8 @@ export type HomeHeroFeed = {
   games: GameCard[];
 };
 
-export type HomePageData = {
+/** Chrome feeds for `(betting)/layout` + `SportbookShell` (excludes home main column). */
+export type BettingShellData = {
   locale: Locale;
   sportsMenu: SportsMenuFeed;
   sportsMenuLiveMeta: SportsMenuLiveMeta;
@@ -343,11 +350,15 @@ export type HomePageData = {
   favoriteMatches: FavoriteMatchesFeed;
   favoriteMatchesResource: ResourceState<FavoriteMatchesFeed>;
   recommended: RecommendedFeed;
+  recommendedResource: ResourceState<RecommendedFeed>;
   topCompetitions: TopCompetitionsFeed;
   topGames: TopGamesFeed;
+  rightRailFavoriteBets: RightRailFavoriteBetsFeed;
+  rightRailMobileAppPromo: RightRailMobileAppPromoFeed;
+};
+
+export type HomePageData = BettingShellData & {
   dashboard: DashboardFeed;
   expressDay: ExpressDayFeed;
   homeHero: HomeHeroFeed;
-  rightRailFavoriteBets: RightRailFavoriteBetsFeed;
-  rightRailMobileAppPromo: RightRailMobileAppPromoFeed;
 };

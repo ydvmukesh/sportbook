@@ -1,6 +1,6 @@
 import { IconArrowLeft, IconBroadcast, IconCricket } from "@tabler/icons-react";
 import Link from "next/link";
-import { SidebarSportIcon } from "@/components/layout/sidebar-sport-icon";
+import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { t } from "@/lib/i18n";
 import type { Locale, SportMenuMatchNode } from "@/types/sportbook";
 

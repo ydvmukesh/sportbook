@@ -35,18 +35,21 @@ Implemented now:
 
 Deferred:
 
-- `[locale]` route-folder migration
-- Shared betting layout reading the route locale
-- Rewiring existing `/en/...` component hrefs
-- `src/proxy.ts` matcher update
+- Shared betting layout loading full shell feeds per route locale without provider remount (multi-locale product)
 - Actual translations
 
-## Upcoming steps
+## Implemented (ROUTE-01.4–01.6, 2026-12-22)
 
-**ROUTE-01.4 / 01.5:** create `src/app/(betting)/[locale]/live/...` instead of hardcoded `en` folders. Keep `/` outside `[locale]`. Validate `params.locale` with `isSupportedLocale`. Pass that locale into `getHomePageData`. Unknown locale → 404.
+- `src/app/(betting)/[locale]/live/[[...segments]]/page.tsx` — catch-all live routes (legacy match + nested listing stubs)
+- `src/proxy.ts` static matcher `/:locale/live/:path*` (Next.js build-time); legacy id guard via `parseLegacyLiveMatchPath`
+- Component hrefs use `buildLocalePath` / `sports-route` builders (no hardcoded `/en/` in `src/components`)
+
+## Remaining layout note (ROUTE-01.5 partial)
+
+**ROUTE-01.5:** Parent `(betting)/layout.tsx` still uses `DEFAULT_LOCALE` for shared shell props on `/`; legacy live pages call `getBettingShellData(locale)` for match data. Equivalent while only `en` is enabled.
 
 **Layout:** `(betting)/layout.tsx` currently calls `getHomePageData("en")`. Parent layouts do not receive child `[locale]` params. The upcoming layout step must load locale-specific data without remounting bet-slip / sidebar providers. Language changes should re-render labels from the new catalog while keeping provider state.
 
-**Proxy:** matcher `/en/live/:matchId` is English-only. The coordinated migration must match `/{locale}/live/...` using the supported-locale list. Do not add cookies or Accept-Language detection.
+**Proxy:** matcher is a single static `/:locale/live/:path*` pattern (not `SUPPORTED_LOCALES.map` — not build-safe). Supported locales are validated at runtime in parsers/pages. Do not add cookies or Accept-Language detection.
 
 **Href rewiring (ROUTE-01.6):** replace scattered `/en/` strings with locale-aware builders and preserve the active locale on internal navigation.

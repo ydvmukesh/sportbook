@@ -10,7 +10,7 @@ import {
   IconTrash,
   IconX,
 } from "@tabler/icons-react";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { SbButton } from "@/components/ui/sb-button";
 import { SmoothCollapse } from "@/components/ui/smooth-collapse";
@@ -25,9 +25,7 @@ import { SbSegmentedTabs } from "@/components/ui/sb-segmented-tabs";
 import { cn } from "@/lib/cn";
 import { formatDisplayOdds } from "@/lib/format-display-odds";
 import { t } from "@/lib/i18n";
-import { RightRailFavoriteBetWidget } from "@/components/layout/right-rail-favorite-bet-widget";
-import { RightRailRegistrationFooter } from "@/components/layout/right-rail-registration-footer";
-import type { Locale, RightRailFavoriteBetsFeed } from "@/types/sportbook";
+import type { Locale } from "@/types/sportbook";
 import { BaselineOddsPanel } from "./baseline-odds-panel";
 import { StakeSettingsPanel } from "./stake-settings-panel";
 import { BetSlipSaveLoad } from "./bet-slip-save-load";
@@ -38,7 +36,9 @@ type CouponTab = "slip" | "myBets";
 
 type BetSlipPanelProps = {
   locale: Locale;
-  favoriteBetsFeed?: RightRailFavoriteBetsFeed;
+  /** Shell-composed chrome (e.g. favorite-bet widget); no layout imports inside bet-slip. */
+  emptyChrome?: ReactNode;
+  registrationFooter?: ReactNode;
   hideTabs?: boolean;
   activeTab?: CouponTab;
   style?: CSSProperties;
@@ -93,7 +93,8 @@ function CouponSettingsIcon({ className }: { className?: string }) {
 /** P8.8 — reference segmented tabs (mirrors registration chrome). */
 export function BetSlipPanel({
   locale,
-  favoriteBetsFeed,
+  emptyChrome,
+  registrationFooter,
   hideTabs = false,
   activeTab,
   style,
@@ -565,15 +566,9 @@ export function BetSlipPanel({
                   </div>
                 </SmoothCollapse>
 
-                {favoriteBetsFeed ? (
+                {emptyChrome ? (
                   <SmoothCollapse open={showEmbeddedFavoriteBet}>
-                    <div className="mt-2">
-                      <RightRailFavoriteBetWidget
-                        locale={locale}
-                        feed={favoriteBetsFeed}
-                        embedded
-                      />
-                    </div>
+                    <div className="mt-2">{emptyChrome}</div>
                   </SmoothCollapse>
                 ) : null}
 
@@ -850,7 +845,7 @@ export function BetSlipPanel({
                 <span className="tabular-nums">{potentialWinnings} INR</span>
               </div>
             </SmoothCollapse>
-            <RightRailRegistrationFooter locale={locale} />
+            {registrationFooter}
           </div>
           {settingsPhase !== "closed" ? (
             <SbPopoverCard

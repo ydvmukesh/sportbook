@@ -4,7 +4,7 @@ import { IconStarFilled } from "@tabler/icons-react";
 import { useState } from "react";
 import { SectionErrorBoundary } from "@/components/ui/section-error-boundary";
 import { SectionStatus } from "@/components/ui/section-status";
-import { loadFavoriteMatchesResource } from "@/services/favorite-matches.service";
+import { retryFavoriteMatchesResource } from "@/actions/favorite-matches.actions";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { ResourceState } from "@/lib/ui-state";
@@ -37,7 +37,7 @@ function FavoriteMatchesBody({
         stale: false,
       });
     }
-    const next = await loadFavoriteMatchesResource(locale, state);
+    const next = await retryFavoriteMatchesResource(locale, state);
     setState(next);
   }
 

@@ -4,12 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { IconChevronDown, IconWorld } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
-import { SidebarSportIcon } from "@/components/layout/sidebar-sport-icon";
+import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import { buildLocalePath } from "@/lib/locale";
 import { buildLiveChampionshipPath } from "@/lib/sports-route";
-import type { Championship, Locale } from "@/types/sportbook";
+import type { Championship, Locale, RightRailStreamTarget } from "@/types/sportbook";
 import { EventRow } from "./event-row";
 
 type ChampionshipGroupProps = {
@@ -17,6 +17,7 @@ type ChampionshipGroupProps = {
   championship: Championship;
   pinnedEventIds?: string[];
   onTogglePin?: (eventId: string) => void;
+  onOpenStream?: (item: RightRailStreamTarget) => void;
 };
 
 const SPORT_ICON_MAP: Record<string, string> = {
@@ -109,6 +110,7 @@ export function ChampionshipGroup({
   championship,
   pinnedEventIds = [],
   onTogglePin,
+  onOpenStream,
 }: ChampionshipGroupProps) {
   const [openDropdown, setOpenDropdown] = useState<{
     id: DropdownColumnId;
@@ -401,6 +403,7 @@ export function ChampionshipGroup({
               champHref={champHref}
               isPinned={pinnedEventIds.includes(event.id)}
               onTogglePin={onTogglePin}
+              onOpenStream={onOpenStream}
             />
           </li>
         ))}

@@ -48,7 +48,11 @@ export function RightRailMobileAppWidget({
     persistMobileAppPromoDismissed();
   }, []);
 
-  if (dismissSnapshot !== false || !active) {
+  if (!active) {
+    return null;
+  }
+  // NEXT-002: null = pre-sync (SSR + first paint); true = dismissed; false = show.
+  if (dismissSnapshot !== false) {
     return null;
   }
 

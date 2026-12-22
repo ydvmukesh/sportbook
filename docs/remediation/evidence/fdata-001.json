@@ -41,7 +41,7 @@
     "left-sidebar-live-menu-header.tsx",
     "left-sidebar-collapsed-rail.tsx",
     "left-sidebar-sports-menu-header.tsx — sportsEventsCount prop",
-    "right-rail.tsx, mobile-edge-rail.tsx, mobile-chrome.tsx — registrationReference",
+    "right-rail.tsx, mobile-edge-rail.tsx, mobile-chrome.tsx, sportbook-shell.tsx (tablet-header-actions + MobileHeaderActions) — registrationReference",
     "registration-widget.tsx, registration-one-click-fields.tsx, registration-phone-mega-field.tsx"
   ],
   "sportsCount": {

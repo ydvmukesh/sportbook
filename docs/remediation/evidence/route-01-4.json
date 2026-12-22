@@ -1,0 +1,31 @@
+{
+  "taskId": "ROUTE-01.4–01.6",
+  "completedAt": "2026-12-22",
+  "scope": "Locale-aware live App Router catch-all, proxy matcher from SUPPORTED_LOCALES, legacy match guard via parseLegacyLiveMatchPath; href builders already use buildLocalePath / sports-route (01.6).",
+  "routeFiles": {
+    "added": "src/app/(betting)/[locale]/live/[[...segments]]/page.tsx",
+    "removed": "src/app/(betting)/[locale]/live/[matchId]/page.tsx",
+    "localeLayout": "src/app/(betting)/[locale]/layout.tsx — isSupportedLocale + generateStaticParams (unchanged)"
+  },
+  "helpers": {
+    "liveRoutePage": "src/lib/live-route-page.ts",
+    "stub": "src/components/dashboard/live-route-infrastructure-stub.tsx"
+  },
+  "proxy": {
+    "file": "src/proxy.ts",
+    "matcher": "SUPPORTED_LOCALES → /{locale}/live/:path*",
+    "legacyGuard": "parseLegacyLiveMatchPath only; sport/champ/event segments pass through"
+  },
+  "layoutLocaleNote": {
+    "parent": "(betting)/layout.tsx still getBettingShellData(DEFAULT_LOCALE) for / home + shared provider shell (ROUTE-01.1)",
+    "localeRoutes": "Live legacy page loads getBettingShellData(locale) for match lookup; en-only today so shell props match",
+    "deferred": "Full shell feed swap on locale change without provider remount — multi-locale product gate"
+  },
+  "hrefRewiring": {
+    "status": "No hardcoded /en/ in src/components; builders from ROUTE-01.2 in use"
+  },
+  "validation": {
+    "typecheck": "run locally",
+    "tests": "tests/route-01-4-locale-routes.spec.ts; tests/next-001-error-not-found.spec.ts; tests/sports-route.spec.ts"
+  }
+}

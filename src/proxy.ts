@@ -1,36 +1,13 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import menuEn from "@/data/en/sports-menu.json";
-import { DEFAULT_LOCALE, isSupportedLocale, type Locale } from "@/lib/locale";
-import type { SportMenuNode, SportsMenuFeed } from "@/types/sportbook";
-
-const LIVE_MATCH_PATH = /^\/([^/]+)\/live\/([^/]+)\/?$/;
-
-function collectMatchIds(nodes: SportMenuNode[], ids: Set<string>): void {
-  for (const node of nodes) {
-    const matches = node.matches ?? [];
-    for (const match of matches) {
-      ids.add(match.id);
-    }
-    if (node.children) {
-      collectMatchIds(node.children, ids);
-    }
-  }
-}
-
-function collectKnownLiveMatchIds(menu: SportsMenuFeed): Set<string> {
-  const ids = new Set<string>();
-  collectMatchIds(menu.top, ids);
-  collectMatchIds(menu.categoriesAz, ids);
-  collectMatchIds(menu.play1x, ids);
-  for (const section of menu.additionalSections) {
-    collectMatchIds(section.items, ids);
-  }
-  return ids;
-}
+import { DEFAULT_LOCALE, type Locale } from "@/lib/locale";
+import { collectSportMenuMatchIds } from "@/lib/sports-menu-tree";
+import { parseLegacyLiveMatchPath } from "@/lib/sports-route";
+import type { SportsMenuFeed } from "@/types/sportbook";
 
 const KNOWN_LIVE_MATCH_IDS_BY_LOCALE: Record<Locale, Set<string>> = {
-  [DEFAULT_LOCALE]: collectKnownLiveMatchIds(menuEn as SportsMenuFeed),
+  [DEFAULT_LOCALE]: collectSportMenuMatchIds(menuEn as SportsMenuFeed),
 };
 
 function rewriteUnknownLiveMatch(request: NextRequest) {
@@ -40,31 +17,32 @@ function rewriteUnknownLiveMatch(request: NextRequest) {
 }
 
 /**
- * Unknown `/{locale}/live/[matchId]` values must keep the existing shell-free
- * not-found UI. Calling `notFound()` inside `(betting)` would wrap that UI
- * with SportbookShell, so unmatched ids and unsupported locales are rewritten
- * to a non-route path.
+ * Unknown legacy `/{locale}/live/{matchId}` values must keep the shell-free
+ * not-found UI. Sport/championship/event nested paths bypass this guard.
  */
 export function proxy(request: NextRequest) {
-  const matched = request.nextUrl.pathname.match(LIVE_MATCH_PATH);
-  if (!matched) {
+  const parsed = parseLegacyLiveMatchPath(request.nextUrl.pathname);
+  if (!parsed.ok) {
     return NextResponse.next();
   }
 
-  const locale = decodeURIComponent(matched[1] ?? "");
-  const matchId = decodeURIComponent(matched[2] ?? "");
-  if (!isSupportedLocale(locale)) {
-    return rewriteUnknownLiveMatch(request);
+  if (parsed.route.kind !== "legacy-live-match") {
+    return NextResponse.next();
   }
-
+  const { locale, matchId } = parsed.route;
   const knownIds = KNOWN_LIVE_MATCH_IDS_BY_LOCALE[locale];
-  if (knownIds.has(matchId)) {
+  if (knownIds?.has(matchId)) {
     return NextResponse.next();
   }
 
   return rewriteUnknownLiveMatch(request);
 }
 
+/**
+ * Must be a static string (or static array of strings) — Next.js cannot read
+ * `SUPPORTED_LOCALES.map(...)` at build time. Locale allowlist is enforced in
+ * `proxy()` via `parseLegacyLiveMatchPath` / route parsers, not via matcher.
+ */
 export const config = {
-  matcher: ["/:locale/live/:matchId"],
+  matcher: ["/:locale/live/:path*"],
 };

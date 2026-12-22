@@ -12,17 +12,16 @@ import {
   IconUsers,
 } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
-import { useRightRail } from "@/components/layout/right-rail-provider";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import { buildLocalePath } from "@/lib/locale";
-import type { Locale, SportEvent } from "@/types/sportbook";
+import type { Locale, RightRailStreamTarget, SportEvent } from "@/types/sportbook";
 import { EventRowControls } from "./event-row-controls";
 import { EventMarketsDrawer } from "./event-markets-drawer";
 import { EventMarketsRow } from "./event-markets-row";
 import { MatchMoreMarkets } from "./match-more-markets";
 import { MatchOddsEmpty } from "./match-odds-empty";
-import { TeamFlagIcon } from "./team-flag-icon";
+import { TeamFlagIcon } from "@/components/ui/team-flag-icon";
 
 type EventRowProps = {
   locale: Locale;
@@ -30,6 +29,7 @@ type EventRowProps = {
   champHref?: string;
   isPinned?: boolean;
   onTogglePin?: (eventId: string) => void;
+  onOpenStream?: (item: RightRailStreamTarget) => void;
 };
 
 function formatKickoff(iso: string, locale: Locale): string {
@@ -66,11 +66,11 @@ export function EventRow({
   champHref,
   isPinned,
   onTogglePin,
+  onOpenStream,
 }: EventRowProps) {
   const [showSubGames, setShowSubGames] = useState(false);
   const [showAllMarkets, setShowAllMarkets] = useState(false);
   const [openSubGameId, setOpenSubGameId] = useState<string | null>(null);
-  const { openStream } = useRightRail();
   const eventSlug = event.slug ?? event.id;
   const eventHref = champHref
     ? `${champHref}/${eventSlug}`
@@ -180,7 +180,9 @@ export function EventRow({
                       <button
                         type="button"
                         aria-label={t(locale, "match.normal.stream")}
-                        onClick={() => openStream({ id: event.id, href: eventHref })}
+                        onClick={() =>
+                          onOpenStream?.({ id: event.id, href: eventHref })
+                        }
                         className="inline-flex cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-text-primary transition-colors hover:text-scrollbar-thumb-hover"
                       >
                         <IconBrandYoutube className="size-3.5" stroke={1.75} aria-hidden />

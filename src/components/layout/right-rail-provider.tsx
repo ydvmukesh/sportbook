@@ -10,10 +10,9 @@ import {
   type ReactNode,
 } from "react";
 
-export type RightRailStreamItem = {
-  id: string;
-  href: string;
-};
+import type { RightRailStreamTarget } from "@/types/sportbook";
+
+export type RightRailStreamItem = RightRailStreamTarget;
 
 type RightRailContextValue = {
   collapsed: boolean;

@@ -1,11 +1,8 @@
 import type { ReactNode } from "react";
 import { SbTooltipProvider } from "@/components/a11y/sb-tooltip";
 import { BetSlipProvider } from "@/components/bet-slip/bet-slip-provider";
-import { FilteredBettingDashboard } from "@/components/dashboard/filtered-betting-dashboard";
-import { ExpressDaySection } from "@/components/dashboard/express-day-section";
-import { HomeHeroBlock } from "@/components/promo/home-hero-block";
 import { SportsNavProvider } from "@/components/sports/sports-nav-provider";
-import type { HomePageData, SidebarLoadState } from "@/types/sportbook";
+import type { BettingShellData, SidebarLoadState } from "@/types/sportbook";
 import {
   layoutColumnMain,
   mainColumnTrackClassName,
@@ -14,7 +11,8 @@ import { cn } from "@/lib/cn";
 import { BettingLayoutGrid } from "./betting-layout-grid";
 import { LeftSidebarGridSync } from "./left-sidebar-grid-sync";
 import { LeftSidebarProvider } from "./left-sidebar-provider";
-import { MobileBottomBar } from "./mobile-chrome";
+import { MobileBottomBar } from "./mobile-bottom-bar";
+import { MobileHeaderActions } from "./mobile-header-actions";
 import { MobileEdgeRail } from "./mobile-edge-rail";
 import { MobileIconRail } from "./mobile-icon-rail";
 import { RightRailGridSync } from "./right-rail-grid-sync";
@@ -23,9 +21,9 @@ import { RightRail } from "./right-rail";
 import { SportsSidebar } from "./sports-sidebar";
 
 type SportbookShellProps = {
-  data: HomePageData;
-  /** Optional replacement for `#main-content` on sub-routes (keeps header & sidebars identical). */
-  mainContent?: ReactNode;
+  data: BettingShellData;
+  /** Route `page.tsx` output for `#main-content` (home, live, future routes). */
+  mainContent: ReactNode;
   /** Loading / empty / error state for left & right sidebars. */
   sidebarState?: SidebarLoadState;
 };
@@ -40,12 +38,9 @@ export function SportbookShell({
     sportsMenu,
     sportsMenuLiveMeta,
     favoriteMatchesResource,
-    recommended,
+    recommendedResource,
     topCompetitions,
     topGames,
-    dashboard,
-    expressDay,
-    homeHero,
     rightRailFavoriteBets,
     rightRailMobileAppPromo,
     registrationReference,
@@ -62,6 +57,15 @@ export function SportbookShell({
                 className="relative flex min-h-full w-full flex-col bg-page pb-0 md:pb-14 lg:h-dvh lg:min-h-0 lg:overflow-hidden lg:pb-0"
               >
                 <div className="mx-auto flex w-full flex-1 flex-col lg:min-h-0">
+                  <div
+                    data-region="tablet-header-actions"
+                    className="hidden shrink-0 items-center justify-end gap-2 bg-page px-2 py-2 md:flex lg:hidden"
+                  >
+                    <MobileHeaderActions
+                      locale={locale}
+                      registrationReference={registrationReference}
+                    />
+                  </div>
                   <BettingLayoutGrid>
                     <LeftSidebarGridSync />
                     <RightRailGridSync />
@@ -71,7 +75,7 @@ export function SportbookShell({
                       menu={sportsMenu}
                       liveMeta={sportsMenuLiveMeta}
                       favoriteMatchesResource={favoriteMatchesResource}
-                      recommended={recommended}
+                      recommendedResource={recommendedResource}
                       topCompetitions={topCompetitions}
                       topGames={topGames}
                       state={sidebarState}
@@ -93,17 +97,7 @@ export function SportbookShell({
                         data-region="main-column-track"
                         className={mainColumnTrackClassName}
                       >
-                        {mainContent ?? (
-                          <>
-                            <HomeHeroBlock locale={locale} feed={homeHero} />
-                            <FilteredBettingDashboard
-                              locale={locale}
-                              feed={dashboard}
-                              sportsMenu={sportsMenu}
-                            />
-                            <ExpressDaySection locale={locale} feed={expressDay} />
-                          </>
-                        )}
+                        {mainContent}
                       </div>
                     </main>
                     <MobileEdgeRail

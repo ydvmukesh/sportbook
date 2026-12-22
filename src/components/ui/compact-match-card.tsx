@@ -10,8 +10,8 @@ import {
 } from "@tabler/icons-react";
 import Link from "next/link";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
-import { TeamFlagIcon } from "@/components/dashboard/team-flag-icon";
-import { SidebarSportIcon } from "@/components/layout/sidebar-sport-icon";
+import { TeamFlagIcon } from "@/components/ui/team-flag-icon";
+import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";

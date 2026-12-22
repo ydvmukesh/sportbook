@@ -15,12 +15,12 @@ const slideBrandAfter = cn(
   "after:bg-[var(--gradient-hero-brand-shine)]",
 );
 
-type HeroBannerSlideProps = {
+type HeroBannerProps = {
   locale: Locale;
   hero: HeroBannerData;
 };
 
-export function HeroBannerSlide({ locale, hero }: HeroBannerSlideProps) {
+export function HeroBanner({ locale, hero }: HeroBannerProps) {
   const title = t(locale, hero.titleKey);
   const subtitle = t(locale, hero.subtitleKey);
 

@@ -9,8 +9,8 @@
       "extraMarketsCount": 3,
       "events": [
         {
-          "id": "evt-bbl-1",
-          "slug": "780838110-sydney-thunder-sydney-sixers",
+          "id": "781665469",
+          "slug": "781665469-sydney-sixers-melbourne-renegades",
           "championshipId": "big-bash-league",
           "startTime": "2026-12-19T07:30:00.000Z",
           "isLive": true,
@@ -39,9 +39,9 @@
           "hasNewMarkets": true,
           "subGames": [
             { "id": "2nd-innings", "labelKey": "match.normal.subGame2ndInnings", "extraMarketsCount": 10 },
-            { "id": "quick-events", "labelKey": "match.normal.subGameQuickEvents", "extraMarketsCount": 0 },
+            { "id": "781658019", "labelKey": "match.normal.subGameQuickEvents", "extraMarketsCount": 0 },
             { "id": "quick-events-2nd-innings", "labelKey": "match.normal.subGameQuickEvents2ndInnings", "extraMarketsCount": 8 },
-            { "id": "stats", "labelKey": "match.normal.subGameStats", "extraMarketsCount": 0 },
+            { "id": "781665417", "labelKey": "match.normal.subGameStats", "extraMarketsCount": 0 },
             { "id": "stats-2nd-innings", "labelKey": "match.normal.subGameStats2ndInnings", "extraMarketsCount": 48 }
           ]
         }

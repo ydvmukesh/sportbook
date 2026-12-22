@@ -1,5 +1,5 @@
 import type { ExpressDayFeed, Locale } from "@/types/sportbook";
-import { ExpressDayPanelCard } from "./express-day-panel";
+import { ExpressDayPanel } from "./express-day-panel";
 
 type ExpressDaySectionProps = {
   locale: Locale;
@@ -14,7 +14,7 @@ export function ExpressDaySection({ locale, feed }: ExpressDaySectionProps) {
         data-ui="express-panels-grid"
       >
         {feed.panels.map((panel) => (
-          <ExpressDayPanelCard key={panel.id} locale={locale} panel={panel} />
+          <ExpressDayPanel key={panel.id} locale={locale} panel={panel} />
         ))}
       </div>
     </section>

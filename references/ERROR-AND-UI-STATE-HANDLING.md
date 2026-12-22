@@ -2,18 +2,20 @@
 
 Standing convention for loading, empty, error, pending, and retry. Reuse this instead of inventing per-section state machines. Visual locks in [`USER-CORRECTIONS.md`](USER-CORRECTIONS.md) still win on appearance.
 
+**Phase 6 matrix (failure kind → route vs section vs action):** [`docs/error-handling.md`](../docs/error-handling.md).
+
 ## Existing solutions to reuse
 
 | Need | Reuse |
 |---|---|
 | Route render / not-found | `src/app/error.tsx`, `global-error.tsx`, `not-found.tsx`, `AppStatusScreen` (NEXT-001) |
-| Hydration-safe client storage | `useSyncExternalStore` patterns from NEXT-002 |
+| Hydration-safe client storage | `useSyncExternalStore` patterns from NEXT-002 — see [`docs/state-management.md`](../docs/state-management.md) §3–§4 |
 | Sidebar / rail loading | `LeftSidebar*Skeleton`, `RightRail*Skeleton` |
 | Sidebar / rail empty and error | `LeftSidebarStatusCard`, `RightRailStatusCard`, `SidebarLoadState` |
 | Inline / button loading | `SbLoadingDots`, `SbButton` `loading` |
 | Actions | `SbButton` |
 | Copy | `src/messages/en.json` via `t()` |
-| Data access | Existing repositories and `getHomePageData` |
+| Data access | Repositories and services on the server; client section retry via `src/actions/*` server actions |
 
 Do not replace these with a second global loader or a new state library.
 

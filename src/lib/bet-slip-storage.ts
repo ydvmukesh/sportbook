@@ -30,23 +30,74 @@ export type SavedCouponSnapshot = {
   selections: BetSelection[];
 };
 
-export function readSavedCoupon(): SavedCouponSnapshot | null {
+function isNonEmptyString(value: unknown): value is string {
+  return typeof value === "string" && value.length > 0;
+}
+
+function isFiniteOdds(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value) && value > 0;
+}
+
+/** REL-001 — structural validation for persisted slip rows. */
+export function isValidBetSelection(value: unknown): value is BetSelection {
+  if (!value || typeof value !== "object") return false;
+  const row = value as Record<string, unknown>;
+  if (!isNonEmptyString(row.id)) return false;
+  if (!isNonEmptyString(row.eventId)) return false;
+  if (!isNonEmptyString(row.homeNameKey)) return false;
+  if (!isNonEmptyString(row.awayNameKey)) return false;
+  if (!isNonEmptyString(row.outcomeLabelKey)) return false;
+  if (!isFiniteOdds(row.odds)) return false;
+  if (row.trend !== undefined && row.trend !== "up" && row.trend !== "down") {
+    return false;
+  }
+  if (row.isLive !== undefined && typeof row.isLive !== "boolean") return false;
+  if (row.blocked !== undefined && typeof row.blocked !== "boolean") return false;
+  if (row.expired !== undefined && typeof row.expired !== "boolean") return false;
+  if (row.scoreText !== undefined && typeof row.scoreText !== "string") return false;
+  return true;
+}
+
+/** Drops invalid rows; never throws. */
+export function sanitizeBetSelections(items: unknown): BetSelection[] {
+  if (!Array.isArray(items)) return [];
+  const valid: BetSelection[] = [];
+  for (const item of items) {
+    if (isValidBetSelection(item)) {
+      valid.push(item);
+    }
+  }
+  return valid;
+}
+
+/** Parse stored JSON; malformed payloads return null. Invalid rows are dropped. */
+export function parseSavedCouponSnapshot(raw: string): SavedCouponSnapshot | null {
   try {
-    const raw = safeGetItem(STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as SavedCouponSnapshot;
-    if (!Array.isArray(parsed.selections)) return null;
-    return parsed;
+    const parsed = JSON.parse(raw) as unknown;
+    if (!parsed || typeof parsed !== "object") return null;
+    const record = parsed as Record<string, unknown>;
+    if (!isNonEmptyString(record.savedAt)) return null;
+    const selections = sanitizeBetSelections(record.selections);
+    if (selections.length === 0) return null;
+    return { savedAt: record.savedAt, selections };
   } catch {
     return null;
   }
 }
 
+export function readSavedCoupon(): SavedCouponSnapshot | null {
+  const raw = safeGetItem(STORAGE_KEY);
+  if (!raw) return null;
+  return parseSavedCouponSnapshot(raw);
+}
+
 export function writeSavedCoupon(selections: BetSelection[]): void {
   if (typeof window === "undefined") return;
+  const sanitized = sanitizeBetSelections(selections);
+  if (sanitized.length === 0) return;
   const snapshot: SavedCouponSnapshot = {
     savedAt: new Date().toISOString(),
-    selections,
+    selections: sanitized,
   };
   safeSetItem(STORAGE_KEY, JSON.stringify(snapshot));
   notifySavedCouponChanged();

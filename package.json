@@ -2,6 +2,9 @@
   "name": "sportbook",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22.12.0 <23"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -15,8 +18,10 @@
     "test:p8-intake": "playwright test tests/reference-compare/user-intake-crop.spec.ts --project=desktop-reference",
     "verify": "npm run check && npm run test:integration && npm run test:reference-compare",
     "check:css-vars": "node scripts/check-css-vars.mjs",
+    "check:import-boundaries": "node scripts/check-import-boundaries.mjs",
+    "check:traceability-v2": "node scripts/audit/validate-traceability-v2.mjs",
     "test:token-baseline": "node scripts/token-computed-baseline.mjs",
-    "check": "npm run check:css-vars && npm run lint && npm run typecheck && npm run build"
+    "check": "npm run check:css-vars && npm run check:import-boundaries && npm run lint && npm run typecheck && npm run build"
   },
   "dependencies": {
     "@radix-ui/react-scroll-area": "^1.4.3",

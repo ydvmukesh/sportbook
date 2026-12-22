@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { SidebarSportIcon } from "@/components/layout/sidebar-sport-icon";
+import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { CompactMatchCard } from "@/components/ui/compact-match-card";
 import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import {

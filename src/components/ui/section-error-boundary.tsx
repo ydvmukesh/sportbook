@@ -12,6 +12,7 @@ type SectionErrorBoundaryProps = {
 
 type SectionErrorBoundaryState = {
   hasError: boolean;
+  resetKey: number;
 };
 
 /** Isolates unexpected render errors to one section. Request failures stay in explicit state. */
@@ -19,9 +20,9 @@ export class SectionErrorBoundary extends Component<
   SectionErrorBoundaryProps,
   SectionErrorBoundaryState
 > {
-  state: SectionErrorBoundaryState = { hasError: false };
+  state: SectionErrorBoundaryState = { hasError: false, resetKey: 0 };
 
-  static getDerivedStateFromError(): SectionErrorBoundaryState {
+  static getDerivedStateFromError(): Partial<SectionErrorBoundaryState> {
     return { hasError: true };
   }
 
@@ -31,7 +32,11 @@ export class SectionErrorBoundary extends Component<
 
   render() {
     if (!this.state.hasError) {
-      return this.props.children;
+      return (
+        <div key={this.state.resetKey} data-ui="section-error-boundary-child">
+          {this.props.children}
+        </div>
+      );
     }
 
     return (
@@ -47,7 +52,10 @@ export class SectionErrorBoundary extends Component<
           stale: false,
         }}
         onRetry={() => {
-          this.setState({ hasError: false });
+          this.setState((prev) => ({
+            hasError: false,
+            resetKey: prev.resetKey + 1,
+          }));
           this.props.onRetry?.();
         }}
       />

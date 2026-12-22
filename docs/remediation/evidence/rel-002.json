@@ -1,0 +1,14 @@
+{
+  "taskId": "REL-002",
+  "completedAt": "2026-12-22",
+  "scope": "Markets drawer persistence prefix + validation + legacy migrate",
+  "files": {
+    "storage": "src/lib/markets-drawer-storage.ts",
+    "consumer": "src/components/dashboard/event-markets-drawer.tsx"
+  },
+  "keys": {
+    "current": "sportbook:markets-drawer:v1",
+    "legacy": "sb_markets_drawer_state_v1"
+  },
+  "validation": "tests/rel-002-markets-drawer-storage.spec.ts"
+}

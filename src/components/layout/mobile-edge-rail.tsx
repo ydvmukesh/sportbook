@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { BetSlipPanel } from "@/components/bet-slip/bet-slip-panel";
+import { RightRailBetSlipBand } from "@/components/layout/right-rail-bet-slip-band";
 import { RegistrationWidget } from "@/components/registration/registration-widget";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
 import { BottomSheet, SheetOverlay } from "@/components/layout/mobile-sheet";
@@ -81,7 +81,7 @@ export function MobileEdgeRail({
             onClose={() => setSlipOpen(false)}
             locale={locale}
           >
-            <BetSlipPanel locale={locale} />
+            <RightRailBetSlipBand locale={locale} showRegistrationFooter />
           </BottomSheet>
         </SheetOverlay>
       ) : null}

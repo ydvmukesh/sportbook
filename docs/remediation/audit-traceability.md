@@ -7,7 +7,7 @@ This register maps every original audit finding to its proposed v2 MASTER record
 - [08 roadmap](../audit/08-consolidated-remediation-roadmap.md)
 - Step 08B corrections.
 
-**The v1 → v2 correction is not applied to the historical files.** That is task [DOC-001](master-task-register.md#doc-001--step-08-erratum-and-traceability-v2), which is still pending. Until then, this register is the reconciled reference and v1 stays as the historical record.
+**v1 → v2 machine correction:** [DOC-001](master-task-register.md#doc-001--step-08-erratum-and-traceability-v2) completed 2026-12-22 — see [`traceability.v2.json`](../audit/evidence/08/traceability.v2.json) and Step 08 §26 errata. v1 [`traceability.json`](../audit/evidence/08/traceability.json) remains the historical Step 08 artifact; this register is still the reconciled disposition reference.
 
 ## 1. Counts (computed in memory from `traceability.json` plus the Step 08B dispositions)
 
@@ -77,8 +77,8 @@ A finding's MASTER cluster never overrides its own disposition (see §4, SEC-011
 
 ## 5. Unresolved contradictions (documented; not fixed in this step)
 
-1. The v1 `traceability.json` and the 08 report still show the corrupted MASTER-013 and the 46/34 placeholders. **Owner of the fix:** DOC-001, which is pending.
-2. Some 08 report decisions are superseded by this register, for example UX-006 marked "FIX_NOW / P1" and QA-014 marked P1, and the generator's default P2/DEFER on 140 single-finding rows. The 08 report is not edited here; DOC-001 adds errata.
+1. The v1 `traceability.json` and §1–25 of the 08 report still show the corrupted MASTER-013 and placeholder titles — **historical only**. v2 and §26 errata document the correction (DOC-001 complete).
+2. Some 08 report decisions are superseded by this register, for example UX-006 marked "FIX_NOW / P1" and QA-014 marked P1. §26 errata points here; sections 1–25 are not rewritten.
 3. Evidence status: only the findings marked VERIFIED_CURRENT were re-checked against current source. Every VERIFIED_HISTORICAL finding must be re-confirmed at its task's gate step 6. The new commit `56e01ec` and the uncommitted P8.41 changes landed after most audits.
 4. Titles are not repeated here. The v1 titles for the 46 06c2/07 findings are placeholders, so use the register tables in `06c2-accessibility-ux.md` and `07-testing-quality-assurance.md`.
 

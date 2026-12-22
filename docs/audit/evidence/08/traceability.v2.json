@@ -1,0 +1,3894 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22",
+  "v1Artifact": "traceability.json",
+  "reconciledFrom": "docs/remediation/audit-traceability.md",
+  "gitHead": "9a01362464f4eef7269f153aaa80121c1fe49f82",
+  "originalFindingCount": 191,
+  "supplementaryFindingCount": 1,
+  "masterCount": 157,
+  "originalToMaster": {
+    "ARCH-001": "MASTER-154",
+    "ARCH-002": "MASTER-009",
+    "ARCH-003": "MASTER-032",
+    "ARCH-004": "MASTER-033",
+    "ARCH-005": "MASTER-034",
+    "ARCH-006": "MASTER-035",
+    "ARCH-007": "MASTER-036",
+    "ARCH-008": "MASTER-037",
+    "ARCH-009": "MASTER-003",
+    "ARCH-010": "MASTER-002",
+    "ARCH-011": "MASTER-004",
+    "ARCH-012": "MASTER-038",
+    "ARCH-013": "MASTER-008",
+    "ARCH-014": "MASTER-039",
+    "ARCH-015": "MASTER-040",
+    "ARCH-016": "MASTER-041",
+    "ARCH-017": "MASTER-042",
+    "ARCH-018": "MASTER-001",
+    "ARCH-019": "MASTER-043",
+    "ARCH-020": "MASTER-044",
+    "ARCH-021": "MASTER-154",
+    "ARCH-022": "MASTER-045",
+    "DS-001": "MASTER-154",
+    "DS-002": "MASTER-064",
+    "DS-003": "MASTER-065",
+    "DS-004": "MASTER-066",
+    "DS-005": "MASTER-067",
+    "DS-006": "MASTER-068",
+    "DS-007": "MASTER-069",
+    "DS-008": "MASTER-070",
+    "DS-009": "MASTER-071",
+    "DS-010": "MASTER-072",
+    "DS-011": "MASTER-010",
+    "DS-012": "MASTER-073",
+    "DS-013": "MASTER-074",
+    "DS-014": "MASTER-075",
+    "DS-015": "MASTER-076",
+    "DS-016": "MASTER-077",
+    "DS-017": "MASTER-078",
+    "DS-018": "MASTER-079",
+    "DS-019": "MASTER-080",
+    "DS-020": "MASTER-081",
+    "DS-021": "MASTER-082",
+    "DS-022": "MASTER-083",
+    "LAY-001": "MASTER-154",
+    "LAY-002": "MASTER-010",
+    "LAY-003": "MASTER-084",
+    "LAY-004": "MASTER-154",
+    "LAY-005": "MASTER-085",
+    "LAY-006": "MASTER-086",
+    "LAY-007": "MASTER-087",
+    "LAY-008": "MASTER-088",
+    "LAY-009": "MASTER-089",
+    "LAY-010": "MASTER-090",
+    "LAY-011": "MASTER-091",
+    "LAY-012": "MASTER-092",
+    "LAY-013": "MASTER-093",
+    "LAY-014": "MASTER-094",
+    "LAY-015": "MASTER-095",
+    "LAY-016": "MASTER-096",
+    "LAY-017": "MASTER-097",
+    "LAY-018": "MASTER-098",
+    "LAY-019": "MASTER-099",
+    "LAY-020": "MASTER-003",
+    "DATA-001": "MASTER-046",
+    "DATA-002": "MASTER-047",
+    "DATA-003": "MASTER-048",
+    "DATA-004": "MASTER-049",
+    "DATA-005": "MASTER-050",
+    "DATA-006": "MASTER-051",
+    "DATA-007": "MASTER-009",
+    "DATA-008": "MASTER-052",
+    "DATA-009": "MASTER-001",
+    "DATA-010": "MASTER-053",
+    "DATA-011": "MASTER-054",
+    "DATA-012": "MASTER-055",
+    "DATA-013": "MASTER-056",
+    "DATA-014": "MASTER-057",
+    "DATA-015": "MASTER-058",
+    "DATA-016": "MASTER-059",
+    "DATA-017": "MASTER-060",
+    "DATA-018": "MASTER-061",
+    "DATA-019": "MASTER-062",
+    "DATA-020": "MASTER-154",
+    "DATA-021": "MASTER-063",
+    "DATA-022": "MASTER-156",
+    "DATA-023": "MASTER-155",
+    "PERF-001": "MASTER-100",
+    "PERF-002": "MASTER-101",
+    "PERF-003": "MASTER-102",
+    "PERF-004": "MASTER-103",
+    "PERF-005": "MASTER-154",
+    "PERF-006": "MASTER-104",
+    "PERF-007": "MASTER-105",
+    "PERF-008": "MASTER-106",
+    "PERF-009": "MASTER-107",
+    "PERF-010": "MASTER-108",
+    "PERF-011": "MASTER-109",
+    "PERF-012": "MASTER-110",
+    "PERF-013": "MASTER-111",
+    "PERF-014": "MASTER-154",
+    "PERF-015": "MASTER-112",
+    "PERF-016": "MASTER-113",
+    "PERF-017": "MASTER-114",
+    "PERF-018": "MASTER-154",
+    "PERF-019": "MASTER-115",
+    "PERF-020": "MASTER-116",
+    "SEC-001": "MASTER-128",
+    "SEC-002": "MASTER-129",
+    "SEC-003": "MASTER-001",
+    "SEC-004": "MASTER-001",
+    "SEC-005": "MASTER-003",
+    "SEC-006": "MASTER-008",
+    "SEC-007": "MASTER-005",
+    "SEC-008": "MASTER-130",
+    "SEC-009": "MASTER-004",
+    "SEC-010": "MASTER-004",
+    "SEC-011": "MASTER-001",
+    "SEC-012": "MASTER-131",
+    "SEC-013": "MASTER-002",
+    "SEC-014": "MASTER-004",
+    "SEC-015": "MASTER-132",
+    "SEC-016": "MASTER-133",
+    "SEC-017": "MASTER-134",
+    "SEC-018": "MASTER-135",
+    "SEC-019": "MASTER-136",
+    "SEC-020": "MASTER-137",
+    "SEC-021": "MASTER-156",
+    "SEC-022": "MASTER-154",
+    "SEC-023": "MASTER-154",
+    "SEC-024": "MASTER-154",
+    "SEC-025": "MASTER-154",
+    "SEC-026": "MASTER-138",
+    "SEC-027": "MASTER-139",
+    "SEO-001": "MASTER-140",
+    "SEO-002": "MASTER-141",
+    "SEO-003": "MASTER-007",
+    "SEO-004": "MASTER-142",
+    "SEO-005": "MASTER-143",
+    "SEO-006": "MASTER-144",
+    "SEO-007": "MASTER-145",
+    "SEO-008": "MASTER-146",
+    "SEO-009": "MASTER-147",
+    "SEO-010": "MASTER-148",
+    "A11Y-001": "MASTER-013",
+    "A11Y-002": "MASTER-014",
+    "A11Y-003": "MASTER-015",
+    "A11Y-004": "MASTER-016",
+    "A11Y-005": "MASTER-007",
+    "A11Y-006": "MASTER-011",
+    "A11Y-007": "MASTER-011",
+    "A11Y-008": "MASTER-017",
+    "A11Y-009": "MASTER-018",
+    "A11Y-010": "MASTER-019",
+    "A11Y-011": "MASTER-020",
+    "A11Y-012": "MASTER-021",
+    "A11Y-013": "MASTER-022",
+    "A11Y-014": "MASTER-155",
+    "A11Y-015": "MASTER-023",
+    "A11Y-016": "MASTER-024",
+    "A11Y-017": "MASTER-154",
+    "A11Y-018": "MASTER-025",
+    "A11Y-019": "MASTER-026",
+    "A11Y-020": "MASTER-027",
+    "A11Y-021": "MASTER-028",
+    "A11Y-022": "MASTER-029",
+    "A11Y-023": "MASTER-030",
+    "A11Y-024": "MASTER-031",
+    "UX-001": "MASTER-149",
+    "UX-002": "MASTER-150",
+    "UX-003": "MASTER-151",
+    "UX-004": "MASTER-152",
+    "UX-005": "MASTER-153",
+    "UX-006": "MASTER-012",
+    "UX-007": "MASTER-154",
+    "UX-008": "MASTER-155",
+    "QA-001": "MASTER-117",
+    "QA-002": "MASTER-005",
+    "QA-003": "MASTER-118",
+    "QA-004": "MASTER-006",
+    "QA-005": "MASTER-119",
+    "QA-006": "MASTER-008",
+    "QA-007": "MASTER-012",
+    "QA-008": "MASTER-120",
+    "QA-009": "MASTER-121",
+    "QA-010": "MASTER-122",
+    "QA-011": "MASTER-123",
+    "QA-012": "MASTER-124",
+    "QA-013": "MASTER-125",
+    "QA-014": "MASTER-126",
+    "QA-015": "MASTER-127"
+  },
+  "supplementaryToMaster": {
+    "S08A-001": "MASTER-157"
+  },
+  "findings": [
+    {
+      "id": "A11Y-001",
+      "title": "Market header `aria-hidden=\"true\"` but focusable children",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-013",
+      "disposition": "TASK",
+      "taskId": "ACCESS-003",
+      "specialist": "SP-09",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "A11Y-002",
+      "title": "`SmoothCollapse` leaves focusables in hidden panels",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-014",
+      "disposition": "TASK",
+      "taskId": "ACCESS-001",
+      "specialist": "SP-09",
+      "evidenceStatus": "VERIFIED_CURRENT"
+    },
+    {
+      "id": "A11Y-003",
+      "title": "`SbScrollSelect` missing Escape dismissal",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-015",
+      "disposition": "TASK",
+      "taskId": "ACCESS-002",
+      "specialist": "SP-09",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "A11Y-004",
+      "title": "Clear slip dialog — background focusable, no trap",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-016",
+      "disposition": "TASK",
+      "taskId": "ACCESS-004",
+      "specialist": "SP-09",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "A11Y-005",
+      "title": "Home route missing `h1` (see SEO-003)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-007",
+      "disposition": "TASK",
+      "taskId": "ACCESS-005",
+      "specialist": "SP-09",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "A11Y-006",
+      "title": "CTA green vs white text below 4.5:1 (reference lock)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-011",
+      "disposition": "OWNER_DECISION (OD-01)",
+      "taskId": null,
+      "specialist": "SP-09",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "A11Y-007",
+      "title": "Muted legal/sidebar text below 4.5:1",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-011",
+      "disposition": "OWNER_DECISION (OD-01)",
+      "taskId": null,
+      "specialist": "SP-09",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "A11Y-008",
+      "title": "Segmented tabs lack arrow-key pattern",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-017",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-09",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "A11Y-009",
+      "title": "Hero autoplay without pause; 6px dots",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-018",
+      "disposition": "OWNER_DECISION (OD-09)",
+      "taskId": null,
+      "specialist": "SP-09",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "A11Y-010",
+      "title": "Small icon-only targets (14–22 px) in match rows / hero",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-019",
+      "disposition": "OWNER_DECISION (OD-09)",
+      "taskId": null,
+      "specialist": "SP-09",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "A11Y-011",
+      "title": "Odds trend colors fail contrast; non-color cue partial",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-020",
+      "disposition": "OWNER_DECISION (OD-01)",
+      "taskId": null,
+      "specialist": "SP-09",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "A11Y-012",
+      "title": "Collapse controls call `blur()` after activate",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-021",
+      "disposition": "TASK",
+      "taskId": "ACCESS-007",
+      "specialist": "SP-09",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "A11Y-013",
+      "title": "`SbScrollArea` often without accessible name",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-022",
+      "disposition": "TASK",
+      "taskId": "ACCESS-007",
+      "specialist": "SP-09",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "A11Y-014",
+      "title": "Phone country `listbox` not implemented",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-155",
+      "disposition": "MOCK",
+      "taskId": null,
+      "specialist": "SP-09",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "A11Y-015",
+      "title": "Hardcoded English loading label (`SbButton`)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-023",
+      "disposition": "TASK",
+      "taskId": "I18N-001",
+      "specialist": "SP-12",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "A11Y-016",
+      "title": "`Express day` hardcoded `aria-label` English",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-024",
+      "disposition": "TASK",
+      "taskId": "I18N-001",
+      "specialist": "SP-12",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "A11Y-017",
+      "title": "Team crest `role=\"img\"` pattern",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-154",
+      "disposition": "PRESERVE",
+      "taskId": null,
+      "specialist": "SP-09",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "A11Y-018",
+      "title": "04B “two Escape” on odds-change",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-025",
+      "disposition": "TASK",
+      "taskId": "ACCESS-006",
+      "specialist": "SP-09",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "A11Y-019",
+      "title": "Skip-link remains at **left −9999px** when focused in Cursor CDP; Collapse outline computed but not visible in capture — real Chrome not tested",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-026",
+      "disposition": "TASK",
+      "taskId": "ACCESS-006",
+      "specialist": "SP-09",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "A11Y-020",
+      "title": "Express crest `alt=\"\"` — decorative if names adjacent",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-027",
+      "disposition": "TASK",
+      "taskId": "ACCESS-006",
+      "specialist": "SP-09",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "A11Y-021",
+      "title": "LIVE All/stream lack pressed/current semantics",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-028",
+      "disposition": "TASK",
+      "taskId": "ACCESS-007",
+      "specialist": "SP-09",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "A11Y-022",
+      "title": "Mock country button implies popup",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-029",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-09",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "A11Y-023",
+      "title": "Trend state relies partly on hue",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-030",
+      "disposition": "OWNER_DECISION (OD-01)",
+      "taskId": null,
+      "specialist": "SP-09",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "A11Y-024",
+      "title": "Carousel autoplay / pause",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-031",
+      "disposition": "OWNER_DECISION (OD-09)",
+      "taskId": null,
+      "specialist": "SP-09",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "ARCH-001",
+      "title": "Page → service → repository → JSON direction",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-154",
+      "disposition": "PRESERVE",
+      "taskId": null,
+      "specialist": "SP-01",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "ARCH-002",
+      "title": "Direct JSON imports in client modules",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-009",
+      "disposition": "TASK",
+      "taskId": "FDATA-001",
+      "specialist": "SP-07",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "ARCH-003",
+      "title": "Live route loads unused home-main feeds",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-032",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-01",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "ARCH-004",
+      "title": "Shell owns home-feature composition",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-033",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-01",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "ARCH-005",
+      "title": "Bet slip depends on right-rail layout widgets",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-034",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-01",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "ARCH-006",
+      "title": "Match row opens right-rail streams",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-035",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-01",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "ARCH-007",
+      "title": "Shared lib imports a client provider type",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-036",
+      "disposition": "TASK",
+      "taskId": "REACT-001",
+      "specialist": "SP-03",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "ARCH-008",
+      "title": "Collapse state mirrored through DOM attributes",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-037",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-01",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "ARCH-009",
+      "title": "Mobile app promo hydration from localStorage",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-003",
+      "disposition": "TASK",
+      "taskId": "NEXT-002",
+      "specialist": "SP-02",
+      "evidenceStatus": "VERIFIED_CURRENT"
+    },
+    {
+      "id": "ARCH-010",
+      "title": "Saved coupon snapshot initialized from localStorage",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-002",
+      "disposition": "TASK",
+      "taskId": "NEXT-002",
+      "specialist": "SP-02",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "ARCH-011",
+      "title": "Markets drawer restores localStorage on mount",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-004",
+      "disposition": "TASK",
+      "taskId": "REL-002",
+      "specialist": "SP-11",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "ARCH-012",
+      "title": "Providers remount on route change",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-038",
+      "disposition": "OWNER_DECISION (OD-13)",
+      "taskId": null,
+      "specialist": "SP-01",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "ARCH-013",
+      "title": "Live Suspense fallback is null; no route error/loading files",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-008",
+      "disposition": "TASK",
+      "taskId": "NEXT-001",
+      "specialist": "SP-02",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "ARCH-014",
+      "title": "Repository JSON assertions and en-only guard",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-039",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-01",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "ARCH-015",
+      "title": "Shared types in one file",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-040",
+      "disposition": "PRESERVE",
+      "taskId": null,
+      "specialist": "SP-01",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "ARCH-016",
+      "title": "Deprecated ExpressDayBundle unused",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-041",
+      "disposition": "TASK",
+      "taskId": "REACT-001",
+      "specialist": "SP-03",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "ARCH-017",
+      "title": "Presentational modules marked client without client APIs",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-042",
+      "disposition": "TASK",
+      "taskId": "NEXT-003",
+      "specialist": "SP-02",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "ARCH-018",
+      "title": "Coupon write lacks storage failure handling",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-001",
+      "disposition": "TASK",
+      "taskId": "REL-001",
+      "specialist": "SP-11",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "ARCH-019",
+      "title": "Hardcoded locale `\"en\"` at both routes",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-043",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-01",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "ARCH-020",
+      "title": "cacheComponents enabled without local use cache",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-044",
+      "disposition": "TASK",
+      "taskId": "OPT-002",
+      "specialist": "SP-10",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "ARCH-021",
+      "title": "No circular dependency found on audited paths",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-154",
+      "disposition": "PRESERVE",
+      "taskId": null,
+      "specialist": "SP-01",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "ARCH-022",
+      "title": "API client absent",
+      "source": "02-frontend-architecture.md",
+      "master": "MASTER-045",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-01",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DATA-001",
+      "title": "Live counts are a separate static pair, duplicated in client UI",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-046",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-07",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DATA-002",
+      "title": "SPORTS header event count is hardcoded in JSX",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-047",
+      "disposition": "TASK",
+      "taskId": "FDATA-001",
+      "specialist": "SP-07",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DATA-003",
+      "title": "Live match detail resolves sports-menu nodes, not dashboard events",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-048",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-07",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DATA-004",
+      "title": "Markets drawer owns hardcoded mock markets outside repositories",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-049",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-07",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DATA-005",
+      "title": "Odds display formatting is duplicated and inconsistent",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-050",
+      "disposition": "TASK",
+      "taskId": "FDATA-002",
+      "specialist": "SP-07",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DATA-006",
+      "title": "`getHomePageData` `Promise.all` fails the whole route",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-051",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-07",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DATA-007",
+      "title": "ARCH-002 smallest ownership correction",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-009",
+      "disposition": "TASK",
+      "taskId": "FDATA-001",
+      "specialist": "SP-07",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DATA-008",
+      "title": "Registration lists have no shared types",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-052",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-07",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DATA-009",
+      "title": "Saved coupon restore trusts asserted selection objects",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-001",
+      "disposition": "TASK",
+      "taskId": "REL-001",
+      "specialist": "SP-11",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DATA-010",
+      "title": "Event row invents default sub-games when feed omits them",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-053",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-07",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DATA-011",
+      "title": "Live fallback copy bypasses i18n",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-054",
+      "disposition": "TASK",
+      "taskId": "I18N-001",
+      "specialist": "SP-12",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DATA-012",
+      "title": "Identifier namespaces differ across feeds",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-055",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-07",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DATA-013",
+      "title": "Score and date representations are mixed",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-056",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-07",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DATA-014",
+      "title": "Slip money uses hardcoded INR and mock max stake",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-057",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-07",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DATA-015",
+      "title": "Registration validation messages exist but are unused",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-058",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-07",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DATA-016",
+      "title": "Load-coupon code field does not load by code",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-059",
+      "disposition": "OWNER_DECISION (OD-12)",
+      "taskId": null,
+      "specialist": "SP-07",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DATA-017",
+      "title": "Express add-to-slip stores market key as outcome key",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-060",
+      "disposition": "TASK",
+      "taskId": "FDATA-003",
+      "specialist": "SP-07",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DATA-018",
+      "title": "Hero empty state also hides game cards",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-061",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-07",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DATA-019",
+      "title": "Sports time filter does not filter data",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-062",
+      "disposition": "OWNER_DECISION (OD-03)",
+      "taskId": null,
+      "specialist": "SP-07",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DATA-020",
+      "title": "Current repository / service seam is suitable for mock data",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-154",
+      "disposition": "PRESERVE",
+      "taskId": null,
+      "specialist": "SP-07",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DATA-021",
+      "title": "Runtime validation is absent and deferred",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-063",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-07",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DATA-022",
+      "title": "Caching and real-time strategy deferred",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-156",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-07",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DATA-023",
+      "title": "Place-bet action is not wired",
+      "source": "05-data-api-readiness.md",
+      "master": "MASTER-155",
+      "disposition": "MOCK",
+      "taskId": null,
+      "specialist": "SP-07",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DS-001",
+      "title": "Three-layer token pipeline for the current brand",
+      "source": "03-design-system.md",
+      "master": "MASTER-154",
+      "disposition": "PRESERVE",
+      "taskId": null,
+      "specialist": "SP-04",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DS-002",
+      "title": "`data-theme=\"default\"` does not isolate a theme",
+      "source": "03-design-system.md",
+      "master": "MASTER-064",
+      "disposition": "TASK",
+      "taskId": "THEME-001",
+      "specialist": "SP-05",
+      "evidenceStatus": "VERIFIED_CURRENT"
+    },
+    {
+      "id": "DS-003",
+      "title": "Semantic tokens declared only on `:root`",
+      "source": "03-design-system.md",
+      "master": "MASTER-065",
+      "disposition": "TASK",
+      "taskId": "THEME-001",
+      "specialist": "SP-05",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DS-004",
+      "title": "`bg-white` / `text-white` bypass tokens",
+      "source": "03-design-system.md",
+      "master": "MASTER-066",
+      "disposition": "TASK",
+      "taskId": "THEME-002",
+      "specialist": "SP-05",
+      "evidenceStatus": "VERIFIED_CURRENT"
+    },
+    {
+      "id": "DS-005",
+      "title": "Raw hex gradients in TSX",
+      "source": "03-design-system.md",
+      "master": "MASTER-067",
+      "disposition": "TASK",
+      "taskId": "TOKEN-001",
+      "specialist": "SP-04",
+      "evidenceStatus": "VERIFIED_CURRENT"
+    },
+    {
+      "id": "DS-006",
+      "title": "Undefined secondary column-gap mapping",
+      "source": "03-design-system.md",
+      "master": "MASTER-068",
+      "disposition": "TASK",
+      "taskId": "TOKEN-003",
+      "specialist": "SP-04",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DS-007",
+      "title": "Primary emphasis documentation mismatch",
+      "source": "03-design-system.md",
+      "master": "MASTER-069",
+      "disposition": "TASK",
+      "taskId": "DOC-003",
+      "specialist": "SP-15",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DS-008",
+      "title": "`text-lg` not remapped to 16px",
+      "source": "03-design-system.md",
+      "master": "MASTER-070",
+      "disposition": "OWNER_DECISION (OD-05)",
+      "taskId": null,
+      "specialist": "SP-04",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DS-009",
+      "title": "`SbButton` `sm` is 28px",
+      "source": "03-design-system.md",
+      "master": "MASTER-071",
+      "disposition": "OWNER_DECISION (OD-06)",
+      "taskId": null,
+      "specialist": "SP-04",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DS-010",
+      "title": "Header and collapsed-rail documentation drift",
+      "source": "03-design-system.md",
+      "master": "MASTER-072",
+      "disposition": "TASK",
+      "taskId": "DOC-003",
+      "specialist": "SP-15",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DS-011",
+      "title": "Scrollbar comment and unverified 3px gap",
+      "source": "03-design-system.md",
+      "master": "MASTER-010",
+      "disposition": "TASK",
+      "taskId": "CSS-001",
+      "specialist": "SP-06",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DS-012",
+      "title": "Clear-slip width utility unmapped",
+      "source": "03-design-system.md",
+      "master": "MASTER-073",
+      "disposition": "TASK",
+      "taskId": "TOKEN-003",
+      "specialist": "SP-04",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DS-013",
+      "title": "Dead or unused theme tokens",
+      "source": "03-design-system.md",
+      "master": "MASTER-074",
+      "disposition": "TASK",
+      "taskId": "TOKEN-003",
+      "specialist": "SP-04",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DS-014",
+      "title": "Hardcoded elevation shadows and navy RGB",
+      "source": "03-design-system.md",
+      "master": "MASTER-075",
+      "disposition": "TASK",
+      "taskId": "TOKEN-001",
+      "specialist": "SP-04",
+      "evidenceStatus": "VERIFIED_CURRENT"
+    },
+    {
+      "id": "DS-015",
+      "title": "Validation does not protect theme rules",
+      "source": "03-design-system.md",
+      "master": "MASTER-076",
+      "disposition": "TASK",
+      "taskId": "TOKEN-002",
+      "specialist": "SP-04",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DS-016",
+      "title": "No shared input primitive",
+      "source": "03-design-system.md",
+      "master": "MASTER-077",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-04",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DS-017",
+      "title": "Status color set is incomplete",
+      "source": "03-design-system.md",
+      "master": "MASTER-078",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-04",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DS-018",
+      "title": "`cn()` merge groups omit custom utilities",
+      "source": "03-design-system.md",
+      "master": "MASTER-079",
+      "disposition": "TASK",
+      "taskId": "TOKEN-005",
+      "specialist": "SP-04",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DS-019",
+      "title": "Portal theme scope is html-only",
+      "source": "03-design-system.md",
+      "master": "MASTER-080",
+      "disposition": "TASK",
+      "taskId": "THEME-001",
+      "specialist": "SP-05",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DS-020",
+      "title": "Fixed SVG asset colors",
+      "source": "03-design-system.md",
+      "master": "MASTER-081",
+      "disposition": "TASK",
+      "taskId": "TOKEN-001",
+      "specialist": "SP-04",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DS-021",
+      "title": "Express color tokens unused by express UI",
+      "source": "03-design-system.md",
+      "master": "MASTER-082",
+      "disposition": "TASK",
+      "taskId": "TOKEN-003",
+      "specialist": "SP-04",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "DS-022",
+      "title": "Comment drift on secondary hover hex",
+      "source": "03-design-system.md",
+      "master": "MASTER-083",
+      "disposition": "TASK",
+      "taskId": "TOKEN-003",
+      "specialist": "SP-04",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "LAY-001",
+      "title": "Responsive three-contract shell",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-154",
+      "disposition": "PRESERVE",
+      "taskId": null,
+      "specialist": "SP-06",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "LAY-002",
+      "title": "Scrollbar gap is not 3px",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-010",
+      "disposition": "TASK",
+      "taskId": "CSS-001",
+      "specialist": "SP-06",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "LAY-003",
+      "title": "Scrollbar size token is 4px",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-084",
+      "disposition": "PRESERVE",
+      "taskId": null,
+      "specialist": "SP-06",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "LAY-004",
+      "title": "Shared Radix ScrollArea",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-154",
+      "disposition": "PRESERVE",
+      "taskId": null,
+      "specialist": "SP-06",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "LAY-005",
+      "title": "Grid collapse sync after paint",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-085",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-06",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "LAY-006",
+      "title": "Auto-collapse after mount and media overwrite",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-086",
+      "disposition": "TASK",
+      "taskId": "CSS-001",
+      "specialist": "SP-06",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "LAY-007",
+      "title": "Document-global grid querySelector",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-087",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-06",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "LAY-008",
+      "title": "100vh height model",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-088",
+      "disposition": "TASK",
+      "taskId": "CSS-001",
+      "specialist": "SP-06",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "LAY-009",
+      "title": "Header measurement on documentElement",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-089",
+      "disposition": "TASK",
+      "taskId": "CSS-001",
+      "specialist": "SP-06",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "LAY-010",
+      "title": "Stale 12px / 8px gap comment",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-090",
+      "disposition": "TASK",
+      "taskId": "TOKEN-003",
+      "specialist": "SP-04",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "LAY-011",
+      "title": "Left/right scrollbar compensation asymmetry",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-091",
+      "disposition": "TASK",
+      "taskId": "CSS-001",
+      "specialist": "SP-06",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "LAY-012",
+      "title": "Nested bet-slip ScrollArea",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-092",
+      "disposition": "TASK",
+      "taskId": "CSS-001",
+      "specialist": "SP-06",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "LAY-013",
+      "title": "Sidebar skeletons unreachable",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-093",
+      "disposition": "TASK",
+      "taskId": "NEXT-001",
+      "specialist": "SP-02",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "LAY-014",
+      "title": "Live Suspense fallback null",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-094",
+      "disposition": "TASK",
+      "taskId": "NEXT-001",
+      "specialist": "SP-02",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "LAY-015",
+      "title": "No main-column skeleton",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-095",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-06",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "LAY-016",
+      "title": "Iframe not blocked, not contracted",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-096",
+      "disposition": "OWNER_DECISION (OD-02)",
+      "taskId": null,
+      "specialist": "SP-06",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "LAY-017",
+      "title": "Mobile icon rail bypasses SbScrollArea",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-097",
+      "disposition": "TASK",
+      "taskId": "CSS-001",
+      "specialist": "SP-06",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "LAY-018",
+      "title": "Tablet interim widths",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-098",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-06",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "LAY-019",
+      "title": "Collapsed rail token 32px",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-099",
+      "disposition": "PRESERVE",
+      "taskId": null,
+      "specialist": "SP-06",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "LAY-020",
+      "title": "Promo hydration still open",
+      "source": "04a-layout-architecture.md",
+      "master": "MASTER-003",
+      "disposition": "TASK",
+      "taskId": "NEXT-002",
+      "specialist": "SP-02",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "PERF-001",
+      "title": "`priority` hero image is not in the initial render — **CONFIRMED INEFFICIENCY**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-100",
+      "disposition": "TASK",
+      "taskId": "OPT-001",
+      "specialist": "SP-10",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "PERF-002",
+      "title": "One WebP is 63.5 % of runtime source bytes — **MEASUREMENT REQUIRED**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-101",
+      "disposition": "TASK",
+      "taskId": "OPT-002",
+      "specialist": "SP-10",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "PERF-003",
+      "title": "25 runtime SVGs have no literal reference — **OPTIONAL IMPROVEMENT** (hygiene)",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-102",
+      "disposition": "TASK",
+      "taskId": "OPT-003",
+      "specialist": "SP-10",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "PERF-004",
+      "title": "Raster crests use the `next/image` optimizer path — **MEASUREMENT REQUIRED**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-103",
+      "disposition": "TASK",
+      "taskId": "OPT-002",
+      "specialist": "SP-10",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "PERF-005",
+      "title": "Sport icons use native `<img>` — **SUITABLE IMPLEMENTATION**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-154",
+      "disposition": "PRESERVE",
+      "taskId": null,
+      "specialist": "SP-10",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "PERF-006",
+      "title": "Sports-menu data serialized into a Client Component prop — **MEASUREMENT REQUIRED**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-104",
+      "disposition": "TASK",
+      "taskId": "OPT-002",
+      "specialist": "SP-10",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "PERF-007",
+      "title": "Entire message catalog reachable from client chunks — **POTENTIAL PERFORMANCE RISK**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-105",
+      "disposition": "TASK",
+      "taskId": "OPT-002",
+      "specialist": "SP-10",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "PERF-008",
+      "title": "Per-group always-on scroll listener with layout reads — **POTENTIAL PERFORMANCE RISK**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-106",
+      "disposition": "TASK",
+      "taskId": "OPT-002",
+      "specialist": "SP-10",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "PERF-009",
+      "title": "Capture-phase scroll listener on the collapsed right-rail edge — **POTENTIAL PERFORMANCE RISK**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-107",
+      "disposition": "TASK",
+      "taskId": "OPT-002",
+      "specialist": "SP-10",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "PERF-010",
+      "title": "Bet-slip context fan-out — **POTENTIAL PERFORMANCE RISK**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-108",
+      "disposition": "TASK",
+      "taskId": "OPT-002",
+      "specialist": "SP-10",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "PERF-011",
+      "title": "A Radix `Tooltip.Root` per control/odds cell — **MEASUREMENT REQUIRED**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-109",
+      "disposition": "TASK",
+      "taskId": "OPT-002",
+      "specialist": "SP-10",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "PERF-012",
+      "title": "Eagerly imported, conditionally rendered features — **OPTIONAL IMPROVEMENT**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-110",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-10",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "PERF-013",
+      "title": "Layout-affecting animations in the bet slip and collapses — **POTENTIAL PERFORMANCE RISK**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-111",
+      "disposition": "TASK",
+      "taskId": "OPT-002",
+      "specialist": "SP-10",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "PERF-014",
+      "title": "Shadows, gradients, filters, reduced motion — **SUITABLE IMPLEMENTATION**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-154",
+      "disposition": "PRESERVE",
+      "taskId": null,
+      "specialist": "SP-10",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "PERF-015",
+      "title": "Roboto configuration and unloaded weights — **SUITABLE IMPLEMENTATION / MEASUREMENT REQUIRED**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-112",
+      "disposition": "PRESERVE",
+      "taskId": null,
+      "specialist": "SP-10",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "PERF-016",
+      "title": "CSS `mask-image` icons fetched at first paint — **MEASUREMENT REQUIRED**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-113",
+      "disposition": "TASK",
+      "taskId": "OPT-002",
+      "specialist": "SP-10",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "PERF-017",
+      "title": "Caching/prefetch configuration effect unverifiable — **INSUFFICIENT EVIDENCE**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-114",
+      "disposition": "TASK",
+      "taskId": "OPT-002",
+      "specialist": "SP-10",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "PERF-018",
+      "title": "Dependency set — **SUITABLE IMPLEMENTATION**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-154",
+      "disposition": "PRESERVE",
+      "taskId": null,
+      "specialist": "SP-10",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "PERF-019",
+      "title": "Sidebar-collapse state→DOM-attribute synchronization — **MEASUREMENT REQUIRED**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-115",
+      "disposition": "TASK",
+      "taskId": "OPT-002",
+      "specialist": "SP-10",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "PERF-020",
+      "title": "List/virtualization — **INSUFFICIENT EVIDENCE**",
+      "source": "06a1-static-performance.md",
+      "master": "MASTER-116",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-10",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "QA-001",
+      "title": "No unit/component test runner (Vitest/Jest/RTL) — all quality rides on Playwright + static scripts",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-117",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-13",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "QA-002",
+      "title": "CI runs **build + full e2e** only; omits lint, typecheck, `check:css-vars`",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-005",
+      "disposition": "TASK",
+      "taskId": "CI-001",
+      "specialist": "SP-14",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "QA-003",
+      "title": "`npm run verify` / `check` not run in Step 07 because `check` includes **build** (user lock)",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-118",
+      "disposition": "NOT_APPLICABLE",
+      "taskId": null,
+      "specialist": "SP-13",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "QA-004",
+      "title": "P7 (+ `phase3-interactions`) expect **Lakers**; **`express-day.json` @ HEAD** has no Lakers leg since **7df95f6+**; express bundle **does** add legs",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-006",
+      "disposition": "TASK",
+      "taskId": "TEST-001",
+      "specialist": "SP-13",
+      "evidenceStatus": "VERIFIED_CURRENT"
+    },
+    {
+      "id": "QA-005",
+      "title": "No Playwright for toolbar **sport hover dropdown**, **champ flyout**, or P8.37 placement logic",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-119",
+      "disposition": "TASK",
+      "taskId": "TEST-003",
+      "specialist": "SP-13",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "QA-006",
+      "title": "No error-boundary tests — `error.tsx` / `not-found.tsx` absent",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-008",
+      "disposition": "TASK",
+      "taskId": "NEXT-001",
+      "specialist": "SP-02",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "QA-007",
+      "title": "**UX-006** (empty copy with selections) not automated",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-012",
+      "disposition": "TASK",
+      "taskId": "TEST-002",
+      "specialist": "SP-13",
+      "evidenceStatus": "REQUIRES_REVALIDATION"
+    },
+    {
+      "id": "QA-008",
+      "title": "Time filter / calendar — manual **06C.2** only",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-120",
+      "disposition": "TASK",
+      "taskId": "TEST-004",
+      "specialist": "SP-13",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "QA-009",
+      "title": "`test:reference-compare` and `visual-home` not executed this step",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-121",
+      "disposition": "TASK",
+      "taskId": "CSS-001",
+      "specialist": "SP-06",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "QA-010",
+      "title": "Playwright browsers missing in fresh agent sandbox until `npx playwright install chromium`",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-122",
+      "disposition": "NOT_APPLICABLE",
+      "taskId": null,
+      "specialist": "SP-13",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "QA-011",
+      "title": "Popover/portal focus traps and tooltip timing lack automated assertions",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-123",
+      "disposition": "TASK",
+      "taskId": "ACCESS-004",
+      "specialist": "SP-09",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "QA-012",
+      "title": "Toolbar hover close timers — future E2E may flake without clock control",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-124",
+      "disposition": "TASK",
+      "taskId": "TEST-003",
+      "specialist": "SP-13",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "QA-013",
+      "title": "No API contract / MSW layer for repository swap",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-125",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-13",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "QA-014",
+      "title": "ESLint **3 warnings** (unused import, `no-img-element`) — gates still pass",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-126",
+      "disposition": "TASK",
+      "taskId": "REACT-001",
+      "specialist": "SP-03",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "QA-015",
+      "title": "`foundation.spec.ts` runs on **`chromium` only** — skipped on `desktop-reference` subset",
+      "source": "07-testing-quality-assurance.md",
+      "master": "MASTER-127",
+      "disposition": "TASK",
+      "taskId": "TEST-005",
+      "specialist": "SP-13",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEC-001",
+      "title": "Repository does not configure security headers",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-128",
+      "disposition": "OWNER_DECISION (OD-02)",
+      "taskId": null,
+      "specialist": "SP-11",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEC-002",
+      "title": "Framing and embed policy are undecided",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-129",
+      "disposition": "OWNER_DECISION (OD-02)",
+      "taskId": null,
+      "specialist": "SP-11",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEC-003",
+      "title": "Saved coupon restore trusts asserted selection objects",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-001",
+      "disposition": "TASK",
+      "taskId": "REL-001",
+      "specialist": "SP-11",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEC-004",
+      "title": "Coupon write and clear lack storage failure handling",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-001",
+      "disposition": "TASK",
+      "taskId": "REL-001",
+      "specialist": "SP-11",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEC-005",
+      "title": "Promo dismiss reads localStorage during render",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-003",
+      "disposition": "TASK",
+      "taskId": "NEXT-002",
+      "specialist": "SP-02",
+      "evidenceStatus": "VERIFIED_CURRENT"
+    },
+    {
+      "id": "SEC-006",
+      "title": "App Router error and not-found files are absent",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-008",
+      "disposition": "TASK",
+      "taskId": "NEXT-001",
+      "specialist": "SP-02",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEC-007",
+      "title": "CI omits lint, typecheck, and CSS-var checks",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-005",
+      "disposition": "TASK",
+      "taskId": "CI-001",
+      "specialist": "SP-14",
+      "evidenceStatus": "VERIFIED_CURRENT"
+    },
+    {
+      "id": "SEC-008",
+      "title": "Dependency advisory status is unverified",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-130",
+      "disposition": "TASK",
+      "taskId": "REL-003",
+      "specialist": "SP-11",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEC-009",
+      "title": "Markets drawer restore validates persisted state only in part",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-004",
+      "disposition": "TASK",
+      "taskId": "REL-002",
+      "specialist": "SP-11",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEC-010",
+      "title": "Drawer storage key does not use the sportbook prefix",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-004",
+      "disposition": "TASK",
+      "taskId": "REL-002",
+      "specialist": "SP-11",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEC-011",
+      "title": "Typed slip code does not drive Load",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-001",
+      "disposition": "OWNER_DECISION (OD-12)",
+      "taskId": null,
+      "specialist": "SP-11",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEC-012",
+      "title": "Feed URLs and image sources are not allowlisted",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-131",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-11",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEC-013",
+      "title": "Coupon snapshot initializes from localStorage",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-002",
+      "disposition": "TASK",
+      "taskId": "NEXT-002",
+      "specialist": "SP-02",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEC-014",
+      "title": "Markets drawer restores localStorage on mount",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-004",
+      "disposition": "TASK",
+      "taskId": "REL-002",
+      "specialist": "SP-11",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEC-015",
+      "title": "Node engine and package manager are unpinned",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-132",
+      "disposition": "TASK",
+      "taskId": "CI-002",
+      "specialist": "SP-14",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEC-016",
+      "title": "No dependency update automation",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-133",
+      "disposition": "TASK",
+      "taskId": "REL-003",
+      "specialist": "SP-11",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEC-017",
+      "title": "Production deployment and header config are unknown",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-134",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-11",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEC-018",
+      "title": "Cross-origin iframe storage is unverified",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-135",
+      "disposition": "OWNER_DECISION (OD-02)",
+      "taskId": null,
+      "specialist": "SP-11",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEC-019",
+      "title": "Sidebar and rail error UI is unreachable on current routes",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-136",
+      "disposition": "TASK",
+      "taskId": "NEXT-001",
+      "specialist": "SP-02",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEC-020",
+      "title": "Application runtime config validation is absent",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-137",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-11",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEC-021",
+      "title": "Backend auth, real registration, and wagering are absent",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-156",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-11",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEC-022",
+      "title": "React text rendering and absence of HTML sinks",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-154",
+      "disposition": "PRESERVE",
+      "taskId": null,
+      "specialist": "SP-11",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEC-023",
+      "title": "Env files are ignored and none are present",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-154",
+      "disposition": "PRESERVE",
+      "taskId": null,
+      "specialist": "SP-11",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEC-024",
+      "title": "Lockfile and CI npm ci",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-154",
+      "disposition": "PRESERVE",
+      "taskId": null,
+      "specialist": "SP-11",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEC-025",
+      "title": "TypeScript strict mode",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-154",
+      "disposition": "PRESERVE",
+      "taskId": null,
+      "specialist": "SP-11",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEC-026",
+      "title": "Blank-target rel helper",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-138",
+      "disposition": "PRESERVE",
+      "taskId": null,
+      "specialist": "SP-11",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEC-027",
+      "title": "Promo and drawer storage writes fail soft",
+      "source": "06b-security-production-readiness.md",
+      "master": "MASTER-139",
+      "disposition": "PRESERVE",
+      "taskId": null,
+      "specialist": "SP-11",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEO-001",
+      "title": "Shared root title and description on every route",
+      "source": "06c1-seo-internationalization.md",
+      "master": "MASTER-140",
+      "disposition": "TASK",
+      "taskId": "THEME-003",
+      "specialist": "SP-05",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEO-002",
+      "title": "No robots, sitemap, canonical, or social metadata",
+      "source": "06c1-seo-internationalization.md",
+      "master": "MASTER-141",
+      "disposition": "OWNER_DECISION (OD-02)",
+      "taskId": null,
+      "specialist": "SP-12",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEO-003",
+      "title": "Home route has no h1",
+      "source": "06c1-seo-internationalization.md",
+      "master": "MASTER-007",
+      "disposition": "TASK",
+      "taskId": "ACCESS-005",
+      "specialist": "SP-09",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEO-004",
+      "title": "Crawlable links target missing or mis-captured routes",
+      "source": "06c1-seo-internationalization.md",
+      "master": "MASTER-142",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-12",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEO-005",
+      "title": "Unknown matchId renders fallback instead of not-found",
+      "source": "06c1-seo-internationalization.md",
+      "master": "MASTER-143",
+      "disposition": "TASK",
+      "taskId": "NEXT-001",
+      "specialist": "SP-02",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEO-006",
+      "title": "Brand and metadata are not centrally configurable",
+      "source": "06c1-seo-internationalization.md",
+      "master": "MASTER-144",
+      "disposition": "TASK",
+      "taskId": "THEME-003",
+      "specialist": "SP-05",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEO-007",
+      "title": "Indexing ownership for standalone vs iframe is undecided",
+      "source": "06c1-seo-internationalization.md",
+      "master": "MASTER-145",
+      "disposition": "OWNER_DECISION (OD-02)",
+      "taskId": null,
+      "specialist": "SP-12",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEO-008",
+      "title": "Mock preventDefault links remain in HTML",
+      "source": "06c1-seo-internationalization.md",
+      "master": "MASTER-146",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-12",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEO-009",
+      "title": "Decorative empty image alt text",
+      "source": "06c1-seo-internationalization.md",
+      "master": "MASTER-147",
+      "disposition": "TASK",
+      "taskId": "ACCESS-006",
+      "specialist": "SP-09",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "SEO-010",
+      "title": "Structured data absent",
+      "source": "06c1-seo-internationalization.md",
+      "master": "MASTER-148",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-12",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "UX-001",
+      "title": "Duplicate expand controls on deck rows",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-149",
+      "disposition": "OWNER_DECISION (OD-11)",
+      "taskId": null,
+      "specialist": "SP-08",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "UX-002",
+      "title": "LIVE/SPORTS vs registration tabs behave similarly but live subfilters differ",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-150",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-08",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "UX-003",
+      "title": "Loading text not from `common.normal.loading`",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-151",
+      "disposition": "TASK",
+      "taskId": "I18N-001",
+      "specialist": "SP-12",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "UX-004",
+      "title": "Collapsed right-rail actions lean on hover",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-152",
+      "disposition": "DEFERRED",
+      "taskId": null,
+      "specialist": "SP-08",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "UX-005",
+      "title": "Time filter submenus mouse-enter only",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-153",
+      "disposition": "OWNER_DECISION (OD-03)",
+      "taskId": null,
+      "specialist": "SP-08",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "UX-006",
+      "title": "When slip has selections, empty-state copy can still appear in band text (observed mixed DOM text)",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-012",
+      "disposition": "TASK",
+      "taskId": "TEST-002",
+      "specialist": "SP-13",
+      "evidenceStatus": "REQUIRES_REVALIDATION"
+    },
+    {
+      "id": "UX-007",
+      "title": "Mock registration success `role=\"status\"`",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-154",
+      "disposition": "PRESERVE",
+      "taskId": null,
+      "specialist": "SP-08",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    },
+    {
+      "id": "UX-008",
+      "title": "Submit/register does not persist",
+      "source": "06c2-accessibility-ux.md",
+      "master": "MASTER-155",
+      "disposition": "MOCK",
+      "taskId": null,
+      "specialist": "SP-08",
+      "evidenceStatus": "VERIFIED_HISTORICAL"
+    }
+  ],
+  "supplementaryFindings": [
+    {
+      "id": "S08A-001",
+      "title": "Step 08A review: `#7599b8` declared 3 times in `primitives.css` (~lines 40, 44, 47)",
+      "source": "audit-traceability.md §7",
+      "master": "MASTER-157",
+      "disposition": "TASK",
+      "taskId": "TOKEN-004",
+      "specialist": "SP-04",
+      "evidenceStatus": "VERIFIED_CURRENT"
+    }
+  ],
+  "masters": {
+    "MASTER-154": {
+      "category": "Preserve",
+      "finding": "Suitable mock-stage implementation bundle (Step 08B split)",
+      "priority": "P3",
+      "decision": "PRESERVE",
+      "phase": "—",
+      "validity": "VERIFIED_HISTORICAL",
+      "originalIds": [
+        "A11Y-017",
+        "ARCH-001",
+        "ARCH-021",
+        "DATA-020",
+        "DS-001",
+        "LAY-001",
+        "LAY-004",
+        "PERF-005",
+        "PERF-014",
+        "PERF-018",
+        "SEC-022",
+        "SEC-023",
+        "SEC-024",
+        "SEC-025",
+        "UX-007"
+      ]
+    },
+    "MASTER-009": {
+      "category": "Architecture",
+      "finding": "Direct JSON imports in client modules",
+      "priority": "P1",
+      "decision": "FIX_BEFORE_API_INTEGRATION",
+      "phase": "P7",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "ARCH-002",
+        "DATA-007"
+      ]
+    },
+    "MASTER-032": {
+      "category": "ARCH",
+      "finding": "Live route loads unused home-main feeds",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "ARCH-003"
+      ]
+    },
+    "MASTER-033": {
+      "category": "ARCH",
+      "finding": "Shell owns home-feature composition",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "ARCH-004"
+      ]
+    },
+    "MASTER-034": {
+      "category": "ARCH",
+      "finding": "Bet slip depends on right-rail layout widgets",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "ARCH-005"
+      ]
+    },
+    "MASTER-035": {
+      "category": "ARCH",
+      "finding": "Match row opens right-rail streams",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "ARCH-006"
+      ]
+    },
+    "MASTER-036": {
+      "category": "ARCH",
+      "finding": "Shared lib imports a client provider type",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "ARCH-007"
+      ]
+    },
+    "MASTER-037": {
+      "category": "ARCH",
+      "finding": "Collapse state mirrored through DOM attributes",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "ARCH-008"
+      ]
+    },
+    "MASTER-003": {
+      "category": "Architecture",
+      "finding": "Promo dismiss reads localStorage during render (hydration mismatch)",
+      "priority": "P1",
+      "decision": "FIX_BEFORE_PRODUCTION",
+      "phase": "P2-P9",
+      "validity": "VERIFIED_CURRENT",
+      "originalIds": [
+        "ARCH-009",
+        "LAY-020",
+        "SEC-005"
+      ]
+    },
+    "MASTER-002": {
+      "category": "Architecture",
+      "finding": "Coupon snapshot initialized from localStorage on client",
+      "priority": "P2",
+      "decision": "FIX_AFTER_ACTIVE_FEATURE",
+      "phase": "P2",
+      "validity": "VERIFIED_CURRENT",
+      "originalIds": [
+        "ARCH-010",
+        "SEC-013"
+      ]
+    },
+    "MASTER-004": {
+      "category": "Security",
+      "finding": "Markets drawer persistence key/validation incomplete",
+      "priority": "P2",
+      "decision": "REFACTOR",
+      "phase": "P7",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "ARCH-011",
+        "SEC-009",
+        "SEC-010",
+        "SEC-014"
+      ]
+    },
+    "MASTER-038": {
+      "category": "ARCH",
+      "finding": "Providers remount on route change",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "ARCH-012"
+      ]
+    },
+    "MASTER-008": {
+      "category": "Security",
+      "finding": "No App Router error/not-found/loading routes",
+      "priority": "P1",
+      "decision": "FIX_BEFORE_PRODUCTION",
+      "phase": "P9",
+      "validity": "VERIFIED_CURRENT",
+      "originalIds": [
+        "ARCH-013",
+        "QA-006",
+        "SEC-006"
+      ]
+    },
+    "MASTER-039": {
+      "category": "ARCH",
+      "finding": "Repository JSON assertions and en-only guard",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "ARCH-014"
+      ]
+    },
+    "MASTER-040": {
+      "category": "ARCH",
+      "finding": "Shared types in one file",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "ARCH-015"
+      ]
+    },
+    "MASTER-041": {
+      "category": "ARCH",
+      "finding": "Deprecated ExpressDayBundle unused",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "ARCH-016"
+      ]
+    },
+    "MASTER-042": {
+      "category": "ARCH",
+      "finding": "Presentational modules marked client without client APIs",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "ARCH-017"
+      ]
+    },
+    "MASTER-001": {
+      "category": "Security/Data",
+      "finding": "Coupon localStorage restore/write lacks shape validation and storage error handling",
+      "priority": "P1",
+      "decision": "FIX_BEFORE_PRODUCTION",
+      "phase": "P2-P7",
+      "validity": "VERIFIED_CURRENT",
+      "originalIds": [
+        "ARCH-018",
+        "DATA-009",
+        "SEC-003",
+        "SEC-004",
+        "SEC-011"
+      ]
+    },
+    "MASTER-043": {
+      "category": "ARCH",
+      "finding": "Hardcoded locale `\"en\"` at both routes",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "ARCH-019"
+      ]
+    },
+    "MASTER-044": {
+      "category": "ARCH",
+      "finding": "cacheComponents enabled without local use cache",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "ARCH-020"
+      ]
+    },
+    "MASTER-045": {
+      "category": "ARCH",
+      "finding": "API client absent",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "ARCH-022"
+      ]
+    },
+    "MASTER-064": {
+      "category": "DS",
+      "finding": "`data-theme=\"default\"` does not isolate a theme",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DS-002"
+      ]
+    },
+    "MASTER-065": {
+      "category": "DS",
+      "finding": "Semantic tokens declared only on `:root`",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DS-003"
+      ]
+    },
+    "MASTER-066": {
+      "category": "DS",
+      "finding": "`bg-white` / `text-white` bypass tokens",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DS-004"
+      ]
+    },
+    "MASTER-067": {
+      "category": "DS",
+      "finding": "Raw hex gradients in TSX",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DS-005"
+      ]
+    },
+    "MASTER-068": {
+      "category": "DS",
+      "finding": "Undefined secondary column-gap mapping",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DS-006"
+      ]
+    },
+    "MASTER-069": {
+      "category": "DS",
+      "finding": "Primary emphasis documentation mismatch",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DS-007"
+      ]
+    },
+    "MASTER-070": {
+      "category": "DS",
+      "finding": "`text-lg` not remapped to 16px",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DS-008"
+      ]
+    },
+    "MASTER-071": {
+      "category": "DS",
+      "finding": "`SbButton` `sm` is 28px",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DS-009"
+      ]
+    },
+    "MASTER-072": {
+      "category": "DS",
+      "finding": "Header and collapsed-rail documentation drift",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DS-010"
+      ]
+    },
+    "MASTER-010": {
+      "category": "Layout/DS",
+      "finding": "Scrollbar content gap not 3px (owner lock)",
+      "priority": "P2",
+      "decision": "REVALIDATE",
+      "phase": "P5",
+      "validity": "REQUIRES_REVALIDATION",
+      "originalIds": [
+        "DS-011",
+        "LAY-002"
+      ]
+    },
+    "MASTER-073": {
+      "category": "DS",
+      "finding": "Clear-slip width utility unmapped",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DS-012"
+      ]
+    },
+    "MASTER-074": {
+      "category": "DS",
+      "finding": "Dead or unused theme tokens",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DS-013"
+      ]
+    },
+    "MASTER-075": {
+      "category": "DS",
+      "finding": "Hardcoded elevation shadows and navy RGB",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DS-014"
+      ]
+    },
+    "MASTER-076": {
+      "category": "DS",
+      "finding": "Validation does not protect theme rules",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DS-015"
+      ]
+    },
+    "MASTER-077": {
+      "category": "DS",
+      "finding": "No shared input primitive",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DS-016"
+      ]
+    },
+    "MASTER-078": {
+      "category": "DS",
+      "finding": "Status color set is incomplete",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DS-017"
+      ]
+    },
+    "MASTER-079": {
+      "category": "DS",
+      "finding": "`cn()` merge groups omit custom utilities",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DS-018"
+      ]
+    },
+    "MASTER-080": {
+      "category": "DS",
+      "finding": "Portal theme scope is html-only",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DS-019"
+      ]
+    },
+    "MASTER-081": {
+      "category": "DS",
+      "finding": "Fixed SVG asset colors",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DS-020"
+      ]
+    },
+    "MASTER-082": {
+      "category": "DS",
+      "finding": "Express color tokens unused by express UI",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DS-021"
+      ]
+    },
+    "MASTER-083": {
+      "category": "DS",
+      "finding": "Comment drift on secondary hover hex",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DS-022"
+      ]
+    },
+    "MASTER-084": {
+      "category": "LAY",
+      "finding": "Scrollbar size token is 4px",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "LAY-003"
+      ]
+    },
+    "MASTER-085": {
+      "category": "LAY",
+      "finding": "Grid collapse sync after paint",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "LAY-005"
+      ]
+    },
+    "MASTER-086": {
+      "category": "LAY",
+      "finding": "Auto-collapse after mount and media overwrite",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "LAY-006"
+      ]
+    },
+    "MASTER-087": {
+      "category": "LAY",
+      "finding": "Document-global grid querySelector",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "LAY-007"
+      ]
+    },
+    "MASTER-088": {
+      "category": "LAY",
+      "finding": "100vh height model",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "LAY-008"
+      ]
+    },
+    "MASTER-089": {
+      "category": "LAY",
+      "finding": "Header measurement on documentElement",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "LAY-009"
+      ]
+    },
+    "MASTER-090": {
+      "category": "LAY",
+      "finding": "Stale 12px / 8px gap comment",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "LAY-010"
+      ]
+    },
+    "MASTER-091": {
+      "category": "LAY",
+      "finding": "Left/right scrollbar compensation asymmetry",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "LAY-011"
+      ]
+    },
+    "MASTER-092": {
+      "category": "LAY",
+      "finding": "Nested bet-slip ScrollArea",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "LAY-012"
+      ]
+    },
+    "MASTER-093": {
+      "category": "LAY",
+      "finding": "Sidebar skeletons unreachable",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "LAY-013"
+      ]
+    },
+    "MASTER-094": {
+      "category": "LAY",
+      "finding": "Live Suspense fallback null",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "LAY-014"
+      ]
+    },
+    "MASTER-095": {
+      "category": "LAY",
+      "finding": "No main-column skeleton",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "LAY-015"
+      ]
+    },
+    "MASTER-096": {
+      "category": "LAY",
+      "finding": "Iframe not blocked, not contracted",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "LAY-016"
+      ]
+    },
+    "MASTER-097": {
+      "category": "LAY",
+      "finding": "Mobile icon rail bypasses SbScrollArea",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "LAY-017"
+      ]
+    },
+    "MASTER-098": {
+      "category": "LAY",
+      "finding": "Tablet interim widths",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "LAY-018"
+      ]
+    },
+    "MASTER-099": {
+      "category": "LAY",
+      "finding": "Collapsed rail token 32px",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "LAY-019"
+      ]
+    },
+    "MASTER-046": {
+      "category": "DATA",
+      "finding": "Live counts are a separate static pair, duplicated in client UI",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DATA-001"
+      ]
+    },
+    "MASTER-047": {
+      "category": "DATA",
+      "finding": "SPORTS header event count is hardcoded in JSX",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DATA-002"
+      ]
+    },
+    "MASTER-048": {
+      "category": "DATA",
+      "finding": "Live match detail resolves sports-menu nodes, not dashboard events",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DATA-003"
+      ]
+    },
+    "MASTER-049": {
+      "category": "DATA",
+      "finding": "Markets drawer owns hardcoded mock markets outside repositories",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DATA-004"
+      ]
+    },
+    "MASTER-050": {
+      "category": "DATA",
+      "finding": "Odds display formatting is duplicated and inconsistent",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DATA-005"
+      ]
+    },
+    "MASTER-051": {
+      "category": "DATA",
+      "finding": "`getHomePageData` `Promise.all` fails the whole route",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DATA-006"
+      ]
+    },
+    "MASTER-052": {
+      "category": "DATA",
+      "finding": "Registration lists have no shared types",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DATA-008"
+      ]
+    },
+    "MASTER-053": {
+      "category": "DATA",
+      "finding": "Event row invents default sub-games when feed omits them",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DATA-010"
+      ]
+    },
+    "MASTER-054": {
+      "category": "DATA",
+      "finding": "Live fallback copy bypasses i18n",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DATA-011"
+      ]
+    },
+    "MASTER-055": {
+      "category": "DATA",
+      "finding": "Identifier namespaces differ across feeds",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DATA-012"
+      ]
+    },
+    "MASTER-056": {
+      "category": "DATA",
+      "finding": "Score and date representations are mixed",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DATA-013"
+      ]
+    },
+    "MASTER-057": {
+      "category": "DATA",
+      "finding": "Slip money uses hardcoded INR and mock max stake",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DATA-014"
+      ]
+    },
+    "MASTER-058": {
+      "category": "DATA",
+      "finding": "Registration validation messages exist but are unused",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DATA-015"
+      ]
+    },
+    "MASTER-059": {
+      "category": "DATA",
+      "finding": "Load-coupon code field does not load by code",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DATA-016"
+      ]
+    },
+    "MASTER-060": {
+      "category": "DATA",
+      "finding": "Express add-to-slip stores market key as outcome key",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DATA-017"
+      ]
+    },
+    "MASTER-061": {
+      "category": "DATA",
+      "finding": "Hero empty state also hides game cards",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DATA-018"
+      ]
+    },
+    "MASTER-062": {
+      "category": "DATA",
+      "finding": "Sports time filter does not filter data",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DATA-019"
+      ]
+    },
+    "MASTER-063": {
+      "category": "DATA",
+      "finding": "Runtime validation is absent and deferred",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "DATA-021"
+      ]
+    },
+    "MASTER-156": {
+      "category": "Deferred",
+      "finding": "Deferred by design / product non-goal bundle (Step 08B split)",
+      "priority": "P3",
+      "decision": "DEFERRED",
+      "phase": "—",
+      "validity": "VERIFIED_HISTORICAL",
+      "originalIds": [
+        "DATA-022",
+        "SEC-021"
+      ]
+    },
+    "MASTER-155": {
+      "category": "Mock",
+      "finding": "Intentional mock-only behaviour bundle (Step 08B split)",
+      "priority": "P3",
+      "decision": "MOCK",
+      "phase": "—",
+      "validity": "VERIFIED_HISTORICAL",
+      "originalIds": [
+        "A11Y-014",
+        "DATA-023",
+        "UX-008"
+      ]
+    },
+    "MASTER-100": {
+      "category": "PERF",
+      "finding": "`priority` hero image is not in the initial render — **CONFIRMED INEFFICIENCY**",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "PERF-001"
+      ]
+    },
+    "MASTER-101": {
+      "category": "PERF",
+      "finding": "One WebP is 63.5 % of runtime source bytes — **MEASUREMENT REQUIRED**",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "PERF-002"
+      ]
+    },
+    "MASTER-102": {
+      "category": "PERF",
+      "finding": "25 runtime SVGs have no literal reference — **OPTIONAL IMPROVEMENT** (hygiene)",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "PERF-003"
+      ]
+    },
+    "MASTER-103": {
+      "category": "PERF",
+      "finding": "Raster crests use the `next/image` optimizer path — **MEASUREMENT REQUIRED**",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "PERF-004"
+      ]
+    },
+    "MASTER-104": {
+      "category": "PERF",
+      "finding": "Sports-menu data serialized into a Client Component prop — **MEASUREMENT REQUIRED**",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "PERF-006"
+      ]
+    },
+    "MASTER-105": {
+      "category": "PERF",
+      "finding": "Entire message catalog reachable from client chunks — **POTENTIAL PERFORMANCE RISK**",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "PERF-007"
+      ]
+    },
+    "MASTER-106": {
+      "category": "PERF",
+      "finding": "Per-group always-on scroll listener with layout reads — **POTENTIAL PERFORMANCE RISK**",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "PERF-008"
+      ]
+    },
+    "MASTER-107": {
+      "category": "PERF",
+      "finding": "Capture-phase scroll listener on the collapsed right-rail edge — **POTENTIAL PERFORMANCE RISK**",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "PERF-009"
+      ]
+    },
+    "MASTER-108": {
+      "category": "PERF",
+      "finding": "Bet-slip context fan-out — **POTENTIAL PERFORMANCE RISK**",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "PERF-010"
+      ]
+    },
+    "MASTER-109": {
+      "category": "PERF",
+      "finding": "A Radix `Tooltip.Root` per control/odds cell — **MEASUREMENT REQUIRED**",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "PERF-011"
+      ]
+    },
+    "MASTER-110": {
+      "category": "PERF",
+      "finding": "Eagerly imported, conditionally rendered features — **OPTIONAL IMPROVEMENT**",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "PERF-012"
+      ]
+    },
+    "MASTER-111": {
+      "category": "PERF",
+      "finding": "Layout-affecting animations in the bet slip and collapses — **POTENTIAL PERFORMANCE RISK**",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "PERF-013"
+      ]
+    },
+    "MASTER-112": {
+      "category": "PERF",
+      "finding": "Roboto configuration and unloaded weights — **SUITABLE IMPLEMENTATION / MEASUREMENT REQUIRED**",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "PERF-015"
+      ]
+    },
+    "MASTER-113": {
+      "category": "PERF",
+      "finding": "CSS `mask-image` icons fetched at first paint — **MEASUREMENT REQUIRED**",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "PERF-016"
+      ]
+    },
+    "MASTER-114": {
+      "category": "PERF",
+      "finding": "Caching/prefetch configuration effect unverifiable — **INSUFFICIENT EVIDENCE**",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "PERF-017"
+      ]
+    },
+    "MASTER-115": {
+      "category": "PERF",
+      "finding": "Sidebar-collapse state→DOM-attribute synchronization — **MEASUREMENT REQUIRED**",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "PERF-019"
+      ]
+    },
+    "MASTER-116": {
+      "category": "PERF",
+      "finding": "List/virtualization — **INSUFFICIENT EVIDENCE**",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "PERF-020"
+      ]
+    },
+    "MASTER-128": {
+      "category": "SEC",
+      "finding": "Repository does not configure security headers",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "SEC-001"
+      ]
+    },
+    "MASTER-129": {
+      "category": "SEC",
+      "finding": "Framing and embed policy are undecided",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "SEC-002"
+      ]
+    },
+    "MASTER-005": {
+      "category": "QA",
+      "finding": "CI omits lint, typecheck, check:css-vars",
+      "priority": "P1",
+      "decision": "FIX_NOW",
+      "phase": "P1",
+      "validity": "VERIFIED_CURRENT",
+      "originalIds": [
+        "QA-002",
+        "SEC-007"
+      ]
+    },
+    "MASTER-130": {
+      "category": "SEC",
+      "finding": "Dependency advisory status is unverified",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "SEC-008"
+      ]
+    },
+    "MASTER-131": {
+      "category": "SEC",
+      "finding": "Feed URLs and image sources are not allowlisted",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "SEC-012"
+      ]
+    },
+    "MASTER-132": {
+      "category": "SEC",
+      "finding": "Node engine and package manager are unpinned",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "SEC-015"
+      ]
+    },
+    "MASTER-133": {
+      "category": "SEC",
+      "finding": "No dependency update automation",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "SEC-016"
+      ]
+    },
+    "MASTER-134": {
+      "category": "SEC",
+      "finding": "Production deployment and header config are unknown",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "SEC-017"
+      ]
+    },
+    "MASTER-135": {
+      "category": "SEC",
+      "finding": "Cross-origin iframe storage is unverified",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "SEC-018"
+      ]
+    },
+    "MASTER-136": {
+      "category": "SEC",
+      "finding": "Sidebar and rail error UI is unreachable on current routes",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "SEC-019"
+      ]
+    },
+    "MASTER-137": {
+      "category": "SEC",
+      "finding": "Application runtime config validation is absent",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "SEC-020"
+      ]
+    },
+    "MASTER-138": {
+      "category": "SEC",
+      "finding": "Blank-target rel helper",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "SEC-026"
+      ]
+    },
+    "MASTER-139": {
+      "category": "SEC",
+      "finding": "Promo and drawer storage writes fail soft",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "SEC-027"
+      ]
+    },
+    "MASTER-140": {
+      "category": "SEO",
+      "finding": "Shared root title and description on every route",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "SEO-001"
+      ]
+    },
+    "MASTER-141": {
+      "category": "SEO",
+      "finding": "No robots, sitemap, canonical, or social metadata",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "SEO-002"
+      ]
+    },
+    "MASTER-007": {
+      "category": "SEO/A11Y",
+      "finding": "Home route missing h1",
+      "priority": "P1",
+      "decision": "FIX_BEFORE_PRODUCTION",
+      "phase": "P3-P10",
+      "validity": "VERIFIED_CURRENT",
+      "originalIds": [
+        "A11Y-005",
+        "SEO-003"
+      ]
+    },
+    "MASTER-142": {
+      "category": "SEO",
+      "finding": "Crawlable links target missing or mis-captured routes",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "SEO-004"
+      ]
+    },
+    "MASTER-143": {
+      "category": "SEO",
+      "finding": "Unknown matchId renders fallback instead of not-found",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "SEO-005"
+      ]
+    },
+    "MASTER-144": {
+      "category": "SEO",
+      "finding": "Brand and metadata are not centrally configurable",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "SEO-006"
+      ]
+    },
+    "MASTER-145": {
+      "category": "SEO",
+      "finding": "Indexing ownership for standalone vs iframe is undecided",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "SEO-007"
+      ]
+    },
+    "MASTER-146": {
+      "category": "SEO",
+      "finding": "Mock preventDefault links remain in HTML",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "SEO-008"
+      ]
+    },
+    "MASTER-147": {
+      "category": "SEO",
+      "finding": "Decorative empty image alt text",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "SEO-009"
+      ]
+    },
+    "MASTER-148": {
+      "category": "SEO",
+      "finding": "Structured data absent",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "SEO-010"
+      ]
+    },
+    "MASTER-013": {
+      "category": "A11Y",
+      "finding": "Market header aria-hidden but focusable children (A11Y-001)",
+      "priority": "P1",
+      "decision": "FIX_NOW",
+      "phase": "P3",
+      "validity": "VERIFIED_CURRENT",
+      "originalIds": [
+        "A11Y-001"
+      ]
+    },
+    "MASTER-014": {
+      "category": "A11Y",
+      "finding": "`SmoothCollapse` leaves focusables in hidden panels",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "A11Y-002"
+      ]
+    },
+    "MASTER-015": {
+      "category": "A11Y",
+      "finding": "`SbScrollSelect` missing Escape dismissal",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "A11Y-003"
+      ]
+    },
+    "MASTER-016": {
+      "category": "A11Y",
+      "finding": "Clear slip dialog — background focusable, no trap",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "A11Y-004"
+      ]
+    },
+    "MASTER-011": {
+      "category": "A11Y",
+      "finding": "CTA/muted text contrast below 4.5:1 vs reference palette",
+      "priority": "P2",
+      "decision": "REQUIRES_OWNER_DECISION",
+      "phase": "Deferred",
+      "validity": "VERIFIED_CURRENT",
+      "originalIds": [
+        "A11Y-006",
+        "A11Y-007"
+      ]
+    },
+    "MASTER-017": {
+      "category": "A11Y",
+      "finding": "Segmented tabs lack arrow-key pattern",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "A11Y-008"
+      ]
+    },
+    "MASTER-018": {
+      "category": "A11Y",
+      "finding": "Hero autoplay without pause; 6px dots",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "A11Y-009"
+      ]
+    },
+    "MASTER-019": {
+      "category": "A11Y",
+      "finding": "Small icon-only targets (14–22 px) in match rows / hero",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "A11Y-010"
+      ]
+    },
+    "MASTER-020": {
+      "category": "A11Y",
+      "finding": "Odds trend colors fail contrast; non-color cue partial",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "A11Y-011"
+      ]
+    },
+    "MASTER-021": {
+      "category": "A11Y",
+      "finding": "Collapse controls call `blur()` after activate",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "A11Y-012"
+      ]
+    },
+    "MASTER-022": {
+      "category": "A11Y",
+      "finding": "`SbScrollArea` often without accessible name",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "A11Y-013"
+      ]
+    },
+    "MASTER-023": {
+      "category": "A11Y",
+      "finding": "Hardcoded English loading label (`SbButton`)",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "A11Y-015"
+      ]
+    },
+    "MASTER-024": {
+      "category": "A11Y",
+      "finding": "`Express day` hardcoded `aria-label` English",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "A11Y-016"
+      ]
+    },
+    "MASTER-025": {
+      "category": "A11Y",
+      "finding": "04B “two Escape” on odds-change",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "A11Y-018"
+      ]
+    },
+    "MASTER-026": {
+      "category": "A11Y",
+      "finding": "Skip-link remains at **left −9999px** when focused in Cursor CDP; Collapse outline computed but not visible in capture —",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "A11Y-019"
+      ]
+    },
+    "MASTER-027": {
+      "category": "A11Y",
+      "finding": "Express crest `alt=\"\"` — decorative if names adjacent",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "A11Y-020"
+      ]
+    },
+    "MASTER-028": {
+      "category": "A11Y",
+      "finding": "LIVE All/stream lack pressed/current semantics",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "A11Y-021"
+      ]
+    },
+    "MASTER-029": {
+      "category": "A11Y",
+      "finding": "Mock country button implies popup",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "A11Y-022"
+      ]
+    },
+    "MASTER-030": {
+      "category": "A11Y",
+      "finding": "Trend state relies partly on hue",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "A11Y-023"
+      ]
+    },
+    "MASTER-031": {
+      "category": "A11Y",
+      "finding": "Carousel autoplay / pause",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "A11Y-024"
+      ]
+    },
+    "MASTER-149": {
+      "category": "UX",
+      "finding": "Duplicate expand controls on deck rows",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "UX-001"
+      ]
+    },
+    "MASTER-150": {
+      "category": "UX",
+      "finding": "LIVE/SPORTS vs registration tabs behave similarly but live subfilters differ",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "UX-002"
+      ]
+    },
+    "MASTER-151": {
+      "category": "UX",
+      "finding": "Loading text not from `common.normal.loading`",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "UX-003"
+      ]
+    },
+    "MASTER-152": {
+      "category": "UX",
+      "finding": "Collapsed right-rail actions lean on hover",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "UX-004"
+      ]
+    },
+    "MASTER-153": {
+      "category": "UX",
+      "finding": "Time filter submenus mouse-enter only",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "UX-005"
+      ]
+    },
+    "MASTER-012": {
+      "category": "UX/QA",
+      "finding": "Bet slip empty copy visible with selections",
+      "priority": "P1",
+      "decision": "FIX_NOW",
+      "phase": "P2",
+      "validity": "VERIFIED_CURRENT",
+      "originalIds": [
+        "QA-007",
+        "UX-006"
+      ]
+    },
+    "MASTER-117": {
+      "category": "QA",
+      "finding": "No unit/component test runner (Vitest/Jest/RTL) — all quality rides on Playwright + static scripts",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "QA-001"
+      ]
+    },
+    "MASTER-118": {
+      "category": "QA",
+      "finding": "`npm run verify` / `check` not run in Step 07 because `check` includes **build** (user lock)",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "QA-003"
+      ]
+    },
+    "MASTER-006": {
+      "category": "QA",
+      "finding": "Stale Lakers assertions in P7 / phase3-interactions",
+      "priority": "P1",
+      "decision": "FIX_NOW",
+      "phase": "P1",
+      "validity": "VERIFIED_CURRENT",
+      "originalIds": [
+        "QA-004"
+      ]
+    },
+    "MASTER-119": {
+      "category": "QA",
+      "finding": "No Playwright for toolbar **sport hover dropdown**, **champ flyout**, or P8.37 placement logic",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "QA-005"
+      ]
+    },
+    "MASTER-120": {
+      "category": "QA",
+      "finding": "Time filter / calendar — manual **06C.2** only",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "QA-008"
+      ]
+    },
+    "MASTER-121": {
+      "category": "QA",
+      "finding": "`test:reference-compare` and `visual-home` not executed this step",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "QA-009"
+      ]
+    },
+    "MASTER-122": {
+      "category": "QA",
+      "finding": "Playwright browsers missing in fresh agent sandbox until `npx playwright install chromium`",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "QA-010"
+      ]
+    },
+    "MASTER-123": {
+      "category": "QA",
+      "finding": "Popover/portal focus traps and tooltip timing lack automated assertions",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "QA-011"
+      ]
+    },
+    "MASTER-124": {
+      "category": "QA",
+      "finding": "Toolbar hover close timers — future E2E may flake without clock control",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "QA-012"
+      ]
+    },
+    "MASTER-125": {
+      "category": "QA",
+      "finding": "No API contract / MSW layer for repository swap",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "QA-013"
+      ]
+    },
+    "MASTER-126": {
+      "category": "QA",
+      "finding": "ESLint **3 warnings** (unused import, `no-img-element`) — gates still pass",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "QA-014"
+      ]
+    },
+    "MASTER-127": {
+      "category": "QA",
+      "finding": "`foundation.spec.ts` runs on **`chromium` only** — skipped on `desktop-reference` subset",
+      "priority": "P2",
+      "decision": "DEFER",
+      "phase": "P7-P11",
+      "validity": "HISTORICAL_STILL_RELEVANT",
+      "originalIds": [
+        "QA-015"
+      ]
+    },
+    "MASTER-157": {
+      "category": "Token",
+      "finding": "Identical-hex primitives (S08A-001)",
+      "priority": "P2",
+      "decision": "FIX_NOW",
+      "phase": "P1",
+      "validity": "VERIFIED_CURRENT",
+      "originalIds": [
+        "S08A-001"
+      ]
+    }
+  }
+}

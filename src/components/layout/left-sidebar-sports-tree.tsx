@@ -4,7 +4,7 @@ import { IconChevronDown } from "@tabler/icons-react";
 import { usePathname } from "next/navigation";
 import { useId } from "react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
-import { SidebarSportIcon } from "@/components/layout/sidebar-sport-icon";
+import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { nodeHasActiveMatch } from "@/components/layout/sport-championship-match-card";
 import { SportChampionshipRow } from "@/components/layout/sport-championship-row";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";

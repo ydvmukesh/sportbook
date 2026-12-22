@@ -11,6 +11,7 @@ import {
 } from "react";
 import {
   notifySavedCouponChanged,
+  parseSavedCouponSnapshot,
   readSavedCoupon,
   readSavedCouponStorageRaw,
   subscribeSavedCoupon,
@@ -37,13 +38,7 @@ const BetSlipContext = createContext<BetSlipContextValue | null>(null);
 
 function parseSavedCouponRaw(raw: string): SavedCouponSnapshot | null {
   if (!raw) return null;
-  try {
-    const parsed = JSON.parse(raw) as SavedCouponSnapshot;
-    if (!Array.isArray(parsed.selections)) return null;
-    return parsed;
-  } catch {
-    return null;
-  }
+  return parseSavedCouponSnapshot(raw);
 }
 
 export function BetSlipProvider({ children }: { children: ReactNode }) {

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { SportbookShell } from "@/components/layout/sportbook-shell";
 import { DEFAULT_LOCALE } from "@/lib/locale";
-import { getHomePageData } from "@/services/home-page.service";
+import { getBettingShellData } from "@/services/home-page.service";
 
 export default async function BettingLayout({
   children,
@@ -10,6 +10,6 @@ export default async function BettingLayout({
 }) {
   // Parent layouts do not receive child `[locale]` params.
   // Homepage `/` has no locale segment, so the shared shell uses the default locale.
-  const data = await getHomePageData(DEFAULT_LOCALE);
+  const data = await getBettingShellData(DEFAULT_LOCALE);
   return <SportbookShell data={data} mainContent={children} />;
 }

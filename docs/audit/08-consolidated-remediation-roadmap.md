@@ -646,6 +646,29 @@ Unrelated work may proceed while these are open.
 
 **End of Step 08 consolidated roadmap.**
 
+---
+
+## 26. Errata and traceability v2 (DOC-001, 2026-12-22)
+
+**Append-only.** Sections **1–25** above are unchanged historical Step 08 output at commit `9a01362464f4eef7269f153aaa80121c1fe49f82`.
+
+| Issue | v1 artifact | v2 correction |
+|-------|-------------|---------------|
+| MASTER-013 overwrite | `traceability.json` bundled 21 IDs under MASTER-013 because single-finding numbering started at **13** | MASTER-013 = **A11Y-001 only** |
+| Preserve / mock / defer bundle | Same corruption absorbed preserve and mock IDs into MASTER-013 | **MASTER-154** (preserve), **MASTER-155** (mock), **MASTER-156** (deferred-by-design) per [audit-traceability.md](../remediation/audit-traceability.md) §3 |
+| Step 08A token finding | Not in v1 JSON | **S08A-001** → **MASTER-157** (supplementary, not one of the 191 audit IDs) |
+| Register table titles | 46 findings used placeholder titles `(06c2 register table)` / `(07 register table)` | Parsed summaries from `06c2-accessibility-ux.md` §13 and `07-testing-quality-assurance.md` §11 |
+
+**Authoritative reconciled register:** [docs/remediation/audit-traceability.md](../remediation/audit-traceability.md) (dispositions, tasks, specialists).
+
+**v2 machine artifact:** [`evidence/08/traceability.v2.json`](evidence/08/traceability.v2.json) — 191 originals + S08A-001, **157** MASTER keys, 0 placeholder titles. Regenerate: `node scripts/audit/emit-traceability-v2.mjs`; validate: `npm run check:traceability-v2`.
+
+**Generator fix:** [`scripts/audit/generate-step08-roadmap.mjs`](../../scripts/audit/generate-step08-roadmap.mjs) — auto singles from **MASTER-014** onward and 154–157 split (re-running overwrites v1 — see [`scripts/audit/README.md`](../../scripts/audit/README.md)).
+
+**Superseded decisions (planning only, not rewritten above):** disposition details in §6 of `audit-traceability.md` override default P2/DEFER rows where they differ (e.g. UX-006 / QA-007 revalidation, DATA-022 / SEC-021 deferred-by-design).
+
+---
+
 **Audit status:** **08 COMPLETE** (planning document)  
 **Application production readiness:** **NOT READY**  
 **Next action:** User approval → execute **P1** as a focused implementation task (separate from P8 visual turns unless combined explicitly).

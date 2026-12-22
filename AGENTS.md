@@ -229,7 +229,7 @@ Values below are **not** final theme tokens until P1.3–P1.5 are accepted.
 | Border | **1px**, color **#d1d7db** (containers), **#d4dee8** (list band) | **SCREENSHOT_DERIVED** (P1.5) |
 | Radius scale | **0 / 4 / 6 / 8px** + pill | **ESTIMATED** (reference ~4–8px); P1.5 |
 | Space scale | **0–24px** on **4px** steps | **ESTIMATED** baseline (P1.5) |
-| Layout dimensions | site header **146px**, hero **248px** | **SCREENSHOT_DERIVED** / **MEASURED** (P1.5) |
+| Layout dimensions | Reference full-page **~146px** chrome above betting grid (PNG); runtime app uses **no** placeholder `SiteChrome` (`--site-header-actual-height: 0px` per USER-CORRECTIONS); hero band **248px** **MEASURED** | **MIXED** (P1.5 + FIX-003) |
 | Breakpoints `md` / `lg` | **768px / 1024px** | **VERIFIED** (P1.6) |
 | Mobile compare viewport | 390×844 → file crop 728×1576, scale **~1.867** | **PROPOSED** (P1.6); validate in P8 |
 | Tablet reference layout | — | **UNVERIFIED** (no reference asset) |
@@ -237,6 +237,8 @@ Values below are **not** final theme tokens until P1.3–P1.5 are accepted.
 ---
 
 ## Architecture (approved — preserve)
+
+**Entry point:** [`docs/architecture-blueprint.md`](docs/architecture-blueprint.md) — layers, data flow, boundaries, deferred API work (summarizes this section + audits).
 
 ### Styling convention (Tailwind migration — complete 2026-12-11)
 
@@ -269,7 +271,8 @@ Validation: `npm run check:css-vars` (no legacy palette refs in `tokens.css`); o
 
 ```
 src/
-  app/                    # layout, page, globals.css, favicon
+  app/                    # root layout, (betting) routes, globals.css, favicon
+  actions/                # server actions (client-callable data boundaries)
   components/
     layout/               # SportbookShell, SportsSidebar, RightRail, mobile chrome
     dashboard/            # BettingDashboard, FilteredBettingDashboard, rows, odds, express-day
@@ -298,7 +301,7 @@ tests/
 
 ### Home page data flow
 
-`src/app/page.tsx` → `getHomePageData(locale)` → `SportbookShell` with `sportsMenu`, `favoriteMatches`, `recommended`, `dashboard`, `topEvents`, `expressDay`, `homeHero`. Client state: in-memory bet slip (clears on refresh).
+`src/app/(betting)/layout.tsx` → `getHomePageData(locale)` → `SportbookShell` (sidebars + rails); route `page.tsx` files compose `mainContent` (home hero, dashboard, express, or live detail). Client state: in-memory bet slip (clears on refresh).
 
 ---
 
@@ -609,11 +612,11 @@ _Last technical run: 2026-12-11, local `D:\Work\office\sportbook`. **Visual acce
 
 | Item | Status |
 |------|--------|
-| `sportbook/.git` | **Absent** — project is not its own repository |
-| Parent repo root | `D:/Work` (`git rev-parse --show-toplevel`) |
-| `office/sportbook/` tracking | **Entire tree untracked** (`?? office/sportbook/` from parent) |
+| Repository root | `D:\Work\office\sportbook` (`git rev-parse --show-toplevel`) |
+| Default branch | `main` |
+| Remote | `origin` → `https://github.com/ydvmukesh/sportbook.git` (verify with `git remote -v`) |
 | `.gitignore` | Ignores `node_modules`, `.next/`, `test-results/`, playwright reports, `.env*` |
-| CI | [`.github/workflows/playwright.yml`](.github/workflows/playwright.yml) present; ineffective until project is committed to a remote |
+| CI | [`.github/workflows/playwright.yml`](.github/workflows/playwright.yml) — lint, typecheck, CSS vars, import boundaries, build, Playwright on push/PR to `main` |
 
 ---
 
@@ -692,6 +695,7 @@ _Last technical run: 2026-12-11, local `D:\Work\office\sportbook`. **Visual acce
 | 2026-12-11 | **P8 Cursor rule** — [`.cursor/rules/visual-refinement.mdc`](.cursor/rules/visual-refinement.mdc) `alwaysApply: true`; AGENTS remains roadmap SoT |
 | 2026-12-12 | **User corrections registry** — [`references/USER-CORRECTIONS.md`](references/USER-CORRECTIONS.md) + [`.cursor/rules/user-corrections.mdc`](.cursor/rules/user-corrections.mdc) `alwaysApply`; P8 sidebar/right-rail/token locks so user need not repeat manually |
 | 2026-12-13 | **P8 anti-rework** — [`references/P8-CHAT-PROMPT.md`](references/P8-CHAT-PROMPT.md), `p8-chat-prompt.mdc`, `p8-typography-color.mdc`; Turn A font/color CDP diff; chat INSPECTED row 0; intake **P8.9** country dropdown |
+| 2026-12-22 | **Architecture-first batch** — route identity + catch-all live URLs, REL/FDATA/FOUNDATION seams, DOC-001 traceability v2, CI-002 Node 22; `AGENTS.md` git/checkpoint sync (OD-07 hex still OPEN) |
 
 ---
 
@@ -709,30 +713,32 @@ _Last technical run: 2026-12-11, local `D:\Work\office\sportbook`. **Visual acce
 - CDP main width (**~1373**) vs PNG gutter math (**~1255**) — reconcile in **P2.5** visual gate, not by guessing.
 - No reference CSS export — many spacing/color values remain **UNVERIFIED**.
 - Edge e2e uses local `msedge` channel; skipped in CI.
-- Project untracked in git — backup and CI depend on user strategy.
-- **Feature pause:** sports deep links, git init, and further polish until approved visual micro-tasks.
+- **OD-07 OPEN** — `primary-emphasis` primitive (`#246094` in `primitives.css`) vs USER-CORRECTIONS / `hover:bg-primary-emphasis` (`#2c77ba`); see [`docs/remediation/decisions.md`](docs/remediation/decisions.md).
+- **Feature pause:** deep sports URL trees (beyond live infra stubs), and broad polish until approved P8 micro-tasks or remediation gates clear.
 
 ---
 
 ## Next task
 
-**Exact next micro-task:** **P8.1** — user shares first desktop screen image → intake → UI match → user **ACCEPTED**.
+**Architecture-first queue (2026-12-22):** ROUTE-01.3/01.4, REL-001/002, FOUNDATION-01+, DOC-001, CI-002, FDATA-003 — **implemented** (see [`docs/remediation/implementation-progress.md`](docs/remediation/implementation-progress.md)). **Blocked / gated:** DOC-003 hex line (**OD-07**), ARC-001, CSS-001, THEME-002 batch D (**P8 ACCEPTED**).
 
-**P5.1 / P5.2** @ structural gate; **P5.1 banner band** ~**15%** match (`diffPixelRatio` **0.849**) with authorized Serie A WEBP — clone **NOT_ACCEPTED**.
+**Visual clone default:** **P8** — user screen-share intake → Turn A diff → `go` → implement; full UI **NOT_ACCEPTED**.
+
+**Structural reference gates still open:** express dual panels geometry, hero/game assets, match-feed pixel match — per roadmap tables above.
 
 ---
 
 ## Current project checkpoint
 
-_P5.1–P5.2 main hero + game strip — 2026-12-10._
+_Architecture remediation + live route infra — 2026-12-22._
 
 | Field | Value |
 |-------|--------|
-| **Governing process** | Master Instruction incremental visual clone (P0–P8) |
-| **Last completed tasks** | **P8.0** user-intake workflow + standing orders |
+| **Governing process** | UI-first mock clone + incremental P8 visual match |
+| **Last completed (architecture)** | Live catch-all routes, optional shell feeds, coupon/markets storage, traceability v2, Node 22 pin |
 | **Visual clone (full UI)** | **NOT_ACCEPTED** |
-| **Latest technical validation** | `npm run verify` @ 2026-12-11 |
-| **Exact next** | **P8.1** — attach first screen-share image (desktop default) |
+| **Latest technical validation** | `npm run typecheck` + `lint` @ 2026-12-22; run `npm run verify` locally before release claims |
+| **Exact next** | **P8** band user approves, or close **OD-07** then finish DOC-003 hex documentation |
 
 ---
 

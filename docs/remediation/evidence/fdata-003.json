@@ -1,0 +1,14 @@
+{
+  "taskId": "FDATA-003",
+  "completedAt": "2026-12-22",
+  "scope": "Express add-to-slip uses leg.outcomeLabelKey (DATA-017)",
+  "files": {
+    "mapping": "src/lib/express-slip-mapping.ts",
+    "consumer": "src/components/dashboard/express-day-panel.tsx"
+  },
+  "identity": {
+    "selectionId": "${eventId}-${outcomeId}",
+    "outcomeLabelKey": "leg.outcomeLabelKey (was leg.marketLabelKey)"
+  },
+  "validation": "tests/fdata-003-express-outcome.spec.ts"
+}

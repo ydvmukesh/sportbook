@@ -1,56 +1,18 @@
 "use client";
 
 import { useId, useState } from "react";
-import { BetSlipPanel } from "@/components/bet-slip/bet-slip-panel";
-import { RegistrationWidget } from "@/components/registration/registration-widget";
+import { RightRailBetSlipBand } from "@/components/layout/right-rail-bet-slip-band";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
 import { BottomSheet, SheetOverlay } from "@/components/layout/mobile-sheet";
 import { t } from "@/lib/i18n";
-import type { Locale, RegistrationReferenceFeed } from "@/types/sportbook";
+import type { Locale } from "@/types/sportbook";
 
-type MobileChromeProps = {
+export type MobileBottomBarProps = {
   locale: Locale;
-  registrationReference: RegistrationReferenceFeed;
 };
 
-/** Tablet header register (hidden on phone — edge rail handles registration). */
-export function MobileHeaderActions({
-  locale,
-  registrationReference,
-}: MobileChromeProps) {
-  const [regOpen, setRegOpen] = useState(false);
-  const titleId = useId();
-
-  return (
-    <>
-      <button
-        type="button"
-        onClick={() => setRegOpen(true)}
-        className="hidden rounded bg-accent-cta px-2.5 py-1 text-xs font-semibold text-white md:inline-flex lg:hidden"
-      >
-        {t(locale, "mobile.normal.register")}
-      </button>
-      {regOpen ? (
-        <SheetOverlay locale={locale} onClose={() => setRegOpen(false)}>
-          <BottomSheet
-            titleId={titleId}
-            title={t(locale, "shell.normal.registration")}
-            onClose={() => setRegOpen(false)}
-            locale={locale}
-          >
-            <RegistrationWidget
-              locale={locale}
-              registrationReference={registrationReference}
-            />
-          </BottomSheet>
-        </SheetOverlay>
-      ) : null}
-    </>
-  );
-}
-
 /** Tablet bottom bet slip bar (`md`–`lg-1` only). */
-export function MobileBottomBar({ locale }: Pick<MobileChromeProps, "locale">) {
+export function MobileBottomBar({ locale }: MobileBottomBarProps) {
   const [slipOpen, setSlipOpen] = useState(false);
   const { selections } = useBetSlip();
   const titleId = useId();
@@ -80,7 +42,7 @@ export function MobileBottomBar({ locale }: Pick<MobileChromeProps, "locale">) {
             onClose={() => setSlipOpen(false)}
             locale={locale}
           >
-            <BetSlipPanel locale={locale} />
+            <RightRailBetSlipBand locale={locale} showRegistrationFooter />
           </BottomSheet>
         </SheetOverlay>
       ) : null}

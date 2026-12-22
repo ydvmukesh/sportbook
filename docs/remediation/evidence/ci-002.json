@@ -1,0 +1,11 @@
+{
+  "taskId": "CI-002",
+  "completedAt": "2026-12-22",
+  "scope": "Pin Node 22 for local + CI reproducibility",
+  "files": {
+    "packageJsonEngines": ">=22.12.0 <23",
+    "nvmrc": "22",
+    "workflow": ".github/workflows/playwright.yml node-version 22"
+  },
+  "note": "Developer machines on Node 26 may see npm engine warnings until switching to Node 22 (nvm use)."
+}

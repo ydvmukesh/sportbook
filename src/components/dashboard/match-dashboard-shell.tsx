@@ -1,5 +1,5 @@
 import type { DashboardFeed, Locale, SportsMenuFeed } from "@/types/sportbook";
-import { BettingDashboard } from "./betting-dashboard";
+import { BettingDashboardWithRail } from "@/components/dashboard/betting-dashboard-with-rail";
 import { MatchDashboardToolbar } from "./match-dashboard-toolbar";
 
 type MatchDashboardShellProps = {
@@ -24,7 +24,7 @@ export function MatchDashboardShell({
         championships={feed.championships}
         sportsMenu={sportsMenu}
       />
-      <BettingDashboard locale={locale} feed={feed} />
+      <BettingDashboardWithRail locale={locale} feed={feed} />
     </div>
   );
 }

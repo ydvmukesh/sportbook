@@ -96,6 +96,28 @@
               "statusKey": "sidebar.normal.matchStatusT10"
             }
           ]
+        },
+        {
+          "id": "cricket-big-bash-league",
+          "labelKey": "champ.normal.bigBashLeague",
+          "iconToken": "flag:au",
+          "eventCount": 1,
+          "matches": [
+            {
+              "id": "781665469",
+              "sportIconToken": "sports:66",
+              "titleKey": "champ.normal.bigBashLeague",
+              "homeNameKey": "team.normal.sydneyThunder",
+              "homeFlagToken": "flag:au",
+              "homeScore": "0/0 (0.0)",
+              "awayNameKey": "team.normal.sydneySixers",
+              "awayFlagToken": "flag:au",
+              "awayScore": "0/0",
+              "battingSide": "home",
+              "hasStream": true,
+              "statusKey": "match.normal.eventInProgress"
+            }
+          ]
         }
       ]
     },
@@ -231,6 +253,28 @@
               "awayScore": "104/5",
               "battingSide": "home",
               "statusKey": "sidebar.normal.matchStatusT10"
+            }
+          ]
+        },
+        {
+          "id": "cricket-big-bash-league",
+          "labelKey": "champ.normal.bigBashLeague",
+          "iconToken": "flag:au",
+          "eventCount": 1,
+          "matches": [
+            {
+              "id": "781665469",
+              "sportIconToken": "sports:66",
+              "titleKey": "champ.normal.bigBashLeague",
+              "homeNameKey": "team.normal.sydneyThunder",
+              "homeFlagToken": "flag:au",
+              "homeScore": "0/0 (0.0)",
+              "awayNameKey": "team.normal.sydneySixers",
+              "awayFlagToken": "flag:au",
+              "awayScore": "0/0",
+              "battingSide": "home",
+              "hasStream": true,
+              "statusKey": "match.normal.eventInProgress"
             }
           ]
         }

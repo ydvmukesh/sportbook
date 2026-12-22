@@ -1,7 +1,7 @@
 "use client";
 
-import { BetSlipPanel } from "@/components/bet-slip/bet-slip-panel";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
+import { RightRailBetSlipBand } from "@/components/layout/right-rail-bet-slip-band";
 import { RegistrationWidget } from "@/components/registration/registration-widget";
 import { RightRailCollapsedEdge } from "@/components/layout/right-rail-collapsed-edge";
 import { RightRailCollapseButton } from "@/components/layout/right-rail-collapse-button";
@@ -156,7 +156,7 @@ export function RightRail({
                       data-region="right-rail-bet-slip-band"
                       className="flex flex-col gap-1"
                     >
-                      <BetSlipPanel
+                      <RightRailBetSlipBand
                         locale={locale}
                         favoriteBetsFeed={rightRailFavoriteBets}
                       />

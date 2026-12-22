@@ -150,3 +150,9 @@ export function isFavoriteMatchesFeed(
   if (!value || typeof value !== "object") return false;
   return Array.isArray((value as { items?: unknown }).items);
 }
+
+export function isRecommendedFeed(
+  value: unknown,
+): value is { items: unknown[] } {
+  return isFavoriteMatchesFeed(value);
+}

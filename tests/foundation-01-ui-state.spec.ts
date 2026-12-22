@@ -130,13 +130,42 @@ test.describe("FOUNDATION-01 UI state contracts", () => {
           kind: "request",
           messageKey: "common.error.loadFailed",
         }),
+      loadRecommended: async (locale) => {
+        const { loadRecommendedResource } = await import(
+          "@/services/recommended.service"
+        );
+        return loadRecommendedResource(locale);
+      },
     });
 
     expect(data.favoriteMatchesResource.phase).toBe("error");
     expect(data.favoriteMatches.items).toEqual([]);
+    expect(data.recommendedResource.phase).toBe("success");
     expect(data.recommended.items.length).toBeGreaterThan(0);
     expect(data.dashboard.championships.length).toBeGreaterThan(0);
     expect(data.sportsMenu.top.length).toBeGreaterThan(0);
+  });
+
+  test("recommended failure does not block essential shell feeds", async () => {
+    const data = await loadHomePageData(DEFAULT_LOCALE, {
+      loadFavoriteMatches: async (locale) => {
+        const { loadFavoriteMatchesResource } = await import(
+          "@/services/favorite-matches.service"
+        );
+        return loadFavoriteMatchesResource(locale);
+      },
+      loadRecommended: async () =>
+        failedResource({
+          kind: "request",
+          messageKey: "common.error.loadFailed",
+        }),
+    });
+
+    expect(data.recommendedResource.phase).toBe("error");
+    expect(data.recommended.items).toEqual([]);
+    expect(data.favoriteMatchesResource.phase).not.toBe("error");
+    expect(data.sportsMenu.top.length).toBeGreaterThan(0);
+    expect(data.dashboard.championships.length).toBeGreaterThan(0);
   });
 });
 

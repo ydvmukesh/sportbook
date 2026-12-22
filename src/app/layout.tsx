@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { Roboto } from "next/font/google";
 import { DEFAULT_LOCALE } from "@/lib/locale";
 import "./globals.css";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   description: "Sportbook application",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang={DEFAULT_LOCALE}

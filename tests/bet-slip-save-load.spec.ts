@@ -67,3 +67,50 @@ test("P4.6 save and load bet slip via localStorage", async ({ page }) => {
   await expect(panel).toContainText("England");
   await expect(panel).toContainText("1.92");
 });
+
+test("NEXT-002 saved coupon reload without hydration error", async ({ page }) => {
+  const hydrationIssues: string[] = [];
+  page.on("console", (msg) => {
+    const text = msg.text();
+    if (
+      /hydration|did not match|Hydration failed/i.test(text) &&
+      msg.type() === "error"
+    ) {
+      hydrationIssues.push(text);
+    }
+  });
+  page.on("pageerror", (err) => {
+    if (/hydration|did not match/i.test(err.message)) {
+      hydrationIssues.push(err.message);
+    }
+  });
+
+  await page.goto("/");
+  await page.evaluate(() => {
+    localStorage.setItem(
+      "sportbook:coupon:v1",
+      JSON.stringify({
+        savedAt: new Date().toISOString(),
+        selections: [
+          {
+            id: "test-sel-1",
+            eventId: "mock-event",
+            homeNameKey: "teams.normal.england",
+            awayNameKey: "teams.normal.germany",
+            outcomeLabelKey: "markets.normal.w1",
+            odds: 1.92,
+          },
+        ],
+      }),
+    );
+  });
+  await page.reload();
+
+  const saveLoad = page.locator('[data-ui="coupon-save-load"]');
+  await expect(saveLoad).toBeVisible();
+  await saveLoad.getByRole("tab", { name: "Load" }).click();
+  const loadBtn = saveLoad.getByRole("button", { name: "Load" });
+  await expect(loadBtn).toBeEnabled();
+
+  expect(hydrationIssues).toEqual([]);
+});

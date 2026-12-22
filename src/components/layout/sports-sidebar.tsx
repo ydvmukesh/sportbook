@@ -33,7 +33,7 @@ type SportsSidebarProps = {
   menu: SportsMenuFeed;
   liveMeta: SportsMenuLiveMeta;
   favoriteMatchesResource: ResourceState<FavoriteMatchesFeed>;
-  recommended: RecommendedFeed;
+  recommendedResource: ResourceState<RecommendedFeed>;
   topCompetitions: TopCompetitionsFeed;
   topGames: TopGamesFeed;
   state?: SidebarLoadState;
@@ -46,7 +46,7 @@ export function SportsSidebar({
   menu,
   liveMeta,
   favoriteMatchesResource,
-  recommended,
+  recommendedResource,
   topCompetitions,
   topGames,
   state = "loaded",
@@ -94,7 +94,7 @@ export function SportsSidebar({
       <LeftSidebarDeck
         locale={locale}
         favoriteMatchesResource={favoriteMatchesResource}
-        recommended={recommended}
+        recommendedResource={recommendedResource}
         topCompetitions={topCompetitions}
         topGames={topGames}
       />

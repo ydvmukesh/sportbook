@@ -11,7 +11,7 @@ import {
 import Link from "next/link";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { useLeftSidebar } from "@/components/layout/left-sidebar-provider";
-import { SidebarSportIcon } from "@/components/layout/sidebar-sport-icon";
+import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";

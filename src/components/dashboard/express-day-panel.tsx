@@ -8,29 +8,22 @@ import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
 import { SbButton } from "@/components/ui/sb-button";
 import { SbCarouselStepper } from "@/components/ui/sb-carousel-stepper";
 import { cn } from "@/lib/cn";
+import { expressLegToBetSelection } from "@/lib/express-slip-mapping";
 import { formatDisplayOdds } from "@/lib/format-display-odds";
 import { t } from "@/lib/i18n";
-import type { BetSelection, ExpressDayPanel, Locale } from "@/types/sportbook";
+import type { ExpressDayPanel, Locale } from "@/types/sportbook";
 
-type ExpressDayPanelCardProps = {
+type ExpressDayPanelProps = {
   locale: Locale;
   panel: ExpressDayPanel;
 };
 
-export function ExpressDayPanelCard({ locale, panel }: ExpressDayPanelCardProps) {
+export function ExpressDayPanel({ locale, panel }: ExpressDayPanelProps) {
   const { addSelection, addSelections, selections } = useBetSlip();
   const [stepIndex, setStepIndex] = useState(panel.stepperIndex);
 
   function addBundleToSlip() {
-    const items: BetSelection[] = panel.legs.map((leg) => ({
-      id: `${leg.eventId}-${leg.outcomeId}`,
-      eventId: leg.eventId,
-      homeNameKey: leg.homeNameKey,
-      awayNameKey: leg.awayNameKey,
-      outcomeLabelKey: leg.marketLabelKey,
-      odds: leg.odds,
-    }));
-    addSelections(items);
+    addSelections(panel.legs.map(expressLegToBetSelection));
   }
 
   function goPrevious() {
@@ -129,16 +122,7 @@ export function ExpressDayPanelCard({ locale, panel }: ExpressDayPanelCardProps)
                     type="button"
                     aria-label={`${homeName} ${t(locale, "match.normal.vs")} ${awayName}, ${marketLabel}`}
                     aria-pressed={isSelected}
-                    onClick={() =>
-                      addSelection({
-                        id: selectionId,
-                        eventId: leg.eventId,
-                        homeNameKey: leg.homeNameKey,
-                        awayNameKey: leg.awayNameKey,
-                        outcomeLabelKey: leg.marketLabelKey,
-                        odds: leg.odds,
-                      })
-                    }
+                    onClick={() => addSelection(expressLegToBetSelection(leg))}
                     className={cn(
                       "flex h-odds-cell min-w-[3.75rem] shrink-0 cursor-pointer items-center justify-center rounded-md border-0 px-2",
                       "text-sm font-medium text-odds-value tabular-nums",
