@@ -1,0 +1,120 @@
+{
+  "capturedAt": "2026-12-21T16:30:44.809Z",
+  "viewport": "1920x1080",
+  "timingNote": "sample.t and firstVisibleAt use performance.now() (ms since navigation fetch start in the document lifecycle, not since our post-goto wait). Wall-clock capture per reload = domcontentloaded + 2500ms wait; timestamps can exceed 2500 when navigation + hydration complete before rAF window ends.",
+  "scenarioA_dismissed": {
+    "reloads": [
+      {
+        "label": "A_dismissed-reload-1",
+        "navStart": 1797870603282.2,
+        "probe": {
+          "domEverPresent": false,
+          "paintedVisibleEver": false,
+          "firstVisibleAt": null,
+          "firstHiddenAfterVisibleAt": null,
+          "maxVisibleDurationMs": 0,
+          "sampleCount": 91,
+          "layoutShiftTotal": 0,
+          "layoutShiftsWidgetTagged": [],
+          "tailPaintedVisible": false
+        },
+        "visibility": "NO_FLASH_OBSERVED"
+      },
+      {
+        "label": "A_dismissed-reload-2",
+        "navStart": 1797870611411,
+        "probe": {
+          "domEverPresent": false,
+          "paintedVisibleEver": false,
+          "firstVisibleAt": null,
+          "firstHiddenAfterVisibleAt": null,
+          "maxVisibleDurationMs": 0,
+          "sampleCount": 92,
+          "layoutShiftTotal": 0,
+          "layoutShiftsWidgetTagged": [],
+          "tailPaintedVisible": false
+        },
+        "visibility": "NO_FLASH_OBSERVED"
+      },
+      {
+        "label": "A_dismissed-reload-3",
+        "navStart": 1797870616044.7,
+        "probe": {
+          "domEverPresent": false,
+          "paintedVisibleEver": false,
+          "firstVisibleAt": null,
+          "firstHiddenAfterVisibleAt": null,
+          "maxVisibleDurationMs": 0,
+          "sampleCount": 86,
+          "layoutShiftTotal": 0,
+          "layoutShiftsWidgetTagged": [],
+          "tailPaintedVisible": false
+        },
+        "visibility": "NO_FLASH_OBSERVED"
+      }
+    ],
+    "overall": "NO_FLASH_OBSERVED"
+  },
+  "scenarioB_fresh": {
+    "reloads": [
+      {
+        "label": "B_fresh-reload-1",
+        "navStart": 1797870624563.5,
+        "probe": {
+          "domEverPresent": true,
+          "paintedVisibleEver": true,
+          "firstVisibleAt": 7331.799999952316,
+          "firstHiddenAfterVisibleAt": null,
+          "maxVisibleDurationMs": 0,
+          "sampleCount": 76,
+          "layoutShiftTotal": 0,
+          "layoutShiftsWidgetTagged": [],
+          "tailPaintedVisible": true
+        },
+        "visibility": "WIDGET_VISIBLE_OBSERVED",
+        "timeToFirstPaintedVisibleMs": 7331.799999952316
+      },
+      {
+        "label": "B_fresh-reload-2",
+        "navStart": 1797870631973.7,
+        "probe": {
+          "domEverPresent": true,
+          "paintedVisibleEver": true,
+          "firstVisibleAt": 6334.199999928474,
+          "firstHiddenAfterVisibleAt": null,
+          "maxVisibleDurationMs": 0,
+          "sampleCount": 105,
+          "layoutShiftTotal": 0,
+          "layoutShiftsWidgetTagged": [],
+          "tailPaintedVisible": true
+        },
+        "visibility": "WIDGET_VISIBLE_OBSERVED",
+        "timeToFirstPaintedVisibleMs": 6334.199999928474
+      },
+      {
+        "label": "B_fresh-reload-3",
+        "navStart": 1797870638344.4,
+        "probe": {
+          "domEverPresent": true,
+          "paintedVisibleEver": true,
+          "firstVisibleAt": 5289.700000047684,
+          "firstHiddenAfterVisibleAt": null,
+          "maxVisibleDurationMs": 0,
+          "sampleCount": 76,
+          "layoutShiftTotal": 0.0011574575636121962,
+          "layoutShiftsWidgetTagged": [],
+          "tailPaintedVisible": true
+        },
+        "visibility": "WIDGET_VISIBLE_OBSERVED",
+        "timeToFirstPaintedVisibleMs": 5289.700000047684
+      }
+    ],
+    "dismissStillWorks": true,
+    "layoutShiftTotals": [
+      0,
+      0,
+      0.0011574575636121962
+    ],
+    "widgetTaggedCls": true
+  }
+}

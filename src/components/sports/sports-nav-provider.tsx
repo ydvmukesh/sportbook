@@ -1,6 +1,10 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import type {
+  LiveMenuCoverage,
+  SidebarSportsMenuMode,
+} from "@/types/sportbook";
 import {
   createContext,
   useCallback,
@@ -9,10 +13,6 @@ import {
   useState,
   type ReactNode,
 } from "react";
-
-export type SidebarSportsMenuMode = "live" | "sports";
-
-export type LiveMenuCoverage = "all" | "stream";
 
 type SportsNavContextValue = {
   selectedSportId: string;

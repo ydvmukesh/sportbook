@@ -1,0 +1,86 @@
+{
+  "taskId": "REACT-001",
+  "session": "S-029",
+  "completedAt": "2026-12-21",
+  "gitHeadAtStart": "bca0434558e99f46ab40d20250414e6ae9b9fb02",
+  "auditIds": ["ARCH-007", "ARCH-016", "QA-014", "MASTER-036", "MASTER-041", "MASTER-126"],
+  "lintWarnings": {
+    "before": 3,
+    "after": 0,
+    "baselineRun": "npm run lint (S-029 pre-change)",
+    "breakdownBefore": [
+      {
+        "file": "src/components/dashboard/event-row.tsx",
+        "line": 10,
+        "rule": "@typescript-eslint/no-unused-vars",
+        "symbol": "IconPlayerPlayFilled"
+      },
+      {
+        "file": "src/components/layout/sidebar-sport-icon.tsx",
+        "line": 44,
+        "rule": "@next/next/no-img-element"
+      },
+      {
+        "file": "src/components/layout/sidebar-sport-icon.tsx",
+        "line": 67,
+        "rule": "@next/next/no-img-element"
+      }
+    ],
+    "breakdownAfter": []
+  },
+  "candidateClassification": [
+    {
+      "id": "ARCH-007 LiveMenuCoverage",
+      "classification": "ACTIVE_TYPE_USAGE",
+      "action": "Moved to src/types/sportbook.ts with SidebarSportsMenuMode"
+    },
+    {
+      "id": "ARCH-016 ExpressDayBundle",
+      "classification": "VERIFIED_UNUSED",
+      "action": "Removed deprecated alias from sportbook.ts L258-259"
+    },
+    {
+      "id": "QA-014 IconPlayerPlayFilled",
+      "classification": "VERIFIED_UNUSED",
+      "action": "Removed import from event-row.tsx L10"
+    },
+    {
+      "id": "PERF-005 sidebar img",
+      "classification": "INTENTIONAL_PUBLIC_CONTRACT",
+      "action": "Retained native img; eslint-disable-next-line per line with PERF-005 justification"
+    }
+  ],
+  "typeOwnership": {
+    "before": {
+      "LiveMenuCoverage": "src/components/sports/sports-nav-provider.tsx L15 (client module)",
+      "SidebarSportsMenuMode": "src/components/sports/sports-nav-provider.tsx L13 (client module)",
+      "libConsumer": "src/lib/filter-dashboard.ts imported LiveMenuCoverage from provider"
+    },
+    "after": {
+      "LiveMenuCoverage": "src/types/sportbook.ts (after SportsMenuFeed)",
+      "SidebarSportsMenuMode": "src/types/sportbook.ts",
+      "libConsumer": "src/lib/filter-dashboard.ts imports from @/types/sportbook",
+      "provider": "import type from sportbook.ts only",
+      "uiConsumer": "left-sidebar-sports-menu-tabs.tsx imports SidebarSportsMenuMode from types"
+    },
+    "runtimeBundleImpact": "none claimed — type-only moves"
+  },
+  "deadCodeRemoved": [
+    "ExpressDayBundle type alias",
+    "IconPlayerPlayFilled import"
+  ],
+  "retained": {
+    "sidebarSportIconImg": "Native img for 10 authorized SVG play glyphs + flag:in.svg per PERF-005 measured suitable implementation"
+  },
+  "regression": {
+    "lint": "pass 0 warnings",
+    "typecheck": "pass",
+    "checkCssVars": "pass"
+  },
+  "acceptance": {
+    "zeroLintWarnings": "MET",
+    "zeroTsErrors": "MET",
+    "noBehaviorChange": "MET (type/dead-code/lint only)",
+    "overall": "COMPLETED"
+  }
+}

@@ -29,3 +29,34 @@ test("P4.7 mobile app promo tabs, content, and dismiss", async ({ page }) => {
   await page.reload();
   await expect(widget).toBeHidden();
 });
+
+test("NEXT-002 no React hydration error after dismiss reload", async ({ page }) => {
+  const hydrationIssues: string[] = [];
+  page.on("console", (msg) => {
+    const text = msg.text();
+    if (
+      /hydration|did not match|Hydration failed/i.test(text) &&
+      msg.type() === "error"
+    ) {
+      hydrationIssues.push(text);
+    }
+  });
+  page.on("pageerror", (err) => {
+    if (/hydration|did not match/i.test(err.message)) {
+      hydrationIssues.push(err.message);
+    }
+  });
+
+  await page.goto("/");
+  await page.evaluate((key) => localStorage.setItem(key, "1"), DISMISS_KEY);
+
+  await page.reload({ waitUntil: "networkidle" });
+
+  const widget = page.locator('[data-region="right-rail-mobile-app"]');
+  await expect(widget).toBeHidden();
+
+  await page.reload({ waitUntil: "networkidle" });
+  await expect(widget).toBeHidden();
+
+  expect(hydrationIssues).toEqual([]);
+});

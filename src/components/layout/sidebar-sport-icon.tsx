@@ -41,6 +41,8 @@ export function SidebarSportIcon({
   const playSrc = PLAY_SPORT_SRC[token];
   if (playSrc) {
     return (
+      // Native <img> for authorized SVG sport glyphs (PERF-005 — shared URLs, fixed h-5/w-5).
+      // eslint-disable-next-line @next/next/no-img-element -- intentional SVG sport icons
       <img
         src={playSrc}
         alt=""
@@ -64,6 +66,7 @@ export function SidebarSportIcon({
 
   if (token === "flag:in") {
     return (
+      // eslint-disable-next-line @next/next/no-img-element -- intentional SVG flag crest
       <img
         src="/assets/ui/flag-in.svg"
         alt=""

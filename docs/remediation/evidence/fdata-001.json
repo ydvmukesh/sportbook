@@ -1,0 +1,195 @@
+{
+  "taskId": "FDATA-001",
+  "session": "S-031",
+  "completedAt": "2026-12-21",
+  "gitHeadAtStart": "bca0434558e99f46ab40d20250414e6ae9b9fb02",
+  "auditIds": ["ARCH-002", "DATA-007", "DATA-002", "MASTER-009", "MASTER-047"],
+  "dependencyGate": {
+    "result": "PROCEED",
+    "ownerTaskRequest": "User authorized FDATA-001 execution post S-030 (explicit unblock for implementation turn)",
+    "p8Manifest": "Many P8 entries IN_PROGRESS in references/user-intake/manifest.json — visual micro-tasks ongoing",
+    "protectedCatalogDiffAtGate": {
+      "src/data/en/dashboard-feed.json": "no working-tree diff vs HEAD",
+      "src/data/en/sports-menu.json": "no working-tree diff vs HEAD",
+      "src/components/layout/sportbook-shell.tsx": "no diff in FDATA-001 scope until edits for props"
+    },
+    "concurrentShell": "match-dashboard-shell.tsx modified in tree from other work — not edited by FDATA-001",
+    "dataChange": "Additive sportsEventsCount on sports-menu-live-meta.json only (DATA-002 mock contract)"
+  },
+  "architectureBefore": {
+    "flow": "page → getHomePageData → repositories (most feeds) + 4 client modules importing src/data JSON directly",
+    "clientJsonImports": [
+      "left-sidebar-live-menu-header.tsx → sports-menu-live-meta.json",
+      "left-sidebar-collapsed-rail.tsx → sports-menu-live-meta.json",
+      "registration-one-click-fields.tsx → registration-countries.json, registration-currencies.json",
+      "registration-phone-mega-field.tsx → registration-currencies.json"
+    ],
+    "sportsEventsCount": "Hardcoded 8424 in left-sidebar-sports-menu-header.tsx JSX"
+  },
+  "architectureAfter": {
+    "flow": "Mock JSON → new/existing repositories → getHomePageData → HomePageData → SportbookShell → client props",
+    "repositoriesAdded": [
+      "sports-menu-live-meta.repository.ts",
+      "registration-reference.repository.ts"
+    ],
+    "homePageDataFields": ["sportsMenuLiveMeta", "registrationReference"],
+    "clientSrcDataImports": 0
+  },
+  "migratedComponents": [
+    "sportbook-shell.tsx — passes liveMeta + registrationReference",
+    "sports-sidebar.tsx — liveMeta to headers + collapsed rail",
+    "left-sidebar-live-menu-header.tsx",
+    "left-sidebar-collapsed-rail.tsx",
+    "left-sidebar-sports-menu-header.tsx — sportsEventsCount prop",
+    "right-rail.tsx, mobile-edge-rail.tsx, mobile-chrome.tsx — registrationReference",
+    "registration-widget.tsx, registration-one-click-fields.tsx, registration-phone-mega-field.tsx"
+  ],
+  "sportsCount": {
+    "field": "sportsEventsCount",
+    "value": 8424,
+    "source": "src/data/en/sports-menu-live-meta.json",
+    "meaning": "Display-only mock count per audit DATA-002 / reference intake — not calculated from menu tree length",
+    "liveCounts": { "allCount": 1489, "streamCount": 498, "unchanged": true }
+  },
+  "intentionalRemainingImports": [
+    {
+      "path": "src/lib/i18n.ts",
+      "import": "@/messages/en.json",
+      "reason": "Translation catalog — not src/data runtime feeds"
+    },
+    {
+      "path": "src/repositories/*.ts",
+      "import": "@/data/en/*.json",
+      "reason": "Repository boundary (server-side modules)"
+    },
+    {
+      "path": "tests/format-display-odds.spec.ts",
+      "import": "fixture JSON",
+      "reason": "Test fixtures only"
+    }
+  ],
+  "regression": {
+    "lint": "pass",
+    "typecheck": "pass",
+    "checkCssVars": "pass",
+    "testIntegrationS031": "4 passed / 8 skipped (parallel workers=6)",
+    "build": "not run per remediation lock"
+  },
+  "acceptanceReconciliation": {
+    "session": "S-031R",
+    "date": "2026-12-21",
+    "implementationComplete": true,
+    "regressionVerificationComplete": "FDATA-001 scope yes; canonical test:layout / full integration gates partial — see below",
+    "clientDependencyVerification": {
+      "srcComponentsDataImports": 0,
+      "srcComponentsRepositoryImports": 0,
+      "srcComponentsServiceImports": 0,
+      "method": "rg '@/data' and '@/repositories' under src/components (post S-031)",
+      "allowedExceptions": ["src/lib/i18n.ts → messages/en.json (i18n, not src/data)"]
+    },
+    "dataFlowIntegrity": {
+      "repositoriesPreserved": true,
+      "duplicateFetching": false,
+      "mockValues": "1489, 498, 8424 unchanged; registration lists unchanged at repository boundary",
+      "propsSerializable": true,
+      "noNewGlobalProviders": true,
+      "fdata002Formatter": "unchanged (format-display-odds.ts)"
+    },
+    "testLayoutEightFailures": {
+      "baselineEstablishedNext003": [
+        {
+          "test": "betting-layout-grid.spec.ts:10 — betting layout grid exposes page background and main panel surface",
+          "assertion": "main panel background rgb(226,232,238)",
+          "error": "received rgba(0,0,0,0)"
+        },
+        {
+          "test": "betting-layout-grid.spec.ts:26 — desktop three-column grid uses measured tracks and dual gutters",
+          "assertion": "gapLeftToMain >= 10",
+          "error": "received 8"
+        },
+        {
+          "test": "betting-layout-grid.spec.ts:69 — site chrome reserves measured header band on desktop",
+          "assertion": "site chrome height >= 146",
+          "error": "received 90"
+        }
+      ],
+      "additionalFiveFromS031ParallelRun": [
+        {
+          "test": "p7-integration.spec.ts:119 @ desktop-reference — service-fed home composes main column + side rails",
+          "assertion": "locator('[data-region=\"right-rail-mobile-app\"]').toBeVisible()",
+          "error": "element(s) not found",
+          "serialRerunWorkers1": "STILL FAILS (2/2 repeat)",
+          "classification": "NOT_FDATA_001 — NEXT-002 right-rail-app-promo-storage + useSyncExternalStore; widget hidden when localStorage dismiss snapshot ≠ false (git diff vs HEAD on right-rail-mobile-app-widget.tsx)"
+        },
+        {
+          "test": "p7-integration.spec.ts:137 @ desktop-reference — odds, express bundle, and coupon save/load share bet slip state",
+          "assertion": "removeButtons.toHaveCount(1)",
+          "error": "Test timeout of 30000ms exceeded (parallel workers=6 in S-031 layout suite)",
+          "serialRerunWorkers1": "PASS",
+          "classification": "TEST_INSTABILITY_UNDER_PARALLEL_LOAD — not FDATA-001"
+        },
+        {
+          "test": "p7-integration.spec.ts:217 @ mobile-reference — mobile grid exposes icon rail, main stack, and edge slip",
+          "assertion": "(implicit page load)",
+          "error": "page.goto timeout 30000ms (parallel layout suite)",
+          "serialRerunWorkers1": "PASS (within full integration serial run)",
+          "classification": "ENVIRONMENT_PARALLEL_LOAD — not FDATA-001"
+        },
+        {
+          "test": "p7-integration.spec.ts:239 @ tablet-chrome — tablet shows expanded sidebar and bottom bet slip bar",
+          "assertion": "(implicit page load)",
+          "error": "page.goto timeout 30000ms (parallel layout suite)",
+          "serialRerunWorkers1": "PASS",
+          "classification": "ENVIRONMENT_PARALLEL_LOAD — not FDATA-001"
+        },
+        {
+          "test": "tablet-layout.spec.ts:7 @ tablet-chrome — tablet shows sidebar and bottom bet slip, not mobile chips",
+          "assertion": "page.goto(\"/\")",
+          "error": "page.goto timeout 30000ms (parallel layout suite)",
+          "serialRerunWorkers1": "PASS",
+          "classification": "ENVIRONMENT_PARALLEL_LOAD — not FDATA-001"
+        }
+      ]
+    },
+    "sectionSpecsFdata001Areas": {
+      "leftSidebarSportsTabs": {
+        "P3.8 switch menu mode": {
+          "result": "FAIL serial",
+          "assertionFailed": "tree.getByRole('button', { name: /^Cricket\\b/ }).toBeVisible()",
+          "error": "strict mode violation — 3 Cricket buttons (Cricket (20), (9), (1))",
+          "fdata001Evidence": "1489 on All button passes before failure; spot check confirms LIVE 1489 + SPORTS 8424 switching (one-off spec run S-031R, not committed)",
+          "classification": "NOT_FDATA_001 — sports-menu fixture multiplicity + brittle locator; FDATA-001 did not edit sports-menu.json"
+        },
+        "P3.8 LIVE tooltip on focus": {
+          "result": "FAIL serial",
+          "assertion": "getByRole('tooltip', { name: 'Live' }).toBeVisible()",
+          "error": "element(s) not found within 3000ms",
+          "classification": "NOT_FDATA_001 — focus/tooltip timing; unchanged by liveMeta props"
+        }
+      },
+      "registrationPhonePromoChrome": {
+        "P4.3b phone tab without one-click promo": {
+          "result": "FAIL serial",
+          "assertion": "getByPlaceholder('Promo code (if you have one)').toHaveCount(0)",
+          "error": "received 1",
+          "headEvidence": "git show bca0434:registration-phone-mega-field.tsx contains promoCode input on phone tab",
+          "registrationPhoneFormSuite": "5/5 PASS serial (country/currency options via props)",
+          "classification": "NOT_FDATA_001 — spec/UI mismatch predates migration; no FDATA-001 code change to promo visibility"
+        }
+      }
+    },
+    "integrationSerialWorkers1": {
+      "command": "npx playwright test tests/p7-integration.spec.ts --project=desktop-reference --project=mobile-reference --project=tablet-chrome --workers=1",
+      "result": "3 passed, 8 skipped, 1 failed (desktop service-fed — right-rail-mobile-app only)"
+    }
+  },
+  "acceptance": {
+    "status": "COMPLETED",
+    "implementationCriteria": "MET — no client src/data runtime imports; repository seam; props flow",
+    "regressionCriteria": "PARTIAL — FDATA-001 behavior verified; canonical test:layout UNMET (3 HEAD baseline + 1 concurrent NEXT-002 p7); section spec failures documented with HEAD/spec evidence, not fixed (out of FDATA-001 reconciliation scope)",
+    "noClientSrcDataImports": true,
+    "repositorySeamPreserved": true,
+    "displayUnchanged": "1489/498/8424 counts preserved via same mock values",
+    "fdata001RegressionFixesApplied": 0
+  }
+}

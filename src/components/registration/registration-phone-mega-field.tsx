@@ -7,11 +7,11 @@ import { SbButton } from "@/components/ui/sb-button";
 import { SbScrollSelect } from "@/components/ui/sb-scroll-select";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
-import type { Locale } from "@/types/sportbook";
-import registrationCurrencies from "@/data/en/registration-currencies.json";
+import type { Locale, RegistrationSelectOption } from "@/types/sportbook";
 
 type RegistrationPhoneMegaFieldProps = {
   locale: Locale;
+  currencies: RegistrationSelectOption[];
 };
 
 const CODE_DELIVERY_OPTIONS = [
@@ -21,7 +21,10 @@ const CODE_DELIVERY_OPTIONS = [
 ];
 
 /** P4.3 / P8.19–P8.20 — reference By phone registration fields (mock). */
-export function RegistrationPhoneMegaField({ locale }: RegistrationPhoneMegaFieldProps) {
+export function RegistrationPhoneMegaField({
+  locale,
+  currencies,
+}: RegistrationPhoneMegaFieldProps) {
   const phoneId = useId();
   const confirmId = useId();
   const promoId = useId();
@@ -91,7 +94,7 @@ export function RegistrationPhoneMegaField({ locale }: RegistrationPhoneMegaFiel
       <SbScrollSelect
         locale={locale}
         name="currency"
-        options={registrationCurrencies}
+        options={currencies}
         defaultOptionId="inr"
         ariaLabel={t(locale, "signup.normal.currency")}
         searchable

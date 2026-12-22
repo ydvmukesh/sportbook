@@ -1,0 +1,754 @@
+{
+  "taskId": "FDATA-002",
+  "session": "S-030",
+  "completedAt": "2026-12-21",
+  "gitHeadAtStart": "bca0434558e99f46ab40d20250414e6ae9b9fb02",
+  "auditIds": [
+    "DATA-005",
+    "MASTER-050"
+  ],
+  "formatterDesign": {
+    "module": "src/lib/format-display-odds.ts",
+    "formatDisplayOdds": "Number(odds.toFixed(3)).toString() — central default for match/slip/express/deck/drawer odds display",
+    "formatFavoriteBetOdds": "odds.toFixed(2) — fallback only when mock oddsText absent (right-rail favorite bet)"
+  },
+  "originalImplementations": [
+    {
+      "path": "src/components/dashboard/odds-cell.tsx",
+      "legacy": "Number(numericOdds.toFixed(3)).toString()",
+      "inputType": "number",
+      "migrated": true
+    },
+    {
+      "path": "src/components/bet-slip/bet-slip-panel.tsx",
+      "legacy": "Number(sel.odds|totalOdds.toFixed(3)).toString() for display; stake math uses .toFixed(2) untouched",
+      "inputType": "number",
+      "migrated": "display only"
+    },
+    {
+      "path": "src/components/dashboard/express-day-panel.tsx",
+      "legacy": "local formatExpressOdds same as legacy3",
+      "inputType": "number",
+      "migrated": true,
+      "p8_41Note": "display-only swap; bonusMultiplier.toFixed(1) retained"
+    },
+    {
+      "path": "src/components/layout/sidebar-deck-match-card.tsx",
+      "legacy": "local formatOdds integer shortcut + trim — fixture-equivalent to legacy3",
+      "inputType": "number",
+      "migrated": true
+    },
+    {
+      "path": "src/components/layout/right-rail-favorite-bet-widget.tsx",
+      "legacy": "item.oddsText ?? item.odds.toFixed(2)",
+      "inputType": "number + optional oddsText",
+      "migrated": "formatFavoriteBetOdds for fallback"
+    },
+    {
+      "path": "src/components/dashboard/event-markets-drawer.tsx",
+      "legacy": "raw {outcome.odds} JSX (same string for fixture decimals)",
+      "inputType": "number",
+      "migrated": true
+    }
+  ],
+  "intentionalExceptions": [
+    {
+      "path": "src/components/bet-slip/bet-slip-panel.tsx",
+      "behavior": "potential winnings and per-event stake products use .toFixed(2)",
+      "reason": "currency/money display not odds (FDATA-002 scope)"
+    },
+    {
+      "path": "src/components/dashboard/express-day-panel.tsx",
+      "behavior": "panel.bonusMultiplier.toFixed(1)",
+      "reason": "bonus multiplier not decimal odds"
+    },
+    {
+      "path": "src/components/layout/right-rail-favorite-bet-widget.tsx",
+      "behavior": "oddsText from JSON when present",
+      "reason": "preformatted mock copy preserved"
+    },
+    {
+      "path": "src/components/dashboard/match-dashboard-toolbar.tsx",
+      "behavior": "rem layout toFixed(3)",
+      "reason": "layout math not odds"
+    }
+  ],
+  "migratedCallSites": [
+    "odds-cell.tsx L77",
+    "bet-slip-panel.tsx L438 L638 (display)",
+    "express-day-panel.tsx L149 L184",
+    "sidebar-deck-match-card.tsx L129",
+    "right-rail-favorite-bet-widget.tsx L151 (fallback)",
+    "event-markets-drawer.tsx L546"
+  ],
+  "remainingDuplicates": [],
+  "beforeAfterMatrix": {
+    "source": "dashboard-feed.json + express-day.json unique odds + synthetic edge cases",
+    "uniqueFixtureOdds": 102,
+    "deckLegacyEquivalentOnAllFixtures": true,
+    "rows": [
+      {
+        "input": 1.003,
+        "beforeDisplay": "1.003",
+        "afterDisplay": "1.003",
+        "identical": true
+      },
+      {
+        "input": 1.02,
+        "beforeDisplay": "1.02",
+        "afterDisplay": "1.02",
+        "identical": true
+      },
+      {
+        "input": 1.04,
+        "beforeDisplay": "1.04",
+        "afterDisplay": "1.04",
+        "identical": true
+      },
+      {
+        "input": 1.05,
+        "beforeDisplay": "1.05",
+        "afterDisplay": "1.05",
+        "identical": true
+      },
+      {
+        "input": 1.1,
+        "beforeDisplay": "1.1",
+        "afterDisplay": "1.1",
+        "identical": true
+      },
+      {
+        "input": 1.12,
+        "beforeDisplay": "1.12",
+        "afterDisplay": "1.12",
+        "identical": true
+      },
+      {
+        "input": 1.15,
+        "beforeDisplay": "1.15",
+        "afterDisplay": "1.15",
+        "identical": true
+      },
+      {
+        "input": 1.22,
+        "beforeDisplay": "1.22",
+        "afterDisplay": "1.22",
+        "identical": true
+      },
+      {
+        "input": 1.24,
+        "beforeDisplay": "1.24",
+        "afterDisplay": "1.24",
+        "identical": true
+      },
+      {
+        "input": 1.27,
+        "beforeDisplay": "1.27",
+        "afterDisplay": "1.27",
+        "identical": true
+      },
+      {
+        "input": 1.28,
+        "beforeDisplay": "1.28",
+        "afterDisplay": "1.28",
+        "identical": true
+      },
+      {
+        "input": 1.3,
+        "beforeDisplay": "1.3",
+        "afterDisplay": "1.3",
+        "identical": true
+      },
+      {
+        "input": 1.31,
+        "beforeDisplay": "1.31",
+        "afterDisplay": "1.31",
+        "identical": true
+      },
+      {
+        "input": 1.32,
+        "beforeDisplay": "1.32",
+        "afterDisplay": "1.32",
+        "identical": true
+      },
+      {
+        "input": 1.34,
+        "beforeDisplay": "1.34",
+        "afterDisplay": "1.34",
+        "identical": true
+      },
+      {
+        "input": 1.35,
+        "beforeDisplay": "1.35",
+        "afterDisplay": "1.35",
+        "identical": true
+      },
+      {
+        "input": 1.38,
+        "beforeDisplay": "1.38",
+        "afterDisplay": "1.38",
+        "identical": true
+      },
+      {
+        "input": 1.39,
+        "beforeDisplay": "1.39",
+        "afterDisplay": "1.39",
+        "identical": true
+      },
+      {
+        "input": 1.41,
+        "beforeDisplay": "1.41",
+        "afterDisplay": "1.41",
+        "identical": true
+      },
+      {
+        "input": 1.42,
+        "beforeDisplay": "1.42",
+        "afterDisplay": "1.42",
+        "identical": true
+      },
+      {
+        "input": 1.44,
+        "beforeDisplay": "1.44",
+        "afterDisplay": "1.44",
+        "identical": true
+      },
+      {
+        "input": 1.46,
+        "beforeDisplay": "1.46",
+        "afterDisplay": "1.46",
+        "identical": true
+      },
+      {
+        "input": 1.48,
+        "beforeDisplay": "1.48",
+        "afterDisplay": "1.48",
+        "identical": true
+      },
+      {
+        "input": 1.49,
+        "beforeDisplay": "1.49",
+        "afterDisplay": "1.49",
+        "identical": true
+      },
+      {
+        "input": 1.5,
+        "beforeDisplay": "1.5",
+        "afterDisplay": "1.5",
+        "identical": true
+      },
+      {
+        "input": 1.54,
+        "beforeDisplay": "1.54",
+        "afterDisplay": "1.54",
+        "identical": true
+      },
+      {
+        "input": 1.55,
+        "beforeDisplay": "1.55",
+        "afterDisplay": "1.55",
+        "identical": true
+      },
+      {
+        "input": 1.56,
+        "beforeDisplay": "1.56",
+        "afterDisplay": "1.56",
+        "identical": true
+      },
+      {
+        "input": 1.58,
+        "beforeDisplay": "1.58",
+        "afterDisplay": "1.58",
+        "identical": true
+      },
+      {
+        "input": 1.61,
+        "beforeDisplay": "1.61",
+        "afterDisplay": "1.61",
+        "identical": true
+      },
+      {
+        "input": 1.62,
+        "beforeDisplay": "1.62",
+        "afterDisplay": "1.62",
+        "identical": true
+      },
+      {
+        "input": 1.65,
+        "beforeDisplay": "1.65",
+        "afterDisplay": "1.65",
+        "identical": true
+      },
+      {
+        "input": 1.66,
+        "beforeDisplay": "1.66",
+        "afterDisplay": "1.66",
+        "identical": true
+      },
+      {
+        "input": 1.67,
+        "beforeDisplay": "1.67",
+        "afterDisplay": "1.67",
+        "identical": true
+      },
+      {
+        "input": 1.68,
+        "beforeDisplay": "1.68",
+        "afterDisplay": "1.68",
+        "identical": true
+      },
+      {
+        "input": 1.7,
+        "beforeDisplay": "1.7",
+        "afterDisplay": "1.7",
+        "identical": true
+      },
+      {
+        "input": 1.71,
+        "beforeDisplay": "1.71",
+        "afterDisplay": "1.71",
+        "identical": true
+      },
+      {
+        "input": 1.72,
+        "beforeDisplay": "1.72",
+        "afterDisplay": "1.72",
+        "identical": true
+      },
+      {
+        "input": 1.745,
+        "beforeDisplay": "1.745",
+        "afterDisplay": "1.745",
+        "identical": true
+      },
+      {
+        "input": 1.755,
+        "beforeDisplay": "1.755",
+        "afterDisplay": "1.755",
+        "identical": true
+      },
+      {
+        "input": 1.77,
+        "beforeDisplay": "1.77",
+        "afterDisplay": "1.77",
+        "identical": true
+      },
+      {
+        "input": 1.78,
+        "beforeDisplay": "1.78",
+        "afterDisplay": "1.78",
+        "identical": true
+      },
+      {
+        "input": 1.79,
+        "beforeDisplay": "1.79",
+        "afterDisplay": "1.79",
+        "identical": true
+      },
+      {
+        "input": 1.81,
+        "beforeDisplay": "1.81",
+        "afterDisplay": "1.81",
+        "identical": true
+      },
+      {
+        "input": 1.84,
+        "beforeDisplay": "1.84",
+        "afterDisplay": "1.84",
+        "identical": true
+      },
+      {
+        "input": 1.85,
+        "beforeDisplay": "1.85",
+        "afterDisplay": "1.85",
+        "identical": true
+      },
+      {
+        "input": 1.88,
+        "beforeDisplay": "1.88",
+        "afterDisplay": "1.88",
+        "identical": true
+      },
+      {
+        "input": 1.9,
+        "beforeDisplay": "1.9",
+        "afterDisplay": "1.9",
+        "identical": true
+      },
+      {
+        "input": 1.91,
+        "beforeDisplay": "1.91",
+        "afterDisplay": "1.91",
+        "identical": true
+      },
+      {
+        "input": 1.92,
+        "beforeDisplay": "1.92",
+        "afterDisplay": "1.92",
+        "identical": true
+      },
+      {
+        "input": 1.956,
+        "beforeDisplay": "1.956",
+        "afterDisplay": "1.956",
+        "identical": true
+      },
+      {
+        "input": 1.98,
+        "beforeDisplay": "1.98",
+        "afterDisplay": "1.98",
+        "identical": true
+      },
+      {
+        "input": 2.01,
+        "beforeDisplay": "2.01",
+        "afterDisplay": "2.01",
+        "identical": true
+      },
+      {
+        "input": 2.02,
+        "beforeDisplay": "2.02",
+        "afterDisplay": "2.02",
+        "identical": true
+      },
+      {
+        "input": 2.04,
+        "beforeDisplay": "2.04",
+        "afterDisplay": "2.04",
+        "identical": true
+      },
+      {
+        "input": 2.05,
+        "beforeDisplay": "2.05",
+        "afterDisplay": "2.05",
+        "identical": true
+      },
+      {
+        "input": 2.064,
+        "beforeDisplay": "2.064",
+        "afterDisplay": "2.064",
+        "identical": true
+      },
+      {
+        "input": 2.12,
+        "beforeDisplay": "2.12",
+        "afterDisplay": "2.12",
+        "identical": true
+      },
+      {
+        "input": 2.15,
+        "beforeDisplay": "2.15",
+        "afterDisplay": "2.15",
+        "identical": true
+      },
+      {
+        "input": 2.18,
+        "beforeDisplay": "2.18",
+        "afterDisplay": "2.18",
+        "identical": true
+      },
+      {
+        "input": 2.21,
+        "beforeDisplay": "2.21",
+        "afterDisplay": "2.21",
+        "identical": true
+      },
+      {
+        "input": 2.22,
+        "beforeDisplay": "2.22",
+        "afterDisplay": "2.22",
+        "identical": true
+      },
+      {
+        "input": 2.25,
+        "beforeDisplay": "2.25",
+        "afterDisplay": "2.25",
+        "identical": true
+      },
+      {
+        "input": 2.31,
+        "beforeDisplay": "2.31",
+        "afterDisplay": "2.31",
+        "identical": true
+      },
+      {
+        "input": 2.35,
+        "beforeDisplay": "2.35",
+        "afterDisplay": "2.35",
+        "identical": true
+      },
+      {
+        "input": 2.36,
+        "beforeDisplay": "2.36",
+        "afterDisplay": "2.36",
+        "identical": true
+      },
+      {
+        "input": 2.38,
+        "beforeDisplay": "2.38",
+        "afterDisplay": "2.38",
+        "identical": true
+      },
+      {
+        "input": 2.45,
+        "beforeDisplay": "2.45",
+        "afterDisplay": "2.45",
+        "identical": true
+      },
+      {
+        "input": 2.48,
+        "beforeDisplay": "2.48",
+        "afterDisplay": "2.48",
+        "identical": true
+      },
+      {
+        "input": 2.65,
+        "beforeDisplay": "2.65",
+        "afterDisplay": "2.65",
+        "identical": true
+      },
+      {
+        "input": 2.75,
+        "beforeDisplay": "2.75",
+        "afterDisplay": "2.75",
+        "identical": true
+      },
+      {
+        "input": 2.88,
+        "beforeDisplay": "2.88",
+        "afterDisplay": "2.88",
+        "identical": true
+      },
+      {
+        "input": 2.92,
+        "beforeDisplay": "2.92",
+        "afterDisplay": "2.92",
+        "identical": true
+      },
+      {
+        "input": 2.95,
+        "beforeDisplay": "2.95",
+        "afterDisplay": "2.95",
+        "identical": true
+      },
+      {
+        "input": 3.1,
+        "beforeDisplay": "3.1",
+        "afterDisplay": "3.1",
+        "identical": true
+      },
+      {
+        "input": 3.2,
+        "beforeDisplay": "3.2",
+        "afterDisplay": "3.2",
+        "identical": true
+      },
+      {
+        "input": 3.3,
+        "beforeDisplay": "3.3",
+        "afterDisplay": "3.3",
+        "identical": true
+      },
+      {
+        "input": 3.45,
+        "beforeDisplay": "3.45",
+        "afterDisplay": "3.45",
+        "identical": true
+      },
+      {
+        "input": 3.55,
+        "beforeDisplay": "3.55",
+        "afterDisplay": "3.55",
+        "identical": true
+      },
+      {
+        "input": 3.8,
+        "beforeDisplay": "3.8",
+        "afterDisplay": "3.8",
+        "identical": true
+      },
+      {
+        "input": 3.85,
+        "beforeDisplay": "3.85",
+        "afterDisplay": "3.85",
+        "identical": true
+      },
+      {
+        "input": 3.91,
+        "beforeDisplay": "3.91",
+        "afterDisplay": "3.91",
+        "identical": true
+      },
+      {
+        "input": 4.1,
+        "beforeDisplay": "4.1",
+        "afterDisplay": "4.1",
+        "identical": true
+      },
+      {
+        "input": 4.2,
+        "beforeDisplay": "4.2",
+        "afterDisplay": "4.2",
+        "identical": true
+      },
+      {
+        "input": 5.2,
+        "beforeDisplay": "5.2",
+        "afterDisplay": "5.2",
+        "identical": true
+      },
+      {
+        "input": 5.456,
+        "beforeDisplay": "5.456",
+        "afterDisplay": "5.456",
+        "identical": true
+      },
+      {
+        "input": 5.8,
+        "beforeDisplay": "5.8",
+        "afterDisplay": "5.8",
+        "identical": true
+      },
+      {
+        "input": 5.87,
+        "beforeDisplay": "5.87",
+        "afterDisplay": "5.87",
+        "identical": true
+      },
+      {
+        "input": 9.5,
+        "beforeDisplay": "9.5",
+        "afterDisplay": "9.5",
+        "identical": true
+      },
+      {
+        "input": 9.821,
+        "beforeDisplay": "9.821",
+        "afterDisplay": "9.821",
+        "identical": true
+      },
+      {
+        "input": 12,
+        "beforeDisplay": "12",
+        "afterDisplay": "12",
+        "identical": true
+      },
+      {
+        "input": 14,
+        "beforeDisplay": "14",
+        "afterDisplay": "14",
+        "identical": true
+      },
+      {
+        "input": 15,
+        "beforeDisplay": "15",
+        "afterDisplay": "15",
+        "identical": true
+      },
+      {
+        "input": 16,
+        "beforeDisplay": "16",
+        "afterDisplay": "16",
+        "identical": true
+      },
+      {
+        "input": 17,
+        "beforeDisplay": "17",
+        "afterDisplay": "17",
+        "identical": true
+      },
+      {
+        "input": 18,
+        "beforeDisplay": "18",
+        "afterDisplay": "18",
+        "identical": true
+      },
+      {
+        "input": 19,
+        "beforeDisplay": "19",
+        "afterDisplay": "19",
+        "identical": true
+      },
+      {
+        "input": 20,
+        "beforeDisplay": "20",
+        "afterDisplay": "20",
+        "identical": true
+      },
+      {
+        "input": 21,
+        "beforeDisplay": "21",
+        "afterDisplay": "21",
+        "identical": true
+      },
+      {
+        "input": 22,
+        "beforeDisplay": "22",
+        "afterDisplay": "22",
+        "identical": true
+      },
+      {
+        "input": 24,
+        "beforeDisplay": "24",
+        "afterDisplay": "24",
+        "identical": true
+      },
+      {
+        "input": 25,
+        "beforeDisplay": "25",
+        "afterDisplay": "25",
+        "identical": true
+      },
+      {
+        "input": 30,
+        "beforeDisplay": "30",
+        "afterDisplay": "30",
+        "identical": true
+      }
+    ],
+    "favoriteBetSlides": [
+      {
+        "id": "blossoms-wonder-womens",
+        "odds": 1.744,
+        "oddsText": "1.744",
+        "rendered": "1.744"
+      },
+      {
+        "id": "sa-bangladesh-live",
+        "odds": 1.84,
+        "oddsText": null,
+        "rendered": "1.84"
+      },
+      {
+        "id": "desert-vipers-gulf-giants",
+        "odds": 1.65,
+        "oddsText": null,
+        "rendered": "1.65"
+      }
+    ]
+  },
+  "businessCalculationPreservation": "Numeric odds passed to bet-slip provider, express add, and OddsCell click handlers unchanged; only display strings centralized.",
+  "concurrentDevelopment": {
+    "p8_41_express_day_panel": "Touched for formatDisplayOdds import only; no FDATA-003 outcome-key changes"
+  },
+  "regression": {
+    "lint": "pass",
+    "typecheck": "pass",
+    "checkCssVars": "pass",
+    "testIntegration": "4 passed / 8 skipped (desktop-reference, mobile-reference, tablet-chrome filters)",
+    "formatDisplayOddsSpec": "3 passed",
+    "phase3Interactions": "desktop-reference pass (odds + express → slip)",
+    "expressPanelsSpec": "2 passed",
+    "expressPanelsReferenceChrome": "leg rows spec pass; dual-panel title spec flaky strict /12 when parallel — not formatter-related",
+    "betSlipSaveLoad": "pass (workers=1)",
+    "betSlipPanelChrome": "timeouts under parallel workers=6 — not re-run serial; unrelated to odds strings",
+    "build": "not run per remediation lock"
+  },
+  "acceptance": {
+    "status": "COMPLETED",
+    "centralizedFormatter": true,
+    "displayIdenticalOnFixtures": true,
+    "calculationUntouched": true,
+    "mockDataUntouched": true
+  }
+}

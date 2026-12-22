@@ -21,6 +21,7 @@ import type { Locale } from "@/types/sportbook";
 
 type LeftSidebarSportsMenuHeaderProps = {
   locale: Locale;
+  sportsEventsCount: number;
 };
 
 type TimeFilterOption = {
@@ -491,6 +492,7 @@ function SportsTimeFilterDropdown({ locale }: { locale: Locale }) {
 /** P8.28 / P8.29 — SPORTS tab header (cascading time filter dropdown + events count + collapse/regions). */
 export function LeftSidebarSportsMenuHeader({
   locale,
+  sportsEventsCount,
 }: LeftSidebarSportsMenuHeaderProps) {
   const { hasExpandedRows, triggerCollapseAll } = useSportsNav();
 
@@ -504,7 +506,7 @@ export function LeftSidebarSportsMenuHeader({
       </div>
       <div className="flex items-center justify-between border-b border-border-list bg-champ-head px-3 py-1.5">
         <span className="text-md font-normal">
-          <span className="text-nav-mid">8424</span>{" "}
+          <span className="text-nav-mid">{sportsEventsCount}</span>{" "}
           <span className="text-text-primary">
             {t(locale, "sidebar.normal.sportsEventsLabel")}
           </span>

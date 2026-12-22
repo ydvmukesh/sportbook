@@ -8,6 +8,7 @@ import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
 import { SbButton } from "@/components/ui/sb-button";
 import { SbCarouselStepper } from "@/components/ui/sb-carousel-stepper";
 import { cn } from "@/lib/cn";
+import { formatDisplayOdds } from "@/lib/format-display-odds";
 import { t } from "@/lib/i18n";
 import type { BetSelection, ExpressDayPanel, Locale } from "@/types/sportbook";
 
@@ -15,10 +16,6 @@ type ExpressDayPanelCardProps = {
   locale: Locale;
   panel: ExpressDayPanel;
 };
-
-function formatExpressOdds(odds: number): string {
-  return Number(odds.toFixed(3)).toString();
-}
 
 export function ExpressDayPanelCard({ locale, panel }: ExpressDayPanelCardProps) {
   const { addSelection, addSelections, selections } = useBetSlip();
@@ -149,7 +146,7 @@ export function ExpressDayPanelCard({ locale, panel }: ExpressDayPanelCardProps)
                       isSelected ? "bg-market-toggle-hover" : "bg-border-list",
                     )}
                   >
-                    {formatExpressOdds(leg.odds)}
+                    {formatDisplayOdds(leg.odds)}
                   </button>
                 </SbTooltip>
               </div>
@@ -183,7 +180,9 @@ export function ExpressDayPanelCard({ locale, panel }: ExpressDayPanelCardProps)
         ) : null}
         <div className="flex items-center justify-between rounded-md bg-surface-main px-3 py-2.5 text-md">
           <span className="text-nav-mid">{t(locale, "expressDay.normal.overallOdds")}</span>
-          <span className="font-bold text-nav-mid tabular-nums">{formatExpressOdds(panel.combinedOdds)}</span>
+          <span className="font-bold text-nav-mid tabular-nums">
+            {formatDisplayOdds(panel.combinedOdds)}
+          </span>
         </div>
         <SbButton
           type="button"

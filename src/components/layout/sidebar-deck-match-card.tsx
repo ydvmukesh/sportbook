@@ -4,6 +4,7 @@ import { IconChevronDown } from "@tabler/icons-react";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
 import { CompactMatchCard } from "@/components/ui/compact-match-card";
 import { cn } from "@/lib/cn";
+import { formatDisplayOdds } from "@/lib/format-display-odds";
 import { t } from "@/lib/i18n";
 import type { Locale, SidebarDeckMatchCard as MatchCard } from "@/types/sportbook";
 import { useState } from "react";
@@ -20,12 +21,6 @@ function ChevronDownSmall({ expanded }: { expanded: boolean }) {
       aria-hidden
     />
   );
-}
-
-function formatOdds(value: number): string {
-  if (Number.isInteger(value)) return String(value);
-  const text = value.toFixed(3);
-  return text.replace(/\.?0+$/, "") || text;
 }
 
 type SidebarDeckMatchCardProps = {
@@ -130,7 +125,9 @@ export function SidebarDeckMatchCard({
               }
             >
               <span>{label}</span>
-              <span className="font-bold tabular-nums">{formatOdds(outcome.odds)}</span>
+              <span className="font-bold tabular-nums">
+                {formatDisplayOdds(outcome.odds)}
+              </span>
             </button>
           );
         })}

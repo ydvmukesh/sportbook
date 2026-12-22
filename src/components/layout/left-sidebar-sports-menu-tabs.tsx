@@ -2,10 +2,8 @@
 
 import { IconBroadcast } from "@tabler/icons-react";
 import { SbSegmentedTabs } from "@/components/ui/sb-segmented-tabs";
-import {
-  type SidebarSportsMenuMode,
-  useSportsNav,
-} from "@/components/sports/sports-nav-provider";
+import { useSportsNav } from "@/components/sports/sports-nav-provider";
+import type { SidebarSportsMenuMode } from "@/types/sportbook";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";

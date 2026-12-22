@@ -8,6 +8,7 @@ import { SidebarSportIcon } from "@/components/layout/sidebar-sport-icon";
 import { SbButton } from "@/components/ui/sb-button";
 import { SbCarouselStepper } from "@/components/ui/sb-carousel-stepper";
 import { cn } from "@/lib/cn";
+import { formatFavoriteBetOdds } from "@/lib/format-display-odds";
 import { t } from "@/lib/i18n";
 import type { Locale, RightRailFavoriteBetsFeed } from "@/types/sportbook";
 import { useCallback, useState } from "react";
@@ -147,7 +148,7 @@ export function RightRailFavoriteBetWidget({
                 </p>
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <span className="rounded-full bg-surface-main px-3 py-1 text-sm font-bold text-nav-mid tabular-nums">
-                    {item.oddsText ?? item.odds.toFixed(2)}
+                    {item.oddsText ?? formatFavoriteBetOdds(item.odds)}
                   </span>
                   <SbTooltip content={t(locale, item.marketLabelKey)} side="top">
                     <span className="text-xs text-text-primary">

@@ -22,6 +22,7 @@ import type {
   RecommendedFeed,
   SidebarLoadState,
   SportsMenuFeed,
+  SportsMenuLiveMeta,
   TopCompetitionsFeed,
   TopGamesFeed,
 } from "@/types/sportbook";
@@ -29,6 +30,7 @@ import type {
 type SportsSidebarProps = {
   locale: Locale;
   menu: SportsMenuFeed;
+  liveMeta: SportsMenuLiveMeta;
   favoriteMatches: FavoriteMatchesFeed;
   recommended: RecommendedFeed;
   topCompetitions: TopCompetitionsFeed;
@@ -41,6 +43,7 @@ type SportsSidebarProps = {
 export function SportsSidebar({
   locale,
   menu,
+  liveMeta,
   favoriteMatches,
   recommended,
   topCompetitions,
@@ -78,7 +81,11 @@ export function SportsSidebar({
         {effectiveState === "error" ? "!" : "—"}
       </div>
     ) : (
-      <LeftSidebarCollapsedRail locale={locale} menu={menu} />
+      <LeftSidebarCollapsedRail
+        locale={locale}
+        menu={menu}
+        liveMeta={liveMeta}
+      />
     );
 
   const deck =
@@ -110,9 +117,12 @@ export function SportsSidebar({
           data-region="left-sidebar-sports-panel"
         >
           {menuMode === "live" ? (
-            <LeftSidebarLiveMenuHeader locale={locale} />
+            <LeftSidebarLiveMenuHeader locale={locale} liveMeta={liveMeta} />
           ) : (
-            <LeftSidebarSportsMenuHeader locale={locale} />
+            <LeftSidebarSportsMenuHeader
+              locale={locale}
+              sportsEventsCount={liveMeta.sportsEventsCount}
+            />
           )}
           <LeftSidebarSportsTree locale={locale} menu={menu} />
           <SportsMenuBottomActions locale={locale} />

@@ -1,0 +1,142 @@
+{
+  "taskId": "NEXT-001",
+  "session": "S-025 + S-026",
+  "completedAt": "2026-12-21",
+  "gitHeadAtStart": "bca0434558e99f46ab40d20250414e6ae9b9fb02",
+  "stack": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "cacheComponents": true,
+    "partialPrefetching": true
+  },
+  "frameworkRecoveryApi": {
+    "documentedProps": ["error", "retry"],
+    "runtimeProps": ["error", "reset", "retry"],
+    "retryBehavior": "startTransition(() => { router.refresh(); reset(); }) per next/dist/client/components/error-boundary.js",
+    "source": "node_modules/next/dist/docs/app/api-reference/file-conventions/error.md"
+  },
+  "runtimeErrorVerification": {
+    "session": "S-026",
+    "environment": "development (next dev)",
+    "method": "Temporary throw probes under src/app/next-001-verify* and root layout wrapper; Playwright desktop-reference 3/3; all probe files removed after run",
+    "devOverlay": "DEVELOPMENT_LIMITATION — nextjs-portal overlay intercepts clicks; removed in-test before asserting app fallback interactions (overlay ≠ app/error.tsx)",
+    "results": {
+      "segmentBoundaryIntegration": {
+        "classification": "VERIFIED",
+        "evidence": "Child render throw on /next-001-verify/segment-leak surfaced data-ui=app-error with localized title; probe secrets absent from fallback innerText"
+      },
+      "segmentRetry": {
+        "classification": "VERIFIED",
+        "evidence": "Retry button click (force) re-rendered persistent throw; app-error remained visible with same user-facing copy"
+      },
+      "segmentHomeRecovery": {
+        "classification": "VERIFIED",
+        "evidence": "Go to homepage from app-error navigated to / with #main-content visible"
+      },
+      "segmentRetryFullRecoverySameSegment": {
+        "classification": "DEVELOPMENT_LIMITATION",
+        "note": "Transient-error probe with sessionStorage skipped — React Strict Mode double render recovered before boundary in dev; not required for acceptance (home navigation clears error state)"
+      },
+      "globalBoundaryIntegration": {
+        "classification": "VERIFIED",
+        "evidence": "Root-layout child throw on /next-001-verify-global surfaced data-ui=app-global-error with own document shell"
+      },
+      "globalRetry": {
+        "classification": "VERIFIED",
+        "evidence": "Retry on persistent global throw re-invoked fallback (global-error remained visible)"
+      },
+      "globalHomeRecovery": {
+        "classification": "VERIFIED",
+        "evidence": "Home link from global-error reached / with main landmark"
+      },
+      "noSensitiveLeakInFallbackUi": {
+        "classification": "VERIFIED",
+        "evidence": "NEXT001_SEGMENT_LEAK_PROBE and NEXT001_GLOBAL_PROBE_SECRET not present in fallback visible text"
+      },
+      "productionParity": {
+        "classification": "PRODUCTION_VERIFICATION_REQUIRED",
+        "note": "No production build per task restriction; dev may serialize error.message differently per Next docs"
+      }
+    }
+  },
+  "auditIds": [
+    "SEC-006",
+    "ARCH-013",
+    "QA-006",
+    "SEC-019",
+    "LAY-013",
+    "LAY-014",
+    "SEO-005",
+    "MASTER-008",
+    "MASTER-136",
+    "MASTER-093",
+    "MASTER-094",
+    "MASTER-143"
+  ],
+  "filesCreated": [
+    "src/app/error.tsx",
+    "src/app/global-error.tsx",
+    "src/app/not-found.tsx",
+    "src/components/app/app-status-screen.tsx",
+    "src/components/dashboard/live-match-detail-skeleton.tsx",
+    "tests/next-001-error-not-found.spec.ts"
+  ],
+  "filesModified": [
+    "src/app/en/live/[matchId]/page.tsx",
+    "src/messages/en.json"
+  ],
+  "httpStatusVerification": {
+    "environment": "dev",
+    "unknownLiveMatch": {
+      "url": "/en/live/next-001-unknown-match-id",
+      "expected": 404,
+      "observed": 404,
+      "method": "playwright request.get + page.goto",
+      "note": "Requires notFound() before segment streaming; route-level loading.tsx causes soft-404 (200) with cacheComponents enabled — not shipped."
+    },
+    "unknownAppRoute": {
+      "url": "/next-001-no-such-route",
+      "expected": 404,
+      "observed": 404
+    },
+    "validLiveMatch": {
+      "url": "/en/live/ind-sl-odi-2",
+      "expected": 200,
+      "observed": 200
+    },
+    "productionBuild": "PRODUCTION_VERIFICATION_REQUIRED — no production build per task restriction"
+  },
+  "suspense": {
+    "liveRoute": "Suspense fallback uses LiveMatchDetailSkeleton after match resolution + notFound(); skeleton not observable with sync SportbookShell child (acceptable). loading.tsx avoided for HTTP 404 correctness."
+  },
+  "i18n": {
+    "keysAdded": [
+      "app.normal.notFoundTitle",
+      "app.normal.notFoundDescription",
+      "app.normal.errorTitle",
+      "app.normal.errorDescription",
+      "app.normal.globalErrorTitle",
+      "app.normal.globalErrorDescription",
+      "app.normal.goHome"
+    ],
+    "reused": ["common.normal.retry", "common.normal.loading"]
+  },
+  "regression": {
+    "lint": "pass (pre-existing warnings only)",
+    "typecheck": "pass",
+    "checkCssVars": "pass",
+    "testIntegration": "pass (4 run / 8 skipped per project matrix)",
+    "next001Spec": "15/15 pass @ desktop-reference, tablet-chrome, mobile-reference (S-025)"
+  },
+  "acceptance": {
+    "unknownMatchHttp404": "VERIFIED",
+    "notFoundScreen": "VERIFIED",
+    "validMatchPreserved": "VERIFIED",
+    "appErrorBoundaryRenders": "VERIFIED (S-026 dev probe)",
+    "globalErrorBoundaryRenders": "VERIFIED (S-026 dev probe)",
+    "retryInvokesRecoveryMechanism": "VERIFIED",
+    "homeRecoveryFromFallback": "VERIFIED",
+    "noSensitiveLeak": "VERIFIED",
+    "overall": "COMPLETED — production error-message parity PRODUCTION_VERIFICATION_REQUIRED only"
+  }
+}

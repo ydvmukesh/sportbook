@@ -138,6 +138,25 @@ export type SportsMenuNamedSection = {
   items: SportMenuNode[];
 };
 
+/** Mock LIVE/SPORTS header counts (display-only; not derived from tree length). */
+export type SportsMenuLiveMeta = {
+  allCount: number;
+  streamCount: number;
+  sportsEventsCount: number;
+};
+
+/** Registration country/currency scroll-select options (mock reference lists). */
+export type RegistrationSelectOption = {
+  id: string;
+  labelKey: string;
+  flagSrc?: string;
+};
+
+export type RegistrationReferenceFeed = {
+  countries: RegistrationSelectOption[];
+  currencies: RegistrationSelectOption[];
+};
+
 /** P8.6 — sidebar sports list: Top + Categories A–Z + 1xPlay + extra bands + rail shortcuts. */
 export type SportsMenuFeed = {
   railShortcuts: SportMenuNode[];
@@ -147,6 +166,12 @@ export type SportsMenuFeed = {
   /** Sections rendered after `play1x`, same chrome as Top / A–Z. */
   additionalSections: SportsMenuNamedSection[];
 };
+
+/** LIVE / SPORTS tab selection (left sidebar). */
+export type SidebarSportsMenuMode = "live" | "sports";
+
+/** Live menu coverage filter (All vs stream-only events). */
+export type LiveMenuCoverage = "all" | "stream";
 
 export type TeamSide = {
   id: string;
@@ -255,9 +280,6 @@ export type ExpressDayFeed = {
   panels: ExpressDayPanel[];
 };
 
-/** @deprecated Use ExpressDayPanel */
-export type ExpressDayBundle = ExpressDayPanel;
-
 export type BetSelection = {
   id: string;
   eventId: string;
@@ -296,6 +318,8 @@ export type HomeHeroFeed = {
 export type HomePageData = {
   locale: Locale;
   sportsMenu: SportsMenuFeed;
+  sportsMenuLiveMeta: SportsMenuLiveMeta;
+  registrationReference: RegistrationReferenceFeed;
   favoriteMatches: FavoriteMatchesFeed;
   recommended: RecommendedFeed;
   topCompetitions: TopCompetitionsFeed;

@@ -13,14 +13,14 @@ import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { useLeftSidebar } from "@/components/layout/left-sidebar-provider";
 import { SidebarSportIcon } from "@/components/layout/sidebar-sport-icon";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
-import liveMeta from "@/data/en/sports-menu-live-meta.json";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
-import type { Locale, SportsMenuFeed } from "@/types/sportbook";
+import type { Locale, SportsMenuFeed, SportsMenuLiveMeta } from "@/types/sportbook";
 
 type LeftSidebarCollapsedRailProps = {
   locale: Locale;
   menu: SportsMenuFeed;
+  liveMeta: SportsMenuLiveMeta;
 };
 
 const deckIconButtonClass = cn(
@@ -33,6 +33,7 @@ const deckIconButtonClass = cn(
 export function LeftSidebarCollapsedRail({
   locale,
   menu,
+  liveMeta,
 }: LeftSidebarCollapsedRailProps) {
   const { toggleCollapsed } = useLeftSidebar();
   const { menuMode, setMenuMode, selectedSportId, setSelectedSportId } =

@@ -8,14 +8,18 @@ import { BottomSheet, SheetOverlay } from "@/components/layout/mobile-sheet";
 import { layoutColumnMobileRight } from "@/lib/betting-layout-classes";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
-import type { Locale } from "@/types/sportbook";
+import type { Locale, RegistrationReferenceFeed } from "@/types/sportbook";
 
 type MobileEdgeRailProps = {
   locale: Locale;
+  registrationReference: RegistrationReferenceFeed;
 };
 
 /** P2.4 — vertical edge controls (reference mobile.webp). */
-export function MobileEdgeRail({ locale }: MobileEdgeRailProps) {
+export function MobileEdgeRail({
+  locale,
+  registrationReference,
+}: MobileEdgeRailProps) {
   const [regOpen, setRegOpen] = useState(false);
   const [slipOpen, setSlipOpen] = useState(false);
   const { selections } = useBetSlip();
@@ -61,7 +65,10 @@ export function MobileEdgeRail({ locale }: MobileEdgeRailProps) {
             onClose={() => setRegOpen(false)}
             locale={locale}
           >
-            <RegistrationWidget locale={locale} />
+            <RegistrationWidget
+              locale={locale}
+              registrationReference={registrationReference}
+            />
           </BottomSheet>
         </SheetOverlay>
       ) : null}

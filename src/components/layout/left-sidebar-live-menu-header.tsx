@@ -5,11 +5,11 @@ import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
-import type { Locale } from "@/types/sportbook";
-import liveMeta from "@/data/en/sports-menu-live-meta.json";
+import type { Locale, SportsMenuLiveMeta } from "@/types/sportbook";
 
 type LeftSidebarLiveMenuHeaderProps = {
   locale: Locale;
+  liveMeta: SportsMenuLiveMeta;
 };
 
 function StreamIcon() {
@@ -32,6 +32,7 @@ const liveSubtabClass = cn(
 
 export function LeftSidebarLiveMenuHeader({
   locale,
+  liveMeta,
 }: LeftSidebarLiveMenuHeaderProps) {
   const { liveCoverage, setLiveCoverage, hasExpandedRows, triggerCollapseAll } =
     useSportsNav();

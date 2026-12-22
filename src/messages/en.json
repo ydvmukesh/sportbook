@@ -18,7 +18,14 @@
   },
   "app": {
     "normal": {
-      "brand": "Sportbook"
+      "brand": "Sportbook",
+      "notFoundTitle": "Page not found",
+      "notFoundDescription": "The page you are looking for does not exist or is no longer available.",
+      "errorTitle": "Something went wrong",
+      "errorDescription": "We could not load this page. Try again or return to the homepage.",
+      "globalErrorTitle": "Application error",
+      "globalErrorDescription": "An unexpected error occurred. Try again or return to the homepage.",
+      "goHome": "Go to homepage"
     },
     "success": {},
     "error": {},

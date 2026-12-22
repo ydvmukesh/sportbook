@@ -15,6 +15,7 @@ import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
 import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import { cn } from "@/lib/cn";
+import { formatDisplayOdds } from "@/lib/format-display-odds";
 import { t } from "@/lib/i18n";
 import type { Locale, SportEvent } from "@/types/sportbook";
 
@@ -542,7 +543,7 @@ export function EventMarketsDrawer({
                         : "font-semibold text-odds-value",
                     )}
                   >
-                    {outcome.odds}
+                    {formatDisplayOdds(outcome.odds)}
                   </span>
                 </button>
               );

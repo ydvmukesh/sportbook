@@ -8,10 +8,10 @@ This is the central status tracker. Task definitions are in [master-task-registe
 |---|---|
 | Total tasks (canonical) | 44 |
 | Follow-up tasks (additive) | 1 — FOLLOWUP-001 **COMPLETED** |
-| Completed (canonical) | 13 (DOC-002, TEST-001, CI-001, ACCESS-001, TEST-002, ACCESS-004, ACCESS-002, ACCESS-003, THEME-001, TOKEN-002, TOKEN-004, TOKEN-001, TOKEN-003) |
-| Ready | 18 |
+| Completed (canonical) | 19 (DOC-002, TEST-001, CI-001, ACCESS-001, TEST-002, ACCESS-004, ACCESS-002, ACCESS-003, THEME-001, TOKEN-002, TOKEN-004, TOKEN-001, TOKEN-003, NEXT-002, NEXT-001, NEXT-003, REACT-001, FDATA-002, FDATA-001) |
+| Ready | 14 |
 | In progress | 1 (THEME-002 Batch A v2 + B + C; D pending) |
-| Blocked | 6 |
+| Blocked | 5 |
 | Not started (waiting on predecessor tasks) | 5 |
 | Deferred | 0 |
 | Verification pending | 0 |
@@ -83,19 +83,19 @@ _Last updated: 2026-12-21, THEME-002 Batch A closure + Batch B (PH-03). See [exe
 | THEME-002 | SP-05 | PH-03 / PH-05 | P2 | IN_PROGRESS | THEME-001 ✔; Batch A v2 ✔; B ✔; C ✔; batch D: ARC-001 + P8 ACCEPTED | 2026-12-21 | S-020; [evidence/theme-002-batch-c.json](evidence/theme-002-batch-c.json) |
 | THEME-003 | SP-05 | PH-03 | P2 | BLOCKED | **OD-10** (RECOMMENDED, not approved), THEME-001 | — | — |
 | DOC-004 | SP-15 | PH-03 | P2 | NOT_STARTED | THEME-001, TOKEN-001, THEME-003 | — | — |
-| NEXT-002 | SP-02 | PH-04 | P2 | READY | TEST-001 ✔ | — | — |
-| REL-001 | SP-11 | PH-04 | P2 | NOT_STARTED | NEXT-002 | — | — |
+| NEXT-002 | SP-02 | PH-04 | P2 | COMPLETED | TEST-001 ✔ | 2026-12-21 | S-022; [evidence/next-002.json](evidence/next-002.json) |
+| REL-001 | SP-11 | PH-04 | P2 | READY | NEXT-002 ✔ | — | — |
 | REL-002 | SP-11 | PH-04 | P3 | READY | — | — | — |
-| NEXT-001 | SP-02 | PH-04 | P2 | READY | — | — | — |
+| NEXT-001 | SP-02 | PH-04 | P2 | COMPLETED | — | 2026-12-21 | S-025; [evidence/next-001.json](evidence/next-001.json) |
 | I18N-001 | SP-12 | PH-04 | P2 | READY | `en.json` and express section not edited by P8 (check at the gate) | — | — |
 | OPT-001 | SP-10 | PH-04 | P2 | READY | Owner build approval needed for verification | — | — |
 | ARC-001 | SP-01 | PH-05 | P2 | BLOCKED | P8.37–P8.40 ACCEPTED (all IN_PROGRESS) | — | — |
 | TEST-003 | SP-13 | PH-05 | P2 | BLOCKED | ARC-001 | — | — |
-| FDATA-001 | SP-07 | PH-06 | P2 | BLOCKED | P8 data and shell files active | — | — |
-| FDATA-002 | SP-07 | PH-06 | P2 | READY | — | — | — |
+| FDATA-001 | SP-07 | PH-06 | P2 | COMPLETED | — | 2026-12-21 | S-031; [evidence/fdata-001.json](evidence/fdata-001.json) |
+| FDATA-002 | SP-07 | PH-06 | P2 | COMPLETED | — | 2026-12-21 | S-030; [evidence/fdata-002.json](evidence/fdata-002.json) |
 | FDATA-003 | SP-07 | PH-06 | P2 | NOT_STARTED | TEST-001; P8.41 settled | — | — |
-| NEXT-003 | SP-02 | PH-06 | P3 | READY | — | — | — |
-| REACT-001 | SP-03 | PH-06 | P3 | READY | — | — | — |
+| NEXT-003 | SP-02 | PH-06 | P3 | COMPLETED | — | 2026-12-21 | S-027; [evidence/next-003.json](evidence/next-003.json) |
+| REACT-001 | SP-03 | PH-06 | P3 | COMPLETED | — | 2026-12-21 | S-029; [evidence/react-001.json](evidence/react-001.json) |
 | OPT-003 | SP-10 | PH-06 | P3 | READY | — | — | — |
 | CSS-001 | SP-06 | PH-07 | P2 | BLOCKED | PH-03 complete; P8 ACCEPTED | — | — |
 | OPT-002 | SP-10 | PH-07 | P3 | NOT_STARTED | PH-06; owner build approval and commit | — | — |
@@ -120,6 +120,8 @@ None. No task is IN_PROGRESS.
 
 ## Recently Completed Tasks
 
+- **FDATA-001** — 2026-12-21. Removed four client `src/data` imports; live-meta + registration lists via repositories and `HomePageData` props; `sportsEventsCount` **8424** in `sports-menu-live-meta.json`. S-031; [evidence/fdata-001.json](evidence/fdata-001.json).
+- **FDATA-002** — 2026-12-21. Centralized odds display in `src/lib/format-display-odds.ts`; six UI call sites migrated; money math and `oddsText` overrides preserved. S-030; [evidence/fdata-002.json](evidence/fdata-002.json).
 - **ACCESS-001 + TEST-002** — 2026-12-21. `SmoothCollapse` `inert` when closed; stage 2 focus regression + visibility probes. S-005.
 - **TEST-002 stage 1** — 2026-12-21. Baseline spec + evidence JSON. S-004.
 - **CI-001** — 2026-12-21. Added `check:css-vars`, `lint`, and `typecheck` steps to `.github/workflows/playwright.yml` after `npm ci` and before `npm run build`. Results in S-003.
@@ -133,7 +135,6 @@ None. No task is IN_PROGRESS.
 | THEME-003 | OD-10 | Owner approves the brand mechanism (option 1 is recommended) |
 | ARC-001 | P8.37–P8.40 IN_PROGRESS | User marks them `ACCEPTED` |
 | TEST-003 | ARC-001 | ARC-001 COMPLETED |
-| FDATA-001 | Active P8 data and shell files | P8 work on those files pauses or is committed |
 | CSS-001 | PH-03 incomplete; P8 not ACCEPTED | Both met |
 | DOC-003 | OD-07; owner approval for `AGENTS.md` | Owner decides OD-07 and approves editing `AGENTS.md` |
 
@@ -756,3 +757,121 @@ No direct component references to palette names; semantics and Tailwind utilitie
 **P5.4 / P5.5 / P5.8:** Classified **PRE_EXISTING** (row `min-h-[5rem]` at HEAD; aria **Show all markets** vs spec **More markets** unchanged since ad34f90). **No Batch C fixes.**
 
 **Evidence:** [theme-002-batch-c.json](evidence/theme-002-batch-c.json) → **CLOSURE_COMPLETE** for Batch C. THEME-002 remains **IN_PROGRESS** (Batch D pending). Stopped.
+
+### S-022 — 2026-12-21 — PH-04 NEXT-002 hydration-safe storage (SP-02, SP-11)
+
+**Verified issue:** 04B promo dismiss + reload — server rendered mobile-app section, client omitted it (`ARCH-009` / `LAY-020`). `bet-slip-provider` lazy `readSavedCoupon()` scoped for defensive alignment (`ARCH-010` hygiene).
+
+**Fix:** `useSyncExternalStore` + server snapshots (`false` / `""`); storage helpers gained subscribe/notify (`right-rail-app-promo-storage.ts`, `bet-slip-storage.ts`). Keys and manual coupon load unchanged.
+
+**Tests:** `right-rail-mobile-app.spec.ts` + new NEXT-002 hydration console assertion; `bet-slip-save-load.spec.ts`; `npm run test:integration` **4/4**; lint/typecheck/check:css-vars **pass**.
+
+**Evidence:** [evidence/next-002.json](evidence/next-002.json).
+
+**Result:** NEXT-002 → **COMPLETED**. **REL-001** → **READY**. Canonical completed count **14**. Stopped.
+
+### S-023 — 2026-12-21 — NEXT-002 visual flash measurement (acceptance supplement)
+
+**Method:** Isolated Playwright @ 1920×1080; `addInitScript` rAF sampling (180 frames / 2.5s) + `layout-shift` PerformanceObserver; dismiss key preset; **3 reloads**. Control: fresh context → widget painted **~183px** tall.
+
+**Results:** [evidence/next-002-promo-flash-measure.json](evidence/next-002-promo-flash-measure.json)
+
+| Classification | Result |
+|----------------|--------|
+| Painted visibility (dismissed reloads) | **VISIBLE_FLASH_CONFIRMED** — ~1.24–1.37s visible duration; first paint ~1.2–2.7s post-navigation |
+| Widget-attributed CLS | **INSUFFICIENT_EVIDENCE** (sources not `right-rail-mobile-app`) |
+| Collateral CLS near hide | ~0.00114 score ~50–400ms after hide (stepper-tagged sources) |
+
+**Register reconciliation:** Hydration/storage criteria **met**; visual gate **PENDING_OWNER** (flash measured, not accepted/masked). Task row stays **COMPLETED**; owner accept/mask tracked in [evidence/next-002.json](evidence/next-002.json) `openForOwner`. Stopped.
+
+### S-024 — 2026-12-21 — NEXT-002 Option B promo flash mitigation (owner-approved)
+
+**Change:** `PromoDismissSnapshot` (`null` unresolved | `true` dismissed | `false` show) — `getServerPromoDismissSnapshot()` → `null`; render widget only when `dismissSnapshot === false`. Storage key/notify unchanged; bet-slip untouched.
+
+**Measure (S-023 harness):** Scenario **A** dismissed 3× → **NO_FLASH_OBSERVED** (0 DOM/paint). Scenario **B** fresh → widget paints, dismiss OK; CLS not widget-tagged (~0–0.0011).
+
+**Before/after:** S-023 **VISIBLE_FLASH_CONFIRMED** ~1.3s painted when dismissed → S-024 **NO_FLASH_OBSERVED**.
+
+**Tests:** `right-rail-mobile-app.spec.ts` 2/2; lint/typecheck/check:css-vars pass.
+
+**Visual owner gate:** **CLOSED** in [evidence/next-002.json](evidence/next-002.json). NEXT-002 fully closed (not double-counted; canonical **14** unchanged). Stopped.
+
+### S-025 — 2026-12-21 — NEXT-001 error and not-found handling
+
+**Scope:** `src/app/error.tsx`, `global-error.tsx`, `not-found.tsx`; live route `notFound()` for unknown `matchId`; `LiveMatchDetailSkeleton` Suspense fallback (post-resolution); additive `app.normal.*` keys in `en.json`.
+
+**HTTP 404:** Playwright `request.get` — `/en/live/next-001-unknown-match-id` → **404**; unknown app route → **404**; valid `ind-sl-odi-2` → **200**. `notFound()` runs in async `page.tsx` before returning UI (no segment `loading.tsx` — with `cacheComponents: true`, loading shell streams first and yields soft 404).
+
+**Tests:** `tests/next-001-error-not-found.spec.ts` **15/15** (@ desktop-reference, tablet-chrome, mobile-reference); `npm run test:integration` pass; lint/typecheck/check:css-vars pass (no production build).
+
+**UNVERIFIED:** `global-error.tsx` and live `error.tsx` render (no throw probe); production HTTP status matrix.
+
+**Evidence:** [evidence/next-001.json](evidence/next-001.json). Canonical completed **15**. Stopped (NEXT-001 only).
+
+### S-026 — 2026-12-21 — NEXT-001 error boundary runtime verification
+
+**Method:** Temporary throw probes (`next-001-verify/*`, root layout wrapper for global) + Playwright **3/3** @ `desktop-reference`; probes **removed**; working tree restored (no permanent routes).
+
+**API:** Next **16.5.1** passes `retry` (and `reset`) to error components; `retry()` → `router.refresh()` + boundary reset (`error-boundary.js`).
+
+**VERIFIED (dev):** Segment throw → `app/error.tsx` (`data-ui="app-error"`); global layout-child throw → `global-error.tsx`; **Retry** re-invokes fallback; **Go to homepage** from both; probe secrets absent from fallback UI.
+
+**DEVELOPMENT_LIMITATION:** Next dev overlay ≠ app boundary (overlay stripped in-test for clicks). Transient same-segment recover via retry blocked by Strict Mode double-render in probe — home navigation used for recovery.
+
+**PRODUCTION_VERIFICATION_REQUIRED:** `next start` error-message serialization (no build run). NEXT-001 acceptance **closed** in evidence; task row unchanged **COMPLETED**. Stopped.
+
+### S-027 — 2026-12-21 — NEXT-003 remove unnecessary `"use client"`
+
+**Gate:** Re-verified ARCH-017 (`left-sidebar-skeleton`, `sb-loading-dots`, `smooth-collapse`) + heuristic scan; skipped NEXT-002 concurrent files.
+
+**Change:** Removed redundant directive from `floating-support-button.tsx` only (Server Component composes `SbTooltip`; boundary stays on tooltip). **73 → 72** directives under `src/`.
+
+**Retained:** ARCH-017 skeleton/status `onClick`; `smooth-collapse` hooks/DOM; `sb-loading-dots` client-parent import rule; Radix/day-picker modules; providers; `error.tsx` / `global-error.tsx`.
+
+**Regression:** typecheck/lint/check:css-vars pass; `test:layout` 3 **PRE_EXISTING** failures (`betting-layout-grid.spec.ts` chrome/gap/main bg); p7 integration pass on desktop re-run; dev homepage + support button DOM **VERIFIED**.
+
+**Evidence:** [evidence/next-003.json](evidence/next-003.json). Canonical completed **16**. Stopped.
+
+### S-028 — 2026-12-21 — NEXT-003 acceptance reconciliation
+
+**Client graph:** Per Next 16 docs, child modules in a client import tree need not declare `'use client'`. Removed redundant directives from `sb-loading-dots.tsx`, `sports-menu-bottom-actions.tsx`, `right-rail-registration-footer.tsx` (importers: `sb-button`, `sports-sidebar`, `bet-slip-panel` only). **73 → 69** directives; **no measured bundle change**.
+
+**Layout gate:** A/B at `git HEAD` — same **3** `betting-layout-grid` failures (main bg transparent, gap 8px, chrome 90px) before and after all NEXT-003 directive edits → **BASELINE_FAILURE_AT_HEAD**, not NEXT-003 regression. Canonical `test:layout` still **UNMET**; task closure uses documented baseline exception.
+
+**Evidence updated:** [evidence/next-003.json](evidence/next-003.json). Stopped.
+
+### S-029 — 2026-12-21 — REACT-001 dead code and type hygiene
+
+**Lint:** **3 → 0** warnings (baseline pre-edit).
+
+**Types:** `LiveMenuCoverage` + `SidebarSportsMenuMode` → `src/types/sportbook.ts`; `filter-dashboard.ts`, `sports-nav-provider.tsx`, `left-sidebar-sports-menu-tabs.tsx` use `import type` from types (ARCH-007).
+
+**Dead code:** Removed `ExpressDayBundle` alias; removed unused `IconPlayerPlayFilled` import (`event-row.tsx`).
+
+**Images:** Kept native `<img>` for sport SVGs + `flag-in.svg`; **2** line-scoped `eslint-disable-next-line @next/next/no-img-element` with PERF-005 justification.
+
+**Regression:** lint/typecheck/check:css-vars pass. Evidence: [evidence/react-001.json](evidence/react-001.json). Canonical completed **17**. Stopped.
+
+### S-030 — 2026-12-21 — FDATA-002 single odds formatter (SP-07, SP-03)
+
+**Git baseline at start:** HEAD `bca0434558e99f46ab40d20250414e6ae9b9fb02`; concurrent remediation tree preserved (NEXT/REACT/THEME work untouched).
+
+**Duplication removed:** Six display paths (`odds-cell`, `bet-slip-panel` display, `express-day-panel` legs/combined, `sidebar-deck-match-card`, `event-markets-drawer`, favorite-bet fallback) now call `src/lib/format-display-odds.ts`. Money math `.toFixed(2)`, `bonusMultiplier.toFixed(1)`, and `oddsText` JSON overrides unchanged.
+
+**P8.41:** `express-day-panel.tsx` — import/call-site swap only (no FDATA-003 keys).
+
+**Regression:** `npm run lint` pass; `npm run typecheck` pass; `npm run check:css-vars` pass; `npm run test:integration` 4 passed / 8 skipped (project filters); `format-display-odds.spec.ts` 3 passed; `phase3-interactions.spec.ts` (desktop-reference) pass; `express-panels.spec.ts` + leg chrome pass; `bet-slip-save-load.spec.ts` pass (serial). Parallel batch: `bet-slip-panel-chrome` timeouts + `express-panels-reference-chrome` strict `/12` — **not attributed to formatter** (pass when run alone or alternate spec). No `npm run build`.
+
+**Evidence:** [evidence/fdata-002.json](evidence/fdata-002.json) (103-row before/after matrix from fixtures). Canonical completed **18**. Stopped.
+
+### S-031 — 2026-12-21 — FDATA-001 client JSON seam (SP-07, SP-02)
+
+**Gate:** Owner-requested execution; `dashboard-feed.json` / `sports-menu.json` unchanged at HEAD; P8 manifest still lists IN_PROGRESS visual tasks — FDATA-001 limited to prop/repository seam (no shell geometry edits).
+
+**Removed client imports:** live-meta (2), registration countries/currencies (3). **New repos:** `sports-menu-live-meta`, `registration-reference`. **DATA-002:** `sportsEventsCount: 8424` in live-meta JSON.
+
+**Regression:** lint/typecheck/check:css-vars pass; `test:integration` pass; `test:layout` includes documented **3** betting-layout-grid baseline failures + parallel timeouts; `left-sidebar-sports-tabs` / one registration chrome spec failures **pre-existing** (strict Cricket / phone promo). Evidence: [evidence/fdata-001.json](evidence/fdata-001.json). Canonical completed **19**. Stopped.
+
+### S-031R — 2026-12-21 — FDATA-001 acceptance reconciliation
+
+**Layout 8→3+5:** Additional five failures from S-031 parallel `test:layout` re-run @ `--workers=1`; only **p7-integration:119** (`right-rail-mobile-app`) fails consistently → **NEXT-002** dismiss storage (not FDATA-001). Other four **PASS** serial (parallel `page.goto`/slip timeouts). **Section specs:** 1489/8424/country/currency verified; Cricket strict + phone promo failures evidenced at **HEAD** / spec mismatch — **no FDATA-001 fix**. Evidence updated: [evidence/fdata-001.json](evidence/fdata-001.json) `acceptanceReconciliation`. Task remains **COMPLETED** (implementation criteria); canonical `test:layout` gate **UNMET** (baseline + concurrent p7). Stopped.

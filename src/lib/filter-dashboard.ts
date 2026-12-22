@@ -1,4 +1,4 @@
-import type { LiveMenuCoverage } from "@/components/sports/sports-nav-provider";
+import type { LiveMenuCoverage } from "@/types/sportbook";
 import type { DashboardFeed } from "@/types/sportbook";
 
 function applyCoverageFilter(

@@ -6,11 +6,16 @@ import {
   useContext,
   useMemo,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import {
+  notifySavedCouponChanged,
   readSavedCoupon,
+  readSavedCouponStorageRaw,
+  subscribeSavedCoupon,
   writeSavedCoupon,
+  getServerSavedCouponStorageRaw,
   type SavedCouponSnapshot,
 } from "@/lib/bet-slip-storage";
 import type { BetSelection } from "@/types/sportbook";
@@ -30,14 +35,33 @@ type BetSlipContextValue = {
 
 const BetSlipContext = createContext<BetSlipContextValue | null>(null);
 
+function parseSavedCouponRaw(raw: string): SavedCouponSnapshot | null {
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw) as SavedCouponSnapshot;
+    if (!Array.isArray(parsed.selections)) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
 export function BetSlipProvider({ children }: { children: ReactNode }) {
   const [selections, setSelections] = useState<BetSelection[]>([]);
-  const [savedSnapshot, setSavedSnapshot] = useState<SavedCouponSnapshot | null>(
-    () => readSavedCoupon(),
+
+  const savedCouponRaw = useSyncExternalStore(
+    subscribeSavedCoupon,
+    readSavedCouponStorageRaw,
+    getServerSavedCouponStorageRaw,
+  );
+
+  const savedSnapshot = useMemo(
+    () => parseSavedCouponRaw(savedCouponRaw),
+    [savedCouponRaw],
   );
 
   const refreshSavedSnapshot = useCallback(() => {
-    setSavedSnapshot(readSavedCoupon());
+    notifySavedCouponChanged();
   }, []);
 
   const addSelection = useCallback((selection: BetSelection) => {
@@ -68,7 +92,6 @@ export function BetSlipProvider({ children }: { children: ReactNode }) {
   const saveSlipToStorage = useCallback(() => {
     if (selections.length === 0) return false;
     writeSavedCoupon(selections);
-    setSavedSnapshot(readSavedCoupon());
     return true;
   }, [selections]);
 

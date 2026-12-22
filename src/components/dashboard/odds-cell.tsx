@@ -2,6 +2,7 @@
 
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { cn } from "@/lib/cn";
+import { formatDisplayOdds } from "@/lib/format-display-odds";
 import { t } from "@/lib/i18n";
 import type { Locale, Outcome } from "@/types/sportbook";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
@@ -73,7 +74,7 @@ export function OddsCell({
                 : "text-odds-value",
         )}
       >
-        {Number(numericOdds.toFixed(3)).toString()}
+        {formatDisplayOdds(numericOdds)}
         {!isSelected && outcome.trend === "up" ? (
           <span
             aria-hidden="true"

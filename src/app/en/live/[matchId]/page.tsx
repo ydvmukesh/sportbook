@@ -1,4 +1,6 @@
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { LiveMatchDetailSkeleton } from "@/components/dashboard/live-match-detail-skeleton";
 import { LiveMatchDetailView } from "@/components/dashboard/live-match-detail-view";
 import { SportbookShell } from "@/components/layout/sportbook-shell";
 import { getHomePageData } from "@/services/home-page.service";
@@ -19,34 +21,13 @@ function findMenuMatchById(
   return undefined;
 }
 
-async function LiveMatchContent({
-  params,
-  data,
-}: {
-  params: Promise<{ matchId: string }>;
-  data: HomePageData;
-}) {
-  const { matchId } = await params;
-  const allMenuNodes = [
+function collectSportsMenuRoots(data: HomePageData): SportMenuNode[] {
+  return [
     ...data.sportsMenu.top,
     ...data.sportsMenu.categoriesAz,
     ...data.sportsMenu.play1x,
     ...data.sportsMenu.additionalSections.flatMap((s) => s.items),
   ];
-  const match = findMenuMatchById(allMenuNodes, matchId);
-
-  return (
-    <SportbookShell
-      data={data}
-      mainContent={
-        <LiveMatchDetailView
-          locale={data.locale}
-          matchId={matchId}
-          match={match}
-        />
-      }
-    />
-  );
 }
 
 export default async function LiveMatchPage({
@@ -54,11 +35,26 @@ export default async function LiveMatchPage({
 }: {
   params: Promise<{ matchId: string }>;
 }) {
+  const { matchId } = await params;
   const data = await getHomePageData("en");
+  const match = findMenuMatchById(collectSportsMenuRoots(data), matchId);
+
+  if (!match) {
+    notFound();
+  }
 
   return (
-    <Suspense fallback={null}>
-      <LiveMatchContent params={params} data={data} />
+    <Suspense fallback={<LiveMatchDetailSkeleton locale={data.locale} />}>
+      <SportbookShell
+        data={data}
+        mainContent={
+          <LiveMatchDetailView
+            locale={data.locale}
+            matchId={matchId}
+            match={match}
+          />
+        }
+      />
     </Suspense>
   );
 }

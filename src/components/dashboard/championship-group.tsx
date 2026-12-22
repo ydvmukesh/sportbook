@@ -129,18 +129,26 @@ export function ChampionshipGroup({
       if (!el) return;
       const computedTop = parseFloat(window.getComputedStyle(el).top) || 0;
       const rect = el.getBoundingClientRect();
+      const main = el.closest('[data-layout-column="main"]');
+      const scrolled =
+        main instanceof HTMLElement && main.scrollHeight > main.clientHeight + 1
+          ? main.scrollTop > 0
+          : window.scrollY > 0;
       setIsStuck(
         rect.top <= computedTop + 0.5 &&
         rect.bottom > computedTop &&
-        window.scrollY > 0,
+        scrolled,
       );
     };
     updateStuck();
+    const main = headerRef.current?.closest('[data-layout-column="main"]');
     window.addEventListener("scroll", updateStuck, { passive: true });
     window.addEventListener("resize", updateStuck);
+    main?.addEventListener("scroll", updateStuck, { passive: true });
     return () => {
       window.removeEventListener("scroll", updateStuck);
       window.removeEventListener("resize", updateStuck);
+      main?.removeEventListener("scroll", updateStuck);
     };
   }, []);
 
@@ -221,7 +229,7 @@ export function ChampionshipGroup({
       <header
         ref={headerRef}
         className={cn(
-          "sticky top-0 z-20 flex h-[3.125rem] items-stretch justify-between gap-2 bg-champ-head pl-3 transition-shadow lg:top-[var(--site-header-actual-height,var(--layout-site-header-height))]",
+          "sticky top-0 z-20 flex h-[3.125rem] items-stretch justify-between gap-2 bg-champ-head pl-3 transition-shadow",
           isStuck && "shadow-[var(--shadow-champ-head-stuck)]",
         )}
         data-ui="match-champ-head"

@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/sb-scroll-select";
 import { SbSegmentedTabs } from "@/components/ui/sb-segmented-tabs";
 import { cn } from "@/lib/cn";
+import { formatDisplayOdds } from "@/lib/format-display-odds";
 import { t } from "@/lib/i18n";
 import { RightRailFavoriteBetWidget } from "@/components/layout/right-rail-favorite-bet-widget";
 import { RightRailRegistrationFooter } from "@/components/layout/right-rail-registration-footer";
@@ -434,7 +435,7 @@ export function BetSlipPanel({
                                             : "border border-border-list bg-surface-main text-nav-mid",
                                     )}
                                   >
-                                    {Number(sel.odds.toFixed(3)).toString()}
+                                    {formatDisplayOdds(sel.odds)}
                                   </span>
                                   <span className="text-xs text-nav-mid">
                                     1X2: {t(locale, sel.outcomeLabelKey)}
@@ -634,7 +635,7 @@ export function BetSlipPanel({
                         <span className="text-sm font-semibold text-nav-mid tabular-nums">
                           {isSinglesMode
                             ? t(locale, "match.normal.oddsEmpty")
-                            : Number(totalOdds.toFixed(3)).toString()}
+                            : formatDisplayOdds(totalOdds)}
                         </span>
                         {!isSinglesMode ? (
                           <SbTooltip content={t(locale, "betSlip.normal.settings")}>

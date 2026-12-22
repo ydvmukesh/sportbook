@@ -1,5 +1,3 @@
-"use client";
-
 import { SbButton } from "@/components/ui/sb-button";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";

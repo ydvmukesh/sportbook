@@ -6,13 +6,17 @@ import { dashboardRepository } from "@/repositories/dashboard.repository";
 import { expressDayRepository } from "@/repositories/express-day.repository";
 import { homeHeroRepository } from "@/repositories/home-hero.repository";
 import { rightRailFavoriteBetsRepository } from "@/repositories/right-rail-favorite-bets.repository";
+import { registrationReferenceRepository } from "@/repositories/registration-reference.repository";
 import { rightRailMobileAppRepository } from "@/repositories/right-rail-mobile-app.repository";
+import { sportsMenuLiveMetaRepository } from "@/repositories/sports-menu-live-meta.repository";
 import { sportsMenuRepository } from "@/repositories/sports-menu.repository";
 import type { HomePageData, Locale } from "@/types/sportbook";
 
 export async function getHomePageData(locale: Locale = "en"): Promise<HomePageData> {
   const [
     sportsMenu,
+    sportsMenuLiveMeta,
+    registrationReference,
     favoriteMatches,
     recommended,
     topCompetitions,
@@ -24,6 +28,8 @@ export async function getHomePageData(locale: Locale = "en"): Promise<HomePageDa
     rightRailMobileAppPromo,
   ] = await Promise.all([
     sportsMenuRepository.getSportsMenu(locale),
+    sportsMenuLiveMetaRepository.getSportsMenuLiveMeta(locale),
+    registrationReferenceRepository.getRegistrationReference(locale),
     favoriteMatchesRepository.getFavoriteMatches(locale),
     recommendedRepository.getRecommended(locale),
     topCompetitionsRepository.getTopCompetitions(locale),
@@ -38,6 +44,8 @@ export async function getHomePageData(locale: Locale = "en"): Promise<HomePageDa
   return {
     locale,
     sportsMenu,
+    sportsMenuLiveMeta,
+    registrationReference,
     favoriteMatches,
     recommended,
     topCompetitions,

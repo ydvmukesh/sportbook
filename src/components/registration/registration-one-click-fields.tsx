@@ -4,16 +4,20 @@ import { useId } from "react";
 import { SbScrollSelect } from "@/components/ui/sb-scroll-select";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
-import type { Locale } from "@/types/sportbook";
-import registrationCountries from "@/data/en/registration-countries.json";
-import registrationCurrencies from "@/data/en/registration-currencies.json";
+import type { Locale, RegistrationSelectOption } from "@/types/sportbook";
 
 type RegistrationOneClickFieldsProps = {
   locale: Locale;
+  countries: RegistrationSelectOption[];
+  currencies: RegistrationSelectOption[];
 };
 
 /** P4.3 / P8 — one-click fields with reusable scroll dropdowns. */
-export function RegistrationOneClickFields({ locale }: RegistrationOneClickFieldsProps) {
+export function RegistrationOneClickFields({
+  locale,
+  countries,
+  currencies,
+}: RegistrationOneClickFieldsProps) {
   const promoId = useId();
 
   return (
@@ -21,7 +25,7 @@ export function RegistrationOneClickFields({ locale }: RegistrationOneClickField
       <SbScrollSelect
         locale={locale}
         name="country"
-        options={registrationCountries}
+        options={countries}
         defaultOptionId="in"
         ariaLabel={t(locale, "signup.normal.country")}
         searchable
@@ -30,7 +34,7 @@ export function RegistrationOneClickFields({ locale }: RegistrationOneClickField
       <SbScrollSelect
         locale={locale}
         name="currency"
-        options={registrationCurrencies}
+        options={currencies}
         defaultOptionId="eur"
         ariaLabel={t(locale, "signup.normal.currency")}
         searchable

@@ -8,12 +8,13 @@ import { SbButton } from "@/components/ui/sb-button";
 import { SbSegmentedTabs } from "@/components/ui/sb-segmented-tabs";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
-import type { Locale } from "@/types/sportbook";
+import type { Locale, RegistrationReferenceFeed } from "@/types/sportbook";
 
 type RegistrationTab = "phone" | "oneClick";
 
 type RegistrationWidgetProps = {
   locale: Locale;
+  registrationReference: RegistrationReferenceFeed;
 };
 
 /** Reference tab order: One-click first. */
@@ -22,7 +23,10 @@ const TABS: RegistrationTab[] = ["oneClick", "phone"];
 const legalLinkClass =
   "text-registration-legal-link underline underline-offset-2 hover:text-registration-legal-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-registration-legal-link";
 
-export function RegistrationWidget({ locale }: RegistrationWidgetProps) {
+export function RegistrationWidget({
+  locale,
+  registrationReference,
+}: RegistrationWidgetProps) {
   const [tab, setTab] = useState<RegistrationTab>("oneClick");
   const [submitted, setSubmitted] = useState(false);
 
@@ -85,9 +89,16 @@ export function RegistrationWidget({ locale }: RegistrationWidgetProps) {
         ) : null}
         <form onSubmit={handleSubmit} className="flex flex-col gap-2 px-2">
           {tab === "phone" ? (
-            <RegistrationPhoneMegaField locale={locale} />
+            <RegistrationPhoneMegaField
+              locale={locale}
+              currencies={registrationReference.currencies}
+            />
           ) : (
-            <RegistrationOneClickFields locale={locale} />
+            <RegistrationOneClickFields
+              locale={locale}
+              countries={registrationReference.countries}
+              currencies={registrationReference.currencies}
+            />
           )}
           <SbButton
             type="submit"

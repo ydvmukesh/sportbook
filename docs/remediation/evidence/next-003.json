@@ -1,0 +1,107 @@
+{
+  "taskId": "NEXT-003",
+  "session": "S-027 + S-028 reconciliation",
+  "completedAt": "2026-12-21",
+  "gitHeadAtStart": "bca0434558e99f46ab40d20250414e6ae9b9fb02",
+  "auditIds": ["ARCH-017", "MASTER-042"],
+  "frameworkNote": "Next.js 16 docs: once a file has 'use client', its imports are included in the client bundle; child modules need not declare a separate boundary when only reached through that client graph (node_modules/next/dist/docs/app/getting-started/server-and-client-components.md).",
+  "directiveCounts": {
+    "beforeNext003": 73,
+    "afterS027": 72,
+    "afterS028": 69,
+    "removedTotal": 4,
+    "method": "Select-String '^\"use client\"' under src/"
+  },
+  "directivesRemoved": [
+    {
+      "session": "S-027",
+      "path": "src/components/layout/floating-support-button.tsx",
+      "independentlyRequired": false,
+      "importers": ["src/components/layout/sportbook-shell.tsx (Server Component)"],
+      "reason": "Server→client composition via SbTooltip only; no hooks/browser/handlers in module.",
+      "clientBundleImpact": "None measured; boundary remains at sb-tooltip.tsx.",
+      "becomesServerComponent": true
+    },
+    {
+      "session": "S-028",
+      "path": "src/components/ui/sb-loading-dots.tsx",
+      "independentlyRequired": false,
+      "importers": ["src/components/ui/sb-button.tsx ('use client') only"],
+      "reason": "Presentational markup only; participates in sb-button client graph without needing its own boundary marker.",
+      "clientBundleImpact": "None — still bundled under sb-button per Next.js import rules.",
+      "becomesServerComponent": "N/A — not a server entry; module is a shared leaf in client graph"
+    },
+    {
+      "session": "S-028",
+      "path": "src/components/layout/sports-menu-bottom-actions.tsx",
+      "independentlyRequired": false,
+      "importers": ["src/components/layout/sports-sidebar.tsx ('use client') only"],
+      "reason": "No hooks/browser/handlers; composes SbButton inside client parent graph.",
+      "clientBundleImpact": "None measured.",
+      "becomesServerComponent": "N/A — client-graph leaf"
+    },
+    {
+      "session": "S-028",
+      "path": "src/components/layout/right-rail-registration-footer.tsx",
+      "independentlyRequired": false,
+      "importers": ["src/components/bet-slip/bet-slip-panel.tsx ('use client') only"],
+      "reason": "No hooks/browser/handlers; composes SbButton inside client parent graph.",
+      "clientBundleImpact": "None measured.",
+      "becomesServerComponent": "N/A — client-graph leaf"
+    }
+  ],
+  "clientGraphClarification": {
+    "correctedModel": "CLIENT_GRAPH_INHERITED was misread as requiring an explicit directive; parent import only affects bundle membership, not whether the child file must declare 'use client'.",
+    "filesReEvaluated": [
+      {
+        "path": "src/components/ui/sb-loading-dots.tsx",
+        "explicitDirectiveIndependentlyRequired": false,
+        "serverConsumers": [],
+        "publicClientEntryPoint": false,
+        "action": "REMOVED S-028"
+      },
+      {
+        "path": "src/components/layout/sports-menu-bottom-actions.tsx",
+        "explicitDirectiveIndependentlyRequired": false,
+        "serverConsumers": [],
+        "publicClientEntryPoint": false,
+        "action": "REMOVED S-028"
+      },
+      {
+        "path": "src/components/layout/right-rail-registration-footer.tsx",
+        "explicitDirectiveIndependentlyRequired": false,
+        "serverConsumers": [],
+        "publicClientEntryPoint": false,
+        "action": "REMOVED S-028"
+      }
+    ]
+  },
+  "layoutGateReconciliation": {
+    "failedSpecs": [
+      "betting-layout-grid.spec.ts:10 main panel background rgb(226,232,238) vs rgba(0,0,0,0)",
+      "betting-layout-grid.spec.ts:26 gapLeftToMain >= 10 received 8",
+      "betting-layout-grid.spec.ts:69 site chrome height >= 146 received 90"
+    ],
+    "abEvidence": {
+      "method": "Restored all four NEXT-003-touched files from git HEAD (bca0434) with original 'use client' lines, ran betting-layout-grid @ desktop-reference workers=1, then restored post-NEXT-003 tree and re-ran",
+      "headResult": "3 failed — identical assertions",
+      "postNext003Result": "3 failed — identical assertions",
+      "deltaFromNext003": "none"
+    },
+    "classification": "BASELINE_FAILURE_AT_HEAD — not introduced or worsened by NEXT-003",
+    "canonicalTestLayoutCriterion": "UNMET at repo HEAD (3/3 desktop betting-layout-grid failures)",
+    "next003RegressionFromTask": "NONE for layout assertions"
+  },
+  "regression": {
+    "typecheckAfterS028": "pass",
+    "testLayoutPostS028": "3 failed betting-layout-grid (same as HEAD baseline)"
+  },
+  "acceptance": {
+    "onlyVerifiedRedundantRemoved": "MET (4 directives)",
+    "requiredBoundariesPreserved": "MET",
+    "noNewTsErrors": "MET",
+    "testLayoutGreen": "UNMET — documented HEAD baseline, not NEXT-003 regression",
+    "overallNext003DirectiveScope": "COMPLETED",
+    "overallIncludingCanonicalLayoutGate": "COMPLETED_WITH_DOCUMENTED_LAYOUT_BASELINE_EXCEPTION"
+  }
+}

@@ -19,6 +19,7 @@ import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type {
   Locale,
+  RegistrationReferenceFeed,
   RightRailFavoriteBetsFeed,
   RightRailMobileAppPromoFeed,
   SidebarLoadState,
@@ -28,6 +29,7 @@ type RightRailProps = {
   locale: Locale;
   rightRailFavoriteBets: RightRailFavoriteBetsFeed;
   rightRailMobileAppPromo: RightRailMobileAppPromoFeed;
+  registrationReference: RegistrationReferenceFeed;
   state?: SidebarLoadState;
   errorMessage?: string;
   onRetry?: () => void;
@@ -40,6 +42,7 @@ export function RightRail({
   locale,
   rightRailFavoriteBets,
   rightRailMobileAppPromo,
+  registrationReference,
   state = "loaded",
   errorMessage,
   onRetry,
@@ -144,7 +147,10 @@ export function RightRail({
                         />
                       ))
                     ) : slipHasSelections ? null : (
-                      <RegistrationWidget locale={locale} />
+                      <RegistrationWidget
+                        locale={locale}
+                        registrationReference={registrationReference}
+                      />
                     )}
                     <div
                       data-region="right-rail-bet-slip-band"

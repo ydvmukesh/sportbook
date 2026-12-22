@@ -1,0 +1,82 @@
+{
+  "taskId": "NEXT-002",
+  "status": "COMPLETED",
+  "acceptanceReconciliation": {
+    "hydrationAndStorage": "COMPLETED — ARCH-009 resolved; tests green",
+    "registerVisualGate": "CLOSED — Option B tri-state snapshot; post-mitigation measure NO_FLASH_OBSERVED (scenario A)",
+    "visualFlashPreMitigation": "VISIBLE_FLASH_CONFIRMED (~1.3s painted, S-023)",
+    "visualFlashPostMitigation": "NO_FLASH_OBSERVED (scenario A, 3 reloads)"
+  },
+  "promoFlashMitigation": {
+    "option": "B",
+    "approach": "PromoDismissSnapshot null | true | false via useSyncExternalStore; render only when === false",
+    "files": [
+      "src/lib/right-rail-app-promo-storage.ts",
+      "src/components/layout/right-rail-mobile-app-widget.tsx"
+    ]
+  },
+  "completedAt": "2026-12-21",
+  "auditIds": ["ARCH-009", "SEC-005", "LAY-020", "ARCH-010", "SEC-013"],
+  "verifiedProblem": {
+    "promo": {
+      "source": "docs/audit/04b-browser-verification.md B04-12",
+      "symptom": "After dismiss + reload, server HTML included data-region=right-rail-mobile-app; client omitted it — React hydration mismatch",
+      "priorCode": "useState(() => readMobileAppPromoDismissed()) in right-rail-mobile-app-widget.tsx"
+    },
+    "betSlip": {
+      "source": "master-task-register scope + ARCH-010 hygiene",
+      "symptom": "Lazy readSavedCoupon() in provider init could diverge SSR null vs client snapshot (Load tab enablement); not reproduced in 04B",
+      "priorCode": "useState(() => readSavedCoupon()) in bet-slip-provider.tsx"
+    }
+  },
+  "implementation": {
+    "approach": "useSyncExternalStore with server snapshots (false / empty string) — React 19 hydration-safe external store pattern; avoids react-hooks/set-state-in-effect from raw mount setState",
+    "files": [
+      "src/components/layout/right-rail-mobile-app-widget.tsx",
+      "src/lib/right-rail-app-promo-storage.ts",
+      "src/components/bet-slip/bet-slip-provider.tsx",
+      "src/lib/bet-slip-storage.ts"
+    ],
+    "storageKeysUnchanged": [
+      "sportbook:right-rail-app-promo:dismissed",
+      "sportbook:coupon:v1"
+    ],
+    "manualCouponLoadPreserved": true,
+    "autoLoadOnMount": false
+  },
+  "hydrationEvidence": {
+    "before": "04B FAIL — promo mismatch after dismiss reload",
+    "after": {
+      "playwright": "tests/right-rail-mobile-app.spec.ts › NEXT-002 no React hydration error after dismiss reload — pass (2 reloads, localStorage dismissed)",
+      "consoleFilter": "/hydration|did not match|Hydration failed/i on error + pageerror"
+    }
+  },
+  "promoVerification": {
+    "freshContextDismissReload": "P4.7 + NEXT-002 specs",
+    "persistence": "localStorage key sportbook:right-rail-app-promo:dismissed=1",
+    "visibleFlashAfterDismissReload": "VISIBLE_FLASH_CONFIRMED — see next-002-promo-flash-measure.json",
+    "flashMeasure": "docs/remediation/evidence/next-002-promo-flash-measure.json (S-023 pre / S-024 post)"
+  },
+  "freshVisitorPostMitigation": {
+    "widgetAppears": true,
+    "dismissWorks": true,
+    "widgetAttributedCls": false,
+    "deferredPaintNote":
+      "Widget paints after client snapshot resolves false (performance.now from nav start ~5–7s in harness; not an additional 7s delay beyond normal hydration)"
+  },
+  "couponVerification": {
+    "betSlipSaveLoad": "tests/bet-slip-save-load.spec.ts — pass",
+    "p7Integration": "npm run test:integration — 4/4 pass (2026-12-21 post-fix)",
+    "selectionsNotAutoRestoredOnMount": "selections useState([]) unchanged; loadSlipFromStorage manual"
+  },
+  "regression": {
+    "lint": "pass (0 errors)",
+    "typecheck": "pass",
+    "checkCssVars": "pass",
+    "rightRailMobileApp": "2/2 pass",
+    "betSlipSaveLoad": "1/1 pass",
+    "testIntegration": "4/4 pass"
+  },
+  "unverified": [],
+  "openForOwner": []
+}

@@ -7,7 +7,6 @@ import {
   IconChevronDown,
   IconCricket,
   IconList,
-  IconPlayerPlayFilled,
   IconSoccerField,
   IconTrendingUp,
   IconUsers,

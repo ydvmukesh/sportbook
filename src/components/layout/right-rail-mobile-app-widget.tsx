@@ -2,14 +2,16 @@
 
 import { IconBrandAndroid, IconBrandApple, IconX } from "@tabler/icons-react";
 import Image from "next/image";
-import { useCallback, useState } from "react";
+import { useCallback, useState, useSyncExternalStore } from "react";
 import { SbButton } from "@/components/ui/sb-button";
 import { SbSegmentedTabs } from "@/components/ui/sb-segmented-tabs";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import {
+  getClientPromoDismissSnapshot,
+  getServerPromoDismissSnapshot,
   persistMobileAppPromoDismissed,
-  readMobileAppPromoDismissed,
+  subscribeMobileAppPromoDismissed,
 } from "@/lib/right-rail-app-promo-storage";
 import type {
   Locale,
@@ -32,7 +34,11 @@ export function RightRailMobileAppWidget({
   locale,
   feed,
 }: RightRailMobileAppWidgetProps) {
-  const [dismissed, setDismissed] = useState(() => readMobileAppPromoDismissed());
+  const dismissSnapshot = useSyncExternalStore(
+    subscribeMobileAppPromoDismissed,
+    getClientPromoDismissSnapshot,
+    getServerPromoDismissSnapshot,
+  );
   const [platform, setPlatform] = useState<MobileAppPlatformId>("android");
 
   const active =
@@ -40,10 +46,9 @@ export function RightRailMobileAppWidget({
 
   const handleClose = useCallback(() => {
     persistMobileAppPromoDismissed();
-    setDismissed(true);
   }, []);
 
-  if (dismissed || !active) {
+  if (dismissSnapshot !== false || !active) {
     return null;
   }
 

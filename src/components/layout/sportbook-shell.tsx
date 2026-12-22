@@ -39,6 +39,7 @@ export function SportbookShell({
   const {
     locale,
     sportsMenu,
+    sportsMenuLiveMeta,
     favoriteMatches,
     recommended,
     topCompetitions,
@@ -48,6 +49,7 @@ export function SportbookShell({
     homeHero,
     rightRailFavoriteBets,
     rightRailMobileAppPromo,
+    registrationReference,
   } = data;
 
   return (
@@ -56,14 +58,17 @@ export function SportbookShell({
         <LeftSidebarProvider>
           <RightRailProvider>
           <SbTooltipProvider>
-            <div className="relative mx-auto flex min-h-full w-full max-w-[var(--viewport-desktop-compare-width)] flex-col bg-page pb-0 md:pb-14 lg:pb-0">
+            <div className="relative mx-auto flex min-h-full w-full max-w-[var(--viewport-desktop-compare-width)] flex-col bg-page pb-0 md:pb-14 lg:h-full lg:min-h-0 lg:overflow-hidden lg:pb-0">
               <SkipLink locale={locale} />
               <SiteChrome>
                 <header className="flex items-center justify-between gap-2 bg-nav-deep px-4 py-2 text-sm text-text-on-nav">
                   <div className="min-w-0">
                     <span className="font-semibold">{t(locale, "app.normal.brand")}</span>
                   </div>
-                  <MobileHeaderActions locale={locale} />
+                  <MobileHeaderActions
+                    locale={locale}
+                    registrationReference={registrationReference}
+                  />
                 </header>
               </SiteChrome>
               <BettingLayoutGrid>
@@ -73,6 +78,7 @@ export function SportbookShell({
                 <SportsSidebar
                   locale={locale}
                   menu={sportsMenu}
+                  liveMeta={sportsMenuLiveMeta}
                   favoriteMatches={favoriteMatches}
                   recommended={recommended}
                   topCompetitions={topCompetitions}
@@ -85,7 +91,7 @@ export function SportbookShell({
                   tabIndex={-1}
                   className={cn(
                     layoutColumnMain,
-                    "overflow-x-clip lg:min-h-[calc(100vh-var(--site-header-actual-height,var(--layout-site-header-height))-var(--space-4))]",
+                    "overflow-x-clip lg:min-h-0 lg:overflow-y-auto",
                   )}
                 >
                   {mainContent ?? (
@@ -100,11 +106,15 @@ export function SportbookShell({
                     </>
                   )}
                 </main>
-                <MobileEdgeRail locale={locale} />
+                <MobileEdgeRail
+                  locale={locale}
+                  registrationReference={registrationReference}
+                />
                 <RightRail
                   locale={locale}
                   rightRailFavoriteBets={rightRailFavoriteBets}
                   rightRailMobileAppPromo={rightRailMobileAppPromo}
+                  registrationReference={registrationReference}
                   state={sidebarState}
                 />
               </BettingLayoutGrid>
