@@ -129,11 +129,14 @@ export function ChampionshipGroup({
       if (!el) return;
       const computedTop = parseFloat(window.getComputedStyle(el).top) || 0;
       const rect = el.getBoundingClientRect();
+      const shell = el.closest('[data-layout="sportbook-shell"]');
       const main = el.closest('[data-layout-column="main"]');
       const scrolled =
-        main instanceof HTMLElement && main.scrollHeight > main.clientHeight + 1
-          ? main.scrollTop > 0
-          : window.scrollY > 0;
+        shell instanceof HTMLElement && shell.scrollHeight > shell.clientHeight + 1
+          ? shell.scrollTop > 0
+          : main instanceof HTMLElement && main.scrollHeight > main.clientHeight + 1
+            ? main.scrollTop > 0
+            : window.scrollY > 0;
       setIsStuck(
         rect.top <= computedTop + 0.5 &&
         rect.bottom > computedTop &&
@@ -141,13 +144,16 @@ export function ChampionshipGroup({
       );
     };
     updateStuck();
+    const shell = headerRef.current?.closest('[data-layout="sportbook-shell"]');
     const main = headerRef.current?.closest('[data-layout-column="main"]');
     window.addEventListener("scroll", updateStuck, { passive: true });
     window.addEventListener("resize", updateStuck);
+    shell?.addEventListener("scroll", updateStuck, { passive: true });
     main?.addEventListener("scroll", updateStuck, { passive: true });
     return () => {
       window.removeEventListener("scroll", updateStuck);
       window.removeEventListener("resize", updateStuck);
+      shell?.removeEventListener("scroll", updateStuck);
       main?.removeEventListener("scroll", updateStuck);
     };
   }, []);

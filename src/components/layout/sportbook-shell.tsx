@@ -58,7 +58,11 @@ export function SportbookShell({
         <LeftSidebarProvider>
           <RightRailProvider>
           <SbTooltipProvider>
-            <div className="relative mx-auto flex min-h-full w-full max-w-[var(--viewport-desktop-compare-width)] flex-col bg-page pb-0 md:pb-14">
+            <div
+              data-layout="sportbook-shell"
+              className="relative flex min-h-full w-full flex-col bg-page pb-0 md:pb-14 lg:h-dvh lg:min-h-0 lg:overflow-y-auto lg:pb-0"
+            >
+              <div className="mx-auto flex w-full max-w-[var(--viewport-desktop-compare-width)] flex-1 flex-col">
               <SkipLink locale={locale} />
               <SiteChrome>
                 <header className="flex items-center justify-between gap-2 bg-nav-deep px-4 py-2 text-sm text-text-on-nav">
@@ -118,6 +122,7 @@ export function SportbookShell({
                   state={sidebarState}
                 />
               </BettingLayoutGrid>
+              </div>
               <MobileBottomBar locale={locale} />
               <FloatingSupportButton locale={locale} />
             </div>

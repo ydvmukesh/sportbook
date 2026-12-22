@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 /** P2 grid — five-track desktop layout with collapse attrs on `[data-layout=betting-grid]`. */
 export function bettingLayoutGridClassName() {
   return cn(
-    "min-h-0 flex-1 bg-page px-2 pb-2 pt-2",
+    "min-h-0 flex-1 bg-page px-2 pb-2 pt-2 lg:min-h-min lg:flex-none",
     "max-md:grid max-md:grid-cols-[var(--layout-mobile-icon-rail-width)_minmax(0,1fr)_var(--layout-mobile-edge-rail-width)] max-md:gap-0 max-md:items-stretch max-md:px-0 max-md:pb-0",
     "md:max-lg:flex md:max-lg:flex-row md:max-lg:items-stretch md:max-lg:gap-[var(--layout-column-gap)]",
     "lg:grid lg:gap-0 lg:items-stretch",
