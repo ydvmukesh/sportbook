@@ -1,4 +1,4 @@
-import type { Locale } from "@/types/sportbook";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/locale";
 import enRaw from "@/messages/en.json";
 
 function flattenMessages(
@@ -32,7 +32,7 @@ function buildCatalog(raw: Record<string, unknown>): Record<string, string> {
 }
 
 const catalogs: Record<Locale, Record<string, string>> = {
-  en: buildCatalog(enRaw as Record<string, unknown>),
+  [DEFAULT_LOCALE]: buildCatalog(enRaw as Record<string, unknown>),
 };
 
 export function t(locale: Locale, key: string): string {

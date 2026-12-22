@@ -4,6 +4,8 @@ Full instructions: [`AGENTS.md`](../AGENTS.md) at repository root.
 
 Before UI or P8 work, also read:
 
+- [`references/PROJECT-DEVELOPMENT-DIRECTION.md`](../references/PROJECT-DEVELOPMENT-DIRECTION.md)
+- [`SPORTBOOK-REGRESSION-PROTECTION.md`](../SPORTBOOK-REGRESSION-PROTECTION.md)
 - [`references/USER-CORRECTIONS.md`](../references/USER-CORRECTIONS.md)
 - [`references/user-intake/manifest.json`](../references/user-intake/manifest.json)
 - [`references/IDE-AGENT-SETUP.md`](../references/IDE-AGENT-SETUP.md)

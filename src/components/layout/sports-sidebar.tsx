@@ -16,6 +16,7 @@ import { LeftSidebarSportsTree } from "@/components/layout/left-sidebar-sports-t
 import { useLeftSidebar } from "@/components/layout/left-sidebar-provider";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import { t } from "@/lib/i18n";
+import type { ResourceState } from "@/lib/ui-state";
 import type {
   FavoriteMatchesFeed,
   Locale,
@@ -31,7 +32,7 @@ type SportsSidebarProps = {
   locale: Locale;
   menu: SportsMenuFeed;
   liveMeta: SportsMenuLiveMeta;
-  favoriteMatches: FavoriteMatchesFeed;
+  favoriteMatchesResource: ResourceState<FavoriteMatchesFeed>;
   recommended: RecommendedFeed;
   topCompetitions: TopCompetitionsFeed;
   topGames: TopGamesFeed;
@@ -44,7 +45,7 @@ export function SportsSidebar({
   locale,
   menu,
   liveMeta,
-  favoriteMatches,
+  favoriteMatchesResource,
   recommended,
   topCompetitions,
   topGames,
@@ -92,7 +93,7 @@ export function SportsSidebar({
     effectiveState === "loaded" ? (
       <LeftSidebarDeck
         locale={locale}
-        favoriteMatches={favoriteMatches}
+        favoriteMatchesResource={favoriteMatchesResource}
         recommended={recommended}
         topCompetitions={topCompetitions}
         topGames={topGames}

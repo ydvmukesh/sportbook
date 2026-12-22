@@ -1,13 +1,19 @@
 import { expect, test } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
+import { DEFAULT_LOCALE } from "@/lib/locale";
+import { buildLegacyLiveMatchPath } from "@/lib/sports-route";
 
 const VALID_LIVE_MATCH_ID = "ind-sl-odi-2";
 const UNKNOWN_MATCH_ID = "next-001-unknown-match-id";
+const VALID_LIVE_MATCH_PATH =
+  buildLegacyLiveMatchPath(VALID_LIVE_MATCH_ID, DEFAULT_LOCALE) ??
+  `/${DEFAULT_LOCALE}/live/${VALID_LIVE_MATCH_ID}`;
+const UNKNOWN_LIVE_MATCH_PATH = `/${DEFAULT_LOCALE}/live/${UNKNOWN_MATCH_ID}`;
 
 test.describe("NEXT-001 error and not-found", () => {
   test("known live match route renders detail", async ({ page }) => {
-    const response = await page.goto(`/en/live/${VALID_LIVE_MATCH_ID}`);
+    const response = await page.goto(VALID_LIVE_MATCH_PATH);
     expect(response?.status()).toBe(200);
     await expect(page.locator('[data-region="live-match-detail"]')).toBeVisible();
   });
@@ -17,12 +23,12 @@ test.describe("NEXT-001 error and not-found", () => {
     request,
   }) => {
     const apiResponse = await request.get(
-      `/en/live/${UNKNOWN_MATCH_ID}`,
+      UNKNOWN_LIVE_MATCH_PATH,
       { maxRedirects: 0 },
     );
     expect(apiResponse.status()).toBe(404);
 
-    await page.goto(`/en/live/${UNKNOWN_MATCH_ID}`);
+    await page.goto(UNKNOWN_LIVE_MATCH_PATH);
     await expect(page.locator('[data-ui="app-not-found"]')).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
       "Page not found",
@@ -30,6 +36,13 @@ test.describe("NEXT-001 error and not-found", () => {
     await expect(
       page.getByRole("link", { name: "Go to homepage" }),
     ).toBeVisible();
+  });
+
+  test("unsupported locale live match returns HTTP 404", async ({ request }) => {
+    const response = await request.get(`/fr/live/${VALID_LIVE_MATCH_ID}`, {
+      maxRedirects: 0,
+    });
+    expect(response.status()).toBe(404);
   });
 
   test("unknown application URL returns HTTP 404", async ({ request }) => {

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
+import { DEFAULT_LOCALE } from "@/lib/locale";
 import "./globals.css";
 
 const roboto = Roboto({
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang={DEFAULT_LOCALE}
       data-theme="default"
       className={`h-full lg:h-dvh lg:overflow-hidden ${roboto.variable}`}
     >

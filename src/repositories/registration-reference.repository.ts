@@ -1,3 +1,4 @@
+import { DEFAULT_LOCALE } from "@/lib/locale";
 import type {
   Locale,
   RegistrationReferenceFeed,
@@ -16,7 +17,7 @@ class JsonRegistrationReferenceRepository
   async getRegistrationReference(
     locale: Locale,
   ): Promise<RegistrationReferenceFeed> {
-    if (locale !== "en") {
+    if (locale !== DEFAULT_LOCALE) {
       throw new Error(`Unsupported locale: ${locale}`);
     }
     return {

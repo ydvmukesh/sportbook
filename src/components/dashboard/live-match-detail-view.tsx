@@ -10,7 +10,7 @@ type LiveMatchDetailViewProps = {
   match?: SportMenuMatchNode;
 };
 
-/** Middle-column live match detail view for `/en/live/[matchId]`. */
+/** Middle-column live match detail view for `/{locale}/live/[matchId]`. */
 export function LiveMatchDetailView({
   locale,
   matchId,

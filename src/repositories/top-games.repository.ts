@@ -1,3 +1,4 @@
+import { DEFAULT_LOCALE } from "@/lib/locale";
 import type { Locale, TopGamesFeed } from "@/types/sportbook";
 import topGamesEn from "@/data/en/top-games.json";
 
@@ -7,7 +8,7 @@ export type ITopGamesRepository = {
 
 class JsonTopGamesRepository implements ITopGamesRepository {
   async getTopGames(locale: Locale): Promise<TopGamesFeed> {
-    if (locale !== "en") {
+    if (locale !== DEFAULT_LOCALE) {
       throw new Error(`Unsupported locale: ${locale}`);
     }
     return topGamesEn as TopGamesFeed;

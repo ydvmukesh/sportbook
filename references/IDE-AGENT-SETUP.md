@@ -7,6 +7,8 @@ Sportbook keeps **portable** agent context in git. Do not rely on IDE chat histo
 | What | Path |
 |------|------|
 | Roadmap, stack, npm gates | [`AGENTS.md`](../AGENTS.md) (repo root) |
+| UI-first standing policy | [`references/PROJECT-DEVELOPMENT-DIRECTION.md`](PROJECT-DEVELOPMENT-DIRECTION.md) |
+| Regression protection alias | [`SPORTBOOK-REGRESSION-PROTECTION.md`](../SPORTBOOK-REGRESSION-PROTECTION.md) |
 | User UI locks | [`references/USER-CORRECTIONS.md`](USER-CORRECTIONS.md) |
 | P8 prompts | [`references/P8-CHAT-PROMPT.md`](P8-CHAT-PROMPT.md) |
 | P8 intake | [`references/user-intake/manifest.json`](user-intake/manifest.json) |
@@ -33,6 +35,7 @@ Set `trigger: always_on` in frontmatter (or **Always On** in Customizations UI):
 - `p8-chat-prompt.md` — `go` / `ACCEPTED` keywords
 - `p8-typography-color.md` — diff columns, font/color map
 - `user-corrections.md` — token and component locks
+- `ui-first-development.md` — mock-data UI policy, no-repeat, regression alias
 
 Skill: **`p8-visual-refinement`** — run for every P8 screenshot task.
 
@@ -50,7 +53,7 @@ Workflows are deprecated upstream; copying content into new skills under `.agent
 
 | Resource | Path |
 |----------|------|
-| Rules | `.cursor/rules/*.mdc` (`alwaysApply: true` for P8) |
+| Rules | `.cursor/rules/*.mdc` (`alwaysApply: true` for P8 and `ui-first-development.mdc`) |
 | Plans | User-local `.cursor/plans/` (not required for Antigravity) |
 
 ## First open checklist (Antigravity)

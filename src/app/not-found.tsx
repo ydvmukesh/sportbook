@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AppStatusScreen } from "@/components/app/app-status-screen";
 import { cn } from "@/lib/cn";
+import { DEFAULT_LOCALE } from "@/lib/locale";
 import { t } from "@/lib/i18n";
 
 const homeLinkClass = cn(
@@ -10,7 +11,7 @@ const homeLinkClass = cn(
 );
 
 export default function NotFound() {
-  const locale = "en";
+  const locale = DEFAULT_LOCALE;
 
   return (
     <AppStatusScreen

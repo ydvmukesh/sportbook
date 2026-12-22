@@ -1,0 +1,30 @@
+{
+  "taskId": "ROUTE-01.2",
+  "completedAt": "2026-12-22",
+  "gitHead": "af1f481fc708607910fb5ddcfe55d98e4d69abee",
+  "scope": "Typed locale-aware live URL helpers and EventNavItem identity. No route or proxy behavior changes.",
+  "localeCorrection": "docs/route-01-locale-correction.md",
+  "helpers": "src/lib/sports-route.ts",
+  "localeConfig": {
+    "file": "src/lib/locale.ts",
+    "supportedLocales": ["en"],
+    "defaultLocale": "en",
+    "invalidLocale": "parse returns invalid-locale; no redirect or detection"
+  },
+  "identity": {
+    "added": ["GameKind", "EventNavItem"],
+    "reused": ["Locale", "Championship", "SportEvent", "SubGameRow", "SportsMenuFeed"],
+    "idVsDisplaySlug": "id is the entity key; displaySlug is URL decoration; numeric ids stay strings; labels stay labelKey"
+  },
+  "deferred": [
+    "[locale] route folders",
+    "(betting)/layout.tsx getHomePageData(\"en\")",
+    "src/proxy.ts /en/live matcher",
+    "component href rewiring"
+  ],
+  "validation": {
+    "lint": "pass",
+    "typecheck": "pass",
+    "sportsRouteTests": "9/9 chromium"
+  }
+}

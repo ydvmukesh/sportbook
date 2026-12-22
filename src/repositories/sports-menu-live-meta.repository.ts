@@ -1,3 +1,4 @@
+import { DEFAULT_LOCALE } from "@/lib/locale";
 import type { Locale, SportsMenuLiveMeta } from "@/types/sportbook";
 import liveMetaEn from "@/data/en/sports-menu-live-meta.json";
 
@@ -7,7 +8,7 @@ export type ISportsMenuLiveMetaRepository = {
 
 class JsonSportsMenuLiveMetaRepository implements ISportsMenuLiveMetaRepository {
   async getSportsMenuLiveMeta(locale: Locale): Promise<SportsMenuLiveMeta> {
-    if (locale !== "en") {
+    if (locale !== DEFAULT_LOCALE) {
       throw new Error(`Unsupported locale: ${locale}`);
     }
     return liveMetaEn as SportsMenuLiveMeta;

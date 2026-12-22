@@ -1,3 +1,4 @@
+import { DEFAULT_LOCALE } from "@/lib/locale";
 import type { ExpressDayFeed, Locale } from "@/types/sportbook";
 import expressDayEn from "@/data/en/express-day.json";
 
@@ -7,7 +8,7 @@ export type IExpressDayRepository = {
 
 class JsonExpressDayRepository implements IExpressDayRepository {
   async getExpressDay(locale: Locale): Promise<ExpressDayFeed> {
-    if (locale !== "en") {
+    if (locale !== DEFAULT_LOCALE) {
       throw new Error(`Unsupported locale: ${locale}`);
     }
     return expressDayEn as ExpressDayFeed;

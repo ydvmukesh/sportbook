@@ -1,4 +1,4 @@
-import { favoriteMatchesRepository } from "@/repositories/favorite-matches.repository";
+import { cache } from "react";
 import { recommendedRepository } from "@/repositories/recommended.repository";
 import { topCompetitionsRepository } from "@/repositories/top-competitions.repository";
 import { topGamesRepository } from "@/repositories/top-games.repository";
@@ -10,14 +10,33 @@ import { registrationReferenceRepository } from "@/repositories/registration-ref
 import { rightRailMobileAppRepository } from "@/repositories/right-rail-mobile-app.repository";
 import { sportsMenuLiveMetaRepository } from "@/repositories/sports-menu-live-meta.repository";
 import { sportsMenuRepository } from "@/repositories/sports-menu.repository";
-import type { HomePageData, Locale } from "@/types/sportbook";
+import { loadFavoriteMatchesResource } from "@/services/favorite-matches.service";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/locale";
+import type { ResourceState } from "@/lib/ui-state";
+import type { FavoriteMatchesFeed, HomePageData } from "@/types/sportbook";
 
-export async function getHomePageData(locale: Locale = "en"): Promise<HomePageData> {
+const EMPTY_FAVORITES: FavoriteMatchesFeed = { items: [] };
+
+export type HomePageLoaders = {
+  loadFavoriteMatches: (
+    locale: Locale,
+  ) => Promise<ResourceState<FavoriteMatchesFeed>>;
+};
+
+const defaultLoaders: HomePageLoaders = {
+  loadFavoriteMatches: loadFavoriteMatchesResource,
+};
+
+export async function loadHomePageData(
+  locale: Locale = DEFAULT_LOCALE,
+  loaders: HomePageLoaders = defaultLoaders,
+): Promise<HomePageData> {
+  const favoriteMatchesResource = await loaders.loadFavoriteMatches(locale);
+
   const [
     sportsMenu,
     sportsMenuLiveMeta,
     registrationReference,
-    favoriteMatches,
     recommended,
     topCompetitions,
     topGames,
@@ -30,7 +49,6 @@ export async function getHomePageData(locale: Locale = "en"): Promise<HomePageDa
     sportsMenuRepository.getSportsMenu(locale),
     sportsMenuLiveMetaRepository.getSportsMenuLiveMeta(locale),
     registrationReferenceRepository.getRegistrationReference(locale),
-    favoriteMatchesRepository.getFavoriteMatches(locale),
     recommendedRepository.getRecommended(locale),
     topCompetitionsRepository.getTopCompetitions(locale),
     topGamesRepository.getTopGames(locale),
@@ -46,7 +64,8 @@ export async function getHomePageData(locale: Locale = "en"): Promise<HomePageDa
     sportsMenu,
     sportsMenuLiveMeta,
     registrationReference,
-    favoriteMatches,
+    favoriteMatches: favoriteMatchesResource.data ?? EMPTY_FAVORITES,
+    favoriteMatchesResource,
     recommended,
     topCompetitions,
     topGames,
@@ -57,3 +76,8 @@ export async function getHomePageData(locale: Locale = "en"): Promise<HomePageDa
     rightRailMobileAppPromo,
   };
 }
+
+export const getHomePageData = cache(
+  async (locale: Locale = DEFAULT_LOCALE): Promise<HomePageData> =>
+    loadHomePageData(locale),
+);

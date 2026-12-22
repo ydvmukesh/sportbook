@@ -1,3 +1,4 @@
+import { DEFAULT_LOCALE } from "@/lib/locale";
 import type { HomeHeroFeed, Locale } from "@/types/sportbook";
 import homeHeroEn from "@/data/en/home-hero.json";
 
@@ -7,7 +8,7 @@ export type IHomeHeroRepository = {
 
 class JsonHomeHeroRepository implements IHomeHeroRepository {
   async getHomeHero(locale: Locale): Promise<HomeHeroFeed> {
-    if (locale !== "en") {
+    if (locale !== DEFAULT_LOCALE) {
       throw new Error(`Unsupported locale: ${locale}`);
     }
     return homeHeroEn as HomeHeroFeed;

@@ -7,6 +7,8 @@ import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { SidebarSportIcon } from "@/components/layout/sidebar-sport-icon";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
+import { buildLocalePath } from "@/lib/locale";
+import { buildLiveChampionshipPath } from "@/lib/sports-route";
 import type { Championship, Locale } from "@/types/sportbook";
 import { EventRow } from "./event-row";
 
@@ -214,7 +216,18 @@ export function ChampionshipGroup({
     ? MARKET_COLUMNS
     : MARKET_COLUMNS.slice(0, 3);
   const champName = t(locale, championship.nameKey);
-  const champHref = `/${locale}/live/${championship.sportId}/${championship.slug ?? championship.id}`;
+  const champHref =
+    buildLiveChampionshipPath(
+      championship.sportId,
+      { id: championship.id, slug: championship.slug },
+      locale,
+    ) ??
+    buildLocalePath(
+      locale,
+      "live",
+      championship.sportId,
+      championship.slug ?? championship.id,
+    );
   const orderedEvents =
     pinnedEventIds.length > 0
       ? [...championship.events].sort((a, b) => {

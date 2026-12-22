@@ -14,18 +14,28 @@ import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { SidebarSportIcon } from "@/components/layout/sidebar-sport-icon";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
+import { buildLocalePath } from "@/lib/locale";
+import {
+  buildLegacyLiveMatchPath,
+  parseLegacyLiveMatchPath,
+} from "@/lib/sports-route";
 import type {
   Locale,
   SportMenuMatchNode,
   SportMenuNode,
 } from "@/types/sportbook";
 
-/** Returns true when a menu node or any nested child contains the active `/en/live/[id]` match. */
+/** Returns true when a menu node or any nested child contains the active `/{locale}/live/[id]` match. */
 export function nodeHasActiveMatch(
   node: SportMenuNode,
   pathname: string,
 ): boolean {
-  if (node.matches?.some((m) => pathname === `/en/live/${m.id}`)) {
+  const parsed = parseLegacyLiveMatchPath(pathname);
+  const activeMatchId =
+    parsed.ok && parsed.route.kind === "legacy-live-match"
+      ? parsed.route.matchId
+      : null;
+  if (activeMatchId && node.matches?.some((m) => m.id === activeMatchId)) {
     return true;
   }
   return node.children?.some((c) => nodeHasActiveMatch(c, pathname)) ?? false;
@@ -48,7 +58,7 @@ export function SportChampionshipMatchCard({
   const matchTitle = match.awayNameKey
     ? `${t(locale, match.titleKey)}. ${t(locale, match.homeNameKey)} — ${t(locale, match.awayNameKey)}`
     : `${t(locale, match.titleKey)}. ${t(locale, match.homeNameKey)}`;
-  const matchHref = `/en/live/${match.id}`;
+  const matchHref = buildLegacyLiveMatchPath(match.id, locale) ?? buildLocalePath(locale, "live", match.id);
   const isActive = pathname === matchHref;
 
   return (
@@ -216,7 +226,7 @@ export function SportChampionshipMatchCard({
         >
           {[
             { key: "sidebar.normal.quickEvents", href: `${matchHref}?view=quick` },
-            { key: "sidebar.normal.stats", href: `/en/statistic/${match.id}` },
+            { key: "sidebar.normal.stats", href: buildLocalePath(locale, "statistic", match.id) },
           ].map((sub) => (
             <li
               key={sub.key}

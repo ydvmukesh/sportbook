@@ -1,11 +1,7 @@
 import { SbButton } from "@/components/ui/sb-button";
 import { t } from "@/lib/i18n";
+import { buildLocalePath } from "@/lib/locale";
 import type { Locale, SportMenuSubLink } from "@/types/sportbook";
-
-const DEFAULT_LINKS: SportMenuSubLink[] = [
-  { id: "statistics", labelKey: "sidebar.normal.sportMenuStatistics", href: "/en/statistic" },
-  { id: "results", labelKey: "sidebar.normal.sportMenuResults", href: "/en/results" },
-];
 
 type SportsMenuBottomActionsProps = {
   locale: Locale;
@@ -15,9 +11,24 @@ type SportsMenuBottomActionsProps = {
 /** Reference `left-side-bottom-buttons` — fixed below scrollable sports tree. */
 export function SportsMenuBottomActions({
   locale,
-  links = DEFAULT_LINKS,
+  links,
 }: SportsMenuBottomActionsProps) {
-  if (links.length === 0) {
+  const resolvedLinks =
+    links ??
+    ([
+      {
+        id: "statistics",
+        labelKey: "sidebar.normal.sportMenuStatistics",
+        href: buildLocalePath(locale, "statistic"),
+      },
+      {
+        id: "results",
+        labelKey: "sidebar.normal.sportMenuResults",
+        href: buildLocalePath(locale, "results"),
+      },
+    ] satisfies SportMenuSubLink[]);
+
+  if (resolvedLinks.length === 0) {
     return null;
   }
 
@@ -27,7 +38,7 @@ export function SportsMenuBottomActions({
       data-ui="sports-menu-bottom-actions"
     >
       <ul className="m-0 flex list-none flex-col gap-1 p-0">
-        {links.map((link) => (
+        {resolvedLinks.map((link) => (
           <li key={link.id}>
             <SbButton
               href={link.href}

@@ -12,6 +12,8 @@ import {
 } from "@/components/ui/toolbar-dropdown";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
+import { buildLocalePath } from "@/lib/locale";
+import { buildLiveChampionshipPath, buildLiveSportPath } from "@/lib/sports-route";
 import type { Locale, SportMenuNode } from "@/types/sportbook";
 
 const FLYOUT_MAX_REM = 22;
@@ -149,7 +151,7 @@ export function ToolbarNestedFlyout({
                   )}
                 >
                   <Link
-                    href={`/${locale}/live/${child.id}`}
+                    href={buildLiveSportPath(child.id, locale) ?? buildLocalePath(locale, "live", child.id)}
                     onClick={() => onSelectSport(child.id)}
                     className="flex min-h-8 items-center justify-between gap-2 px-2.5 py-1.5 text-md font-normal text-nav-mid no-underline"
                   >
@@ -176,7 +178,10 @@ export function ToolbarNestedFlyout({
               <li key={m.id} className="border-b border-border-list last:border-b-0">
                 <CompactMatchCard
                   locale={locale}
-                  href={`/${locale}/live/${node.id}/${m.id}`}
+                  href={
+                    buildLiveChampionshipPath(node.id, { id: m.id }, locale) ??
+                    buildLocalePath(locale, "live", node.id, m.id)
+                  }
                   sportToken={m.sportIconToken}
                   headerLabel={t(locale, m.titleKey)}
                   streamAvailable={Boolean(m.hasStream)}

@@ -1,3 +1,4 @@
+import { DEFAULT_LOCALE } from "@/lib/locale";
 import type { Locale, RecommendedFeed } from "@/types/sportbook";
 import recommendedEn from "@/data/en/recommended.json";
 
@@ -7,7 +8,7 @@ export type IRecommendedRepository = {
 
 class JsonRecommendedRepository implements IRecommendedRepository {
   async getRecommended(locale: Locale): Promise<RecommendedFeed> {
-    if (locale !== "en") {
+    if (locale !== DEFAULT_LOCALE) {
       throw new Error(`Unsupported locale: ${locale}`);
     }
     return recommendedEn as RecommendedFeed;

@@ -1,13 +1,22 @@
 "use client";
 
 import { IconBolt, IconDeviceMobile } from "@tabler/icons-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { RegistrationOneClickFields } from "@/components/registration/registration-one-click-fields";
 import { RegistrationPhoneMegaField } from "@/components/registration/registration-phone-mega-field";
 import { SbButton } from "@/components/ui/sb-button";
 import { SbSegmentedTabs } from "@/components/ui/sb-segmented-tabs";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
+import {
+  registrationFailure,
+  submitMockRegistration,
+} from "@/lib/mock-registration-action";
+import {
+  createActionGate,
+  IDLE_ACTION_STATE,
+  type ActionState,
+} from "@/lib/ui-state";
 import type { Locale, RegistrationReferenceFeed } from "@/types/sportbook";
 
 type RegistrationTab = "phone" | "oneClick";
@@ -28,11 +37,25 @@ export function RegistrationWidget({
   registrationReference,
 }: RegistrationWidgetProps) {
   const [tab, setTab] = useState<RegistrationTab>("oneClick");
-  const [submitted, setSubmitted] = useState(false);
+  const [action, setAction] = useState<ActionState>(IDLE_ACTION_STATE);
+  const gateRef = useRef(createActionGate());
 
-  function handleSubmit(event: React.FormEvent) {
+  async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
-    setSubmitted(true);
+    if (gateRef.current.isPending()) {
+      return;
+    }
+    setAction({ phase: "pending", failure: null });
+    const outcome = await gateRef.current.run(() => submitMockRegistration());
+    if (!outcome.started) {
+      return;
+    }
+    if (!outcome.ok) {
+      console.error(outcome.error);
+      setAction({ phase: "error", failure: registrationFailure(outcome.error) });
+      return;
+    }
+    setAction({ phase: "success", failure: null });
   }
 
   return (
@@ -53,7 +76,7 @@ export function RegistrationWidget({
         value={tab}
         onValueChange={(id) => {
           setTab(id as RegistrationTab);
-          setSubmitted(false);
+          setAction(IDLE_ACTION_STATE);
         }}
         items={TABS.map((id) => ({
           id,
@@ -103,13 +126,20 @@ export function RegistrationWidget({
           <SbButton
             type="submit"
             variant="secondary"
+            loading={action.phase === "pending"}
+            loadingLabel={t(locale, "common.normal.loading")}
             className="mt-1 flex w-full tracking-wide uppercase rounded-md"
           >
             {t(locale, "signup.normal.submitRegister")}
           </SbButton>
-          {submitted ? (
+          {action.phase === "success" ? (
             <p role="status" className="m-0 text-center text-xs text-accent-cta">
               {t(locale, "signup.success.mockSuccess")}
+            </p>
+          ) : null}
+          {action.phase === "error" && action.failure ? (
+            <p role="alert" className="m-0 text-center text-xs text-nav-mid">
+              {t(locale, action.failure.messageKey)}
             </p>
           ) : null}
         </form>

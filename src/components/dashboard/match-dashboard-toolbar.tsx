@@ -29,6 +29,12 @@ import {
 import { addVerticalScrollListener } from "@/lib/desktop-scroll-parent";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
+import { buildLocalePath } from "@/lib/locale";
+import {
+  buildLiveChampionshipPath,
+  buildLiveEventPath,
+  buildLiveSportPath,
+} from "@/lib/sports-route";
 import type {
   Championship,
   Locale,
@@ -38,21 +44,21 @@ import type {
 import { ToolbarNestedFlyout } from "./toolbar-nested-flyout";
 
 const TAB_KEYS = [
-  { id: "matches", key: "matchDashboard.normal.tabMatches", tooltipKey: "matchDashboard.normal.tabMatchesTooltip", href: "/" },
-  { id: "recommended", key: "matchDashboard.normal.tabRecommended", tooltipKey: "matchDashboard.normal.tabRecommendedTooltip", href: "/en/recommended" },
-  { id: "upcoming", key: "matchDashboard.normal.tabUpcoming", tooltipKey: "matchDashboard.normal.tabUpcomingTooltip", href: "/en/upcoming" },
-  { id: "p1", key: "matchDashboard.normal.tabPeriod1", tooltipKey: "matchDashboard.normal.tabPeriod1Tooltip", href: "/en/period-1" },
-  { id: "p2", key: "matchDashboard.normal.tabPeriod2", tooltipKey: "matchDashboard.normal.tabPeriod2Tooltip", href: "/en/period-2" },
+  { id: "matches", key: "matchDashboard.normal.tabMatches", tooltipKey: "matchDashboard.normal.tabMatchesTooltip", path: null },
+  { id: "recommended", key: "matchDashboard.normal.tabRecommended", tooltipKey: "matchDashboard.normal.tabRecommendedTooltip", path: "recommended" },
+  { id: "upcoming", key: "matchDashboard.normal.tabUpcoming", tooltipKey: "matchDashboard.normal.tabUpcomingTooltip", path: "upcoming" },
+  { id: "p1", key: "matchDashboard.normal.tabPeriod1", tooltipKey: "matchDashboard.normal.tabPeriod1Tooltip", path: "period-1" },
+  { id: "p2", key: "matchDashboard.normal.tabPeriod2", tooltipKey: "matchDashboard.normal.tabPeriod2Tooltip", path: "period-2" },
 ] as const;
 
 const SPORT_CHIPS = [
-  { key: "sports.normal.cricket", sportId: "cricket", token: "sports:66", href: "/en/live/cricket" },
-  { key: "sports.normal.football", sportId: "football", token: "sports:1", href: "/en/live/football" },
-  { key: "sports.normal.tennis", sportId: "tennis", token: "sports:4", href: "/en/live/tennis" },
-  { key: "sports.normal.basketball", sportId: "basketball", token: "sports:3", href: "/en/live/basketball" },
-  { key: "sports.normal.volleyball", sportId: "volleyball", token: "sports:6", href: "/en/live/volleyball" },
-  { key: "sports.normal.tableTennis", sportId: "table-tennis", token: "sports:10", href: "/en/live/table-tennis" },
-  { key: "sports.normal.iceHockey", sportId: "ice-hockey", token: "sports:2", href: "/en/live/ice-hockey" },
+  { key: "sports.normal.cricket", sportId: "cricket", token: "sports:66" },
+  { key: "sports.normal.football", sportId: "football", token: "sports:1" },
+  { key: "sports.normal.tennis", sportId: "tennis", token: "sports:4" },
+  { key: "sports.normal.basketball", sportId: "basketball", token: "sports:3" },
+  { key: "sports.normal.volleyball", sportId: "volleyball", token: "sports:6" },
+  { key: "sports.normal.tableTennis", sportId: "table-tennis", token: "sports:10" },
+  { key: "sports.normal.iceHockey", sportId: "ice-hockey", token: "sports:2" },
 ] as const;
 
 const CHAMP_FLYOUT_MAX_REM = 22;
@@ -261,14 +267,15 @@ export function MatchDashboardToolbar({
           aria-label={t(locale, "matchDashboard.normal.tabsLabel")}
         >
           {TAB_KEYS.map((tab) => {
+            const href = tab.path ? buildLocalePath(locale, tab.path) : "/";
             const isActive =
-              tab.href === "/"
-                ? pathname === "/" || pathname === "/en"
-                : pathname.startsWith(tab.href);
+              href === "/"
+                ? pathname === "/" || pathname === `/${locale}`
+                : pathname.startsWith(href);
             return (
               <SbTooltip key={tab.id} content={t(locale, tab.tooltipKey)} side="top">
                 <Link
-                  href={tab.href}
+                  href={href}
                   role="tab"
                   aria-selected={isActive}
                   className={cn(
@@ -327,7 +334,8 @@ export function MatchDashboardToolbar({
           ref={sportListRef}
           className="m-0 flex min-w-0 flex-1 list-none flex-nowrap items-center gap-3 p-0"
         >
-          {SPORT_CHIPS.slice(0, visibleSportCount).map(({ key, sportId, token, href }) => {
+          {SPORT_CHIPS.slice(0, visibleSportCount).map(({ key, sportId, token }) => {
+            const href = buildLiveSportPath(sportId, locale) ?? buildLocalePath(locale, "live", sportId);
             const isActive = pathname === href || pathname.startsWith(`${href}/`);
             const sportChamps = championships.filter(
               (c) =>
@@ -403,7 +411,23 @@ export function MatchDashboardToolbar({
                                 )
                                 : activeHoveredChamp.events
                               ).map((ev) => {
-                                const evHref = `/${locale}/live/${activeHoveredChamp.sportId}/${activeHoveredChamp.slug ?? activeHoveredChamp.id}/${ev.slug ?? ev.id}`;
+                                const evHref =
+                                  buildLiveEventPath(
+                                    activeHoveredChamp.sportId,
+                                    {
+                                      id: activeHoveredChamp.id,
+                                      slug: activeHoveredChamp.slug,
+                                    },
+                                    { id: ev.id, slug: ev.slug },
+                                    locale,
+                                  ) ??
+                                  buildLocalePath(
+                                    locale,
+                                    "live",
+                                    activeHoveredChamp.sportId,
+                                    activeHoveredChamp.slug ?? activeHoveredChamp.id,
+                                    ev.slug ?? ev.id,
+                                  );
                                 const isStarred = starredEventIds.includes(ev.id);
                                 return (
                                   <li
@@ -457,7 +481,18 @@ export function MatchDashboardToolbar({
                           ? champ.events.filter((ev) => ev.streamAvailable)
                           : champ.events;
                         const isChampHovered = hoveredChampId === champ.id;
-                        const champHref = `/${locale}/live/${champ.sportId}/${champ.slug ?? champ.id}`;
+                        const champHref =
+                          buildLiveChampionshipPath(
+                            champ.sportId,
+                            { id: champ.id, slug: champ.slug },
+                            locale,
+                          ) ??
+                          buildLocalePath(
+                            locale,
+                            "live",
+                            champ.sportId,
+                            champ.slug ?? champ.id,
+                          );
                         return (
                           <li
                             key={champ.id}

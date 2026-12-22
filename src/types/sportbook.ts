@@ -1,4 +1,7 @@
-export type Locale = "en";
+import type { Locale } from "@/lib/locale";
+import type { ResourceState } from "@/lib/ui-state";
+
+export type { Locale };
 
 export type SidebarLoadState = "loaded" | "loading" | "empty" | "error";
 
@@ -125,7 +128,7 @@ export type SportMenuNode = {
   /** Maps to authorized sidebar sport glyph (`references/assets` sports|*). */
   iconToken: string;
   eventCount?: number;
-  /** Expanded row links (e.g. `/en/statistic`); defaults to statistics + results mock. */
+  /** Expanded row links (e.g. `/{locale}/statistic`); defaults to statistics + results mock. */
   subLinks?: SportMenuSubLink[];
   children?: SportMenuNode[];
   matches?: SportMenuMatchNode[];
@@ -196,6 +199,23 @@ export type SubGameRow = {
   id: string;
   labelKey: string;
   extraMarketsCount: number;
+};
+
+/** Main listing match vs related navigable sub-game. */
+export type GameKind = "match" | "sub-game";
+
+/**
+ * Frontend navigation identity for a live game.
+ * `id` is the entity key; `displaySlug` is URL decoration only.
+ * Distinct games may share a display slug. Resolve by `id`, never by slug or team names.
+ */
+export type EventNavItem = {
+  id: string;
+  displaySlug: string;
+  labelKey: string;
+  kind: GameKind;
+  /** Listing grouping only; not part of the public URL. */
+  parentMatchId?: string;
 };
 
 export type SportEvent = {
@@ -321,6 +341,7 @@ export type HomePageData = {
   sportsMenuLiveMeta: SportsMenuLiveMeta;
   registrationReference: RegistrationReferenceFeed;
   favoriteMatches: FavoriteMatchesFeed;
+  favoriteMatchesResource: ResourceState<FavoriteMatchesFeed>;
   recommended: RecommendedFeed;
   topCompetitions: TopCompetitionsFeed;
   topGames: TopGamesFeed;

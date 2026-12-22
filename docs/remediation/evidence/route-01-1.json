@@ -1,0 +1,67 @@
+{
+  "taskId": "ROUTE-01.1",
+  "completedAt": "2026-12-22",
+  "gitHeadAtStart": "af1f481fc708607910fb5ddcfe55d98e4d69abee",
+  "scope": "Persistent shared betting layout for existing / and /en/live/[matchId] only",
+  "architecture": {
+    "before": "Each page mounted SportbookShell; client navigation remounted providers",
+    "after": "src/app/(betting)/layout.tsx mounts SportbookShell once; pages supply main content",
+    "publicUrlsUnchanged": ["/", "/en/live/[matchId]"],
+    "routeGroup": "(betting)",
+    "duplicateRoutes": false,
+    "sportSlugIntroduced": false
+  },
+  "notFound": {
+    "unknownLiveMatchHttp": 404,
+    "unknownAppHttp": 404,
+    "shellFreeUi": true,
+    "preservationMethod": "src/proxy.ts rewrites unknown /en/live/[matchId] to an unmatched path so root not-found stays outside the betting layout",
+    "directAndClientNavigation": "VERIFIED"
+  },
+  "persistence": {
+    "clientNavHomeToLive": {
+      "shellProbePreserved": true,
+      "betSlipCount": 1,
+      "leftCollapsed": true,
+      "cricketExpanded": true,
+      "champExpanded": true,
+      "oddsPressed": true,
+      "mainLandmarks": 1
+    },
+    "backForward": "VERIFIED state preserved",
+    "fullRefresh": "In-memory collapse/slip reset; coupon localStorage rules unchanged",
+    "mainScrollPreserved": false,
+    "mainScrollNote": "Home main scrollTop 400 became 8 on live route; Back restored home scrollTop 400"
+  },
+  "scroll": {
+    "desktopOwnersAfter": {
+      "htmlBodyOverflow": "hidden",
+      "main": "absolute overflow-y auto",
+      "leftRightViewports": "overflow-y scroll"
+    },
+    "fastDownUpReverse": "VERIFIED programmatic main scroll; window scroll remained 0",
+    "leftRightScroll": "VERIFIED left 300 / right 80",
+    "stickyChampHead": "VERIFIED top 8px",
+    "collapseExpand": "VERIFIED",
+    "whiteFlash": "No white tiles observed in post-scroll screenshots; compositor trace not run",
+    "cssModified": false
+  },
+  "validation": {
+    "lint": "pass",
+    "typecheck": "pass after next typegen",
+    "checkCssVars": "pass",
+    "next001": "15/15 across desktop-reference, tablet-chrome, mobile-reference",
+    "p7IntegrationSerial": "4 passed, 8 skipped by project filters",
+    "layoutBaselineFailures": [
+      "betting-layout-grid.spec.ts:10 grid background",
+      "betting-layout-grid.spec.ts:26 gapLeftToMain 8 vs >=10",
+      "betting-layout-grid.spec.ts:69 missing site-chrome"
+    ],
+    "productionBuild": "not run"
+  },
+  "viewports": {
+    "desktop1920": "home and live shell present; one main",
+    "tablet768": "left 176px; live detail visible; Open bet slip",
+    "mobile390": "icon rail 48px; edge 44px; live detail visible"
+  }
+}

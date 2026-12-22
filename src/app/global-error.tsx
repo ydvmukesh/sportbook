@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { SbButton } from "@/components/ui/sb-button";
 import { cn } from "@/lib/cn";
+import { DEFAULT_LOCALE } from "@/lib/locale";
 import { t } from "@/lib/i18n";
 import "./globals.css";
 
@@ -28,14 +29,14 @@ export default function GlobalError({
   error: unknown;
   retry: () => void;
 }) {
-  const locale = "en";
+  const locale = DEFAULT_LOCALE;
 
   useEffect(() => {
     console.error(error);
   }, [error]);
 
   return (
-    <html lang="en" data-theme="default" className={cn("h-full", roboto.variable)}>
+    <html lang={DEFAULT_LOCALE} data-theme="default" className={cn("h-full", roboto.variable)}>
       <body className="flex min-h-full flex-col font-sans text-text-primary">
         <main
           data-ui="app-global-error"

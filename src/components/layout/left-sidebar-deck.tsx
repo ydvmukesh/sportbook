@@ -1,13 +1,15 @@
 "use client";
 
-import { IconAward, IconStar, IconStarFilled, IconThumbUp, IconTrophy } from "@tabler/icons-react";
+import { IconAward, IconStar, IconThumbUp, IconTrophy } from "@tabler/icons-react";
 import Link from "next/link";
 import { useCallback, useState } from "react";
+import { FavoriteMatchesPanel } from "@/components/layout/favorite-matches-panel";
 import { LeftSidebarDeckSection } from "@/components/layout/left-sidebar-deck-section";
 import { SidebarDeckMatchCard } from "@/components/layout/sidebar-deck-match-card";
 import { SbCarouselStepper } from "@/components/ui/sb-carousel-stepper";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
+import type { ResourceState } from "@/lib/ui-state";
 import type {
   FavoriteMatchesFeed,
   Locale,
@@ -18,7 +20,7 @@ import type {
 
 type LeftSidebarDeckProps = {
   locale: Locale;
-  favoriteMatches: FavoriteMatchesFeed;
+  favoriteMatchesResource: ResourceState<FavoriteMatchesFeed>;
   recommended: RecommendedFeed;
   topCompetitions: TopCompetitionsFeed;
   topGames: TopGamesFeed;
@@ -34,16 +36,10 @@ const COMPETITION_FLAG: Record<string, string> = {
   us: "🇺🇸",
 };
 
-const sublistItemClass = cn(
-  "block w-full cursor-pointer rounded-sm border-0 bg-nav-toggle-bg",
-  "p-2 px-3 text-left text-nav-toggle-text hover:bg-nav-control",
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-nav",
-);
-
 /** Consolidated left-sidebar accordion deck (Favorites, Recommended, Top competitions, Top Games). */
 export function LeftSidebarDeck({
   locale,
-  favoriteMatches,
+  favoriteMatchesResource,
   recommended,
   topCompetitions,
   topGames,
@@ -75,33 +71,10 @@ export function LeftSidebarDeck({
         icon={<IconStar className="size-4.5 shrink-0" stroke={1.75} aria-hidden />}
         stacked
       >
-        {favoriteMatches.items.length > 0 ? (
-          <ul className="m-0 flex list-none flex-col gap-1 p-0">
-            {favoriteMatches.items.map((item) => (
-              <li key={item.id}>
-                <button type="button" className={sublistItemClass}>
-                  <span className="block truncate text-xs font-medium">
-                    {t(locale, item.homeNameKey)} — {t(locale, item.awayNameKey)}
-                  </span>
-                  {item.championshipKey ? (
-                    <span className="block truncate text-2xs opacity-75">
-                      {t(locale, item.championshipKey)}
-                    </span>
-                  ) : null}
-                </button>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="m-0 rounded-sm bg-sidebar-surface p-3 px-2 text-center text-xs leading-[1.35] text-nav-mid">
-            {t(locale, "sidebar.normal.favoritesEmptyPress")}{" "}
-            <IconStarFilled
-              className="inline h-3.5 w-3.5 align-[-0.125rem] text-accent-cta"
-              aria-hidden
-            />{" "}
-            {t(locale, "sidebar.normal.favoritesEmptySuffix")}
-          </p>
-        )}
+        <FavoriteMatchesPanel
+          locale={locale}
+          initialState={favoriteMatchesResource}
+        />
       </LeftSidebarDeckSection>
 
       <LeftSidebarDeckSection

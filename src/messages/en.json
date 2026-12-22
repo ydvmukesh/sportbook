@@ -12,7 +12,11 @@
     },
     "success": {},
     "error": {
-      "loadFailed": "Failed to load data"
+      "loadFailed": "Failed to load data",
+      "networkFailed": "Network unavailable. Check your connection and retry.",
+      "invalidData": "This section received invalid data.",
+      "unavailable": "This data is unavailable.",
+      "refreshFailed": "Could not refresh. Showing last loaded content."
     },
     "validation": {}
   },

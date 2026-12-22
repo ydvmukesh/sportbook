@@ -15,6 +15,7 @@ import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { useRightRail } from "@/components/layout/right-rail-provider";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
+import { buildLocalePath } from "@/lib/locale";
 import type { Locale, SportEvent } from "@/types/sportbook";
 import { EventRowControls } from "./event-row-controls";
 import { EventMarketsDrawer } from "./event-markets-drawer";
@@ -73,7 +74,7 @@ export function EventRow({
   const eventSlug = event.slug ?? event.id;
   const eventHref = champHref
     ? `${champHref}/${eventSlug}`
-    : `/${locale}/live/${event.championshipId}/${eventSlug}`;
+    : buildLocalePath(locale, "live", event.championshipId, eventSlug);
   const subGames = event.subGames ?? DEFAULT_SUB_GAMES;
   const extended =
     event.doubleChance != null || (event.extraMarketsCount ?? 0) > 0;

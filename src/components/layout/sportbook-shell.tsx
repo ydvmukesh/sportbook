@@ -39,7 +39,7 @@ export function SportbookShell({
     locale,
     sportsMenu,
     sportsMenuLiveMeta,
-    favoriteMatches,
+    favoriteMatchesResource,
     recommended,
     topCompetitions,
     topGames,
@@ -70,7 +70,7 @@ export function SportbookShell({
                       locale={locale}
                       menu={sportsMenu}
                       liveMeta={sportsMenuLiveMeta}
-                      favoriteMatches={favoriteMatches}
+                      favoriteMatchesResource={favoriteMatchesResource}
                       recommended={recommended}
                       topCompetitions={topCompetitions}
                       topGames={topGames}

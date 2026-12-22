@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AppStatusScreen } from "@/components/app/app-status-screen";
 import { SbButton } from "@/components/ui/sb-button";
 import { cn } from "@/lib/cn";
+import { DEFAULT_LOCALE } from "@/lib/locale";
 import { t } from "@/lib/i18n";
 
 const homeLinkClass = cn(
@@ -20,7 +21,7 @@ export default function Error({
   error: unknown;
   retry: () => void;
 }) {
-  const locale = "en";
+  const locale = DEFAULT_LOCALE;
 
   useEffect(() => {
     console.error(error);

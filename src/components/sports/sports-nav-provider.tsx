@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { isLivePathname } from "@/lib/sports-route";
 import type {
   LiveMenuCoverage,
   SidebarSportsMenuMode,
@@ -95,7 +96,7 @@ export function SportsNavProvider({
   }, []);
 
   const hasAutoExpandedRoute =
-    pathname.startsWith("/en/live/") && collapsedAllPath !== pathname;
+    isLivePathname(pathname) && collapsedAllPath !== pathname;
   const hasExpandedRows = expandedIds.size > 0 || hasAutoExpandedRoute;
 
   const value = useMemo(

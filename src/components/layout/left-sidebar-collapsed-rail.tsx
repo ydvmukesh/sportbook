@@ -15,6 +15,7 @@ import { SidebarSportIcon } from "@/components/layout/sidebar-sport-icon";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
+import { buildLocalePath } from "@/lib/locale";
 import type { Locale, SportsMenuFeed, SportsMenuLiveMeta } from "@/types/sportbook";
 
 type LeftSidebarCollapsedRailProps = {
@@ -67,13 +68,13 @@ export function LeftSidebarCollapsedRail({
   const bottomLinks = [
     {
       id: "statistics",
-      href: "/en/statistic",
+      href: buildLocalePath(locale, "statistic"),
       label: t(locale, "sidebar.normal.sportMenuStatistics"),
       icon: <IconChartBar className="size-4.5 shrink-0" stroke={1.75} aria-hidden />,
     },
     {
       id: "results",
-      href: "/en/results",
+      href: buildLocalePath(locale, "results"),
       label: t(locale, "sidebar.normal.sportMenuResults"),
       icon: (
         <IconClipboardCheck

@@ -1,3 +1,4 @@
+import { DEFAULT_LOCALE } from "@/lib/locale";
 import type { FavoriteMatchesFeed, Locale } from "@/types/sportbook";
 import favoriteMatchesEn from "@/data/en/favorite-matches.json";
 
@@ -7,7 +8,7 @@ export type IFavoriteMatchesRepository = {
 
 class JsonFavoriteMatchesRepository implements IFavoriteMatchesRepository {
   async getFavoriteMatches(locale: Locale): Promise<FavoriteMatchesFeed> {
-    if (locale !== "en") {
+    if (locale !== DEFAULT_LOCALE) {
       throw new Error(`Unsupported locale: ${locale}`);
     }
     return favoriteMatchesEn as FavoriteMatchesFeed;
