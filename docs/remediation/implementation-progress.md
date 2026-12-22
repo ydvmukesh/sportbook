@@ -194,7 +194,7 @@ OD-01 to OD-13. 12 are OPEN and OD-10 is RECOMMENDED; none are APPROVED. Details
 
 **Pre-execution gate evidence**
 - Stale assertions confirmed in `tests/p7-integration.spec.ts` (lines 67, 75: `"Los Angeles Lakers"`, `"Lakers"`) and `tests/phase3-interactions.spec.ts` (lines 26, 27: `"Los Angeles Lakers"`, `"Total odds"`).
-- Selection ID format verified: `OddsCell` (`${eventId}-${outcome.id}` → `evt-1-w1`) and `ExpressDayPanelCard` (`${leg.eventId}-${leg.outcomeId}`).
+- Selection ID format verified: `OddsCell` (`${eventId}-${outcome.id}` → `evt-1-w1`) and `ExpressDayPanel` (`${leg.eventId}-${leg.outcomeId}`).
 - i18n keys verified in `src/messages/en.json`: `betSlip.normal.removeSelection` (`"Remove selection"`), `betSlip.normal.overallOdds` (`"Overall odds"`).
 - Before failures reproduced:
   - `npm run test:integration`: 1 failed (line 67), 8 skipped, 3 passed.
@@ -856,7 +856,7 @@ No direct component references to palette names; semantics and Tailwind utilitie
 
 **Git baseline at start:** HEAD `bca0434558e99f46ab40d20250414e6ae9b9fb02`; concurrent remediation tree preserved (NEXT/REACT/THEME work untouched).
 
-**Duplication removed:** Six display paths (`odds-cell`, `bet-slip-panel` display, `express-day-panel` legs/combined, `sidebar-deck-match-card`, `event-markets-drawer`, favorite-bet fallback) now call `src/lib/format-display-odds.ts`. Money math `.toFixed(2)`, `bonusMultiplier.toFixed(1)`, and `oddsText` JSON overrides unchanged.
+**Duplication removed:** Six display paths (`odds-cell`, `bet-slip-panel` display, `express-day-panel` legs/combined, `deck-match-card`, `event-markets-drawer`, favorite-bet fallback) now call `src/lib/format-display-odds.ts`. Money math `.toFixed(2)`, `bonusMultiplier.toFixed(1)`, and `oddsText` JSON overrides unchanged.
 
 **P8.41:** `express-day-panel.tsx` — import/call-site swap only (no FDATA-003 keys).
 

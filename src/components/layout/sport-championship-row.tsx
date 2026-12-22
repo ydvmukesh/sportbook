@@ -3,10 +3,8 @@
 import { IconChevronDown } from "@tabler/icons-react";
 import { usePathname } from "next/navigation";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
-import {
-  nodeHasActiveMatch,
-  SportChampionshipMatchCard,
-} from "@/components/layout/sport-championship-match-card";
+import { SportChampionshipMatchCard } from "@/components/layout/sport-championship-match-card";
+import { sportNodeHasActiveMatch } from "@/lib/sports-menu-tree";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
@@ -35,7 +33,7 @@ export function SportChampionshipRow({
     toggleExpandedId,
   } = useSportsNav();
   const nodeKey = `champ:${node.id}`;
-  const hasActiveMatch = nodeHasActiveMatch(node, pathname);
+  const hasActiveMatch = sportNodeHasActiveMatch(node, pathname);
   const isSelected = selected || hasActiveMatch;
   const visibleMatches =
     liveCoverage === "stream"

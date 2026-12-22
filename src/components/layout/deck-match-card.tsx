@@ -23,17 +23,18 @@ function ChevronDownSmall({ expanded }: { expanded: boolean }) {
   );
 }
 
-type SidebarDeckMatchCardProps = {
+type DeckMatchCardProps = {
   locale: Locale;
   match: MatchCard;
   showFavoriteStar?: boolean;
 };
 
-export function SidebarDeckMatchCard({
+/** Deck row wrapper around `CompactMatchCard` for recommended / top games slides. */
+export function DeckMatchCard({
   locale,
   match,
   showFavoriteStar = true,
-}: SidebarDeckMatchCardProps) {
+}: DeckMatchCardProps) {
   const { addSelection, selections } = useBetSlip();
   const [detailedOpen, setDetailedOpen] = useState(false);
   const home = t(locale, match.homeNameKey);

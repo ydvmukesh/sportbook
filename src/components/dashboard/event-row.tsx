@@ -20,7 +20,7 @@ import { EventRowControls } from "./event-row-controls";
 import { EventMarketsDrawer } from "./event-markets-drawer";
 import { EventMarketsRow } from "./event-markets-row";
 import { MatchMoreMarkets } from "./match-more-markets";
-import { MatchOddsEmpty } from "./match-odds-empty";
+import { MatchOddsEmptyState } from "./match-odds-empty-state";
 import { TeamFlagIcon } from "@/components/ui/team-flag-icon";
 
 type EventRowProps = {
@@ -264,9 +264,9 @@ export function EventRow({
                     )}
                     aria-hidden="true"
                   >
-                    <MatchOddsEmpty locale={locale} compact={extended} />
-                    <MatchOddsEmpty locale={locale} compact={extended} />
-                    <MatchOddsEmpty locale={locale} compact={extended} />
+                    <MatchOddsEmptyState locale={locale} compact={extended} />
+                    <MatchOddsEmptyState locale={locale} compact={extended} />
+                    <MatchOddsEmptyState locale={locale} compact={extended} />
                   </div>
                   {extended ? (
                     <>
@@ -274,9 +274,9 @@ export function EventRow({
                         className="grid w-[13.125rem] grid-cols-3 items-center gap-1.5 border-l border-border-list px-2 py-1.5"
                         aria-hidden="true"
                       >
-                        <MatchOddsEmpty locale={locale} compact />
-                        <MatchOddsEmpty locale={locale} compact />
-                        <MatchOddsEmpty locale={locale} compact />
+                        <MatchOddsEmptyState locale={locale} compact />
+                        <MatchOddsEmptyState locale={locale} compact />
+                        <MatchOddsEmptyState locale={locale} compact />
                       </div>
                       <div className="flex w-[4.625rem] items-stretch justify-center border-l border-border-list">
                         {sub.extraMarketsCount > 0 ? (

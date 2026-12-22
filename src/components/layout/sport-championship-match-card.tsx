@@ -15,31 +15,8 @@ import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import { buildLocalePath } from "@/lib/locale";
-import {
-  buildLegacyLiveMatchPath,
-  parseLegacyLiveMatchPath,
-} from "@/lib/sports-route";
-import type {
-  Locale,
-  SportMenuMatchNode,
-  SportMenuNode,
-} from "@/types/sportbook";
-
-/** Returns true when a menu node or any nested child contains the active `/{locale}/live/[id]` match. */
-export function nodeHasActiveMatch(
-  node: SportMenuNode,
-  pathname: string,
-): boolean {
-  const parsed = parseLegacyLiveMatchPath(pathname);
-  const activeMatchId =
-    parsed.ok && parsed.route.kind === "legacy-live-match"
-      ? parsed.route.matchId
-      : null;
-  if (activeMatchId && node.matches?.some((m) => m.id === activeMatchId)) {
-    return true;
-  }
-  return node.children?.some((c) => nodeHasActiveMatch(c, pathname)) ?? false;
-}
+import { buildLegacyLiveMatchPath } from "@/lib/sports-route";
+import type { Locale, SportMenuMatchNode } from "@/types/sportbook";
 
 type SportChampionshipMatchCardProps = {
   locale: Locale;

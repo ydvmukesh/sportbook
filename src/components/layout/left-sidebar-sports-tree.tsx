@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useId } from "react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
-import { nodeHasActiveMatch } from "@/components/layout/sport-championship-match-card";
+import { sportNodeHasActiveMatch } from "@/lib/sports-menu-tree";
 import { SportChampionshipRow } from "@/components/layout/sport-championship-row";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import { cn } from "@/lib/cn";
@@ -74,7 +74,7 @@ function SportMenuRow({
   onSelectSport: (id: string) => void;
 }) {
   const pathname = usePathname();
-  const hasActiveMatch = nodeHasActiveMatch(item, pathname);
+  const hasActiveMatch = sportNodeHasActiveMatch(item, pathname);
   const selected = selectedSportId === item.id || hasActiveMatch;
   const labelTone = selected ? "text-text-on-nav" : "text-text-primary";
   const {

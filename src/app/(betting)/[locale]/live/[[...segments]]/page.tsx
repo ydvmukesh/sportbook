@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { LiveMatchDetailSkeleton } from "@/components/dashboard/live-match-detail-skeleton";
 import { LiveMatchDetailView } from "@/components/dashboard/live-match-detail-view";
-import { LiveRouteInfrastructureStub } from "@/components/dashboard/live-route-infrastructure-stub";
+import { LiveRoutePlaceholder } from "@/components/dashboard/live-route-placeholder";
 import { buildLivePathname, resolveLiveRoutePage } from "@/lib/live-route-page";
 import { isSupportedLocale } from "@/lib/locale";
 import { findSportMenuMatchById } from "@/lib/sports-menu-tree";
@@ -44,7 +44,7 @@ export default async function LiveCatchAllPage({
   }
 
   return (
-    <LiveRouteInfrastructureStub
+    <LiveRoutePlaceholder
       locale={resolution.locale}
       kind={resolution.kind}
       pathname={pathname}

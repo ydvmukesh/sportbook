@@ -6,7 +6,7 @@ import { useCallback, useState } from "react";
 import { FavoriteMatchesPanel } from "@/components/layout/favorite-matches-panel";
 import { LeftSidebarDeckSection } from "@/components/layout/left-sidebar-deck-section";
 import { RecommendedPanel } from "@/components/layout/recommended-panel";
-import { SidebarDeckMatchCard } from "@/components/layout/sidebar-deck-match-card";
+import { DeckMatchCard } from "@/components/layout/deck-match-card";
 import { SbCarouselStepper } from "@/components/ui/sb-carousel-stepper";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
@@ -163,7 +163,7 @@ export function LeftSidebarDeck({
               "animate-[sb-top-games-slide-fade_220ms_ease-out_both]",
             )}
           >
-            <SidebarDeckMatchCard locale={locale} match={slide} />
+            <DeckMatchCard locale={locale} match={slide} />
           </div>
         ) : null}
       </LeftSidebarDeckSection>

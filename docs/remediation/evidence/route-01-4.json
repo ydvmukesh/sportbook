@@ -9,7 +9,7 @@
   },
   "helpers": {
     "liveRoutePage": "src/lib/live-route-page.ts",
-    "stub": "src/components/dashboard/live-route-infrastructure-stub.tsx"
+    "placeholder": "src/components/dashboard/live-route-placeholder.tsx"
   },
   "proxy": {
     "file": "src/proxy.ts",

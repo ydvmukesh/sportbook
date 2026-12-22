@@ -20,7 +20,7 @@ We use **folder-as-feature** (not `src/features/*`):
 | `components/sports/` | `SportsNavProvider` (filter / LIVE|SPORTS) | Provider only |
 | `components/ui/`, `components/a11y/` | Shared primitives | **Shared layer** |
 
-**Shell** (`SportbookShell`, `RightRail`, `mobile-chrome`, `mobile-edge-rail`) may import every feature — that is **composition**, not a violation.
+**Shell** (`SportbookShell`, `RightRail`, `mobile-header-actions`, `mobile-bottom-bar`, `mobile-edge-rail`) may import every feature — that is **composition**, not a violation.
 
 ```mermaid
 flowchart BT
@@ -80,7 +80,7 @@ flowchart BT
 |----------|---------|--------|
 | `sportbook-shell.tsx` | `bet-slip`, `dashboard`, `promo`, `sports` | Keep |
 | `right-rail.tsx`, `right-rail-collapsed-edge.tsx` | `bet-slip`, `registration` | Keep |
-| `mobile-chrome.tsx`, `mobile-edge-rail.tsx` | `bet-slip`, `registration` | Keep |
+| `mobile-header-actions.tsx`, `mobile-bottom-bar.tsx`, `mobile-edge-rail.tsx` | `bet-slip`, `registration` | Keep |
 
 ### S2 — Provider coupling (acceptable if providers stay in shell)
 
@@ -96,7 +96,7 @@ flowchart BT
 | Consumer | Import |
 |----------|--------|
 | `dashboard/*`, `layout/*`, `ui/compact-match-card` | `SidebarSportIcon` from `@/components/ui/sidebar-sport-icon` (**done 2026-12-22**) |
-| `sidebar-deck-match-card.tsx` | `useBetSlip` |
+| `deck-match-card.tsx` | `useBetSlip` |
 
 **Play:** If reuse grows, extract `components/shared/sport-icon.tsx` (or move icon to `ui/`) — **one** move, then update imports. Do not duplicate SVG paths.
 

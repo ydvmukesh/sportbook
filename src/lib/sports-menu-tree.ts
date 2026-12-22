@@ -1,8 +1,25 @@
+import { parseLegacyLiveMatchPath } from "@/lib/sports-route";
 import type {
   SportMenuMatchNode,
   SportMenuNode,
   SportsMenuFeed,
 } from "@/types/sportbook";
+
+/** True when a menu node or any nested child contains the active `/{locale}/live/[id]` match. */
+export function sportNodeHasActiveMatch(
+  node: SportMenuNode,
+  pathname: string,
+): boolean {
+  const parsed = parseLegacyLiveMatchPath(pathname);
+  const activeMatchId =
+    parsed.ok && parsed.route.kind === "legacy-live-match"
+      ? parsed.route.matchId
+      : null;
+  if (activeMatchId && node.matches?.some((m) => m.id === activeMatchId)) {
+    return true;
+  }
+  return node.children?.some((c) => sportNodeHasActiveMatch(c, pathname)) ?? false;
+}
 
 /** Roots searched for live match cards (toolbar + live detail). */
 export function collectSportsMenuRoots(menu: SportsMenuFeed): SportMenuNode[] {

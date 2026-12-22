@@ -2,7 +2,7 @@ import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale, SportEvent } from "@/types/sportbook";
 import { MatchMoreMarkets } from "./match-more-markets";
-import { MatchOddsEmpty } from "./match-odds-empty";
+import { MatchOddsEmptyState } from "./match-odds-empty-state";
 import { OddsCell } from "./odds-cell";
 
 type EventMarketsRowProps = {
@@ -49,7 +49,7 @@ export function EventMarketsRow({
       >
         {mainMarket.outcomes.map((outcome) =>
           outcome.odds == null ? (
-            <MatchOddsEmpty key={outcome.id} locale={locale} compact={extended} />
+            <MatchOddsEmptyState key={outcome.id} locale={locale} compact={extended} />
           ) : (
             <OddsCell
               key={outcome.id}
@@ -71,7 +71,7 @@ export function EventMarketsRow({
             {DC_SLOT_IDS.map((slotId) => {
               const outcome = dcById.get(slotId);
               if (!outcome || outcome.odds == null) {
-                return <MatchOddsEmpty key={slotId} locale={locale} compact />;
+                return <MatchOddsEmptyState key={slotId} locale={locale} compact />;
               }
               return (
                 <OddsCell

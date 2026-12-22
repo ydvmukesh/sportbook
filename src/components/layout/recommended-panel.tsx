@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { retryRecommendedResource } from "@/actions/recommended.actions";
-import { SidebarDeckMatchCard } from "@/components/layout/sidebar-deck-match-card";
+import { DeckMatchCard } from "@/components/layout/deck-match-card";
 import { SectionErrorBoundary } from "@/components/ui/section-error-boundary";
 import { SectionStatus } from "@/components/ui/section-status";
 import { cn } from "@/lib/cn";
@@ -53,7 +53,7 @@ function RecommendedBody({ locale, initialState }: RecommendedPanelProps) {
         <ul className="m-0 list-none divide-y divide-deck-match-border p-0">
           {items.map((item) => (
             <li key={item.id}>
-              <SidebarDeckMatchCard locale={locale} match={item} />
+              <DeckMatchCard locale={locale} match={item} />
             </li>
           ))}
         </ul>

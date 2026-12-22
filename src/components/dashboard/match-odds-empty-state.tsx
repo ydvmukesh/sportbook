@@ -2,12 +2,15 @@ import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
 
-type MatchOddsEmptyProps = {
+type MatchOddsEmptyStateProps = {
   locale: Locale;
   compact?: boolean;
 };
 
-export function MatchOddsEmpty({ locale, compact = false }: MatchOddsEmptyProps) {
+export function MatchOddsEmptyState({
+  locale,
+  compact = false,
+}: MatchOddsEmptyStateProps) {
   return (
     <span
       className={cn(

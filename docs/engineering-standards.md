@@ -171,8 +171,7 @@ Raw hex in TSX: **none** (comments only in `sb-checkbox.tsx`, `sb-calendar.tsx`)
 | `bg-white` | `ui/toolbar-dropdown.tsx`, `dashboard/toolbar-nested-flyout.tsx`, `match-dashboard-toolbar.tsx` (dropdown rows / flyouts) | e.g. `bg-surface-main` or dedicated `bg-toolbar-flyout` |
 | `bg-white/30` | `match-dashboard-toolbar.tsx` (stream toggle track off) | `bg-nav-toggle-track` or opacity variant on semantic surface |
 | `border-white/15` | `match-dashboard-toolbar-head.tsx`, toolbar bands | `border-nav-on-primary` |
-| `text-white` | `mobile-edge-rail.tsx`, `mobile-header-actions.tsx`, `mobile-bottom-bar.tsx`, `mobile-sports-bar.tsx` | `text-text-on-nav` where on CTA/live badge |
-| `bg-white/20` | `mobile-sports-bar.tsx` | chip selected overlay token |
+| `text-white` | `mobile-edge-rail.tsx`, `mobile-header-actions.tsx`, `mobile-bottom-bar.tsx` | `text-text-on-nav` where on CTA/live badge |
 | `hover:bg-white` | `match-dashboard-toolbar.tsx` (All sports / Esports triggers) | `hover:bg-surface-main` |
 
 **Policy:** inventory only until a P8 diff row + `go` names the utility. Do not change global `--color-page-bg` / nav tokens without blast-radius note.
@@ -213,8 +212,43 @@ Aligned with [React — components](https://react.dev/learn/your-first-component
 - Prefer **`data-ui`** and **`data-region`** for Playwright and layout sync.
 - Do **not** add new `data-sb` unless a locked crop/spec still requires it ([`AGENTS.md`](../AGENTS.md)).
 
+### Domain glossary (COMPONENT-NAMING-01 — docs only; no type renames in mock phase)
+
+| Term | Use |
+|------|-----|
+| **Match** | Live/sports menu URLs, sidebar deck cards, `SportMenuMatchNode` |
+| **Event** | Main feed rows/types (`SportEvent`, `EventRow`, `eventId` on selections) |
+| **Bet slip** | User-facing copy, `bet-slip/` feature, `BetSlipPanel`, `data-region` on slip |
+| **Coupon** | Reference persistence mock: `localStorage` key `sportbook:coupon:v1`, `data-ui="coupon-save-load"` (do not rename without SP-13 + intake sync) |
+| **Sidebar** | Left column (`LeftSidebar*`, `SportsSidebar`) |
+| **Rail** | Right column (`RightRail*`, collapsed edge, bet-slip band) |
+
+**Owner decisions (2026-12-22):** Keep dual **Match/Event** vocabulary; keep **coupon** selectors for save/load; **SportsSidebar** name unchanged (siblings use `LeftSidebar*` prefix — see backlog in [`component-naming-01.md`](component-naming-01.md)).
+
+### Suffix cheat sheet
+
+| Suffix | Meaning |
+|--------|---------|
+| `Panel` | Bounded feature surface in a column or sheet |
+| `Widget` | Promo / auxiliary block in a rail |
+| `Band` | Horizontal composer (e.g. bet-slip band) |
+| `Placeholder` | Routable stub without business UI — prefer over `Stub` in production routes |
+| `EmptyState` | Inline empty odds/section affordance |
+
+### Type homonym rule
+
+If a component would share an exported domain type name, suffix the component (`View`, `Card`, `*EmptyState`) or alias the type in the component file (`import type { X as XData }`). Example: `SidebarDeckMatchCard` type in `sportbook.ts` + `DeckMatchCard` component.
+
+### Dead components
+
+No retained public exports without importers — remove or deprecate in hygiene batches (see COMPONENT-NAMING-01 NAME-005).
+
+### Selector namespace
+
+One customer-facing term (**bet slip**) vs persistence (**coupon**): tests and P8 intake may use `coupon-save-load`; new `data-ui` values should align with the glossary above unless a dedicated migration task updates Playwright and [`references/user-intake/manifest.json`](../references/user-intake/manifest.json).
+
 ### Out of scope for rename drives
 
 - Feature folder names (`layout`, `dashboard`).
 - `Sb*` component prefix (distinct from forbidden `--sb-*` CSS in TSX).
-- Moving `nodeHasActiveMatch` out of `sport-championship-match-card.tsx` — only when that file is already in scope.
+- Playwright project name `mobile-chrome` (unrelated to removed `mobile-chrome.tsx` layout split).

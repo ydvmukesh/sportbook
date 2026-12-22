@@ -2,7 +2,7 @@ import type { Locale } from "@/lib/locale";
 import { t } from "@/lib/i18n";
 import type { LiveRoutePageKind } from "@/lib/live-route-page";
 
-type LiveRouteInfrastructureStubProps = {
+type LiveRoutePlaceholderProps = {
   locale: Locale;
   kind: Exclude<
     LiveRoutePageKind,
@@ -15,11 +15,11 @@ type LiveRouteInfrastructureStubProps = {
  * ROUTE-01.4 — reserved route surfaces without listing/event UI.
  * Keeps valid nested live URLs routable (200) for infra and href tests.
  */
-export function LiveRouteInfrastructureStub({
+export function LiveRoutePlaceholder({
   locale,
   kind,
   pathname,
-}: LiveRouteInfrastructureStubProps) {
+}: LiveRoutePlaceholderProps) {
   return (
     <section
       data-ui="live-route-infrastructure"

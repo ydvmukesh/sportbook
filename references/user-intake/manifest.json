@@ -64,7 +64,7 @@
         "src/components/layout/left-sidebar-deck-section.tsx",
         "src/components/layout/sports-sidebar.tsx",
         "src/components/layout/top-games-section.tsx",
-        "src/components/layout/sidebar-deck-match-card.tsx",
+        "src/components/layout/deck-match-card.tsx",
         "src/components/layout/left-sidebar-sports-menu-tabs.tsx",
         "src/components/layout/left-sidebar-live-menu-header.tsx",
         "src/components/layout/left-sidebar-sports-tree.tsx",

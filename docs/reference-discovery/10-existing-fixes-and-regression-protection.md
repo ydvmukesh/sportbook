@@ -90,7 +90,7 @@ Dedicated record of verified bug fixes, browser workarounds, layout locks, and r
 
 ### FIX-007 — Express Panels & SbCarouselStepper Reference Parity
 - **Original problem:** Express panels had mismatched grid stretch, `44px` instead of `2.75rem`, missing date divider, hardcoded `<IconCricket>`, non-interactive odds pills, missing tooltips, and `SbCarouselStepper` had hover background box + wide `/total` spacing.
-- **Affected component:** `ExpressDaySection`, `ExpressDayPanelCard`, `SbCarouselStepper`
+- **Affected component:** `ExpressDaySection`, `ExpressDayPanel`, `SbCarouselStepper`
 - **Relevant source paths:** `src/components/dashboard/express-day-section.tsx`, `src/components/dashboard/express-day-panel.tsx`, `src/components/ui/sb-carousel-stepper.tsx`, `src/messages/en.json`
 - **Root cause:** Incomplete visual/interaction parity with reference.
 - **Existing solution:** `items-start`, `mt-2` + `gap-2`, `2.75rem` date col with `border-r border-border-list pr-2`, `group/teams` + `group-hover/teams:underline`, `h-odds-cell min-w-[3.75rem]` interactive `<button>` wired to `useBetSlip()`, `SbTooltip` on odds/champ/market, `common.normal.delete` tooltip + `stroke={2.5}` on `IconX`, and `SbCarouselStepper` `h-4 w-4` `stroke={2.5}` `text-text-on-nav hover:text-text-on-nav/65` with tight `current/total`.
