@@ -45,11 +45,14 @@ export default async function LiveCatchAllPage({
         ? resolution.route.sportSlug
         : undefined;
 
-  const championshipId =
+  const championshipKeys =
     resolution.kind === "live-championship-listing" &&
     resolution.route.kind === "live-championship"
-      ? (resolution.route.championship.displaySlug ??
-        resolution.route.championship.id)
+      ? [
+          resolution.route.championship.id,
+          resolution.route.championship.displaySlug,
+          resolution.route.championship.segment,
+        ].filter((k): k is string => Boolean(k))
       : undefined;
 
   if (resolution.kind === "legacy-match") {
@@ -84,27 +87,25 @@ export default async function LiveCatchAllPage({
   }
 
   return (
-    <div className="flex flex-col gap-2" data-ui="live-home-view">
-      {!championshipId ? (
-        <SectionErrorBoundary locale={locale}>
-          <Suspense
-            fallback={
-              <>
-                <LiveMatchCardsStripSkeleton locale={locale} />
-                {!sportId ? <LiveLeagueTilesStripSkeleton locale={locale} /> : null}
-              </>
-            }
-          >
-            <LiveStripsSection locale={locale} sportId={sportId} />
-          </Suspense>
-        </SectionErrorBoundary>
-      ) : null}
+    <div className="flex flex-col" data-ui="live-home-view">
+      <SectionErrorBoundary locale={locale}>
+        <Suspense
+          fallback={
+            <>
+              <LiveMatchCardsStripSkeleton locale={locale} />
+              {!sportId ? <LiveLeagueTilesStripSkeleton locale={locale} /> : null}
+            </>
+          }
+        >
+          <LiveStripsSection locale={locale} sportId={sportId} />
+        </Suspense>
+      </SectionErrorBoundary>
 
       <SectionErrorBoundary locale={locale}>
         <Suspense fallback={<MatchFeedSkeleton locale={locale} />}>
           <DashboardFeedSection
             locale={locale}
-            championshipId={championshipId}
+            championshipKeys={championshipKeys}
           />
         </Suspense>
       </SectionErrorBoundary>

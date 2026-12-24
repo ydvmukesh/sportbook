@@ -47,7 +47,10 @@ export function filterDashboardBySport(
 
   return {
     championships: coveredFeed.championships.filter(
-      (c) => c.sportId === resolvedSportId,
+      (c) =>
+        c.sportId === resolvedSportId ||
+        c.id === resolvedSportId ||
+        c.slug === resolvedSportId,
     ),
   };
 }

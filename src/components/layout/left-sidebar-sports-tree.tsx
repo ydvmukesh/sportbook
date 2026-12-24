@@ -169,6 +169,7 @@ function SportMenuRow({
             <SportChampionshipRow
               key={child.id}
               locale={locale}
+              sportId={item.id}
               node={child}
               selected={selectedSportId === child.id}
               onSelect={() => onSelectSport(child.id)}

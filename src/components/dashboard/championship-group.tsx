@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
+import Link from "next/link";
 import { IconChevronDown, IconChevronUp, IconWorld } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
@@ -284,13 +285,12 @@ export function ChampionshipGroup({
         className="m-0 min-w-0 truncate text-md text-text-primary"
       >
         <SbTooltip content={champName}>
-          <a
+          <Link
             href={champHref}
-            onClick={(e) => e.preventDefault()}
             className="block truncate text-md text-text-primary no-underline hover:underline"
           >
             {champName}
-          </a>
+          </Link>
         </SbTooltip>
       </h3>
     </div>

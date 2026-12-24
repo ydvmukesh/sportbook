@@ -17,7 +17,7 @@ type FilteredBettingDashboardProps = {
   locale: Locale;
   feed: DashboardFeed;
   sportsMenu?: SportsMenuFeed;
-  championshipId?: string;
+  championshipKeys?: string[];
   /** Initial / tab-switch loading state only; never set for live WebSocket odds ticks. */
   isLoading?: boolean;
 };
@@ -26,7 +26,7 @@ export function FilteredBettingDashboard({
   locale,
   feed,
   sportsMenu,
-  championshipId,
+  championshipKeys,
   isLoading = false,
 }: FilteredBettingDashboardProps) {
   const { selectedSportId, liveCoverage, dashboardTab } = useSportsNav();
@@ -44,15 +44,16 @@ export function FilteredBettingDashboard({
       selectedSportId,
       dashboardTab === "upcoming" ? "all" : liveCoverage,
     );
-    if (!championshipId) return bySport;
+    if (!championshipKeys || championshipKeys.length === 0) return bySport;
     return {
       ...bySport,
       championships: bySport.championships.filter(
         (champ) =>
-          champ.id === championshipId || champ.slug === championshipId,
+          championshipKeys.includes(champ.id) ||
+          (champ.slug != null && championshipKeys.includes(champ.slug)),
       ),
     };
-  }, [baseFeed, dashboardTab, selectedSportId, liveCoverage, championshipId]);
+  }, [baseFeed, dashboardTab, selectedSportId, liveCoverage, championshipKeys]);
 
   if (isLoading) {
     return <MatchFeedSkeleton locale={locale} />;

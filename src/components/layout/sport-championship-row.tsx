@@ -1,9 +1,11 @@
 "use client";
 
 import { IconChevronDown } from "@tabler/icons-react";
+import Link from "next/link";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { SportChampionshipMatchCard } from "@/components/layout/sport-championship-match-card";
 import { sportNodeHasActiveMatch } from "@/lib/sports-menu-tree";
+import { buildLiveChampionshipPath } from "@/lib/sports-route";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
@@ -11,6 +13,7 @@ import type { Locale, SportMenuNode } from "@/types/sportbook";
 
 type SportChampionshipRowProps = {
   locale: Locale;
+  sportId?: string;
   node: SportMenuNode;
   selected: boolean;
   onSelect: () => void;
@@ -19,6 +22,7 @@ type SportChampionshipRowProps = {
 /** Reusable expandable child row for `SportMenuNode.children` (championships / leagues / 1xPlay tables). */
 export function SportChampionshipRow({
   locale,
+  sportId,
   node,
   selected,
   onSelect,
@@ -29,6 +33,7 @@ export function SportChampionshipRow({
     collapsedActiveIds,
     collapsedAllPath,
     liveCoverage,
+    menuMode,
     selectedSportId,
     setSelectedSportId,
     toggleExpandedId,
@@ -48,6 +53,39 @@ export function SportChampionshipRow({
     (hasActiveMatch &&
       collapsedAllPath !== pathname &&
       !collapsedActiveIds.has(nodeKey));
+  const champHref =
+    !hasChildren && sportId && menuMode === "live"
+      ? buildLiveChampionshipPath(sportId, { id: node.id, slug: node.id }, locale)
+      : null;
+
+  const rowClassName = cn(
+    "flex min-w-0 flex-1 cursor-pointer items-center gap-2 border-0 bg-transparent py-1.5 px-2 text-left text-md leading-snug no-underline",
+    isSelected
+      ? "text-text-on-nav"
+      : "text-text-primary hover:bg-sidebar-subrow-hover",
+    "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-nav-mid",
+  );
+
+  const rowContent = (
+    <>
+      <SidebarSportIcon
+        token={node.iconToken}
+        className={cn(
+          "size-4.5 shrink-0",
+          isSelected ? "text-text-on-nav" : "text-nav-mid",
+        )}
+      />
+      <span className="min-w-0 flex-1 font-normal">
+        {t(locale, node.labelKey)}
+        {node.eventCount != null ? (
+          <span className={isSelected ? "text-text-on-nav" : "text-text-primary"}>
+            {" "}
+            ({node.eventCount})
+          </span>
+        ) : null}
+      </span>
+    </>
+  );
 
   return (
     <li data-champ-id={node.id} className="flex flex-col">
@@ -57,35 +95,30 @@ export function SportChampionshipRow({
           isSelected ? "bg-sidebar-subrow-active" : "bg-sidebar-row-active",
         )}
       >
-        <button
-          type="button"
-          aria-current={isSelected ? "page" : undefined}
-          className={cn(
-            "flex min-w-0 flex-1 cursor-pointer items-center gap-2 border-0 bg-transparent py-1.5 px-2 text-left text-md leading-snug",
-            isSelected
-              ? "text-text-on-nav"
-              : "text-text-primary hover:bg-sidebar-subrow-hover",
-            "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-nav-mid",
-          )}
-          onClick={onSelect}
-        >
-          <SidebarSportIcon
-            token={node.iconToken}
-            className={cn(
-              "size-4.5 shrink-0",
-              isSelected ? "text-text-on-nav" : "text-nav-mid",
-            )}
-          />
-          <span className="min-w-0 flex-1 font-normal">
-            {t(locale, node.labelKey)}
-            {node.eventCount != null ? (
-              <span className={isSelected ? "text-text-on-nav" : "text-text-primary"}>
-                {" "}
-                ({node.eventCount})
-              </span>
-            ) : null}
-          </span>
-        </button>
+        {champHref ? (
+          <Link
+            href={champHref}
+            aria-current={isSelected ? "page" : undefined}
+            className={rowClassName}
+          >
+            {rowContent}
+          </Link>
+        ) : (
+          <button
+            type="button"
+            aria-current={isSelected ? "page" : undefined}
+            className={rowClassName}
+            onClick={() => {
+              if (hasChildren) {
+                toggleExpandedId(nodeKey, expanded);
+              } else {
+                onSelect();
+              }
+            }}
+          >
+            {rowContent}
+          </button>
+        )}
         {hasExpandableContent ? (
           <button
             type="button"
@@ -124,6 +157,7 @@ export function SportChampionshipRow({
             <SportChampionshipRow
               key={child.id}
               locale={locale}
+              sportId={sportId}
               node={child}
               selected={selectedSportId === child.id}
               onSelect={() => setSelectedSportId(child.id)}

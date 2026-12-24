@@ -20,13 +20,8 @@ export function sportNodeHasActiveMatch(
   }
   const liveParsed = parseLivePath(pathname);
   if (liveParsed.ok && liveParsed.route.kind === "live-championship") {
-    const champId =
-      liveParsed.route.championship.displaySlug ??
-      liveParsed.route.championship.id;
-    if (
-      node.id === champId ||
-      node.id === liveParsed.route.championship.segment
-    ) {
+    const { id, displaySlug, segment } = liveParsed.route.championship;
+    if (node.id === id || node.id === displaySlug || node.id === segment) {
       return true;
     }
   }
