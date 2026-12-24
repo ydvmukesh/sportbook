@@ -1,4 +1,4 @@
-import { parseLegacyLiveMatchPath } from "@/lib/sports-route";
+import { parseLegacyLiveMatchPath, parseLivePath } from "@/lib/sports-route";
 import type {
   SportMenuMatchNode,
   SportMenuNode,
@@ -17,6 +17,18 @@ export function sportNodeHasActiveMatch(
       : null;
   if (activeMatchId && node.matches?.some((m) => m.id === activeMatchId)) {
     return true;
+  }
+  const liveParsed = parseLivePath(pathname);
+  if (liveParsed.ok && liveParsed.route.kind === "live-championship") {
+    const champId =
+      liveParsed.route.championship.displaySlug ??
+      liveParsed.route.championship.id;
+    if (
+      node.id === champId ||
+      node.id === liveParsed.route.championship.segment
+    ) {
+      return true;
+    }
   }
   return node.children?.some((c) => sportNodeHasActiveMatch(c, pathname)) ?? false;
 }

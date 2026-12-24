@@ -40,6 +40,16 @@ export default async function LiveCatchAllPage({
     resolution.kind === "live-sport-listing" &&
     resolution.route.kind === "live-single"
       ? resolution.route.segment
+      : resolution.kind === "live-championship-listing" &&
+          resolution.route.kind === "live-championship"
+        ? resolution.route.sportSlug
+        : undefined;
+
+  const championshipId =
+    resolution.kind === "live-championship-listing" &&
+    resolution.route.kind === "live-championship"
+      ? (resolution.route.championship.displaySlug ??
+        resolution.route.championship.id)
       : undefined;
 
   if (resolution.kind === "legacy-match") {
@@ -75,22 +85,27 @@ export default async function LiveCatchAllPage({
 
   return (
     <div className="flex flex-col gap-2" data-ui="live-home-view">
-      <SectionErrorBoundary locale={locale}>
-        <Suspense
-          fallback={
-            <>
-              <LiveMatchCardsStripSkeleton locale={locale} />
-              {!sportId ? <LiveLeagueTilesStripSkeleton locale={locale} /> : null}
-            </>
-          }
-        >
-          <LiveStripsSection locale={locale} sportId={sportId} />
-        </Suspense>
-      </SectionErrorBoundary>
+      {!championshipId ? (
+        <SectionErrorBoundary locale={locale}>
+          <Suspense
+            fallback={
+              <>
+                <LiveMatchCardsStripSkeleton locale={locale} />
+                {!sportId ? <LiveLeagueTilesStripSkeleton locale={locale} /> : null}
+              </>
+            }
+          >
+            <LiveStripsSection locale={locale} sportId={sportId} />
+          </Suspense>
+        </SectionErrorBoundary>
+      ) : null}
 
       <SectionErrorBoundary locale={locale}>
         <Suspense fallback={<MatchFeedSkeleton locale={locale} />}>
-          <DashboardFeedSection locale={locale} />
+          <DashboardFeedSection
+            locale={locale}
+            championshipId={championshipId}
+          />
         </Suspense>
       </SectionErrorBoundary>
 

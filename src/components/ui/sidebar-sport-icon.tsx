@@ -81,6 +81,7 @@ export function SidebarSportIcon({
     "flag:ar": "🇦🇷",
     "flag:au": "🇦🇺",
     "flag:cl": "🇨🇱",
+    "flag:cn": "🇨🇳",
     "flag:de": "🇩🇪",
     "flag:es": "🇪🇸",
     "flag:fr": "🇫🇷",

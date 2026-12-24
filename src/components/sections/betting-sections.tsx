@@ -38,7 +38,13 @@ export async function LiveStripsSection({
 }
 
 /** Independent async section for main betting dashboard feed. */
-export async function DashboardFeedSection({ locale }: { locale: Locale }) {
+export async function DashboardFeedSection({
+  locale,
+  championshipId,
+}: {
+  locale: Locale;
+  championshipId?: string;
+}) {
   const [feed, sportsMenu] = await Promise.all([
     dashboardRepository.getDashboardFeed(locale),
     sportsMenuRepository.getSportsMenu(locale),
@@ -48,6 +54,7 @@ export async function DashboardFeedSection({ locale }: { locale: Locale }) {
       locale={locale}
       feed={feed}
       sportsMenu={sportsMenu}
+      championshipId={championshipId}
     />
   );
 }

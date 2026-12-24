@@ -410,6 +410,66 @@
       "eventCount": 90,
       "children": [
         {
+          "id": "china",
+          "labelKey": "sidebar.normal.countryChina",
+          "iconToken": "flag:cn",
+          "eventCount": 11,
+          "children": [
+            {
+              "id": "china-championship",
+              "labelKey": "champ.normal.chinaChampionship",
+              "iconToken": "flag:cn",
+              "eventCount": 1,
+              "matches": [
+                {
+                  "id": "evt-bask-1",
+                  "sportIconToken": "sports:2",
+                  "titleKey": "champ.normal.chinaChampionship",
+                  "homeNameKey": "team.normal.beijingRoyalFighters",
+                  "homeScore": "44",
+                  "awayNameKey": "team.normal.qingdaoGuoxinHaitianEagle",
+                  "awayScore": "44",
+                  "hasStream": true,
+                  "hideSubGames": true,
+                  "statusKey": "sidebar.normal.status2ndHalf88"
+                }
+              ]
+            },
+            {
+              "id": "china-championship-women",
+              "labelKey": "champ.normal.chinaChampionshipWomen",
+              "iconToken": "flag:cn",
+              "eventCount": 6,
+              "matches": [
+                {
+                  "id": "evt-bask-2",
+                  "sportIconToken": "sports:2",
+                  "titleKey": "champ.normal.chinaChampionshipWomen",
+                  "homeNameKey": "team.normal.sichuanYuandaWomen",
+                  "homeScore": "50",
+                  "awayNameKey": "team.normal.wuhanShengfanYellowCraneWomen",
+                  "awayScore": "53",
+                  "hasStream": true,
+                  "hideSubGames": true,
+                  "statusKey": "sidebar.normal.status2ndHalf88"
+                },
+                {
+                  "id": "evt-bask-3",
+                  "sportIconToken": "sports:2",
+                  "titleKey": "champ.normal.chinaChampionshipWomen",
+                  "homeNameKey": "team.normal.hebeiYingliWomen",
+                  "homeScore": "39",
+                  "awayNameKey": "team.normal.liaoningDalianWomen",
+                  "awayScore": "41",
+                  "hasStream": true,
+                  "hideSubGames": true,
+                  "statusKey": "sidebar.normal.status2ndHalf88"
+                }
+              ]
+            }
+          ]
+        },
+        {
           "id": "top-basket-intl",
           "labelKey": "sidebar.normal.champInternationalLeague",
           "iconToken": "world",

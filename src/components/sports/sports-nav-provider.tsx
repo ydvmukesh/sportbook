@@ -59,6 +59,9 @@ export function SportsNavProvider({
     ) {
       return parsed.route.segment;
     }
+    if (parsed.ok && parsed.route.kind === "live-championship") {
+      return parsed.route.sportSlug;
+    }
     return initialSportId;
   }, [pathname, initialSportId]);
   const selectedSportId =

@@ -30,6 +30,8 @@ export function SportChampionshipRow({
     collapsedActiveIds,
     collapsedAllPath,
     liveCoverage,
+    selectedSportId,
+    setSelectedSportId,
     toggleExpandedId,
   } = useSportsNav();
   const nodeKey = `champ:${node.id}`;
@@ -40,6 +42,8 @@ export function SportChampionshipRow({
       ? node.matches?.filter((m) => m.hasStream === true)
       : node.matches;
   const hasMatches = visibleMatches != null && visibleMatches.length > 0;
+  const hasChildren = node.children != null && node.children.length > 0;
+  const hasExpandableContent = hasMatches || hasChildren;
   const expanded =
     expandedIds.has(nodeKey) ||
     (hasActiveMatch &&
@@ -83,7 +87,7 @@ export function SportChampionshipRow({
             ) : null}
           </span>
         </button>
-        {hasMatches ? (
+        {hasExpandableContent ? (
           <button
             type="button"
             aria-expanded={expanded}
@@ -115,6 +119,19 @@ export function SportChampionshipRow({
           </button>
         ) : null}
       </div>
+      {expanded && hasChildren ? (
+        <ul className="m-0 list-none p-0">
+          {node.children!.map((child) => (
+            <SportChampionshipRow
+              key={child.id}
+              locale={locale}
+              node={child}
+              selected={selectedSportId === child.id}
+              onSelect={() => setSelectedSportId(child.id)}
+            />
+          ))}
+        </ul>
+      ) : null}
       {expanded && visibleMatches && visibleMatches.length > 0 ? (
         <div className="flex flex-col">
           {visibleMatches.map((match) => (
