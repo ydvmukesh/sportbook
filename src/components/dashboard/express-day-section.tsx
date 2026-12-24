@@ -1,12 +1,19 @@
+import { ExpressDaySkeleton } from "@/components/promo/home-skeletons";
 import type { ExpressDayFeed, Locale } from "@/types/sportbook";
 import { ExpressDayPanel } from "./express-day-panel";
 
 type ExpressDaySectionProps = {
   locale: Locale;
   feed: ExpressDayFeed;
+  isLoading?: boolean;
 };
 
-export function ExpressDaySection({ locale, feed }: ExpressDaySectionProps) {
+export function ExpressDaySection({
+  locale,
+  feed,
+  isLoading = false,
+}: ExpressDaySectionProps) {
+  if (isLoading) return <ExpressDaySkeleton locale={locale} />;
   return (
     <section className="mt-2" data-ui="express-panels" aria-label="Express day">
       <div

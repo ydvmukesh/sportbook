@@ -1,15 +1,25 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ExpressDaySection } from "@/components/dashboard/express-day-section";
-import { FilteredBettingDashboard } from "@/components/dashboard/filtered-betting-dashboard";
 import { LiveMatchDetailSkeleton } from "@/components/dashboard/live-match-detail-skeleton";
 import { LiveMatchDetailView } from "@/components/dashboard/live-match-detail-view";
-import { LiveLeagueTilesStrip } from "@/components/promo/live-league-tiles-strip";
-import { LiveMatchCardsStrip } from "@/components/promo/live-match-cards-strip";
+import {
+  ExpressDaySkeleton,
+  MatchFeedSkeleton,
+} from "@/components/promo/home-skeletons";
+import {
+  LiveLeagueTilesStripSkeleton,
+  LiveMatchCardsStripSkeleton,
+} from "@/components/promo/live-home-skeleton";
+import {
+  DashboardFeedSection,
+  ExpressSection,
+  LiveStripsSection,
+} from "@/components/sections/betting-sections";
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary";
 import { resolveLiveRoutePage } from "@/lib/live-route-page";
 import { isSupportedLocale } from "@/lib/locale";
 import { findSportMenuMatchById } from "@/lib/sports-menu-tree";
-import { getBettingShellData, getHomePageData } from "@/services/home-page.service";
+import { getBettingShellData } from "@/services/home-page.service";
 
 export default async function LiveCatchAllPage({
   params,
@@ -26,39 +36,69 @@ export default async function LiveCatchAllPage({
     notFound();
   }
 
+  let sportId: string | undefined =
+    resolution.kind === "live-sport-listing" &&
+    resolution.route.kind === "live-single"
+      ? resolution.route.segment
+      : undefined;
+
   if (resolution.kind === "legacy-match") {
     const shell = await getBettingShellData(locale);
     const match = findSportMenuMatchById(shell.sportsMenu, resolution.matchId);
-    if (!match) {
+    if (match) {
+      return (
+        <SectionErrorBoundary locale={shell.locale}>
+          <Suspense fallback={<LiveMatchDetailSkeleton locale={shell.locale} />}>
+            <LiveMatchDetailView
+              locale={shell.locale}
+              matchId={resolution.matchId}
+              match={match}
+            />
+          </Suspense>
+        </SectionErrorBoundary>
+      );
+    }
+
+    const isKnownSport = [
+      ...shell.sportsMenu.top,
+      ...shell.sportsMenu.categoriesAz,
+      ...shell.sportsMenu.play1x,
+      ...shell.sportsMenu.additionalSections.flatMap((section) => section.items),
+    ].some((node) => node.id === resolution.matchId);
+
+    if (!isKnownSport) {
       notFound();
     }
 
-    return (
-      <Suspense fallback={<LiveMatchDetailSkeleton locale={shell.locale} />}>
-        <LiveMatchDetailView
-          locale={shell.locale}
-          matchId={resolution.matchId}
-          match={match}
-        />
-      </Suspense>
-    );
+    sportId = resolution.matchId;
   }
-
-  const data = await getHomePageData(locale);
 
   return (
     <div className="flex flex-col gap-2" data-ui="live-home-view">
-      <LiveMatchCardsStrip locale={data.locale} feed={data.dashboard} />
-      <LiveLeagueTilesStrip
-        locale={data.locale}
-        championships={data.dashboard.championships}
-      />
-      <FilteredBettingDashboard
-        locale={data.locale}
-        feed={data.dashboard}
-        sportsMenu={data.sportsMenu}
-      />
-      <ExpressDaySection locale={data.locale} feed={data.expressDay} />
+      <SectionErrorBoundary locale={locale}>
+        <Suspense
+          fallback={
+            <>
+              <LiveMatchCardsStripSkeleton locale={locale} />
+              {!sportId ? <LiveLeagueTilesStripSkeleton locale={locale} /> : null}
+            </>
+          }
+        >
+          <LiveStripsSection locale={locale} sportId={sportId} />
+        </Suspense>
+      </SectionErrorBoundary>
+
+      <SectionErrorBoundary locale={locale}>
+        <Suspense fallback={<MatchFeedSkeleton locale={locale} />}>
+          <DashboardFeedSection locale={locale} />
+        </Suspense>
+      </SectionErrorBoundary>
+
+      <SectionErrorBoundary locale={locale}>
+        <Suspense fallback={<ExpressDaySkeleton locale={locale} />}>
+          <ExpressSection locale={locale} />
+        </Suspense>
+      </SectionErrorBoundary>
     </div>
   );
 }

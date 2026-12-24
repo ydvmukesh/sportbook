@@ -1,10 +1,10 @@
+import { MatchFeedSkeleton } from "@/components/promo/home-skeletons";
 import { t } from "@/lib/i18n";
 import { DEFAULT_LOCALE } from "@/lib/locale";
 import type { Locale } from "@/types/sportbook";
 
 const MATCH_CARD_PLACEHOLDERS = [0, 1, 2, 3];
 const LEAGUE_TILE_PLACEHOLDERS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
-const FEED_ROW_PLACEHOLDERS = [0, 1, 2];
 
 /** Skeleton strip matching `LiveMatchCardsStrip` (`148px` tall, `344px` wide cards). */
 export function LiveMatchCardsStripSkeleton({
@@ -95,17 +95,7 @@ export function LiveHomeSkeleton({
     >
       <LiveMatchCardsStripSkeleton locale={locale} />
       <LiveLeagueTilesStripSkeleton locale={locale} />
-      <div className="overflow-hidden rounded-lg border border-border-list bg-surface-main">
-        <div className="h-[4.5rem] animate-pulse bg-nav-mid/50" />
-        <div className="flex flex-col divide-y divide-border-list">
-          {FEED_ROW_PLACEHOLDERS.map((row) => (
-            <div key={row} className="flex flex-col gap-2 p-3">
-              <div className="h-5 w-48 animate-pulse rounded-sm bg-champ-head" />
-              <div className="h-12 w-full animate-pulse rounded-md bg-champ-head/70" />
-            </div>
-          ))}
-        </div>
-      </div>
+      <MatchFeedSkeleton locale={locale} />
     </div>
   );
 }

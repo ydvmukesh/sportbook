@@ -255,6 +255,8 @@ export type SportEvent = {
   /** Expandable sub-game rows (e.g. Quick events, Stats). */
   subGames?: SubGameRow[];
   hideSubGames?: boolean;
+  /** Optional green Bet Constructor action badge (default enabled on football). */
+  betConstructor?: boolean;
 };
 
 export type ChampionshipHeaderVariant = "default" | "events";

@@ -508,6 +508,9 @@ export function ChampionshipGroup({
                 locale={locale}
                 event={event}
                 champHref={champHref}
+                showBetConstructor={
+                  event.betConstructor ?? championship.sportId === "football"
+                }
                 isPinned={pinnedEventIds.includes(event.id)}
                 onTogglePin={onTogglePin}
                 onOpenStream={onOpenStream}

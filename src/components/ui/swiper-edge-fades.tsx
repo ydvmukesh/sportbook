@@ -1,17 +1,40 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Swiper as SwiperInstance } from "swiper";
 import { cn } from "@/lib/cn";
 
 type EdgeState = { atStart: boolean; atEnd: boolean };
 
-/** Tracks whether a horizontal Swiper is at its start or end edge for fade overlays. */
+/** Tracks whether a horizontal Swiper is at its start/end edge and whether it is actively scrolling. */
 export function useSwiperEdgeFade() {
   const [edgeState, setEdgeState] = useState<EdgeState>({
     atStart: true,
     atEnd: false,
   });
+  const [isScrolling, setIsScrolling] = useState(false);
+  const scrollTimerRef = useRef<number | null>(null);
+  const mountedRef = useRef(false);
+
+  useEffect(() => {
+    return () => {
+      if (scrollTimerRef.current !== null) {
+        window.clearTimeout(scrollTimerRef.current);
+      }
+    };
+  }, []);
+
+  function markScrolling() {
+    if (!mountedRef.current) return;
+    setIsScrolling(true);
+    if (scrollTimerRef.current !== null) {
+      window.clearTimeout(scrollTimerRef.current);
+    }
+    scrollTimerRef.current = window.setTimeout(() => {
+      setIsScrolling(false);
+      scrollTimerRef.current = null;
+    }, 150);
+  }
 
   function syncEdges(swiper: SwiperInstance) {
     setEdgeState((prev) =>
@@ -23,13 +46,20 @@ export function useSwiperEdgeFade() {
 
   return {
     edgeState,
+    isScrolling,
     swiperEdgeProps: {
-      onSwiper: syncEdges,
+      onSwiper: (swiper: SwiperInstance) => {
+        mountedRef.current = true;
+        syncEdges(swiper);
+      },
       onSlideChange: syncEdges,
       onProgress: syncEdges,
       onReachBeginning: syncEdges,
       onReachEnd: syncEdges,
       onFromEdge: syncEdges,
+      onSetTranslate: markScrolling,
+      onSliderMove: markScrolling,
+      onTouchStart: markScrolling,
     },
   };
 }

@@ -8,6 +8,7 @@ import {
   FIRST_PERIOD_EVENTS_FEED,
   SECOND_PERIOD_EVENTS_FEED,
 } from "@/lib/period-dashboard";
+import { MatchFeedSkeleton } from "@/components/promo/home-skeletons";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import type { DashboardFeed, Locale, SportsMenuFeed } from "@/types/sportbook";
 import { MatchDashboardShell } from "./match-dashboard-shell";
@@ -16,12 +17,15 @@ type FilteredBettingDashboardProps = {
   locale: Locale;
   feed: DashboardFeed;
   sportsMenu?: SportsMenuFeed;
+  /** Initial / tab-switch loading state only; never set for live WebSocket odds ticks. */
+  isLoading?: boolean;
 };
 
 export function FilteredBettingDashboard({
   locale,
   feed,
   sportsMenu,
+  isLoading = false,
 }: FilteredBettingDashboardProps) {
   const { selectedSportId, liveCoverage, dashboardTab } = useSportsNav();
   const baseFeed =
@@ -41,6 +45,10 @@ export function FilteredBettingDashboard({
       ),
     [baseFeed, dashboardTab, selectedSportId, liveCoverage],
   );
+
+  if (isLoading) {
+    return <MatchFeedSkeleton locale={locale} />;
+  }
 
   if (filtered.championships.length === 0) {
     return (

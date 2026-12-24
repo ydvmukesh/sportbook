@@ -42,7 +42,7 @@ export function LiveLeagueTilesStrip({
   isLoading = false,
 }: LiveLeagueTilesStripProps) {
   const { selectedSportId, setSelectedSportId } = useSportsNav();
-  const { edgeState, swiperEdgeProps } = useSwiperEdgeFade();
+  const { edgeState, isScrolling, swiperEdgeProps } = useSwiperEdgeFade();
 
   if (isLoading) {
     return <LiveLeagueTilesStripSkeleton locale={locale} />;
@@ -66,65 +66,65 @@ export function LiveLeagueTilesStrip({
           scrollbar={{ draggable: true }}
           {...swiperEdgeProps}
           className={cn(
-          "w-full !pb-2.5",
-          "[&_.swiper-scrollbar]:!bottom-0 [&_.swiper-scrollbar]:!left-0 [&_.swiper-scrollbar]:!h-1 [&_.swiper-scrollbar]:!w-full [&_.swiper-scrollbar]:rounded-full [&_.swiper-scrollbar]:!bg-transparent",
-          "[&_.swiper-scrollbar-drag]:cursor-pointer [&_.swiper-scrollbar-drag]:rounded-full [&_.swiper-scrollbar-drag]:!bg-scrollbar-thumb",
-        )}
-      >
-        {championships.map((champ) => {
-          const isSelected = selectedSportId === champ.sportId;
-          const label = t(locale, champ.nameKey);
-          return (
-            <SwiperSlide key={champ.id} className="!w-[5.375rem]">
-              <SbTooltip content={label} side="top">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setSelectedSportId(isSelected ? "" : champ.sportId)
-                  }
-                  style={{ backgroundImage: "var(--gradient-live-tile-glow)" }}
-                  className={cn(
-                    "relative flex h-[5.25rem] w-full cursor-pointer flex-col items-center justify-between overflow-hidden rounded-lg border-0 p-2 text-center text-white transition-colors",
-                    isSelected
-                      ? "bg-primary ring-1 ring-white/40"
-                      : "bg-primary-hover hover:bg-primary",
-                  )}
-                >
-                  <span className="absolute top-1.5 right-1.5 text-white/90">
-                    <SidebarSportIcon
-                      token={SPORT_ICON_MAP[champ.sportId] ?? "sports:1"}
-                      className="size-3.5"
-                    />
-                  </span>
-                  <span className="mt-1 flex size-6 items-center justify-center rounded-full border border-white/25 bg-white/10">
-                    {champ.flagSrc ? (
-                      <Image
-                        src={champ.flagSrc}
-                        alt=""
-                        width={22}
-                        height={22}
-                        className="size-5.5 rounded-full object-cover"
-                      />
-                    ) : (
-                      <IconWorld className="size-5 text-white/90" stroke={1.5} aria-hidden />
+            "w-full !pb-2.5",
+            "[&_.swiper-scrollbar]:!bottom-0 [&_.swiper-scrollbar]:!left-0 [&_.swiper-scrollbar]:!h-1 [&_.swiper-scrollbar]:!w-full [&_.swiper-scrollbar]:rounded-full [&_.swiper-scrollbar]:!bg-transparent",
+            "[&_.swiper-scrollbar-drag]:cursor-pointer [&_.swiper-scrollbar-drag]:rounded-full [&_.swiper-scrollbar-drag]:!bg-scrollbar-thumb",
+          )}
+        >
+          {championships.map((champ) => {
+            const isSelected = selectedSportId === champ.sportId;
+            const label = t(locale, champ.nameKey);
+            return (
+              <SwiperSlide key={champ.id} className="!w-[5.375rem]">
+                <SbTooltip content={label} side="top" disableTooltip={isScrolling}>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSelectedSportId(isSelected ? "" : champ.sportId)
+                    }
+                    style={{ backgroundImage: "var(--gradient-live-tile-glow)" }}
+                    className={cn(
+                      "relative flex h-[5.25rem] w-full cursor-pointer flex-col items-center justify-between overflow-hidden rounded-lg border-0 p-2 text-center text-white transition-colors",
+                      isSelected
+                        ? "bg-primary ring-1 ring-white/40"
+                        : "bg-primary-hover hover:bg-primary",
                     )}
-                  </span>
-                  <span className="line-clamp-2 w-full text-xs leading-tight font-medium text-white">
-                    {label}
-                  </span>
-                  <span
-                    aria-hidden
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-px"
-                    style={{
-                      backgroundImage: "var(--gradient-live-tile-highlight)",
-                      boxShadow: "var(--shadow-live-tile-highlight)",
-                    }}
-                  />
-                </button>
-              </SbTooltip>
-            </SwiperSlide>
-          );
-        })}
+                  >
+                    <span className="absolute top-1 right-1 text-white/90">
+                      <SidebarSportIcon
+                        token={SPORT_ICON_MAP[champ.sportId] ?? "sports:1"}
+                        className="size-3.5"
+                      />
+                    </span>
+                    <span className="shrink-0 mt-0 flex size-8 items-center justify-center rounded-full border border-white/25 bg-white/10">
+                      {champ.flagSrc ? (
+                        <Image
+                          src={champ.flagSrc}
+                          alt=""
+                          width={22}
+                          height={22}
+                          className="w-full h-full rounded-full object-cover"
+                        />
+                      ) : (
+                        <IconWorld className="w-full h-full text-white/90" stroke={1.5} aria-hidden />
+                      )}
+                    </span>
+                    <span className="line-clamp-2 w-full text-xs leading-tight font-medium text-white">
+                      {label}
+                    </span>
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-px"
+                      style={{
+                        backgroundImage: "var(--gradient-live-tile-highlight)",
+                        boxShadow: "var(--shadow-live-tile-highlight)",
+                      }}
+                    />
+                  </button>
+                </SbTooltip>
+              </SwiperSlide>
+            );
+          })}
         </Swiper>
         <SwiperEdgeFades edgeState={edgeState} />
       </div>

@@ -1,21 +1,39 @@
-import { FilteredBettingDashboard } from "@/components/dashboard/filtered-betting-dashboard";
-import { ExpressDaySection } from "@/components/dashboard/express-day-section";
-import { HomeHeroBlock } from "@/components/promo/home-hero-block";
+import { Suspense } from "react";
+import {
+  ExpressDaySkeleton,
+  HomeHeroSkeleton,
+  MatchFeedSkeleton,
+} from "@/components/promo/home-skeletons";
+import {
+  DashboardFeedSection,
+  ExpressSection,
+  HomeHeroSection,
+} from "@/components/sections/betting-sections";
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary";
 import { DEFAULT_LOCALE } from "@/lib/locale";
-import { getHomePageData } from "@/services/home-page.service";
 
-export default async function Home() {
-  const data = await getHomePageData(DEFAULT_LOCALE);
+export default function Home() {
+  const locale = DEFAULT_LOCALE;
 
   return (
     <>
-      <HomeHeroBlock locale={data.locale} feed={data.homeHero} />
-      <FilteredBettingDashboard
-        locale={data.locale}
-        feed={data.dashboard}
-        sportsMenu={data.sportsMenu}
-      />
-      <ExpressDaySection locale={data.locale} feed={data.expressDay} />
+      <SectionErrorBoundary locale={locale}>
+        <Suspense fallback={<HomeHeroSkeleton locale={locale} />}>
+          <HomeHeroSection locale={locale} />
+        </Suspense>
+      </SectionErrorBoundary>
+
+      <SectionErrorBoundary locale={locale}>
+        <Suspense fallback={<MatchFeedSkeleton locale={locale} />}>
+          <DashboardFeedSection locale={locale} />
+        </Suspense>
+      </SectionErrorBoundary>
+
+      <SectionErrorBoundary locale={locale}>
+        <Suspense fallback={<ExpressDaySkeleton locale={locale} />}>
+          <ExpressSection locale={locale} />
+        </Suspense>
+      </SectionErrorBoundary>
     </>
   );
 }

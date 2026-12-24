@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { isLivePathname } from "@/lib/sports-route";
+import { isLivePathname, parseLivePath } from "@/lib/sports-route";
 import type {
   LiveMenuCoverage,
   SidebarSportsMenuMode,
@@ -46,7 +46,27 @@ export function SportsNavProvider({
   initialMenuMode?: SidebarSportsMenuMode;
 }) {
   const pathname = usePathname();
-  const [selectedSportId, setSelectedSportId] = useState(initialSportId);
+  const [sportOverride, setSportOverride] = useState<{
+    path: string;
+    id: string;
+  } | null>(null);
+  const routeSportId = useMemo(() => {
+    const parsed = parseLivePath(pathname);
+    if (
+      parsed.ok &&
+      parsed.route.kind === "live-single" &&
+      parsed.route.sportSlugSyntax
+    ) {
+      return parsed.route.segment;
+    }
+    return initialSportId;
+  }, [pathname, initialSportId]);
+  const selectedSportId =
+    sportOverride?.path === pathname ? sportOverride.id : routeSportId;
+  const setSelectedSportId = useCallback(
+    (id: string) => setSportOverride({ path: pathname, id }),
+    [pathname],
+  );
   const [menuMode, setMenuModeState] = useState<SidebarSportsMenuMode>(
     initialMenuMode,
   );
@@ -92,13 +112,15 @@ export function SportsNavProvider({
     setCollapsedAllPath(pathname);
   }, [pathname]);
 
-  const setMenuMode = useCallback((mode: SidebarSportsMenuMode) => {
-    setMenuModeState(mode);
-    setSelectedSportId((current) => {
-      if (mode === "sports" && current === "live") return "football";
-      return current;
-    });
-  }, []);
+  const setMenuMode = useCallback(
+    (mode: SidebarSportsMenuMode) => {
+      setMenuModeState(mode);
+      if (mode === "sports" && selectedSportId === "live") {
+        setSelectedSportId("football");
+      }
+    },
+    [selectedSportId, setSelectedSportId],
+  );
 
   const hasAutoExpandedRoute =
     isLivePathname(pathname) && collapsedAllPath !== pathname;
@@ -123,6 +145,7 @@ export function SportsNavProvider({
     }),
     [
       selectedSportId,
+      setSelectedSportId,
       menuMode,
       setMenuMode,
       liveCoverage,

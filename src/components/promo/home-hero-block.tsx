@@ -1,13 +1,20 @@
 import type { HomeHeroFeed, Locale } from "@/types/sportbook";
 import { GameCardsStrip } from "./game-cards-strip";
 import { HeroCarousel } from "./hero-carousel";
+import { HomeHeroSkeleton } from "./home-skeletons";
 
 type HomeHeroBlockProps = {
   locale: Locale;
   feed: HomeHeroFeed;
+  isLoading?: boolean;
 };
 
-export function HomeHeroBlock({ locale, feed }: HomeHeroBlockProps) {
+export function HomeHeroBlock({
+  locale,
+  feed,
+  isLoading = false,
+}: HomeHeroBlockProps) {
+  if (isLoading) return <HomeHeroSkeleton locale={locale} />;
   if (feed.heroes.length === 0) return null;
 
   return (

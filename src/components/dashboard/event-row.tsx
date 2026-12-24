@@ -7,6 +7,7 @@ import {
   IconChevronDown,
   IconCricket,
   IconList,
+  IconPuzzle,
   IconSoccerField,
   IconTrendingUp,
   IconUsers,
@@ -27,6 +28,7 @@ type EventRowProps = {
   locale: Locale;
   event: SportEvent;
   champHref?: string;
+  showBetConstructor?: boolean;
   isPinned?: boolean;
   onTogglePin?: (eventId: string) => void;
   onOpenStream?: (item: RightRailStreamTarget) => void;
@@ -69,6 +71,7 @@ export function EventRow({
   locale,
   event,
   champHref,
+  showBetConstructor = false,
   isPinned,
   onTogglePin,
   onOpenStream,
@@ -213,6 +216,17 @@ export function EventRow({
                       </SbTooltip>
                     );
                   })}
+                  {showBetConstructor ? (
+                    <SbTooltip content={t(locale, "match.normal.betConstructor")}>
+                      <button
+                        type="button"
+                        aria-label={t(locale, "match.normal.betConstructor")}
+                        className="inline-flex h-4 w-5 cursor-pointer items-center justify-center rounded-sm border-0 bg-accent-cta/15 p-0 text-accent-cta transition-colors hover:bg-accent-cta/25"
+                      >
+                        <IconPuzzle className="size-3.5" stroke={1.75} aria-hidden />
+                      </button>
+                    </SbTooltip>
+                  ) : null}
                 </span>
               ) : null}
             </div>

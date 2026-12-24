@@ -6,8 +6,23 @@ import { collectSportMenuMatchIds } from "@/lib/sports-menu-tree";
 import { parseLegacyLiveMatchPath } from "@/lib/sports-route";
 import type { SportsMenuFeed } from "@/types/sportbook";
 
+function collectSportIds(menu: SportsMenuFeed): Set<string> {
+  return new Set(
+    [
+      ...menu.top,
+      ...menu.categoriesAz,
+      ...menu.play1x,
+      ...menu.additionalSections.flatMap((section) => section.items),
+    ].map((node) => node.id),
+  );
+}
+
 const KNOWN_LIVE_MATCH_IDS_BY_LOCALE: Record<Locale, Set<string>> = {
   [DEFAULT_LOCALE]: collectSportMenuMatchIds(menuEn as SportsMenuFeed),
+};
+
+const KNOWN_LIVE_SPORT_IDS_BY_LOCALE: Record<Locale, Set<string>> = {
+  [DEFAULT_LOCALE]: collectSportIds(menuEn as SportsMenuFeed),
 };
 
 function rewriteUnknownLiveMatch(request: NextRequest) {
@@ -31,7 +46,8 @@ export function proxy(request: NextRequest) {
   }
   const { locale, matchId } = parsed.route;
   const knownIds = KNOWN_LIVE_MATCH_IDS_BY_LOCALE[locale];
-  if (knownIds?.has(matchId)) {
+  const knownSports = KNOWN_LIVE_SPORT_IDS_BY_LOCALE[locale];
+  if (knownIds?.has(matchId) || knownSports?.has(matchId)) {
     return NextResponse.next();
   }
 
