@@ -1,7 +1,6 @@
 "use client";
 
 import { IconChevronDown } from "@tabler/icons-react";
-import { usePathname } from "next/navigation";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { SportChampionshipMatchCard } from "@/components/layout/sport-championship-match-card";
 import { sportNodeHasActiveMatch } from "@/lib/sports-menu-tree";
@@ -24,8 +23,8 @@ export function SportChampionshipRow({
   selected,
   onSelect,
 }: SportChampionshipRowProps) {
-  const pathname = usePathname();
   const {
+    pathname,
     expandedIds,
     collapsedActiveIds,
     collapsedAllPath,

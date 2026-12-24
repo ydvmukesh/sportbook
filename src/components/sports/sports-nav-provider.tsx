@@ -7,9 +7,11 @@ import type {
   SidebarSportsMenuMode,
 } from "@/types/sportbook";
 import {
+  Suspense,
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type ReactNode,
@@ -18,6 +20,7 @@ import {
 export type DashboardTabId = "matches" | "recommended" | "upcoming" | "p1" | "p2";
 
 type SportsNavContextValue = {
+  pathname: string;
   selectedSportId: string;
   setSelectedSportId: (id: string) => void;
   menuMode: SidebarSportsMenuMode;
@@ -36,6 +39,18 @@ type SportsNavContextValue = {
 
 const SportsNavContext = createContext<SportsNavContextValue | null>(null);
 
+function SportsNavRouteSync({
+  onPathname,
+}: {
+  onPathname: (pathname: string) => void;
+}) {
+  const currentPathname = usePathname();
+  useEffect(() => {
+    onPathname(currentPathname);
+  }, [currentPathname, onPathname]);
+  return null;
+}
+
 export function SportsNavProvider({
   children,
   initialSportId = "football",
@@ -45,7 +60,7 @@ export function SportsNavProvider({
   initialSportId?: string;
   initialMenuMode?: SidebarSportsMenuMode;
 }) {
-  const pathname = usePathname();
+  const [pathname, setPathname] = useState("");
   const [sportOverride, setSportOverride] = useState<{
     path: string;
     id: string;
@@ -131,6 +146,7 @@ export function SportsNavProvider({
 
   const value = useMemo(
     () => ({
+      pathname,
       selectedSportId,
       setSelectedSportId,
       menuMode,
@@ -147,6 +163,7 @@ export function SportsNavProvider({
       triggerCollapseAll,
     }),
     [
+      pathname,
       selectedSportId,
       setSelectedSportId,
       menuMode,
@@ -162,7 +179,12 @@ export function SportsNavProvider({
     ],
   );
   return (
-    <SportsNavContext.Provider value={value}>{children}</SportsNavContext.Provider>
+    <SportsNavContext.Provider value={value}>
+      <Suspense fallback={null}>
+        <SportsNavRouteSync onPathname={setPathname} />
+      </Suspense>
+      {children}
+    </SportsNavContext.Provider>
   );
 }
 

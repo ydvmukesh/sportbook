@@ -8,8 +8,8 @@ import {
   IconStarFilled,
 } from "@tabler/icons-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { cn } from "@/lib/cn";
@@ -28,7 +28,7 @@ export function SportChampionshipMatchCard({
   locale,
   match,
 }: SportChampionshipMatchCardProps) {
-  const pathname = usePathname();
+  const { pathname } = useSportsNav();
   const [starred, setStarred] = useState(false);
   const [subGamesOpen, setSubGamesOpen] = useState(false);
   const subGamesLabel = t(locale, "sidebar.normal.showSubGames");

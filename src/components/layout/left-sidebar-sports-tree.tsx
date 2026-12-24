@@ -1,7 +1,6 @@
 "use client";
 
 import { IconChevronDown } from "@tabler/icons-react";
-import { usePathname } from "next/navigation";
 import { useId } from "react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
@@ -73,17 +72,17 @@ function SportMenuRow({
   selectedSportId: string;
   onSelectSport: (id: string) => void;
 }) {
-  const pathname = usePathname();
-  const hasActiveMatch = sportNodeHasActiveMatch(item, pathname);
-  const selected = selectedSportId === item.id || hasActiveMatch;
-  const labelTone = selected ? "text-text-on-nav" : "text-text-primary";
   const {
+    pathname,
     expandedIds,
     collapsedActiveIds,
     collapsedAllPath,
     liveCoverage,
     toggleExpandedId,
   } = useSportsNav();
+  const hasActiveMatch = sportNodeHasActiveMatch(item, pathname);
+  const selected = selectedSportId === item.id || hasActiveMatch;
+  const labelTone = selected ? "text-text-on-nav" : "text-text-primary";
   const panelId = useId();
   const nodeKey = `sport:${item.id}`;
   const expanded =
