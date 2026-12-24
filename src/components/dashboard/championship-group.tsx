@@ -2,19 +2,27 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { IconChevronDown, IconWorld } from "@tabler/icons-react";
+import Image from "next/image";
+import { IconChevronDown, IconChevronUp, IconWorld } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
+import { SmoothCollapse } from "@/components/ui/smooth-collapse";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import { buildLocalePath } from "@/lib/locale";
 import { buildLiveChampionshipPath } from "@/lib/sports-route";
-import type { Championship, Locale, RightRailStreamTarget } from "@/types/sportbook";
+import type {
+  Championship,
+  ChampionshipHeaderVariant,
+  Locale,
+  RightRailStreamTarget,
+} from "@/types/sportbook";
 import { EventRow } from "./event-row";
 
 type ChampionshipGroupProps = {
   locale: Locale;
   championship: Championship;
+  variant?: ChampionshipHeaderVariant;
   pinnedEventIds?: string[];
   onTogglePin?: (eventId: string) => void;
   onOpenStream?: (item: RightRailStreamTarget) => void;
@@ -108,6 +116,7 @@ function MarketHeaderCell({
 export function ChampionshipGroup({
   locale,
   championship,
+  variant,
   pinnedEventIds = [],
   onTogglePin,
   onOpenStream,
@@ -121,7 +130,7 @@ export function ChampionshipGroup({
     Record<DropdownColumnId, MarketGroupId>
   >({
     x: "1x2",
-    "12": "double-chance",
+    "12": championship.secondaryMarketGroup ?? "double-chance",
   });
   const menuRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
@@ -194,6 +203,8 @@ export function ChampionshipGroup({
     };
   }, [openDropdown]);
 
+  const [eventsCollapsed, setEventsCollapsed] = useState(false);
+
   const handleToggleDropdown = (id: DropdownColumnId, rect: DOMRect) => {
     setOpenDropdown((prev) => {
       if (prev?.id === id) return null;
@@ -240,96 +251,183 @@ export function ChampionshipGroup({
       })
       : championship.events;
 
-  return (
-    <section
-      className="overflow-x-clip bg-surface-main last:overflow-clip last:rounded-b-lg"
-      data-ui="match-champ"
-      data-extended-markets={extendedMarkets ? "true" : "false"}
-      aria-labelledby={`champ-${championship.id}`}
-    >
-      <header
-        ref={headerRef}
-        className={cn(
-          "sticky top-0 z-20 flex h-[3.125rem] items-stretch justify-between gap-2 bg-champ-head pl-3 transition-shadow will-change-transform lg:top-[var(--sticky-sidebar-top)]",
-          isStuck && "shadow-[var(--shadow-champ-head-stuck)]",
-        )}
-        data-ui="match-champ-head"
+  const resolvedVariant: ChampionshipHeaderVariant =
+    variant ?? championship.headerVariant ?? (championship.hasEventsBar ? "events" : "default");
+  const hasEventsBar = resolvedVariant === "events";
+
+  const titleLeadingNode = (
+    <div className="flex min-w-0 items-center gap-1.5 py-2">
+      <span data-ui="match-champ-icon" className="inline-flex shrink-0">
+        <SidebarSportIcon
+          token={SPORT_ICON_MAP[championship.sportId] ?? "sports:1"}
+          className="size-4.5 text-nav-mid"
+        />
+      </span>
+      {championship.flagSrc ? (
+        <Image
+          src={championship.flagSrc}
+          alt=""
+          width={16}
+          height={16}
+          className="size-4 shrink-0 rounded-full object-cover"
+        />
+      ) : (
+        <IconWorld className="size-4.5 shrink-0 text-nav-mid" stroke={1.75} aria-hidden />
+      )}
+      {championship.isTop ? (
+        <span className="shrink-0 rounded-sm bg-accent-cta px-1.5 py-0.5 text-2xs font-bold leading-none text-white uppercase">
+          {t(locale, "sidebar.normal.sportsMenuTop")}
+        </span>
+      ) : null}
+      <h3
+        id={`champ-${championship.id}`}
+        className="m-0 min-w-0 truncate text-md text-text-primary"
       >
-        <div className="flex min-w-0 items-center gap-1.5 py-2">
-          <span data-ui="match-champ-icon" className="inline-flex shrink-0">
-            <SidebarSportIcon
-              token={SPORT_ICON_MAP[championship.sportId] ?? "sports:1"}
-              className="size-4.5 text-nav-mid"
-            />
-          </span>
-          <IconWorld className="size-4.5 shrink-0 text-nav-mid" stroke={1.75} aria-hidden />
-          <h3
-            id={`champ-${championship.id}`}
-            className="m-0 min-w-0 truncate text-md text-text-primary"
+        <SbTooltip content={champName}>
+          <a
+            href={champHref}
+            onClick={(e) => e.preventDefault()}
+            className="block truncate text-md text-text-primary no-underline hover:underline"
           >
-            <SbTooltip content={champName}>
-              <a
-                href={champHref}
-                onClick={(e) => e.preventDefault()}
-                className="block truncate text-md text-text-primary no-underline hover:underline"
-              >
-                {champName}
-              </a>
-            </SbTooltip>
-          </h3>
-        </div>
-        <div
-          className="hidden shrink-0 items-stretch text-sm font-normal text-text-primary lg:flex"
-          data-ui="match-champ-markets-head"
-        >
-          <div
-            className={cn(
-              "grid w-[13.125rem] grid-cols-3 gap-1.5 py-1.5 pl-2.5",
-              extendedMarkets ? "pr-2.5" : "pr-0",
-            )}
-          >
-            {columns.slice(0, 3).map((col) => (
+            {champName}
+          </a>
+        </SbTooltip>
+      </h3>
+    </div>
+  );
+
+  const marketsHeaderNode = (
+    <div
+      className="hidden shrink-0 items-stretch text-sm font-normal text-text-primary lg:flex"
+      data-ui="match-champ-markets-head"
+    >
+      <div
+        className={cn(
+          "grid w-[13.125rem] grid-cols-3 gap-1.5 py-1.5 pl-2.5",
+          extendedMarkets ? "pr-2.5" : "pr-0",
+        )}
+      >
+        {columns.slice(0, 3).map((col) => (
+          <MarketHeaderCell
+            key={col.id}
+            locale={locale}
+            col={col}
+            isOpen={openDropdown?.id === col.id}
+            selectedGroup={selectedGroups.x}
+            onToggle={handleToggleDropdown}
+          />
+        ))}
+      </div>
+      {extendedMarkets ? (
+        <>
+          <div className="grid w-[13.125rem] grid-cols-3 gap-1.5 px-2.5 py-1.5">
+            {columns.slice(3, 6).map((col) => (
               <MarketHeaderCell
                 key={col.id}
                 locale={locale}
                 col={col}
                 isOpen={openDropdown?.id === col.id}
-                selectedGroup={selectedGroups.x}
+                selectedGroup={selectedGroups["12"]}
                 onToggle={handleToggleDropdown}
               />
             ))}
           </div>
-          {extendedMarkets ? (
-            <>
-              <div className="grid w-[13.125rem] grid-cols-3 gap-1.5 px-2.5 py-1.5">
-                {columns.slice(3, 6).map((col) => (
-                  <MarketHeaderCell
-                    key={col.id}
-                    locale={locale}
-                    col={col}
-                    isOpen={openDropdown?.id === col.id}
-                    selectedGroup={selectedGroups["12"]}
-                    onToggle={handleToggleDropdown}
-                  />
-                ))}
-              </div>
-              <SbTooltip
-                content={t(locale, columns[6].tooltipKey).replace(
-                  "{count}",
-                  String(championship.extraMarketsCount ?? 7),
-                )}
+          {championship.hideExtraMarkets ? (
+            <span className="w-[4.25rem] shrink-0" aria-hidden />
+          ) : (
+            <SbTooltip
+              content={t(locale, columns[6].tooltipKey).replace(
+                "{count}",
+                String(championship.extraMarketsCount ?? 7),
+              )}
+            >
+              <a
+                href={champHref}
+                onClick={(e) => e.preventDefault()}
+                className="flex w-[4.25rem] cursor-pointer flex-col items-center justify-center text-center leading-tight text-nav-mid no-underline hover:underline"
               >
-                <a
-                  href={champHref}
-                  onClick={(e) => e.preventDefault()}
-                  className="flex w-[4.25rem] cursor-pointer flex-col items-center justify-center text-center leading-tight text-nav-mid no-underline hover:underline"
-                >
-                  {`+${championship.extraMarketsCount ?? 7}`}
-                </a>
-              </SbTooltip>
-            </>
-          ) : null}
+                {`+${championship.extraMarketsCount ?? 7}`}
+              </a>
+            </SbTooltip>
+          )}
+        </>
+      ) : null}
+    </div>
+  );
+
+  return (
+    <section
+      className="group/champ overflow-x-clip bg-surface-main last:overflow-clip last:rounded-b-lg"
+      data-ui="match-champ"
+      data-extended-markets={extendedMarkets ? "true" : "false"}
+      aria-labelledby={`champ-${championship.id}`}
+    >
+      {championship.timeBucket ? (
+        <div
+          className="border-t border-border-list border-b px-3 py-1.5 text-sm text-nav-mid group-first/champ:border-t-0"
+          data-ui="match-champ-time-bucket"
+        >
+          {championship.timeBucket}
         </div>
+      ) : null}
+      <header
+        ref={headerRef}
+        className={cn(
+          "sticky top-0 z-20 transition-shadow will-change-transform lg:top-[var(--sticky-sidebar-top)]",
+          hasEventsBar
+            ? "flex flex-col bg-champ-head"
+            : "flex h-[3.125rem] items-stretch justify-between gap-2 bg-champ-head pl-3",
+          isStuck && "shadow-[var(--shadow-champ-head-stuck)]",
+        )}
+        data-ui="match-champ-head"
+      >
+        {hasEventsBar ? (
+          <>
+            <div className="flex h-9 cursor-pointer items-center justify-between gap-2 border-b border-border-list bg-sidebar-menu-section-band pl-3 pr-2 transition-colors hover:bg-champ-head">
+              {titleLeadingNode}
+              <SbTooltip
+                content={t(
+                  locale,
+                  eventsCollapsed ? "sidebar.normal.expandSection" : "sidebar.normal.collapseSection",
+                )}
+                side="top"
+              >
+                <button
+                  type="button"
+                  onClick={() => setEventsCollapsed((prev) => !prev)}
+                  aria-expanded={!eventsCollapsed}
+                  aria-label={t(
+                    locale,
+                    eventsCollapsed ? "sidebar.normal.expandSection" : "sidebar.normal.collapseSection",
+                  )}
+                  className="inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-sm border-0 bg-transparent p-0 text-nav-mid  focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta"
+                >
+                  {eventsCollapsed ? (
+                    <IconChevronDown className="size-4" stroke={2} aria-hidden />
+                  ) : (
+                    <IconChevronUp className="size-4" stroke={2} aria-hidden />
+                  )}
+                </button>
+              </SbTooltip>
+            </div>
+            {!eventsCollapsed ? (
+              <div
+                className="flex h-[3.125rem] items-stretch justify-between gap-2 border-b border-border-list bg-surface-main pl-3"
+                data-ui="match-champ-events-bar"
+              >
+                <span className="flex items-center text-sm text-nav-mid">
+                  {t(locale, "sidebar.normal.sportsEventsLabel")}
+                </span>
+                {marketsHeaderNode}
+              </div>
+            ) : null}
+          </>
+        ) : (
+          <>
+            {titleLeadingNode}
+            {marketsHeaderNode}
+          </>
+        )}
       </header>
       {openDropdown && typeof document !== "undefined"
         ? createPortal(
@@ -394,20 +492,30 @@ export function ChampionshipGroup({
           document.body,
         )
         : null}
-      <ul className="m-0 list-none p-0">
-        {orderedEvents.map((event) => (
-          <li key={event.id} className="last:[&_[data-ui=match-row]]:border-b-0">
-            <EventRow
-              locale={locale}
-              event={event}
-              champHref={champHref}
-              isPinned={pinnedEventIds.includes(event.id)}
-              onTogglePin={onTogglePin}
-              onOpenStream={onOpenStream}
-            />
-          </li>
-        ))}
-      </ul>
+      <SmoothCollapse open={!hasEventsBar || !eventsCollapsed}>
+        {championship.dateLabel ? (
+          <div
+            className="border-b border-border-list bg-sidebar-menu-section-band px-3 py-1 text-sm text-nav-mid"
+            data-ui="match-champ-date-label"
+          >
+            {championship.dateLabel}
+          </div>
+        ) : null}
+        <ul className="m-0 list-none p-0">
+          {orderedEvents.map((event) => (
+            <li key={event.id} className="last:[&_[data-ui=match-row]]:border-b-0">
+              <EventRow
+                locale={locale}
+                event={event}
+                champHref={champHref}
+                isPinned={pinnedEventIds.includes(event.id)}
+                onTogglePin={onTogglePin}
+                onOpenStream={onOpenStream}
+              />
+            </li>
+          ))}
+        </ul>
+      </SmoothCollapse>
     </section>
   );
 }

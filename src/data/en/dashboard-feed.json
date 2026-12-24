@@ -5,6 +5,8 @@
       "slug": "1852063-big-bash-league",
       "nameKey": "champ.normal.bigBashLeague",
       "sportId": "cricket",
+      "isTop": true,
+      "hasEventsBar": true,
       "isLive": true,
       "extraMarketsCount": 3,
       "events": [

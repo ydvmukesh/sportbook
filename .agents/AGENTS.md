@@ -4,6 +4,7 @@ Full instructions: [`AGENTS.md`](../AGENTS.md) at repository root.
 
 Before UI or P8 work, also read:
 
+- [`FRONTEND-ENGINEERING-STANDARD.md`](../FRONTEND-ENGINEERING-STANDARD.md)
 - [`references/PROJECT-DEVELOPMENT-DIRECTION.md`](../references/PROJECT-DEVELOPMENT-DIRECTION.md)
 - [`SPORTBOOK-REGRESSION-PROTECTION.md`](../SPORTBOOK-REGRESSION-PROTECTION.md)
 - [`references/USER-CORRECTIONS.md`](../references/USER-CORRECTIONS.md)

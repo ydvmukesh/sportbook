@@ -4,53 +4,40 @@ import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { HeroBanner as HeroBannerData, Locale } from "@/types/sportbook";
 
-const HERO_GRADIENT_VAR: Record<HeroBannerData["variant"], string> = {
-  brand: "var(--gradient-hero-brand)",
-  live: "var(--gradient-hero-live)",
-};
-
-const slideBrandAfter = cn(
-  "after:pointer-events-none after:absolute after:right-[-8%] after:top-[-20%]",
-  "after:h-[140%] after:w-[52%] after:-skew-x-12",
-  "after:bg-[var(--gradient-hero-brand-shine)]",
-);
-
 type HeroBannerProps = {
   locale: Locale;
   hero: HeroBannerData;
+  priority?: boolean;
 };
 
-export function HeroBanner({ locale, hero }: HeroBannerProps) {
+export function HeroBanner({ locale, hero, priority = false }: HeroBannerProps) {
   const title = t(locale, hero.titleKey);
   const subtitle = t(locale, hero.subtitleKey);
-
-  if (hero.imageSrc) {
-    return (
-      <div className="relative flex h-full overflow-hidden rounded-md p-0 text-surface-main">
-        <Image
-          src={hero.imageSrc}
-          alt=""
-          fill
-          priority
-          sizes="(min-width: 1024px) 1254px, 100vw"
-          className="rounded-[inherit] object-cover object-center"
-        />
-        <p className="sr-only" data-ui="hero-a11y">
-          <span data-ui="hero-a11y-title">{title}</span>
-          <span>{subtitle}</span>
-        </p>
-      </div>
-    );
-  }
 
   return (
     <div
       className={cn(
         "relative flex h-full items-center overflow-hidden rounded-md px-12 py-5 text-surface-main",
-        hero.variant === "brand" && slideBrandAfter,
+        !hero.imageSrc && "bg-page",
       )}
-      style={{ background: HERO_GRADIENT_VAR[hero.variant] }}
     >
+      {hero.imageSrc ? (
+        <>
+          <Image
+            src={hero.imageSrc}
+            alt={title}
+            fill
+            priority={priority}
+            sizes="(min-width: 1024px) 1254px, 100vw"
+            className="rounded-[inherit] object-cover object-right"
+          />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute top-0 right-0 h-full w-full rounded-[inherit]"
+            style={{ backgroundImage: "var(--gradient-hero-content-backdrop)" }}
+          />
+        </>
+      ) : null}
       <div className="relative z-[1] flex min-w-0 max-w-lg flex-col items-start">
         <h2 className="m-0 text-[clamp(1.5rem,2vw,1.875rem)] leading-[1.15] font-bold tracking-tight uppercase">
           {title}

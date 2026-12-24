@@ -1,8 +1,14 @@
 "use client";
 
-import { SbScrollArea } from "@/components/ui/sb-scroll-area";
-import { cn } from "@/lib/cn";
+import "swiper/css";
+import "swiper/css/free-mode";
+import "swiper/css/scrollbar";
+import Image from "next/image";
 import { useState } from "react";
+import type { Swiper as SwiperInstance } from "swiper";
+import { A11y, FreeMode, Mousewheel, Scrollbar } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { GameCard, Locale } from "@/types/sportbook";
 
@@ -27,27 +33,51 @@ type GameCardsStripProps = {
 
 export function GameCardsStrip({ locale, games }: GameCardsStripProps) {
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [edgeState, setEdgeState] = useState({ atStart: true, atEnd: false });
 
   if (games.length === 0) return null;
+
+  function syncEdges(swiper: SwiperInstance) {
+    setEdgeState((prev) =>
+      prev.atStart === swiper.isBeginning && prev.atEnd === swiper.isEnd
+        ? prev
+        : { atStart: swiper.isBeginning, atEnd: swiper.isEnd },
+    );
+  }
 
   return (
     <section
       aria-label={t(locale, "games.normal.stripLabel")}
       data-region="main-game-strip"
     >
-      <SbScrollArea
-        orientation="horizontal"
-        type="auto"
-        className="w-full"
-      >
-        <ul className="m-0 flex list-none snap-x snap-mandatory gap-2 p-0">
+      <div className="relative">
+        <Swiper
+          modules={[FreeMode, Mousewheel, Scrollbar, A11y]}
+          slidesPerView="auto"
+          spaceBetween={8}
+          freeMode={{ enabled: true, sticky: false }}
+          mousewheel={{ forceToAxis: true }}
+          grabCursor
+          scrollbar={{ draggable: true }}
+          onSwiper={syncEdges}
+          onSlideChange={syncEdges}
+          onProgress={syncEdges}
+          onReachBeginning={syncEdges}
+          onReachEnd={syncEdges}
+          onFromEdge={syncEdges}
+          className={cn(
+            "w-full !pb-2.5",
+            "[&_.swiper-scrollbar]:!bottom-0 [&_.swiper-scrollbar]:!left-0 [&_.swiper-scrollbar]:!h-1 [&_.swiper-scrollbar]:!w-full [&_.swiper-scrollbar]:rounded-full [&_.swiper-scrollbar]:!bg-transparent",
+            "[&_.swiper-scrollbar-drag]:cursor-pointer [&_.swiper-scrollbar-drag]:rounded-full [&_.swiper-scrollbar-drag]:!bg-scrollbar-thumb",
+          )}
+        >
           {games.map((game) => {
             const selected = activeId === game.id;
             const label = t(locale, game.labelKey);
             return (
-              <li
+              <SwiperSlide
                 key={game.id}
-                className="w-[calc((100%-0.5rem)/2)] shrink-0 snap-start sm:w-[11.875rem]"
+                className="!w-[calc((100%-0.5rem)/2)] sm:!w-[11.875rem]"
               >
                 <button
                   type="button"
@@ -61,23 +91,47 @@ export function GameCardsStrip({ locale, games }: GameCardsStripProps) {
                   )}
                 >
                   <span
-                    className="flex aspect-[2] w-full items-center justify-center overflow-hidden"
-                    style={{ background: GAME_GRADIENT_VAR[game.variant] }}
-                    aria-hidden
+                    className="relative flex aspect-[190/102] w-full items-center justify-center overflow-hidden"
+                    style={game.imageSrc ? undefined : { background: GAME_GRADIENT_VAR[game.variant] }}
+                    aria-hidden={!game.imageSrc}
                   >
-                    <span className="text-lg font-extrabold tracking-wide text-surface-main/95 uppercase drop-shadow-sm">
-                      {label}
-                    </span>
+                    {game.imageSrc ? (
+                      <Image
+                        src={game.imageSrc}
+                        alt={label}
+                        fill
+                        sizes="190px"
+                        className="object-cover"
+                      />
+                    ) : (
+                      <span className="text-lg font-extrabold tracking-wide text-surface-main/95 uppercase drop-shadow-sm">
+                        {label}
+                      </span>
+                    )}
                   </span>
-                  <span className="w-full truncate px-2 py-0.5 text-center text-sm  text-text-on-nav">
+                  <span className="w-full truncate px-2 py-0.5 text-center text-sm text-text-on-nav">
                     {label}
                   </span>
                 </button>
-              </li>
+              </SwiperSlide>
             );
           })}
-        </ul>
-      </SbScrollArea>
+        </Swiper>
+        <span
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute top-0 bottom-2.5 left-0 z-[2] w-10 bg-gradient-to-r from-page to-transparent transition-opacity duration-200",
+            edgeState.atStart ? "opacity-0" : "opacity-100",
+          )}
+        />
+        <span
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute top-0 right-0 bottom-2.5 z-[2] w-10 bg-gradient-to-l from-page to-transparent transition-opacity duration-200",
+            edgeState.atEnd ? "opacity-0" : "opacity-100",
+          )}
+        />
+      </div>
     </section>
   );
 }

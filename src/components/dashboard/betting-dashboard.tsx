@@ -45,6 +45,7 @@ export function BettingDashboard({
           key={championship.id}
           locale={locale}
           championship={championship}
+          variant={championship.headerVariant ?? (championship.hasEventsBar ? "events" : "default")}
           pinnedEventIds={pinnedEventIds}
           onTogglePin={handleTogglePin}
           onOpenStream={onOpenStream}

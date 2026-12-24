@@ -129,18 +129,6 @@
      15. HERO AND GRADIENTS
      ===================================================== */
 
-  --palette-hero-from: #183269; /* GRADIENT — Legacy hero endpoints; UNUSED-CANDIDATE — superseded by --gradient-hero-* stops; THEME-001 probe reference */
-  --palette-hero-to: #0f2447; /* GRADIENT — Legacy hero endpoints; UNUSED-CANDIDATE — no runtime consumer */
-  --palette-hero-live-to: #b71c1c; /* GRADIENT — Legacy live hero; UNUSED-CANDIDATE — no runtime consumer */
-  /* TOKEN-001 — hero-banner placeholder gradients */
-  --palette-hero-brand-ink: #0a0a0a; /* GRADIENT — Hero brand slide dark stop (--gradient-hero-brand) */
-  --palette-hero-brand-mid: #0d1b3d; /* GRADIENT — Hero brand slide mid stop */
-  --palette-hero-brand-blue: #1a4fa8; /* GRADIENT — Hero brand slide blue stop */
-  --palette-hero-brand-accent: #2bc4f5; /* GRADIENT — Hero brand slide accent; shine color-mix in --gradient-hero-brand-shine */
-  --palette-hero-live-ink: #1a0a0a; /* GRADIENT — Hero live slide dark stop (--gradient-hero-live) */
-  --palette-hero-live-mid: #8b1c1c; /* GRADIENT — Hero live slide mid stop */
-  --palette-hero-live-bright: #e53935; /* GRADIENT — Hero live slide bright stop */
-
   /* =====================================================
      16. GAME-SPECIFIC COLORS
      ===================================================== */

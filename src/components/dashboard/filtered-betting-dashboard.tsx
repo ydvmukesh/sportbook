@@ -3,6 +3,11 @@
 import { useMemo } from "react";
 import { t } from "@/lib/i18n";
 import { filterDashboardBySport } from "@/lib/filter-dashboard";
+import { UPCOMING_EVENTS_FEED } from "@/lib/upcoming-dashboard";
+import {
+  FIRST_PERIOD_EVENTS_FEED,
+  SECOND_PERIOD_EVENTS_FEED,
+} from "@/lib/period-dashboard";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import type { DashboardFeed, Locale, SportsMenuFeed } from "@/types/sportbook";
 import { MatchDashboardShell } from "./match-dashboard-shell";
@@ -18,10 +23,23 @@ export function FilteredBettingDashboard({
   feed,
   sportsMenu,
 }: FilteredBettingDashboardProps) {
-  const { selectedSportId, liveCoverage } = useSportsNav();
+  const { selectedSportId, liveCoverage, dashboardTab } = useSportsNav();
+  const baseFeed =
+    dashboardTab === "upcoming"
+      ? UPCOMING_EVENTS_FEED
+      : dashboardTab === "p1"
+        ? FIRST_PERIOD_EVENTS_FEED
+        : dashboardTab === "p2"
+          ? SECOND_PERIOD_EVENTS_FEED
+          : feed;
   const filtered = useMemo(
-    () => filterDashboardBySport(feed, selectedSportId, liveCoverage),
-    [feed, selectedSportId, liveCoverage],
+    () =>
+      filterDashboardBySport(
+        baseFeed,
+        selectedSportId,
+        dashboardTab === "upcoming" ? "all" : liveCoverage,
+      ),
+    [baseFeed, dashboardTab, selectedSportId, liveCoverage],
   );
 
   if (filtered.championships.length === 0) {

@@ -7,14 +7,13 @@ import {
   IconSearch,
   IconTrophy,
 } from "@tabler/icons-react";
-import Link from "next/link";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { cn } from "@/lib/cn";
 export type MatchDashboardToolbarHeadTab = {
   id: string;
   label: string;
   tooltip: string;
-  href: string;
+  href?: string;
   isActive: boolean;
 };
 
@@ -22,6 +21,7 @@ export type MatchDashboardToolbarHeadProps = {
   breadcrumbsAriaLabel: string;
   tabsAriaLabel: string;
   tabs: MatchDashboardToolbarHeadTab[];
+  onSelectTab?: (tabId: string) => void;
   searchAriaLabel: string;
   searchPlaceholder: string;
 };
@@ -31,6 +31,7 @@ export function MatchDashboardToolbarHead({
   breadcrumbsAriaLabel,
   tabsAriaLabel,
   tabs,
+  onSelectTab,
   searchAriaLabel,
   searchPlaceholder,
 }: MatchDashboardToolbarHeadProps) {
@@ -53,19 +54,20 @@ export function MatchDashboardToolbarHead({
       >
         {tabs.map((tab) => (
           <SbTooltip key={tab.id} content={tab.tooltip} side="top">
-            <Link
-              href={tab.href}
+            <button
+              type="button"
               role="tab"
               aria-selected={tab.isActive}
+              onClick={() => onSelectTab?.(tab.id)}
               className={cn(
-                "flex h-8 items-center border-0 border-b-[0.1875rem] border-transparent bg-transparent px-0 text-md no-underline font-medium ",
+                "flex h-8 cursor-pointer items-center border-0 border-b-[0.1875rem] border-transparent bg-transparent px-0 text-md font-medium",
                 tab.isActive
                   ? "border-b-registration-submit-hover text-text-on-nav"
                   : "text-nav-toggle-text hover:text-text-on-nav",
               )}
             >
               {tab.label}
-            </Link>
+            </button>
           </SbTooltip>
         ))}
       </div>

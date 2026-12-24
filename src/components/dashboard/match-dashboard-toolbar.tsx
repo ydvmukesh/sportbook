@@ -13,7 +13,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
-import { useSportsNav } from "@/components/sports/sports-nav-provider";
+import {
+  useSportsNav,
+  type DashboardTabId,
+} from "@/components/sports/sports-nav-provider";
 import { CompactMatchCard } from "@/components/ui/compact-match-card";
 import { MatchDashboardToolbarHead } from "@/components/ui/match-dashboard-toolbar-head";
 import { SbScrollArea } from "@/components/ui/sb-scroll-area";
@@ -90,8 +93,10 @@ export function MatchDashboardToolbar({
   sportsMenu,
 }: MatchDashboardToolbarProps) {
   const pathname = usePathname();
-  const { liveCoverage, setLiveCoverage, setSelectedSportId } = useSportsNav();
+  const { liveCoverage, setLiveCoverage, setSelectedSportId, dashboardTab, setDashboardTab } =
+    useSportsNav();
   const streamOnly = liveCoverage === "stream";
+  const isUpcomingTab = dashboardTab === "upcoming";
   const [hoveredSportId, setHoveredSportId] = useState<string | null>(null);
   const [hoveredChampId, setHoveredChampId] = useState<string | null>(null);
   const [allSportsOpen, setAllSportsOpen] = useState(false);
@@ -247,10 +252,7 @@ export function MatchDashboardToolbar({
 
   const headTabs = TAB_KEYS.map((tab) => {
     const href = tab.path ? buildLocalePath(locale, tab.path) : "/";
-    const isActive =
-      href === "/"
-        ? pathname === "/" || pathname === `/${locale}`
-        : pathname.startsWith(href);
+    const isActive = dashboardTab === tab.id;
     return {
       id: tab.id,
       label: t(locale, tab.key),
@@ -266,33 +268,36 @@ export function MatchDashboardToolbar({
         breadcrumbsAriaLabel={t(locale, "matchDashboard.normal.breadcrumbs")}
         tabsAriaLabel={t(locale, "matchDashboard.normal.tabsLabel")}
         tabs={headTabs}
+        onSelectTab={(tabId) => setDashboardTab(tabId as DashboardTabId)}
         searchAriaLabel={t(locale, "matchDashboard.normal.search")}
         searchPlaceholder={t(locale, "matchDashboard.normal.searchPlaceholder")}
       />
       <div className="flex min-h-10 flex-nowrap items-center gap-2.5 bg-primary-hover px-3 py-0 text-text-on-nav">
-        <label className="flex shrink-0 cursor-pointer items-center gap-2 border-r border-white/15 pr-3 text-md whitespace-nowrap">
-          <input
-            type="checkbox"
-            checked={streamOnly}
-            onChange={(e) => setLiveCoverage(e.target.checked ? "stream" : "all")}
-            className="sr-only"
-          />
-          <span
-            className={cn(
-              "inline-flex h-4 w-8 items-center rounded-full p-0.5 transition-colors",
-              streamOnly ? "bg-accent-cta" : "bg-white/30",
-            )}
-            aria-hidden
-          >
+        {!isUpcomingTab ? (
+          <label className="flex shrink-0 cursor-pointer items-center gap-2 border-r border-white/15 pr-3 text-md whitespace-nowrap">
+            <input
+              type="checkbox"
+              checked={streamOnly}
+              onChange={(e) => setLiveCoverage(e.target.checked ? "stream" : "all")}
+              className="sr-only"
+            />
             <span
               className={cn(
-                "size-3 rounded-full bg-surface-main transition-transform",
-                streamOnly && "translate-x-4",
+                "inline-flex h-4 w-8 items-center rounded-full p-0.5 transition-colors",
+                streamOnly ? "bg-accent-cta" : "bg-white/30",
               )}
-            />
-          </span>
-          <span>{t(locale, "matchDashboard.normal.liveStreams")}</span>
-        </label>
+              aria-hidden
+            >
+              <span
+                className={cn(
+                  "size-3 rounded-full bg-surface-main transition-transform",
+                  streamOnly && "translate-x-4",
+                )}
+              />
+            </span>
+            <span>{t(locale, "matchDashboard.normal.liveStreams")}</span>
+          </label>
+        ) : null}
         <ul
           ref={sportListRef}
           className="m-0 flex min-w-0 flex-1 list-none flex-nowrap items-center gap-3 p-0"

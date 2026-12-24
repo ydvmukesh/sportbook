@@ -1,37 +1,237 @@
 {
   "heroes": [
     {
+      "id": "hero-big-bash",
+      "titleKey": "hero.normal.bigBash.title",
+      "subtitleKey": "hero.normal.bigBash.subtitle",
+      "ctaKey": "hero.normal.cta.placeBet",
+      "variant": "brand",
+      "imageSrc": "https://v3.cdnpost24.com/genfiles/banners-admin-api/v2/all/0084dadef355c614c21928dd25a80a571920x248s1.webp"
+    },
+    {
+      "id": "hero-sri-lanka-tour",
+      "titleKey": "hero.normal.sriLankaTour.title",
+      "subtitleKey": "hero.normal.sriLankaTour.subtitle",
+      "ctaKey": "hero.normal.cta.placeBet",
+      "variant": "brand",
+      "imageSrc": "https://v3.cdnpost24.com/genfiles/banners-admin-api/v2/all/f82882a4b2d0c6ab37d9a5726f24695f1920x248s1.webp"
+    },
+    {
+      "id": "hero-1xsanta",
+      "titleKey": "hero.normal.1xSanta.title",
+      "subtitleKey": "hero.normal.1xSanta.subtitle",
+      "ctaKey": "hero.normal.cta.takePart",
+      "variant": "brand",
+      "imageSrc": "https://v3.cdnpost24.com/genfiles/banners-admin-api/v2/all/2cadfe1000498df9e5b14155395682f61920x248s1.webp"
+    },
+    {
+      "id": "hero-santas-gift-ride",
+      "titleKey": "hero.normal.santasGiftRide.title",
+      "subtitleKey": "hero.normal.santasGiftRide.subtitle",
+      "ctaKey": "hero.normal.cta.explore",
+      "variant": "brand",
+      "imageSrc": "https://v3.cdnpost24.com/genfiles/banners-admin-api/v2/all/70e74f65919762b32f488b91c9caf6d81920x248s1.webp"
+    },
+    {
+      "id": "hero-santas-afterparty",
+      "titleKey": "hero.normal.santasAfterparty.title",
+      "subtitleKey": "hero.normal.santasAfterparty.subtitle",
+      "ctaKey": "hero.normal.cta.partyTime",
+      "variant": "brand",
+      "imageSrc": "https://v3.cdnpost24.com/genfiles/banners-admin-api/v2/all/210b805ca616a2b89066053d9fa715301920x248s1.webp"
+    },
+    {
+      "id": "hero-kings-trophies",
+      "titleKey": "hero.normal.kingsTrophies.title",
+      "subtitleKey": "hero.normal.kingsTrophies.subtitle",
+      "ctaKey": "hero.normal.cta.explore",
+      "variant": "brand",
+      "imageSrc": "https://v3.cdnpost24.com/genfiles/banners-admin-api/v2/all/3055e87181b02a1ad5807bb2119c9acb1920x248s1.webp"
+    },
+    {
+      "id": "hero-ranji-monday",
+      "titleKey": "hero.normal.ranjiMonday.title",
+      "subtitleKey": "hero.normal.ranjiMonday.subtitle",
+      "ctaKey": "hero.normal.cta.explore",
+      "variant": "brand",
+      "imageSrc": "https://v3.cdnpost24.com/genfiles/banners-admin-api/v2/all/ccc0e0391b3966261bd702c8f4bbc60c1920x248s1.webp"
+    },
+    {
+      "id": "hero-crypto-freebet",
+      "titleKey": "hero.normal.cryptoFreebet.title",
+      "subtitleKey": "hero.normal.cryptoFreebet.subtitle",
+      "ctaKey": "hero.normal.cta.learnMore",
+      "variant": "brand",
+      "imageSrc": "https://v3.cdnpost24.com/genfiles/banners-admin-api/v2/all/99ab540fcf56bfa623c5601a2595d3d41920x248s1.webp"
+    },
+    {
+      "id": "hero-bucket-win",
+      "titleKey": "hero.normal.bucketWin.title",
+      "subtitleKey": "hero.normal.bucketWin.subtitle",
+      "ctaKey": "hero.normal.cta.takePart",
+      "variant": "brand",
+      "imageSrc": "https://v3.cdnpost24.com/genfiles/banners-admin-api/v2/all/06d996e06ef84aeeff4e66c422211f301920x248s1.webp"
+    },
+    {
+      "id": "hero-welcome-package",
+      "titleKey": "hero.normal.welcomePackage.title",
+      "subtitleKey": "hero.normal.welcomePackage.subtitle",
+      "ctaKey": "hero.normal.cta.explore",
+      "variant": "brand",
+      "imageSrc": "https://v3.cdnpost24.com/genfiles/banners-admin-api/v2/all/22d0f3362d8a5b4aac4dcebd3d006f5f1920x248s1.webp"
+    },
+    {
+      "id": "hero-the-champions",
+      "titleKey": "hero.normal.theChampions.title",
+      "subtitleKey": "hero.normal.theChampions.subtitle",
+      "ctaKey": "hero.normal.cta.takePart",
+      "variant": "brand",
+      "imageSrc": "https://v3.cdnpost24.com/genfiles/banners-admin-api/v2/all/43f2bc87e2db61430e5fc431612c5a7f1920x248s1.webp"
+    },
+    {
+      "id": "hero-sport-bonus",
+      "titleKey": "hero.normal.sportBonus.title",
+      "subtitleKey": "hero.normal.sportBonus.subtitle",
+      "ctaKey": "hero.normal.cta.makeDeposit",
+      "variant": "brand",
+      "imageSrc": "https://v3.cdnpost24.com/genfiles/banners-admin-api/v2/all/ea714bac6d1d7cf6f9b59d18d5aab5661920x248s1.webp"
+    },
+    {
+      "id": "hero-app-bonus",
+      "titleKey": "hero.normal.appBonus.title",
+      "subtitleKey": "hero.normal.appBonus.subtitle",
+      "ctaKey": "hero.normal.cta.explore",
+      "variant": "brand",
+      "imageSrc": "https://v3.cdnpost24.com/genfiles/banners-admin-api/v2/all/a7e331e9bdfd87a2a542969cda3d14da1920x248s1.webp"
+    },
+    {
+      "id": "hero-winning-five",
+      "titleKey": "hero.normal.winningFive.title",
+      "subtitleKey": "hero.normal.winningFive.subtitle",
+      "ctaKey": "hero.normal.cta.takePart",
+      "variant": "brand",
+      "imageSrc": "https://v3.cdnpost24.com/genfiles/banners-admin-api/v2/all/d172a00ae9e5e199c8a80f2113b383f61920x248s1.webp"
+    },
+    {
+      "id": "hero-barca-formation",
+      "titleKey": "hero.normal.barcaFormation.title",
+      "subtitleKey": "hero.normal.barcaFormation.subtitle",
+      "ctaKey": "hero.normal.cta.takePart",
+      "variant": "brand",
+      "imageSrc": "https://v3.cdnpost24.com/genfiles/banners-admin-api/v2/all/17432b6f73fdc3874f23f893364842d01920x248s1.webp"
+    },
+    {
+      "id": "hero-paris-collection",
+      "titleKey": "hero.normal.parisCollection.title",
+      "subtitleKey": "hero.normal.parisCollection.subtitle",
+      "ctaKey": "hero.normal.cta.takePart",
+      "variant": "brand",
+      "imageSrc": "https://v3.cdnpost24.com/genfiles/banners-admin-api/v2/all/d26b6afbf6e05287abdbd8ef5a2630d21920x248s1.webp"
+    },
+    {
       "id": "hero-no-risk",
       "titleKey": "hero.normal.noRisk.title",
       "subtitleKey": "hero.normal.noRisk.subtitle",
       "ctaKey": "hero.normal.cta.placeBet",
       "variant": "brand"
-    },
-    {
-      "id": "hero-partner",
-      "titleKey": "hero.normal.partner.title",
-      "subtitleKey": "hero.normal.partner.subtitle",
-      "ctaKey": "hero.normal.cta.explore",
-      "variant": "brand",
-      "imageSrc": "/assets/promo/hero-serie-a-1440x248.webp"
-    },
-    {
-      "id": "hero-live-boost",
-      "titleKey": "hero.normal.liveBoost.title",
-      "subtitleKey": "hero.normal.liveBoost.subtitle",
-      "ctaKey": "hero.normal.cta.liveNow",
-      "variant": "live"
     }
   ],
   "games": [
-    { "id": "game-1xgames", "labelKey": "games.normal.heading", "variant": "1xgames" },
-    { "id": "game-crash", "labelKey": "games.normal.crash", "variant": "crash" },
-    { "id": "game-crystal", "labelKey": "games.normal.crystal", "variant": "crystal" },
-    { "id": "game-burning-hot", "labelKey": "games.normal.burningHot", "variant": "hot" },
-    { "id": "game-indian-poker", "labelKey": "games.normal.indianPoker", "variant": "poker" },
-    { "id": "game-western-slot", "labelKey": "games.normal.westernSlot", "variant": "western" },
-    { "id": "game-solitaire", "labelKey": "games.normal.solitaire", "variant": "solitaire" },
-    { "id": "game-under-over-7", "labelKey": "games.normal.underOver7", "variant": "dice" },
-    { "id": "game-crash-point", "labelKey": "games.normal.crashPoint", "variant": "crashPoint" }
+    {
+      "id": "game-1xgames",
+      "labelKey": "games.normal.heading",
+      "variant": "1xgames",
+      "imageSrc": "https://v3.cdnpost24.com/sfiles/games-images/common/no-image/380x204-no-faceless.webp"
+    },
+    {
+      "id": "game-santas-gift-ride",
+      "labelKey": "games.normal.santasGiftRide",
+      "variant": "slots",
+      "imageSrc": "https://v3.cdnpost24.com/sfiles/games-images/711/380x204.webp"
+    },
+    {
+      "id": "game-crash",
+      "labelKey": "games.normal.crash",
+      "variant": "crash",
+      "imageSrc": "https://v3.cdnpost24.com/sfiles/games-images/371/380x204.webp"
+    },
+    {
+      "id": "game-crystal",
+      "labelKey": "games.normal.crystal",
+      "variant": "crystal",
+      "imageSrc": "https://v3.cdnpost24.com/sfiles/games-images/249/380x204.webp"
+    },
+    {
+      "id": "game-indian-poker",
+      "labelKey": "games.normal.indianPoker",
+      "variant": "poker",
+      "imageSrc": "https://v3.cdnpost24.com/sfiles/games-images/184/380x204.webp"
+    },
+    {
+      "id": "game-burning-hot",
+      "labelKey": "games.normal.burningHot",
+      "variant": "hot",
+      "imageSrc": "https://v3.cdnpost24.com/sfiles/games-images/373/380x204.webp"
+    },
+    {
+      "id": "game-western-slot",
+      "labelKey": "games.normal.westernSlot",
+      "variant": "western",
+      "imageSrc": "https://v3.cdnpost24.com/sfiles/games-images/169/380x204.webp"
+    },
+    {
+      "id": "game-solitaire",
+      "labelKey": "games.normal.solitaire",
+      "variant": "solitaire",
+      "imageSrc": "https://v3.cdnpost24.com/sfiles/games-images/158/380x204.webp"
+    },
+    {
+      "id": "game-under-over-7",
+      "labelKey": "games.normal.underOver7",
+      "variant": "dice",
+      "imageSrc": "https://v3.cdnpost24.com/sfiles/games-images/69/380x204.webp"
+    },
+    {
+      "id": "game-crash-point",
+      "labelKey": "games.normal.crashPoint",
+      "variant": "crashPoint",
+      "imageSrc": "https://v3.cdnpost24.com/sfiles/games-images/601/380x204.webp"
+    },
+    {
+      "id": "game-vampire-curse",
+      "labelKey": "games.normal.vampireCurse",
+      "variant": "slots",
+      "imageSrc": "https://v3.cdnpost24.com/sfiles/games-images/456/380x204.webp"
+    },
+    {
+      "id": "game-twenty-one",
+      "labelKey": "games.normal.twentyOne",
+      "variant": "poker",
+      "imageSrc": "https://v3.cdnpost24.com/sfiles/games-images/58/380x204.webp"
+    },
+    {
+      "id": "game-apple-of-fortune",
+      "labelKey": "games.normal.appleOfFortune",
+      "variant": "slots",
+      "imageSrc": "https://v3.cdnpost24.com/sfiles/games-images/138/380x204.webp"
+    },
+    {
+      "id": "game-spin-and-win",
+      "labelKey": "games.normal.spinAndWin",
+      "variant": "roulette",
+      "imageSrc": "https://v3.cdnpost24.com/sfiles/games-images/185/380x204.webp"
+    },
+    {
+      "id": "game-gems-odyssey",
+      "labelKey": "games.normal.gemsOdyssey",
+      "variant": "crystal",
+      "imageSrc": "https://v3.cdnpost24.com/sfiles/games-images/316/380x204.webp"
+    },
+    {
+      "id": "game-las-vegas",
+      "labelKey": "games.normal.lasVegas",
+      "variant": "roulette",
+      "imageSrc": "https://v3.cdnpost24.com/sfiles/games-images/438/380x204.webp"
+    }
   ]
 }

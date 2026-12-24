@@ -211,7 +211,6 @@
       "bandy": "Bandy",
       "basketball3x3": "Basketball 3x3",
       "esportsSkiJumping": "Esports Ski Jumping",
-      "esportsIceHockey": "Esports Ice Hockey",
       "marbleFootball": "Marble Football",
       "marbleGolf": "Marble Golf",
       "marbleCricket": "Marble Cricket",
@@ -283,6 +282,10 @@
       "indiaLeatherPro": "India. Leather Professional League",
       "agraDistrictWomen": "Agra District Womens League",
       "chandigarhLeague": "Chandigarh League",
+      "algeriaLiga1U20": "Algeria Championship. Liga 1 U20",
+      "myanmarLeagueCup": "Myanmar. League Cup",
+      "shortFootball4x4": "Short Football 4x4",
+      "bundesligaLfl5x5": "BudnesLiga LFL 5x5",
       "indiaMstrChallengers": "India. MSTR Challengers Trophy",
       "karachiChallengeCup": "Karachi Challenge Cup",
       "gujratDistrictCup": "Gujrat District Cup",
@@ -309,10 +312,16 @@
       "topGamesStatusPgl": "2nd map, Event in progress / Play-off. Round of 8 / Best of 3 maps",
       "topGamesStatusFootball": "Group stage / Match in progress",
       "topGamesStatusBasketball": "4th quarter / Regular season",
+      "period1stHalf1657": "16:57 / 1st half",
+      "period1stHalfCorners0847": "08:47 / 1st half / Corners",
+      "period1stHalfTour2_0237": "02:37 / 1st half / Tour 2",
+      "period1stHalf0855": "08:55 / 1st half",
+      "period2ndHalf6210": "62:10 / 2nd half",
       "oddsEmpty": "–",
       "moreMarkets": "More markets",
       "showAllMarkets": "Show all markets",
       "allMarketsTab": "All markets",
+      "allAvailableMarkets": "All available markets",
       "mainMarketsTab": "Main markets",
       "inningsTab": "Innings",
       "searchMarketsPlaceholder": "Search markets",
@@ -375,6 +384,28 @@
       "nagalandU23": "Nagaland U23",
       "saurashtraU23": "Saurashtra U23",
       "jharkhandU23": "Jharkhand U23",
+      "jpCartingRavidra": "JP Carting Ravidra",
+      "divaPetroleum": "Diva Petroleum",
+      "barodaWomen": "Baroda (Women)",
+      "uttarakhandWomen": "Uttarakhand (Women)",
+      "vidarbhaWomen": "Vidarbha (Women)",
+      "saurashtraWomen": "Saurashtra (Women)",
+      "goaWomen": "Goa (Women)",
+      "tamilNaduWomen": "Tamil Nadu (Women)",
+      "gujaratWomen": "Gujarat (Women)",
+      "assamWomen": "Assam (Women)",
+      "delhiWomen": "Delhi (Women)",
+      "jkWomen": "Jammu and Kashmir (Women)",
+      "karnatakaWomen": "Karnataka (Women)",
+      "tripuraWomen": "Tripura (Women)",
+      "csConstantineU20": "CS Constantine U20",
+      "cbMilaU20": "CB Mila U20",
+      "eliteKings": "Elite Kings",
+      "yangonCity": "Yangon City",
+      "amsterdamPlus": "Amsterdam+",
+      "monsPlus": "Mons+",
+      "werderAmateur": "Werder (Amateur)",
+      "bayernAmateur": "Bayern (Amateur)",
       "westIndiesWomen": "West Indies (Women)",
       "pakistanWomen": "Pakistan (Women)",
       "england": "England",
@@ -754,8 +785,12 @@
       },
       "cta": {
         "explore": "Find out more",
+        "learnMore": "Learn more",
         "liveNow": "Bet live",
-        "placeBet": "Place a bet"
+        "makeDeposit": "Make a deposit",
+        "partyTime": "PARTY TIME",
+        "placeBet": "Place a bet",
+        "takePart": "Take part"
       },
       "noRisk": {
         "title": "NO RISK BET",
@@ -764,6 +799,70 @@
       "liveBoost": {
         "title": "Live odds boost",
         "subtitle": "Enhanced prices on in-play football and basketball — mock promo only."
+      },
+      "bigBash": {
+        "title": "Big Bash rewards",
+        "subtitle": "Place bets and win prizes!"
+      },
+      "sriLankaTour": {
+        "title": "Place bets on the Sri Lanka Tour of India",
+        "subtitle": "Get a 20% free bet"
+      },
+      "1xSanta": {
+        "title": "1xSanta",
+        "subtitle": "Santa's treasures await - set off in search of prizes with 1xBet!"
+      },
+      "santasGiftRide": {
+        "title": "Santa’s Gift Ride",
+        "subtitle": "Jet off on a festive flight for bonuses and surprises!"
+      },
+      "santasAfterparty": {
+        "title": "SANTA’S AFTERPARTY",
+        "subtitle": "Choose your vibe and get bonuses every day!"
+      },
+      "kingsTrophies": {
+        "title": "The King's Trophies",
+        "subtitle": "Place bets on sports events. Collect trophies and win valuable prizes!"
+      },
+      "ranjiMonday": {
+        "title": "Ranji Trophy bonus on Mondays",
+        "subtitle": "Turn your losing Ranji Trophy bets into a free bet on Mondays"
+      },
+      "cryptoFreebet": {
+        "title": "Crypto Freebet",
+        "subtitle": "Top up with crypto and get 30% cashback!"
+      },
+      "bucketWin": {
+        "title": "Bucket & Win",
+        "subtitle": "Bet on the NBA and win!"
+      },
+      "welcomePackage": {
+        "title": "Welcome package of up to 150 000 INR + 150 FS",
+        "subtitle": "Make your first deposit and get a bonus"
+      },
+      "theChampions": {
+        "title": "The Champions",
+        "subtitle": "Bet on the Champions League, spin the Champions Wheel with bonuses, and win superprizes!"
+      },
+      "sportBonus": {
+        "title": "Sport Bonus",
+        "subtitle": "400% welcome package up to ₹50,000!"
+      },
+      "appBonus": {
+        "title": "App&Bonus",
+        "subtitle": "Place bets using the mobile app and get a fantastic bonus!"
+      },
+      "winningFive": {
+        "title": "Winning Five",
+        "subtitle": "Place bets on Europe’s top leagues, get up to 30% cashback, and break into the TOP 100!"
+      },
+      "barcaFormation": {
+        "title": "Barça Formation",
+        "subtitle": "Bet on Barcelona, assemble your team, and enter the draw for new jerseys, gadgets, and cash"
+      },
+      "parisCollection": {
+        "title": "Paris Collection",
+        "subtitle": "Place bets on PSG, unlock unique items, and take part in a draw for cash to your account and other prizes"
       },
       "prev": "Previous slide",
       "next": "Next slide",
@@ -788,6 +887,13 @@
       "solitaire": "Solitaire",
       "underOver7": "Under and Over 7",
       "crashPoint": "Crash Point",
+      "santasGiftRide": "Santa’s Gift Ride",
+      "vampireCurse": "Vampire Curse",
+      "twentyOne": "21",
+      "appleOfFortune": "Apple Of Fortune",
+      "spinAndWin": "Spin and Win",
+      "gemsOdyssey": "Gems Odyssey",
+      "lasVegas": "Las Vegas",
       "mockLaunch": "Game launch is mocked — no real money play."
     },
     "success": {},

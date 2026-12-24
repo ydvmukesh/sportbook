@@ -2,7 +2,7 @@
 
 Single source of truth for requirements, architecture, progress, and validation. Read this file at the start of every session.
 
-**Standing UI-first policy (2026-12-22):** [`references/PROJECT-DEVELOPMENT-DIRECTION.md`](references/PROJECT-DEVELOPMENT-DIRECTION.md). Regression alias: [`SPORTBOOK-REGRESSION-PROTECTION.md`](SPORTBOOK-REGRESSION-PROTECTION.md) → FIX registry. P8 / [`references/USER-CORRECTIONS.md`](references/USER-CORRECTIONS.md) still win on visual locks.
+**Standing UI-first policy (2026-12-22):** [`references/PROJECT-DEVELOPMENT-DIRECTION.md`](references/PROJECT-DEVELOPMENT-DIRECTION.md). **Engineering standard:** [`FRONTEND-ENGINEERING-STANDARD.md`](FRONTEND-ENGINEERING-STANDARD.md). Regression alias: [`SPORTBOOK-REGRESSION-PROTECTION.md`](SPORTBOOK-REGRESSION-PROTECTION.md) → FIX registry. P8 / [`references/USER-CORRECTIONS.md`](references/USER-CORRECTIONS.md) still win on visual locks.
 
 ---
 

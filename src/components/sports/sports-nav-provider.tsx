@@ -15,6 +15,8 @@ import {
   type ReactNode,
 } from "react";
 
+export type DashboardTabId = "matches" | "recommended" | "upcoming" | "p1" | "p2";
+
 type SportsNavContextValue = {
   selectedSportId: string;
   setSelectedSportId: (id: string) => void;
@@ -22,6 +24,8 @@ type SportsNavContextValue = {
   setMenuMode: (mode: SidebarSportsMenuMode) => void;
   liveCoverage: LiveMenuCoverage;
   setLiveCoverage: (coverage: LiveMenuCoverage) => void;
+  dashboardTab: DashboardTabId;
+  setDashboardTab: (tab: DashboardTabId) => void;
   expandedIds: Set<string>;
   collapsedActiveIds: Set<string>;
   collapsedAllPath: string | null;
@@ -47,6 +51,7 @@ export function SportsNavProvider({
     initialMenuMode,
   );
   const [liveCoverage, setLiveCoverage] = useState<LiveMenuCoverage>("all");
+  const [dashboardTab, setDashboardTab] = useState<DashboardTabId>("matches");
   const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
   const [collapsedActiveIds, setCollapsedActiveIds] = useState<Set<string>>(
     () => new Set(),
@@ -107,6 +112,8 @@ export function SportsNavProvider({
       setMenuMode,
       liveCoverage,
       setLiveCoverage,
+      dashboardTab,
+      setDashboardTab,
       expandedIds,
       collapsedActiveIds,
       collapsedAllPath,
@@ -119,6 +126,7 @@ export function SportsNavProvider({
       menuMode,
       setMenuMode,
       liveCoverage,
+      dashboardTab,
       expandedIds,
       collapsedActiveIds,
       collapsedAllPath,

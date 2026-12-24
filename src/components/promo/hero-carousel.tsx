@@ -1,8 +1,12 @@
 "use client";
 
+import "swiper/css";
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
+import { useEffect, useRef, useState } from "react";
+import type { Swiper as SwiperInstance } from "swiper";
+import { A11y, Autoplay } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
 import { cn } from "@/lib/cn";
-import { useEffect, useState } from "react";
 import { t } from "@/lib/i18n";
 import type { HeroBanner as HeroBannerData, Locale } from "@/types/sportbook";
 import { HeroBanner } from "./hero-banner";
@@ -21,25 +25,21 @@ type HeroCarouselProps = {
 
 export function HeroCarousel({ locale, heroes }: HeroCarouselProps) {
   const [index, setIndex] = useState(0);
+  const swiperRef = useRef<SwiperInstance | null>(null);
   const count = heroes.length;
 
   useEffect(() => {
-    if (count <= 1) return;
+    const swiper = swiperRef.current;
+    if (!swiper || !swiper.autoplay) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducedMotion) return;
-    const timer = window.setInterval(() => {
-      setIndex((prev) => (prev + 1) % count);
-    }, 8000);
-    return () => window.clearInterval(timer);
+    if (reducedMotion || count <= 1) {
+      swiper.autoplay.stop();
+    } else {
+      swiper.autoplay.start();
+    }
   }, [count]);
 
   if (count === 0) return null;
-
-  const hero = heroes[index]!;
-
-  function goTo(next: number) {
-    setIndex((next + count) % count);
-  }
 
   return (
     <section
@@ -48,14 +48,35 @@ export function HeroCarousel({ locale, heroes }: HeroCarouselProps) {
       data-ui="main-hero-carousel"
       data-carousel-index={index}
     >
-      <HeroBanner locale={locale} hero={hero} />
+      <Swiper
+        modules={[Autoplay, A11y]}
+        slidesPerView={1}
+        loop={count > 1}
+        autoplay={
+          count > 1 ? { delay: 8000, disableOnInteraction: false } : false
+        }
+        onSwiper={(swiper) => {
+          swiperRef.current = swiper;
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            swiper.autoplay?.stop();
+          }
+        }}
+        onSlideChange={(swiper) => setIndex(swiper.realIndex)}
+        className="h-full w-full overflow-hidden rounded-md"
+      >
+        {heroes.map((hero, i) => (
+          <SwiperSlide key={hero.id} className="h-full">
+            <HeroBanner locale={locale} hero={hero} priority={i === 0} />
+          </SwiperSlide>
+        ))}
+      </Swiper>
       {count > 1 ? (
         <>
           <button
             type="button"
             className={cn(navBtnClass, "left-1")}
             aria-label={t(locale, "hero.normal.prev")}
-            onClick={() => goTo(index - 1)}
+            onClick={() => swiperRef.current?.slidePrev()}
           >
             <IconChevronLeft className="h-5 w-5" stroke={1.75} aria-hidden />
           </button>
@@ -63,7 +84,7 @@ export function HeroCarousel({ locale, heroes }: HeroCarouselProps) {
             type="button"
             className={cn(navBtnClass, "right-1")}
             aria-label={t(locale, "hero.normal.next")}
-            onClick={() => goTo(index + 1)}
+            onClick={() => swiperRef.current?.slideNext()}
           >
             <IconChevronRight className="h-5 w-5" stroke={1.75} aria-hidden />
           </button>
@@ -79,7 +100,7 @@ export function HeroCarousel({ locale, heroes }: HeroCarouselProps) {
                 role="tab"
                 aria-label={`${t(locale, "hero.normal.goToSlide")} ${i + 1}`}
                 aria-selected={i === index}
-                onClick={() => goTo(i)}
+                onClick={() => swiperRef.current?.slideToLoop(i)}
                 className={cn(
                   "h-1.5 cursor-pointer border-0 rounded-full bg-surface-main/35 p-0",
                   "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",

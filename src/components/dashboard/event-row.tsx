@@ -34,11 +34,16 @@ type EventRowProps = {
 
 function formatKickoff(iso: string, locale: Locale): string {
   const d = new Date(iso);
-  return d.toLocaleTimeString(locale === "en" ? "en-GB" : locale, {
+  const datePart = d.toLocaleDateString(locale === "en" ? "en-GB" : locale, {
+    day: "2-digit",
+    month: "2-digit",
+  });
+  const timePart = d.toLocaleTimeString(locale === "en" ? "en-GB" : locale, {
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,
   });
+  return `${datePart} / ${timePart}`;
 }
 
 const teamLineClass =
@@ -164,7 +169,12 @@ export function EventRow({
               ) : null}
             </div>
           </div>
-          <div className="flex items-center justify-between gap-2 text-xs text-text-primary">
+          <div
+            className={cn(
+              "flex items-center justify-between gap-2 text-xs",
+              event.isLive ? "text-text-primary" : "text-nav-mid",
+            )}
+          >
             <div className="flex min-w-0 items-center gap-1.5">
               <span>
                 {event.statusTextKey
@@ -206,26 +216,28 @@ export function EventRow({
                 </span>
               ) : null}
             </div>
-            <SbTooltip content={subGamesTooltip}>
-              <button
-                type="button"
-                aria-label={subGamesTooltip}
-                aria-expanded={showSubGames}
-                onClick={() => setShowSubGames((prev) => !prev)}
-                className={cn(
-                  "-mb-1.5 inline-flex h-[1.375rem] w-[1.625rem] shrink-0 cursor-pointer items-center justify-center border-0 transition-colors",
-                  showSubGames
-                    ? "bg-nav-mid text-text-on-nav"
-                    : "bg-transparent text-nav-mid hover:bg-nav-mid hover:text-text-on-nav",
-                )}
-              >
-                <IconChevronDown
-                  className={cn("size-4 transition-transform", showSubGames && "rotate-180")}
-                  stroke={2.25}
-                  aria-hidden
-                />
-              </button>
-            </SbTooltip>
+            {event.isLive && !event.hideSubGames ? (
+              <SbTooltip content={subGamesTooltip}>
+                <button
+                  type="button"
+                  aria-label={subGamesTooltip}
+                  aria-expanded={showSubGames}
+                  onClick={() => setShowSubGames((prev) => !prev)}
+                  className={cn(
+                    "-mb-1.5 inline-flex h-[1.375rem] w-[1.625rem] shrink-0 cursor-pointer items-center justify-center border-0 transition-colors",
+                    showSubGames
+                      ? "bg-nav-mid text-text-on-nav"
+                      : "bg-transparent text-nav-mid hover:bg-nav-mid hover:text-text-on-nav",
+                  )}
+                >
+                  <IconChevronDown
+                    className={cn("size-4 transition-transform", showSubGames && "rotate-180")}
+                    stroke={2.25}
+                    aria-hidden
+                  />
+                </button>
+              </SbTooltip>
+            ) : null}
           </div>
         </div>
         <EventMarketsRow

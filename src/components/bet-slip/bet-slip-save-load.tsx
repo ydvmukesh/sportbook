@@ -115,7 +115,7 @@ export function BetSlipSaveLoad({ locale }: BetSlipSaveLoadProps) {
             aria-label={t(locale, "betSlip.normal.loadCodePlaceholder")}
             className={cn(
               "h-control min-h-control w-full rounded-md border border-tooltip-border bg-surface-main px-2.5",
-              "text-md text-nav-mid placeholder:text-text-muted",
+              "text-md text-text-primary placeholder:text-text-muted",
               "focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent-cta",
             )}
           />
@@ -126,8 +126,9 @@ export function BetSlipSaveLoad({ locale }: BetSlipSaveLoadProps) {
           disabled={actionDisabled}
           onClick={isSaveTab ? onSave : onLoad}
           className={cn(
-            "w-full  font-medium uppercase",
-            actionDisabled && "bg-border-list text-text-muted opacity-100",
+            "w-full font-medium uppercase",
+            actionDisabled &&
+              "bg-border-list text-text-muted hover:bg-border-list disabled:opacity-100",
           )}
         >
           {t(locale, isSaveTab ? "betSlip.normal.save" : "betSlip.normal.load")}

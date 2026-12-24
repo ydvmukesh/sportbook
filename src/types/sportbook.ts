@@ -194,6 +194,7 @@ export type Outcome = {
   labelKey: string;
   odds: number | null;
   trend?: "up" | "down";
+  locked?: boolean;
 };
 
 export type MarketGroup = {
@@ -253,13 +254,24 @@ export type SportEvent = {
   hasNewMarkets?: boolean;
   /** Expandable sub-game rows (e.g. Quick events, Stats). */
   subGames?: SubGameRow[];
+  hideSubGames?: boolean;
 };
+
+export type ChampionshipHeaderVariant = "default" | "events";
 
 export type Championship = {
   id: string;
   slug?: string;
   nameKey: string;
   sportId: string;
+  flagSrc?: string;
+  isTop?: boolean;
+  hasEventsBar?: boolean;
+  headerVariant?: ChampionshipHeaderVariant;
+  timeBucket?: string;
+  dateLabel?: string;
+  secondaryMarketGroup?: "double-chance" | "team-wins";
+  hideExtraMarkets?: boolean;
   isLive?: boolean;
   extraMarketsCount?: number;
   events: SportEvent[];
@@ -334,6 +346,8 @@ export type GameCard = {
   id: string;
   labelKey: string;
   variant: "1xgames" | "crash" | "crystal" | "hot" | "slots" | "roulette" | "poker" | "western" | "solitaire" | "dice" | "crashPoint";
+  /** Remote or local banner image URL for the game card. */
+  imageSrc?: string;
 };
 
 export type HomeHeroFeed = {

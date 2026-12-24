@@ -120,6 +120,7 @@
   --shadow-qr-thumb: 0 2px 6px rgba(0, 0, 0, 0.25);
   --shadow-champ-head-stuck: 0 0.25rem 0.75rem rgb(from var(--palette-navy-text) r g b / 0.25);
   --shadow-deck-inset-ring: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+  --shadow-live-tile-highlight: 0 -1px 8px 0 var(--palette-reg-link);
   --tooltip-arrow-size: 0.5rem;
   --tooltip-arrow-overlap: 0.25rem;
   --tooltip-arrow-position-bottom: 0.46875rem;
@@ -216,27 +217,11 @@
   --viewport-mobile-file-width: 728px;
   --viewport-mobile-file-height-scale: 1.867;
 
-  /* TOKEN-001 — placeholder hero slides (hero-banner.tsx) */
-  --gradient-hero-brand: linear-gradient(
-    105deg,
-    var(--palette-hero-brand-ink) 0%,
-    var(--palette-hero-brand-ink) 42%,
-    var(--palette-hero-brand-mid) 62%,
-    var(--palette-hero-brand-blue) 78%,
-    var(--palette-hero-brand-accent) 100%
-  );
-  --gradient-hero-live: linear-gradient(
-    105deg,
-    var(--palette-hero-live-ink) 0%,
-    var(--palette-hero-live-mid) 48%,
-    var(--palette-hero-live-bright) 100%
-  );
-  --gradient-hero-brand-shine: linear-gradient(
-    125deg,
-    transparent 30%,
-    color-mix(in srgb, var(--palette-hero-brand-accent) 35%, transparent) 45%,
-    color-mix(in srgb, var(--palette-hero-brand-blue) 55%, transparent) 60%,
-    transparent 72%
+  /* Hero banner text backdrop */
+  --gradient-hero-content-backdrop: linear-gradient(
+    to right,
+    rgb(0, 0, 0) 410px,
+    rgba(255, 255, 255, 0) 560px
   );
 
   /* TOKEN-001 — game strip card artwork gradients */
@@ -302,6 +287,17 @@
     var(--palette-game-crash-point-from) 0%,
     var(--palette-game-crash-point-mid) 55%,
     var(--palette-game-crash-point-to) 100%
+  );
+  --gradient-live-tile-highlight: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--palette-reg-link) 50%,
+    transparent 100%
+  );
+  --gradient-live-tile-glow: radial-gradient(
+    circle at 50% 100%,
+    rgb(from var(--palette-reg-link) r g b / 0.4) 0%,
+    transparent 50%
   );
 
   /* INTENTIONAL_RESERVED — P3.2 hover-peek shadow; wire in left-sidebar when peek polish adopts token (DS-013) */
