@@ -14,6 +14,12 @@ import {
 } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { cn } from "@/lib/cn";
+import {
+  feedDoubleChanceGroupClassName,
+  feedMoreMarketsWidthClassName,
+  feedRowGridStackClassName,
+  feedScoreSummaryClassName,
+} from "@/lib/match-feed-responsive";
 import { t } from "@/lib/i18n";
 import { buildLocalePath } from "@/lib/locale";
 import type { Locale, RightRailStreamTarget, SportEvent } from "@/types/sportbook";
@@ -97,6 +103,7 @@ export function EventRow({
         className={cn(
           "grid min-h-[5rem] grid-cols-[minmax(0,1fr)_auto] items-stretch gap-0",
           "border-b border-border-list bg-surface-main pl-3",
+          feedRowGridStackClassName,
         )}
         data-ui="match-row"
       >
@@ -111,7 +118,7 @@ export function EventRow({
               <a
                 href={eventHref}
                 onClick={(e) => e.preventDefault()}
-                className="group/match flex min-w-0 flex-1 flex-col gap-0.5 no-underline"
+                className="group/match flex min-w-0 flex-1 flex-col gap-0.5 overflow-hidden no-underline"
               >
                 <div className={teamLineClass}>
                   {event.home.flagSrc ? (
@@ -126,7 +133,7 @@ export function EventRow({
                     {t(locale, event.home.nameKey)}
                   </span>
                   {event.scoreText || event.score ? (
-                    <span className="inline-flex items-center gap-1 text-sm font-semibold text-text-primary tabular-nums">
+                    <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-text-primary tabular-nums">
                       {event.battingTeam === "home" ? (
                         <IconCricket className="size-3 shrink-0 text-text-primary" stroke={1.75} aria-hidden />
                       ) : null}
@@ -147,7 +154,7 @@ export function EventRow({
                     {t(locale, event.away.nameKey)}
                   </span>
                   {event.scoreText || event.score ? (
-                    <span className="inline-flex items-center gap-1 text-sm font-semibold text-text-primary tabular-nums">
+                    <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-text-primary tabular-nums">
                       {event.battingTeam === "away" ? (
                         <IconCricket className="size-3 shrink-0 text-text-primary" stroke={1.75} aria-hidden />
                       ) : null}
@@ -157,7 +164,7 @@ export function EventRow({
                 </div>
               </a>
               {event.scoreSummary ? (
-                <div className="flex shrink-0 flex-col gap-0.5 border-l border-border-list pl-2 text-right text-sm font-normal text-text-primary tabular-nums">
+                <div className={cn("flex shrink-0 flex-col gap-0.5 whitespace-nowrap border-l border-border-list pl-2 text-right text-sm font-normal text-text-primary tabular-nums", feedScoreSummaryClassName)}>
                   <div className="flex items-center justify-end gap-2 leading-[1.25]">
                     {event.scoreSummary.home.map((part, idx) => (
                       <span key={idx}>{part}</span>
@@ -272,7 +279,10 @@ export function EventRow({
             <div key={sub.id}>
               <div
                 data-ui="match-subgame-row"
-                className="grid grid-cols-[minmax(0,1fr)_auto] items-stretch border-b border-border-list border-l-[0.1875rem] border-l-accent-cta bg-surface-main"
+                className={cn(
+                  "grid grid-cols-[minmax(0,1fr)_auto] items-stretch border-b border-border-list border-l-[0.1875rem] border-l-accent-cta bg-surface-main",
+                  feedRowGridStackClassName,
+                )}
               >
                 <a
                   href={`${eventHref}/${sub.id}`}
@@ -282,11 +292,12 @@ export function EventRow({
                 >
                   <span className="truncate">{label}</span>
                 </a>
-                <div className="flex self-stretch items-stretch">
+                <div className="flex self-stretch items-stretch @max-[40rem]/feed:border-t @max-[40rem]/feed:border-border-list">
                   <div
                     className={cn(
                       "grid w-[13.125rem] grid-cols-3 items-center gap-1.5 border-l border-border-list py-1.5 pl-2.5",
                       extended && "pr-2.5",
+                      "@max-[40rem]/feed:w-auto @max-[40rem]/feed:flex-1 @max-[40rem]/feed:border-l-0",
                     )}
                     aria-hidden="true"
                   >
@@ -297,14 +308,22 @@ export function EventRow({
                   {extended ? (
                     <>
                       <div
-                        className="grid w-[13.125rem] grid-cols-3 items-center gap-1.5 border-l border-border-list px-2 py-1.5"
+                        className={cn(
+                          "grid w-[13.125rem] grid-cols-3 items-center gap-1.5 border-l border-border-list px-2 py-1.5",
+                          feedDoubleChanceGroupClassName,
+                        )}
                         aria-hidden="true"
                       >
                         <MatchOddsEmptyState locale={locale} compact />
                         <MatchOddsEmptyState locale={locale} compact />
                         <MatchOddsEmptyState locale={locale} compact />
                       </div>
-                      <div className="flex w-[4.625rem] items-stretch justify-center border-l border-border-list">
+                      <div
+                        className={cn(
+                          "flex shrink-0 items-stretch justify-center border-l border-border-list",
+                          feedMoreMarketsWidthClassName,
+                        )}
+                      >
                         {sub.extraMarketsCount > 0 ? (
                           <MatchMoreMarkets
                             locale={locale}

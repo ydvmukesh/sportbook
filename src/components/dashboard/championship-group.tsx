@@ -9,6 +9,10 @@ import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { SmoothCollapse } from "@/components/ui/smooth-collapse";
 import { cn } from "@/lib/cn";
+import {
+  feedDoubleChanceGroupClassName,
+  feedMoreMarketsWidthClassName,
+} from "@/lib/match-feed-responsive";
 import { t } from "@/lib/i18n";
 import { buildLocalePath } from "@/lib/locale";
 import { buildLiveChampionshipPath } from "@/lib/sports-route";
@@ -320,7 +324,12 @@ export function ChampionshipGroup({
       </div>
       {extendedMarkets ? (
         <>
-          <div className="grid w-[13.125rem] grid-cols-3 gap-1.5 px-2.5 py-1.5">
+          <div
+            className={cn(
+              "grid w-[13.125rem] grid-cols-3 gap-1.5 px-2.5 py-1.5",
+              feedDoubleChanceGroupClassName,
+            )}
+          >
             {columns.slice(3, 6).map((col) => (
               <MarketHeaderCell
                 key={col.id}
@@ -333,7 +342,7 @@ export function ChampionshipGroup({
             ))}
           </div>
           {championship.hideExtraMarkets ? (
-            <span className="w-[4.25rem] shrink-0" aria-hidden />
+            <span className={cn("shrink-0", feedMoreMarketsWidthClassName)} aria-hidden />
           ) : (
             <SbTooltip
               content={t(locale, columns[6].tooltipKey).replace(
@@ -344,7 +353,7 @@ export function ChampionshipGroup({
               <a
                 href={champHref}
                 onClick={(e) => e.preventDefault()}
-                className="flex w-[4.25rem] cursor-pointer flex-col items-center justify-center text-center leading-tight text-nav-mid no-underline hover:underline"
+                className={cn("flex shrink-0 cursor-pointer flex-col", feedMoreMarketsWidthClassName, "items-center justify-center text-center leading-tight text-nav-mid no-underline hover:underline")}
               >
                 {`+${championship.extraMarketsCount ?? 7}`}
               </a>

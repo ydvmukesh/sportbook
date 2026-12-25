@@ -48,7 +48,7 @@ export function MatchDashboardToolbarHead({
         <IconTrophy className="size-4 text-nav-toggle-text" stroke={1.75} aria-hidden />
       </nav>
       <div
-        className="hidden min-w-0 flex-1 flex-wrap items-center gap-4 lg:flex"
+        className="hidden min-w-0 flex-1 flex-nowrap items-center gap-4 overflow-x-auto overflow-y-hidden [scrollbar-width:none] lg:flex [&::-webkit-scrollbar]:hidden"
         role="tablist"
         aria-label={tabsAriaLabel}
       >
@@ -60,7 +60,7 @@ export function MatchDashboardToolbarHead({
               aria-selected={tab.isActive}
               onClick={() => onSelectTab?.(tab.id)}
               className={cn(
-                "flex h-8 cursor-pointer items-center border-0 border-b-[0.1875rem] border-transparent bg-transparent px-0 text-md font-medium",
+                "flex h-8 shrink-0 cursor-pointer items-center whitespace-nowrap border-0 border-b-[0.1875rem] border-transparent bg-transparent px-0 text-md font-medium",
                 tab.isActive
                   ? "border-b-registration-submit-hover text-text-on-nav"
                   : "text-nav-toggle-text hover:text-text-on-nav",

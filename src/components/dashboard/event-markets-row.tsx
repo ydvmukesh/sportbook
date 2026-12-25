@@ -1,5 +1,11 @@
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
+import {
+  feedDoubleChanceGroupClassName,
+  feedMainMarketStackClassName,
+  feedMarketsRowStackClassName,
+  feedMoreMarketsWidthClassName,
+} from "@/lib/match-feed-responsive";
 import type { Locale, SportEvent } from "@/types/sportbook";
 import { MatchMoreMarkets } from "./match-more-markets";
 import { MatchOddsEmptyState } from "./match-odds-empty-state";
@@ -35,7 +41,7 @@ export function EventMarketsRow({
 
   return (
     <div
-      className="flex self-stretch items-stretch"
+      className={cn("flex self-stretch items-stretch", feedMarketsRowStackClassName)}
       role="group"
       aria-label={t(locale, "match.normal.mainMarket")}
       data-ui="match-markets-row"
@@ -45,6 +51,7 @@ export function EventMarketsRow({
         className={cn(
           "grid w-[13.125rem] grid-cols-3 items-center gap-1.5 border-l border-border-list py-1.5 pl-2.5",
           extended && "pr-2.5",
+          feedMainMarketStackClassName,
         )}
       >
         {mainMarket.outcomes.map((outcome) =>
@@ -67,7 +74,12 @@ export function EventMarketsRow({
       </div>
       {extended ? (
         <>
-          <div className="grid w-[13.125rem] grid-cols-3 items-center gap-1.5 border-l border-border-list px-2 py-1.5">
+          <div
+            className={cn(
+              "grid w-[13.125rem] grid-cols-3 items-center gap-1.5 border-l border-border-list px-2 py-1.5",
+              feedDoubleChanceGroupClassName,
+            )}
+          >
             {DC_SLOT_IDS.map((slotId) => {
               const outcome = dcById.get(slotId);
               if (!outcome || outcome.odds == null) {
@@ -88,7 +100,12 @@ export function EventMarketsRow({
               );
             })}
           </div>
-          <div className="flex w-[4.625rem] items-stretch justify-center border-l border-border-list">
+          <div
+            className={cn(
+              "flex shrink-0 items-stretch justify-center border-l border-border-list",
+              feedMoreMarketsWidthClassName,
+            )}
+          >
             {event.extraMarketsCount != null && event.extraMarketsCount > 0 ? (
               <MatchMoreMarkets
                 locale={locale}
