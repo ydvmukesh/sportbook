@@ -54,6 +54,7 @@
      ===================================================== */
 
   --palette-navy-text: #1d4268; /* TEXT — Primary body copy (--color-text-primary); SHADOW — champ-head stuck tint source */
+  --palette-scoreboard-edge: #132b44; /* SURFACE — Event scoreboard radial-gradient outer edge */
   --palette-label-navy: #224f7c; /* TEXT — Sidebar section labels, odds values (--color-sidebar-menu-section-label) */
   --palette-toggle-text: #a1bcd4; /* TEXT — Collapse/flush tab idle labels (--color-nav-toggle-text) */
 

@@ -4,10 +4,10 @@ import {
   IconBallFootball,
   IconChevronRight,
   IconHome,
-  IconSearch,
   IconTrophy,
 } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { SbSearchInput } from "@/components/ui/sb-search-input";
 import { cn } from "@/lib/cn";
 export type MatchDashboardToolbarHeadTab = {
   id: string;
@@ -71,20 +71,12 @@ export function MatchDashboardToolbarHead({
           </SbTooltip>
         ))}
       </div>
-      <label className="relative hidden min-w-0 shrink-0 lg:block">
-        <span className="sr-only">{searchAriaLabel}</span>
-        <input
-          type="search"
-          readOnly
-          placeholder={searchPlaceholder}
-          className="h-[1.75rem] w-[11.875rem] max-w-full rounded-md border border-white/15 bg-primary-hover pr-8 pl-2.5 text-sm text-text-on-nav placeholder:text-nav-toggle-text focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta"
-        />
-        <IconSearch
-          className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-text-on-nav"
-          stroke={2}
-          aria-hidden
-        />
-      </label>
+      <SbSearchInput
+        readOnly
+        placeholder={searchPlaceholder}
+        ariaLabel={searchAriaLabel}
+        className="hidden lg:block"
+      />
     </div>
   );
 }

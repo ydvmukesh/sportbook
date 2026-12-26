@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import {
   IconBrandYoutube,
@@ -115,9 +116,8 @@ export function EventRow({
               onTogglePin={onTogglePin ? () => onTogglePin(event.id) : undefined}
             />
             <div className="flex min-w-0 flex-1 items-center gap-2">
-              <a
+              <Link
                 href={eventHref}
-                onClick={(e) => e.preventDefault()}
                 className="group/match flex min-w-0 flex-1 flex-col gap-0.5 overflow-hidden no-underline"
               >
                 <div className={teamLineClass}>
@@ -162,7 +162,7 @@ export function EventRow({
                     </span>
                   ) : null}
                 </div>
-              </a>
+              </Link>
               {event.scoreSummary ? (
                 <div className={cn("flex shrink-0 flex-col gap-0.5 whitespace-nowrap border-l border-border-list pl-2 text-right text-sm font-normal text-text-primary tabular-nums", feedScoreSummaryClassName)}>
                   <div className="flex items-center justify-end gap-2 leading-[1.25]">

@@ -1,44 +1,44 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
+  IconBell,
   IconChevronDown,
   IconChevronsDown,
   IconChevronsUp,
   IconChevronUp,
-  IconInfoCircleFilled,
-  IconLockFilled,
-  IconPinFilled,
-  IconSearch,
+  IconSettings,
+  IconX,
 } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
+import {
+  MarketGroupCard,
+  type MarketGroupCardData,
+} from "@/components/dashboard/market-group-card";
+import { EventMarketsDrawerSkeleton } from "@/components/dashboard/live-match-detail-skeleton";
+import { SbButton } from "@/components/ui/sb-button";
+import { SbCheckbox } from "@/components/ui/sb-checkbox";
+import { SbModal } from "@/components/ui/sb-modal";
 import { SbScrollArea } from "@/components/ui/sb-scroll-area";
+import { SbSearchInput } from "@/components/ui/sb-search-input";
+import { ToolbarDropdown } from "@/components/ui/toolbar-dropdown";
 import { cn } from "@/lib/cn";
-import { formatDisplayOdds } from "@/lib/format-display-odds";
 import { t } from "@/lib/i18n";
 import {
+  getServerSelectedPeriod,
   readMarketsDrawerState,
+  readSelectedPeriod,
+  subscribeSelectedPeriod,
   writeMarketsDrawerState,
+  writeSelectedPeriod,
   type PersistedMarketsDrawerState,
 } from "@/lib/markets-drawer-storage";
 import type { Locale, SportEvent } from "@/types/sportbook";
 
-type DrawerOutcome = {
-  id: string;
-  label: string;
-  odds: number;
-  highlighted?: boolean;
-  locked?: boolean;
-};
-
-type DrawerMarketGroup = {
-  id: string;
-  title: string;
+type DrawerMarketGroup = MarketGroupCardData & {
   category: "main" | "innings";
-  columns?: 2 | 3;
-  hasInfo?: boolean;
-  outcomes: DrawerOutcome[];
+  quickCategory?: "overs" | "deliveries" | "wickets";
 };
 
 const CORE_MARKETS: DrawerMarketGroup[] = [
@@ -49,9 +49,9 @@ const CORE_MARKETS: DrawerMarketGroup[] = [
     columns: 3,
     hasInfo: true,
     outcomes: [
-      { id: "w1", label: "W1", odds: 1.28 },
+      { id: "w1", label: "W1", odds: 1.28, trend: "down" },
       { id: "x", label: "X", odds: 50 },
-      { id: "w2", label: "W2", odds: 3.81 },
+      { id: "w2", label: "W2", odds: 3.81, trend: "up" },
     ],
   },
   {
@@ -152,6 +152,7 @@ const QUICK_EVENTS_MARKETS: DrawerMarketGroup[] = [
     id: "qe-over-runs",
     title: "Over, Total Runs Team 1. Quick events",
     category: "innings",
+    quickCategory: "overs",
     columns: 2,
     hasInfo: true,
     outcomes: [
@@ -165,10 +166,11 @@ const QUICK_EVENTS_MARKETS: DrawerMarketGroup[] = [
     id: "qe-delivery",
     title: "Over, Delivery, Total Runs Team 1. Quick events",
     category: "innings",
+    quickCategory: "deliveries",
     columns: 2,
     outcomes: [
-      { id: "qe-d1o", label: "25 - Over, 1 - Delivery, Over 0.5", odds: 1.64 },
-      { id: "qe-d1u", label: "25 - Over, 1 - Delivery, Under 0.5", odds: 2.08 },
+      { id: "qe-d1o", label: "25 - Over, 1 - Delivery, Over 0.5", odds: 1.64, locked: true },
+      { id: "qe-d1u", label: "25 - Over, 1 - Delivery, Under 0.5", odds: 2.08, locked: true },
       { id: "qe-d2o", label: "25 - Over, 2 - Delivery, Over 3.5", odds: 6.2 },
       { id: "qe-d2u", label: "25 - Over, 2 - Delivery, Under 3.5", odds: 1.08 },
     ],
@@ -177,6 +179,7 @@ const QUICK_EVENTS_MARKETS: DrawerMarketGroup[] = [
     id: "qe-extras",
     title: "Team 1, Extras In Over. Quick events",
     category: "innings",
+    quickCategory: "deliveries",
     columns: 2,
     outcomes: [
       { id: "qe-ex-y", label: "Extras In Over 26 - Yes", odds: 4 },
@@ -187,6 +190,7 @@ const QUICK_EVENTS_MARKETS: DrawerMarketGroup[] = [
     id: "qe-each-over",
     title: "Overs Interval. Team 1 Total Runs In Each Over. Quick events",
     category: "innings",
+    quickCategory: "overs",
     columns: 2,
     outcomes: [
       { id: "qe-eo-o", label: "Overs 25-26. Over 3.5 - Yes", odds: 2.025 },
@@ -262,7 +266,7 @@ const STATS_MARKETS: DrawerMarketGroup[] = [
     id: "stats-dismissal-6way",
     title: "Team 1, Method Of Next Batsman Dismissal (6Way). Stats",
     category: "innings",
-    columns: 2,
+    columns: 1,
     outcomes: [
       { id: "st-c", label: "Caught, Wicket 4", odds: 1.38 },
       { id: "st-ro", label: "Run Out, Wicket 4", odds: 26 },
@@ -303,12 +307,18 @@ const STATS_MARKETS: DrawerMarketGroup[] = [
   },
 ];
 
-type MarketTab = "all" | "main" | "innings";
+type MarketTab = "all" | "main" | "innings" | "overs" | "deliveries" | "wickets";
+
+type DrawerPeriod = "regular" | "quick" | "stats";
 
 type EventMarketsDrawerProps = {
   locale: Locale;
   event: SportEvent;
   hideSubSections?: boolean;
+  variant?: "drawer" | "detail";
+  period?: DrawerPeriod;
+  onPeriodChange?: (period: DrawerPeriod) => void;
+  isLoading?: boolean;
 };
 
 function readPersistedDrawerState(): PersistedMarketsDrawerState {
@@ -327,7 +337,12 @@ export function EventMarketsDrawer({
   locale,
   event,
   hideSubSections = false,
+  variant = "drawer",
+  period,
+  onPeriodChange,
+  isLoading = false,
 }: EventMarketsDrawerProps) {
+  const isDetail = variant === "detail";
   const { addSelection, selections } = useBetSlip();
   const [activeTab, setActiveTab] = useState<MarketTab>("all");
   const [searchOpen, setSearchOpen] = useState(false);
@@ -344,6 +359,57 @@ export function EventMarketsDrawer({
   const [statsOpen, setStatsOpen] = useState<boolean>(
     () => readPersistedDrawerState().statsOpen,
   );
+  const [periodOpen, setPeriodOpen] = useState(false);
+  const persistedPeriod = useSyncExternalStore(
+    subscribeSelectedPeriod,
+    readSelectedPeriod,
+    getServerSelectedPeriod,
+  );
+  const selectedPeriod = period ?? persistedPeriod;
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [detailColumns, setDetailColumns] = useState<1 | 2>(2);
+  const [draftColumns, setDraftColumns] = useState<1 | 2>(2);
+  const [notificationOpen, setNotificationOpen] = useState(false);
+  const [matchDetailsEnabled, setMatchDetailsEnabled] = useState(false);
+  const [scoreNotification, setScoreNotification] = useState(false);
+  const [authErrorOpen, setAuthErrorOpen] = useState(false);
+  const periodRef = useRef<HTMLDivElement>(null);
+  const settingsRef = useRef<HTMLDivElement>(null);
+  const notificationRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!periodOpen && !settingsOpen && !notificationOpen && !authErrorOpen) return;
+    const handleOutside = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (periodOpen && periodRef.current && !periodRef.current.contains(target)) {
+        setPeriodOpen(false);
+      }
+      if (settingsOpen && settingsRef.current && !settingsRef.current.contains(target)) {
+        setSettingsOpen(false);
+      }
+      if (
+        notificationOpen &&
+        notificationRef.current &&
+        !notificationRef.current.contains(target)
+      ) {
+        setNotificationOpen(false);
+      }
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setPeriodOpen(false);
+        setSettingsOpen(false);
+        setNotificationOpen(false);
+        setAuthErrorOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, [periodOpen, settingsOpen, notificationOpen, authErrorOpen]);
 
   useEffect(() => {
     writeMarketsDrawerState({
@@ -383,7 +449,13 @@ export function EventMarketsDrawer({
   const filterGroups = (groups: DrawerMarketGroup[]) => {
     const q = searchQuery.trim().toLowerCase();
     return [...groups]
-      .filter((g) => (activeTab === "all" ? true : g.category === activeTab))
+      .filter((g) => {
+        if (activeTab === "all") return true;
+        if (activeTab === "main" || activeTab === "innings") {
+          return g.category === activeTab;
+        }
+        return (g.quickCategory ?? "overs") === activeTab;
+      })
       .filter((g) =>
         !q
           ? true
@@ -398,131 +470,44 @@ export function EventMarketsDrawer({
       });
   };
 
-  const renderMarketCard = (group: DrawerMarketGroup) => {
-    const isCollapsed = Boolean(collapsedGroups[group.id]);
-    const isPinned = pinnedGroups.includes(group.id);
-    const colsClass = group.columns === 3 ? "grid-cols-3" : "grid-cols-2";
+  const selectedIds = new Set(selections.map((s) => s.id));
 
-    return (
-      <div
-        key={group.id}
-        className="overflow-hidden rounded-lg bg-champ-head"
-      >
-        <div className="flex h-8 items-center justify-between gap-2 px-2.5">
-          <div className="flex min-w-0 items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => togglePinGroup(group.id)}
-              aria-label={t(locale, "match.normal.pin")}
-              className={cn(
-                "inline-flex cursor-pointer items-center justify-center border-0 bg-transparent p-0 transition-colors",
-                isPinned
-                  ? "text-nav-mid"
-                  : "text-scrollbar-thumb-hover hover:text-nav-mid",
-              )}
-            >
-              <IconPinFilled
-                className={cn("size-3.5 transition-transform", isPinned && "-rotate-90")}
-                aria-hidden
-              />
-            </button>
-            <span className="truncate text-sm font-medium text-text-primary">
-              {group.title}
-            </span>
-            {group.hasInfo ? (
-              <IconInfoCircleFilled
-                className="size-3.5 shrink-0 text-scrollbar-thumb-hover"
-                aria-hidden
-              />
-            ) : null}
-          </div>
-          <button
-            type="button"
-            onClick={() => toggleGroupCollapse(group.id)}
-            aria-expanded={!isCollapsed}
-            className="inline-flex cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-nav-mid"
-          >
-            {isCollapsed ? (
-              <IconChevronDown className="size-4" stroke={2} aria-hidden />
-            ) : (
-              <IconChevronUp className="size-4" stroke={2} aria-hidden />
-            )}
-          </button>
-        </div>
-        {!isCollapsed ? (
-          <div className={cn("grid gap-1 px-1 pb-1", colsClass)}>
-            {group.outcomes.map((outcome) => {
-              const selId = `${event.id}-${group.id}-${outcome.id}`;
-              const isSelected = selections.some((s) => s.id === selId);
-              return (
-                <button
-                  key={outcome.id}
-                  type="button"
-                  disabled={outcome.locked}
-                  aria-pressed={isSelected}
-                  onClick={() => {
-                    if (outcome.locked) return;
-                    addSelection({
-                      id: selId,
-                      eventId: event.id,
-                      homeNameKey: event.home.nameKey,
-                      awayNameKey: event.away.nameKey,
-                      outcomeLabelKey: "outcome.normal.w1",
-                      odds: outcome.odds,
-                      isLive: event.isLive,
-                      scoreText: event.scoreText
-                        ? `${event.scoreText.home}`
-                        : undefined,
-                    });
-                  }}
-                  className={cn(
-                    "flex items-center justify-between gap-2 rounded-md border-0 px-2.5 py-1.5 text-sm transition-colors",
-                    outcome.locked
-                      ? "cursor-not-allowed bg-surface-main/75 text-scrollbar-thumb-hover"
-                      : isSelected
-                        ? "cursor-pointer bg-market-toggle-hover text-odds-value"
-                        : outcome.highlighted
-                          ? "cursor-pointer bg-market-highlight hover:bg-market-toggle-hover"
-                          : "cursor-pointer bg-surface-main hover:bg-market-toggle-hover",
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "inline-flex min-w-0 items-center gap-1.5 text-left",
-                      outcome.locked
-                        ? "text-scrollbar-thumb-hover"
-                        : "text-text-primary",
-                    )}
-                  >
-                    {outcome.locked ? (
-                      <IconLockFilled
-                        className="size-3.5 shrink-0 text-scrollbar-thumb-hover"
-                        aria-hidden
-                      />
-                    ) : null}
-                    <span className="truncate">{outcome.label}</span>
-                  </span>
-                  <span
-                    className={cn(
-                      "shrink-0 tabular-nums",
-                      outcome.locked
-                        ? "font-medium text-scrollbar-thumb-hover"
-                        : "font-semibold text-odds-value",
-                    )}
-                  >
-                    {formatDisplayOdds(outcome.odds)}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        ) : null}
-      </div>
-    );
-  };
+  if (isLoading) {
+    return <EventMarketsDrawerSkeleton variant={variant} />;
+  }
+
+  const renderMarketCard = (group: DrawerMarketGroup) => (
+    <MarketGroupCard
+      key={group.id}
+      locale={locale}
+      group={
+        group.id === "1x2"
+          ? { ...group, infoTooltip: t(locale, "match.normal.market1x2Info") }
+          : group
+      }
+      eventId={event.id}
+      isPinned={pinnedGroups.includes(group.id)}
+      isCollapsed={Boolean(collapsedGroups[group.id])}
+      selectedIds={selectedIds}
+      onTogglePin={togglePinGroup}
+      onToggleCollapse={toggleGroupCollapse}
+      onSelectOutcome={(groupId, outcome) => {
+        addSelection({
+          id: `${event.id}-${groupId}-${outcome.id}`,
+          eventId: event.id,
+          homeNameKey: event.home.nameKey,
+          awayNameKey: event.away.nameKey,
+          outcomeLabelKey: "outcome.normal.w1",
+          odds: outcome.odds,
+          isLive: event.isLive,
+          scoreText: event.scoreText ? `${event.scoreText.home}` : undefined,
+        });
+      }}
+    />
+  );
 
   const renderColumns = (groups: DrawerMarketGroup[], extraClass?: string) => {
-    if (groups.length <= 1) {
+    if ((isDetail && detailColumns === 1) || groups.length <= 1) {
       return (
         <div className={cn("flex flex-col gap-2", extraClass)}>
           {groups.map(renderMarketCard)}
@@ -539,150 +524,497 @@ export function EventMarketsDrawer({
     );
   };
 
-  const visibleCore = filterGroups(CORE_MARKETS);
+  const primarySourceGroups =
+    isDetail && selectedPeriod === "quick"
+      ? QUICK_EVENTS_MARKETS
+      : isDetail && selectedPeriod === "stats"
+        ? STATS_MARKETS
+        : CORE_MARKETS;
+  const visiblePrimary = filterGroups(primarySourceGroups);
   const visibleQuick = filterGroups(QUICK_EVENTS_MARKETS);
   const visibleStats = filterGroups(STATS_MARKETS);
 
-  const mainCount = CORE_MARKETS.filter((g) => g.category === "main").length;
-  const inningsCount = CORE_MARKETS.filter((g) => g.category === "innings").length;
+  const mainCount = primarySourceGroups.filter((g) => g.category === "main").length;
+  const inningsCount = primarySourceGroups.filter((g) => g.category === "innings").length;
+  const oversCount = primarySourceGroups.filter(
+    (g) => (g.quickCategory ?? "overs") === "overs",
+  ).length;
+  const deliveriesCount = primarySourceGroups.filter(
+    (g) => g.quickCategory === "deliveries",
+  ).length;
+  const wicketsCount = primarySourceGroups.filter(
+    (g) => g.quickCategory === "wickets",
+  ).length;
+
+  const marketTabs =
+    isDetail && selectedPeriod === "quick"
+      ? ([
+          {
+            id: "all" as const,
+            label: `${t(locale, "match.normal.allMarketsTab")} (${primarySourceGroups.length})`,
+          },
+          {
+            id: "overs" as const,
+            label: `${t(locale, "match.normal.oversTab")} (${oversCount})`,
+          },
+          {
+            id: "deliveries" as const,
+            label: `${t(locale, "match.normal.deliveriesTab")} (${deliveriesCount})`,
+          },
+          {
+            id: "wickets" as const,
+            label: `${t(locale, "match.normal.wicketsTab")} (${wicketsCount})`,
+          },
+        ] as const)
+      : ([
+          {
+            id: "all" as const,
+            label: `${t(locale, "match.normal.allMarketsTab")} (${primarySourceGroups.length})`,
+          },
+          {
+            id: "main" as const,
+            label: `${t(locale, "match.normal.mainMarketsTab")} (${mainCount})`,
+          },
+          {
+            id: "innings" as const,
+            label: `${t(locale, "match.normal.inningsTab")} (${inningsCount})`,
+          },
+        ] as const);
+
+  const periodOptions = [
+    { id: "regular" as const, label: t(locale, "match.normal.regularTime") },
+    { id: "quick" as const, label: t(locale, "match.normal.subGameQuickEvents") },
+    { id: "stats" as const, label: t(locale, "match.normal.subGameStats") },
+  ];
+  const activePeriodLabel =
+    periodOptions.find((opt) => opt.id === selectedPeriod)?.label ??
+    t(locale, "match.normal.regularTime");
+
+  const subSectionsNode = !hideSubSections
+    ? (
+      [
+        {
+          id: "quick",
+          label: t(locale, "match.normal.subGameQuickEvents"),
+          open: quickEventsOpen,
+          onToggle: () => setQuickEventsOpen((prev) => !prev),
+          groups: visibleQuick,
+        },
+        {
+          id: "stats",
+          label: t(locale, "match.normal.subGameStats"),
+          open: statsOpen,
+          onToggle: () => setStatsOpen((prev) => !prev),
+          groups: visibleStats,
+        },
+      ] as const
+    )
+      .filter((section) => section.groups.length > 0)
+      .map((section) => (
+        <div key={section.id} className="overflow-hidden rounded-md">
+          <button
+            type="button"
+            aria-expanded={section.open}
+            onClick={section.onToggle}
+            className="group flex h-8 w-full cursor-pointer items-center justify-between border-0 bg-nav-mid pl-3 pr-0 text-md font-medium text-text-on-nav transition-colors"
+          >
+            <span>{section.label}</span>
+            <span className="flex h-full w-9 items-center justify-center border-l border-dashboard-chrome-fg/15 transition-colors group-hover:bg-button-primary-hover">
+              {section.open ? (
+                <IconChevronsUp className="size-4" stroke={2} aria-hidden />
+              ) : (
+                <IconChevronsDown className="size-4" stroke={2} aria-hidden />
+              )}
+            </span>
+          </button>
+          {section.open ? renderColumns(section.groups, "pt-2") : null}
+        </div>
+      ))
+    : null;
 
   return (
     <div
       data-ui="match-markets-drawer"
-      className="border-b border-border-list bg-border-list"
+      className={cn(
+        "bg-border-list",
+        isDetail ? "rounded-lg" : "border-b border-border-list",
+      )}
     >
-      <div className="flex min-h-[2.5rem] items-stretch justify-between gap-2 bg-nav-mid pl-3 pr-0 text-text-on-nav border-black/50 border-t-1">
-          <div className="flex items-start gap-4">
-            {(
-              [
-                {
-                  id: "all" as const,
-                  label: `${t(locale, "match.normal.allMarketsTab")} (${CORE_MARKETS.length})`,
-                },
-                {
-                  id: "main" as const,
-                  label: `${t(locale, "match.normal.mainMarketsTab")} (${mainCount})`,
-                },
-                {
-                  id: "innings" as const,
-                  label: `${t(locale, "match.normal.inningsTab")} (${inningsCount})`,
-                },
-              ]
-            ).map((tab) => (
+      <div
+        className={cn(
+          "flex min-h-[2.25rem] items-stretch justify-between gap-2 bg-nav-mid pl-3 pr-0 text-text-on-nav",
+          isDetail ? "rounded-t-lg" : "border-t border-black/50",
+        )}
+      >
+        <div className="flex items-start gap-4">
+          {isDetail ? (
+            <div ref={periodRef} className="relative flex h-full items-stretch">
               <button
-                key={tab.id}
                 type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={cn(
-                  "cursor-pointer border-0 border-b-2 bg-transparent py-2 text-md font-medium transition-colors",
-                  activeTab === tab.id
-                    ? "border-accent-cta text-text-on-nav"
-                    : "border-transparent text-nav-toggle-text hover:text-text-on-nav",
+                aria-expanded={periodOpen}
+                aria-haspopup="listbox"
+                onClick={() => {
+                  setSettingsOpen(false);
+                  setNotificationOpen(false);
+                  setPeriodOpen((prev) => !prev);
+                }}
+                className="flex h-full min-w-[10.5rem] cursor-pointer items-center justify-between gap-2 border-0 border-r border-white/15 bg-transparent pr-3 text-md font-normal text-text-on-nav"
+              >
+                <span>{activePeriodLabel}</span>
+                {periodOpen ? (
+                  <IconChevronUp className="size-3.5 shrink-0" stroke={2} aria-hidden />
+                ) : (
+                  <IconChevronDown className="size-3.5 shrink-0" stroke={2} aria-hidden />
                 )}
-              >
-                {tab.label}
               </button>
-            ))}
-          </div>
-          <div className="flex items-stretch">
-            <div className="flex items-center gap-2 pr-2.5">
-              {searchOpen ? (
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={t(locale, "match.normal.searchMarketsPlaceholder")}
-                  className="h-6 w-40 rounded border-0 bg-surface-main px-2 text-sm text-text-primary outline-none"
-                />
+              {periodOpen ? (
+                <ToolbarDropdown
+                  placement="below"
+                  maxHeightRem={12}
+                  align="left"
+                  showArrow={false}
+                  dataUi="period-selector-dropdown"
+                  className="w-44 overflow-hidden p-0"
+                >
+                  <div role="listbox" aria-label={activePeriodLabel} className="flex flex-col">
+                    {periodOptions.map((opt) => {
+                      const active = selectedPeriod === opt.id;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          role="option"
+                          aria-selected={active}
+                          onClick={() => {
+                            if (onPeriodChange) {
+                              onPeriodChange(opt.id);
+                            } else {
+                              writeSelectedPeriod(opt.id);
+                            }
+                            setActiveTab("all");
+                            setPeriodOpen(false);
+                          }}
+                          className={cn(
+                            "h-control w-full cursor-pointer border-0 border-b border-border-list px-3 text-left text-md font-normal transition-colors last:border-b-0",
+                            active
+                              ? "bg-sidebar-row-active text-nav-mid"
+                              : "bg-white text-nav-mid hover:bg-champ-head",
+                          )}
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </ToolbarDropdown>
               ) : null}
-              <button
-                type="button"
-                aria-label={t(locale, "match.normal.searchMarketsPlaceholder")}
-                onClick={() => setSearchOpen((prev) => !prev)}
-                className="inline-flex size-7 cursor-pointer items-center justify-center rounded-md border-0 bg-page/50 text-text-on-nav transition-colors hover:bg-page/75"
-              >
-                <IconSearch className="size-4" stroke={2} aria-hidden />
-              </button>
             </div>
-            <SbTooltip
-              content={
+          ) : null}
+          {marketTabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={cn(
+                "cursor-pointer border-0 border-b-2 bg-transparent py-2 text-md font-medium transition-colors",
+                activeTab === tab.id
+                  ? "border-accent-cta text-text-on-nav"
+                  : "border-transparent text-nav-toggle-text hover:text-text-on-nav",
+              )}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+        <div className="flex items-stretch">
+          <div className="flex items-center gap-2 pr-2.5">
+            {isDetail && selectedPeriod === "regular" ? (
+              <div ref={notificationRef} className="relative">
+                  <SbTooltip
+                    content={t(locale, "match.normal.notificationSettings")}
+                    side="top"
+                    disableTooltip={notificationOpen}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={notificationOpen}
+                      aria-label={t(locale, "match.normal.notificationSettings")}
+                      onClick={() => {
+                        setPeriodOpen(false);
+                        setSettingsOpen(false);
+                        setNotificationOpen((prev) => !prev);
+                      }}
+                      className={cn(
+                        "inline-flex h-7 cursor-pointer items-center gap-0.5 rounded-md border-0 px-1.5 transition-colors",
+                        notificationOpen
+                          ? "bg-champ-head text-nav-mid"
+                          : "bg-transparent text-text-on-nav/80 hover:bg-champ-head hover:text-nav-mid",
+                      )}
+                    >
+                      <IconBell className="size-4" stroke={1.75} aria-hidden />
+                      {notificationOpen ? (
+                        <IconChevronUp className="size-3" stroke={2} aria-hidden />
+                      ) : (
+                        <IconChevronDown className="size-3" stroke={2} aria-hidden />
+                      )}
+                    </button>
+                  </SbTooltip>
+                  {notificationOpen ? (
+                    <ToolbarDropdown
+                      placement="below"
+                      maxHeightRem={14}
+                      align="right"
+                      showArrow
+                      dataUi="notification-settings-dropdown"
+                      className="w-64 p-3"
+                    >
+                      <div className="flex flex-col gap-3">
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="text-sm font-normal uppercase text-nav-mid">
+                            {t(locale, "match.normal.matchDetails")}
+                          </span>
+                          <button
+                            type="button"
+                            role="switch"
+                            aria-checked={matchDetailsEnabled}
+                            aria-label={t(locale, "match.normal.matchDetails")}
+                            onClick={() => setMatchDetailsEnabled((prev) => !prev)}
+                            className={cn(
+                              "inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-0 p-0.5 transition-colors",
+                              matchDetailsEnabled ? "bg-accent-cta" : "bg-sidebar-row-active",
+                            )}
+                          >
+                            <span
+                              aria-hidden
+                              className={cn(
+                                "size-4 rounded-full transition-transform",
+                                matchDetailsEnabled
+                                  ? "translate-x-4 bg-white"
+                                  : "translate-x-0 bg-nav-mid/60",
+                              )}
+                            />
+                          </button>
+                        </div>
+                        <SbCheckbox
+                          checked={scoreNotification}
+                          onChange={setScoreNotification}
+                        >
+                          {t(locale, "match.normal.score")}
+                        </SbCheckbox>
+                        <div className="grid grid-cols-2 gap-2">
+                          <button
+                            type="button"
+                            disabled={!matchDetailsEnabled && !scoreNotification}
+                            onClick={() => {
+                              setNotificationOpen(false);
+                              setAuthErrorOpen(true);
+                            }}
+                            className="h-control cursor-pointer rounded-md border-0 bg-accent-cta text-md font-medium uppercase text-text-on-nav transition-colors hover:bg-registration-submit-hover disabled:cursor-not-allowed disabled:opacity-60"
+                          >
+                            {t(locale, "common.normal.save")}
+                          </button>
+                          <button
+                            type="button"
+                            disabled={!matchDetailsEnabled && !scoreNotification}
+                            onClick={() => {
+                              setMatchDetailsEnabled(false);
+                              setScoreNotification(false);
+                            }}
+                            className="h-control cursor-pointer rounded-md border-0 bg-sidebar-row-active text-md font-medium uppercase text-nav-mid transition-colors hover:bg-champ-head disabled:cursor-not-allowed disabled:opacity-60"
+                          >
+                            {t(locale, "common.normal.clear")}
+                          </button>
+                        </div>
+                      </div>
+                    </ToolbarDropdown>
+                  ) : null}
+                </div>
+            ) : null}
+            {isDetail ? (
+                <div ref={settingsRef} className="relative">
+                  <SbTooltip
+                    content={t(locale, "match.normal.marketSettings")}
+                    side="top"
+                    disableTooltip={settingsOpen}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={settingsOpen}
+                      aria-label={t(locale, "match.normal.marketSettings")}
+                      onClick={() => {
+                        setPeriodOpen(false);
+                        setNotificationOpen(false);
+                        setDraftColumns(detailColumns);
+                        setSettingsOpen((prev) => !prev);
+                      }}
+                      className={cn(
+                        "inline-flex h-7 cursor-pointer items-center gap-0.5 rounded-md border-0 px-1.5 transition-colors",
+                        settingsOpen
+                          ? "bg-champ-head text-nav-mid"
+                          : "bg-transparent text-text-on-nav/80 hover:bg-champ-head hover:text-nav-mid",
+                      )}
+                    >
+                      <IconSettings className="size-4" stroke={1.75} aria-hidden />
+                      {settingsOpen ? (
+                        <IconChevronUp className="size-3" stroke={2} aria-hidden />
+                      ) : (
+                        <IconChevronDown className="size-3" stroke={2} aria-hidden />
+                      )}
+                    </button>
+                  </SbTooltip>
+                  {settingsOpen ? (
+                    <ToolbarDropdown
+                      placement="below"
+                      maxHeightRem={12}
+                      align="right"
+                      showArrow
+                      dataUi="market-settings-dropdown"
+                      className="p-2.5"
+                    >
+                      <div className="flex flex-col gap-2">
+                        <span className="text-sm font-normal uppercase text-nav-mid">
+                          {t(locale, "match.normal.numberOfColumns")}
+                        </span>
+                        <div className="grid grid-cols-2 overflow-hidden rounded-md border border-border-list">
+                          {(
+                            [
+                              { value: 1 as const, label: t(locale, "match.normal.columnsOne") },
+                              { value: 2 as const, label: t(locale, "match.normal.columnsTwo") },
+                            ]
+                          ).map((opt) => {
+                            const active = draftColumns === opt.value;
+                            return (
+                              <button
+                                key={opt.value}
+                                type="button"
+                                aria-pressed={active}
+                                onClick={() => setDraftColumns(opt.value)}
+                                className={cn(
+                                  "h-control cursor-pointer border-0 text-md font-medium transition-colors",
+                                  active
+                                    ? "bg-nav-mid text-text-on-nav"
+                                    : "bg-sidebar-row-active text-nav-mid hover:bg-champ-head",
+                                )}
+                              >
+                                {opt.label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setDetailColumns(draftColumns);
+                            setSettingsOpen(false);
+                          }}
+                          className="h-control w-full cursor-pointer rounded-md border-0 bg-accent-cta text-md font-medium uppercase text-text-on-nav transition-colors hover:bg-registration-submit-hover"
+                        >
+                          {t(locale, "common.normal.save")}
+                        </button>
+                      </div>
+                    </ToolbarDropdown>
+                  ) : null}
+                </div>
+            ) : null}
+            <SbSearchInput
+              collapsible
+              open={searchOpen}
+              onOpenChange={setSearchOpen}
+              value={searchQuery}
+              onChange={setSearchQuery}
+              placeholder={t(locale, "match.normal.searchMarketsPlaceholder")}
+              ariaLabel={t(locale, "match.normal.searchMarketsPlaceholder")}
+              inputClassName="w-40"
+            />
+          </div>
+          <SbTooltip
+            content={
+              allCollapsed
+                ? t(locale, "match.normal.expandAllMarkets")
+                : t(locale, "match.normal.collapseAllMarkets")
+            }
+          >
+            <button
+              type="button"
+              aria-label={
                 allCollapsed
                   ? t(locale, "match.normal.expandAllMarkets")
                   : t(locale, "match.normal.collapseAllMarkets")
               }
+              onClick={handleToggleAll}
+              className={cn(
+                "inline-flex w-10 cursor-pointer items-center justify-center border-0 border-l border-dashboard-chrome-fg/15 bg-transparent text-text-on-nav transition-colors hover:bg-button-primary-hover",
+                isDetail && "rounded-tr-lg",
+              )}
             >
-              <button
-                type="button"
-                aria-label={
-                  allCollapsed
-                    ? t(locale, "match.normal.expandAllMarkets")
-                    : t(locale, "match.normal.collapseAllMarkets")
-                }
-                onClick={handleToggleAll}
-                className="inline-flex w-10 cursor-pointer items-center justify-center border-0 border-l border-dashboard-chrome-fg/15 bg-transparent text-text-on-nav transition-colors hover:bg-button-primary-hover"
-              >
-                {allCollapsed ? (
-                  <IconChevronsDown className="size-5" stroke={2} aria-hidden />
-                ) : (
-                  <IconChevronsUp className="size-5" stroke={2} aria-hidden />
-                )}
-              </button>
-            </SbTooltip>
-          </div>
+              {allCollapsed ? (
+                <IconChevronsDown className="size-5" stroke={2} aria-hidden />
+              ) : (
+                <IconChevronsUp className="size-5" stroke={2} aria-hidden />
+              )}
+            </button>
+          </SbTooltip>
         </div>
+      </div>
 
-      <div className="flex flex-col gap-2.5 p-2.5">
+      {isDetail ? (
         <SbScrollArea
           type="auto"
-          className="max-h-[53.125rem]"
+          className="max-h-[53.125rem] rounded-b-lg"
           scrollbarClassName="bg-champ-head"
           thumbClassName="bg-scrollbar-thumb-hover hover:bg-nav-mid"
         >
-          {renderColumns(visibleCore)}
+          <div className="flex flex-col gap-2 p-2">
+            {renderColumns(visiblePrimary)}
+            {selectedPeriod === "regular" ? subSectionsNode : null}
+          </div>
         </SbScrollArea>
-
-          {!hideSubSections ? (
-            <>
-              <div className="overflow-hidden rounded-md">
-                <button
-                  type="button"
-                  aria-expanded={quickEventsOpen}
-                  onClick={() => setQuickEventsOpen((prev) => !prev)}
-                  className="group flex h-8 w-full cursor-pointer items-center justify-between border-0 bg-nav-mid pl-3 pr-0 text-md font-medium text-text-on-nav transition-colors"
-                >
-                  <span>{t(locale, "match.normal.subGameQuickEvents")}</span>
-                  <span className="flex h-full w-9 items-center justify-center border-l border-dashboard-chrome-fg/15 transition-colors group-hover:bg-button-primary-hover">
-                    {quickEventsOpen ? (
-                      <IconChevronsUp className="size-4" stroke={2} aria-hidden />
-                    ) : (
-                      <IconChevronsDown className="size-4" stroke={2} aria-hidden />
-                    )}
-                  </span>
-                </button>
-                {quickEventsOpen ? renderColumns(visibleQuick, "pt-2") : null}
-              </div>
-
-              <div className="overflow-hidden rounded-md">
-                <button
-                  type="button"
-                  aria-expanded={statsOpen}
-                  onClick={() => setStatsOpen((prev) => !prev)}
-                  className="group flex h-8 w-full cursor-pointer items-center justify-between border-0 bg-nav-mid pl-3 pr-0 text-md font-medium text-text-on-nav transition-colors"
-                >
-                  <span>{t(locale, "match.normal.subGameStats")}</span>
-                  <span className="flex h-full w-9 items-center justify-center border-l border-dashboard-chrome-fg/15 transition-colors group-hover:bg-button-primary-hover">
-                    {statsOpen ? (
-                      <IconChevronsUp className="size-4" stroke={2} aria-hidden />
-                    ) : (
-                      <IconChevronsDown className="size-4" stroke={2} aria-hidden />
-                    )}
-                  </span>
-                </button>
-                {statsOpen ? renderColumns(visibleStats, "pt-2") : null}
-              </div>
-            </>
-          ) : null}
-      </div>
+      ) : (
+        <div className="flex flex-col gap-2 p-2">
+          <SbScrollArea
+            type="auto"
+            className="max-h-[53.125rem]"
+            scrollbarClassName="bg-champ-head"
+            thumbClassName="bg-scrollbar-thumb-hover hover:bg-nav-mid"
+          >
+            {renderColumns(visiblePrimary)}
+          </SbScrollArea>
+          {subSectionsNode}
         </div>
-        );
+      )}
+
+      <SbModal
+        open={authErrorOpen}
+        onClose={() => setAuthErrorOpen(false)}
+        closeLabel={t(locale, "common.normal.cancel")}
+        dataUi="notification-auth-error-dialog"
+        ariaLabelledBy="notification-auth-error-title"
+        widthClassName="w-80"
+      >
+        <span
+          aria-hidden
+          className="mb-3 flex size-16 items-center justify-center rounded-full bg-red-500 text-text-on-nav"
+        >
+          <IconX className="size-8" stroke={2.5} />
+        </span>
+        <h2
+          id="notification-auth-error-title"
+          className="m-0 text-center text-clear-modal-title font-semibold text-red-500"
+        >
+          {t(locale, "common.error.title")}
+        </h2>
+        <p className="mt-2 mb-5 text-center text-md leading-[1.35] text-modal-body">
+          {t(locale, "common.error.loginRequired")}
+        </p>
+        <SbButton
+          type="button"
+          variant="subtle"
+          className="w-full uppercase text-modal-cancel-text"
+          onClick={() => setAuthErrorOpen(false)}
+        >
+          {t(locale, "common.normal.ok")}
+        </SbButton>
+      </SbModal>
+    </div >
+  );
 }

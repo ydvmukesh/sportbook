@@ -44,7 +44,7 @@ export function computeToolbarDropdownLayout(triggerEl: HTMLElement): {
 export type ToolbarDropdownProps = {
   placement: ToolbarDropdownPlacement;
   maxHeightRem: number;
-  align?: "left" | "right";
+  align?: "left" | "center" | "right";
   showArrow?: boolean;
   header?: ReactNode;
   overlay?: ReactNode;
@@ -81,7 +81,11 @@ export function ToolbarDropdown({
       data-ui={dataUi}
       className={cn(
         "absolute z-50 w-[13.625rem] rounded-md border border-border-list bg-white text-text-primary shadow-lg",
-        align === "left" ? "left-0" : "right-0",
+        align === "left"
+          ? "left-0"
+          : align === "center"
+            ? "left-1/2 -translate-x-1/2"
+            : "right-0",
         placement === "below" ? "top-full mt-1" : "bottom-full mb-1.5",
         className,
       )}
@@ -93,7 +97,11 @@ export function ToolbarDropdown({
           aria-hidden="true"
           className={cn(
             "pointer-events-none absolute size-2.5 rotate-45 bg-white",
-            align === "left" ? "left-4" : "right-4",
+            align === "left"
+              ? "left-4"
+              : align === "center"
+                ? "left-1/2 -translate-x-1/2"
+                : "right-4",
             placement === "below"
               ? "-top-[0.3125rem] border-t border-l border-border-list"
               : "-bottom-[0.3125rem] border-r border-b border-border-list",

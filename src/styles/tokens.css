@@ -299,6 +299,23 @@
     rgb(from var(--palette-reg-link) r g b / 0.4) 0%,
     transparent 50%
   );
+  --gradient-scoreboard-backdrop: radial-gradient(
+    closest-side,
+    var(--palette-navy-text),
+    var(--palette-scoreboard-edge)
+  ) var(--palette-scoreboard-edge);
+  --gradient-scoreboard-overlay: radial-gradient(
+    closest-side,
+    rgb(from var(--palette-navy-text) r g b / 0.78),
+    rgb(from var(--palette-scoreboard-edge) r g b / 0.96)
+  );
+  --mask-scoreboard-bg: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--palette-navy-text) 25%,
+    var(--palette-navy-text) 75%,
+    transparent 100%
+  );
 
   /* INTENTIONAL_RESERVED — P3.2 hover-peek shadow; wire in left-sidebar when peek polish adopts token (DS-013) */
   --shadow-sidebar-hover-peek: rgb(from var(--palette-navy-text) r g b / 1) -0.9375rem 0 0 0.625rem,

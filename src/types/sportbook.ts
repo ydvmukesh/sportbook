@@ -199,6 +199,7 @@ export type Outcome = {
 
 export type MarketGroup = {
   id: string;
+  nameKey?: string;
   outcomes: Outcome[];
 };
 

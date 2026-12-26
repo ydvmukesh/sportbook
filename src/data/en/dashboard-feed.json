@@ -380,6 +380,21 @@
                 { "id": "w1", "labelKey": "outcome.normal.w1", "odds": 1.17 },
                 { "id": "w2", "labelKey": "outcome.normal.w2", "odds": 4.65 }
               ]
+            },
+            {
+              "id": "mkt-total",
+              "nameKey": "matchDashboard.normal.total",
+              "outcomes": [
+                { "id": "over-177", "labelKey": "outcome.normal.totalOver", "odds": 1.87 },
+                { "id": "under-177", "labelKey": "outcome.normal.totalUnder", "odds": 1.87 }
+              ]
+            },
+            {
+              "id": "mkt-handicap",
+              "outcomes": [
+                { "id": "h1", "labelKey": "outcome.normal.handicap1", "odds": 1.9 },
+                { "id": "h2", "labelKey": "outcome.normal.handicap2", "odds": 1.85 }
+              ]
             }
           ],
           "extraMarketsCount": 409

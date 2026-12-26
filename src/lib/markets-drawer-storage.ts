@@ -68,3 +68,35 @@ export function writeMarketsDrawerState(state: PersistedMarketsDrawerState): voi
   if (!isValidMarketsDrawerState(state)) return;
   safeSetItem(MARKETS_DRAWER_STORAGE_KEY, JSON.stringify(state));
 }
+
+export type PersistedDrawerPeriod = "regular" | "quick" | "stats";
+
+const DETAIL_PERIOD_STORAGE_KEY = "sportbook:detail-period:v1";
+const DETAIL_PERIOD_EVENT = "sportbook:detail-period-change";
+
+export function readSelectedPeriod(): PersistedDrawerPeriod {
+  const raw = safeGetItem(DETAIL_PERIOD_STORAGE_KEY);
+  if (raw === "regular" || raw === "quick" || raw === "stats") return raw;
+  return "regular";
+}
+
+export function writeSelectedPeriod(period: PersistedDrawerPeriod): void {
+  safeSetItem(DETAIL_PERIOD_STORAGE_KEY, period);
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event(DETAIL_PERIOD_EVENT));
+  }
+}
+
+export function subscribeSelectedPeriod(onStoreChange: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("storage", onStoreChange);
+  window.addEventListener(DETAIL_PERIOD_EVENT, onStoreChange);
+  return () => {
+    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener(DETAIL_PERIOD_EVENT, onStoreChange);
+  };
+}
+
+export function getServerSelectedPeriod(): PersistedDrawerPeriod {
+  return "regular";
+}

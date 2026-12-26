@@ -19,6 +19,7 @@ import { SectionErrorBoundary } from "@/components/ui/section-error-boundary";
 import { resolveLiveRoutePage } from "@/lib/live-route-page";
 import { isSupportedLocale } from "@/lib/locale";
 import { findSportMenuMatchById } from "@/lib/sports-menu-tree";
+import { dashboardRepository } from "@/repositories/dashboard.repository";
 import { getBettingShellData } from "@/services/home-page.service";
 
 export default async function LiveCatchAllPage({
@@ -84,6 +85,57 @@ export default async function LiveCatchAllPage({
     }
 
     sportId = resolution.matchId;
+  }
+
+  if (
+    resolution.kind === "live-event-detail" &&
+    resolution.route.kind === "live-event"
+  ) {
+    const eventSegment = resolution.route.event.segment;
+    const eventKeys = [
+      resolution.route.event.id,
+      resolution.route.event.displaySlug,
+      eventSegment,
+    ].filter((k): k is string => Boolean(k));
+
+    const [feed, shell] = await Promise.all([
+      dashboardRepository.getDashboardFeed(locale),
+      getBettingShellData(locale),
+    ]);
+
+    let matchedChamp = undefined;
+    let matchedEvent = undefined;
+    for (const champ of feed.championships) {
+      const found = champ.events.find(
+        (ev) =>
+          eventKeys.includes(ev.id) ||
+          (ev.slug != null && eventKeys.includes(ev.slug)),
+      );
+      if (found) {
+        matchedChamp = champ;
+        matchedEvent = found;
+        break;
+      }
+    }
+
+    const menuMatch = findSportMenuMatchById(shell.sportsMenu, eventSegment);
+    if (!matchedEvent && !menuMatch) {
+      notFound();
+    }
+
+    return (
+      <SectionErrorBoundary locale={locale}>
+        <Suspense fallback={<LiveMatchDetailSkeleton locale={locale} />}>
+          <LiveMatchDetailView
+            locale={locale}
+            matchId={eventSegment}
+            match={menuMatch}
+            event={matchedEvent}
+            championship={matchedChamp}
+          />
+        </Suspense>
+      </SectionErrorBoundary>
+    );
   }
 
   return (

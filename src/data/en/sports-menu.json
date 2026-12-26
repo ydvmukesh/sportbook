@@ -423,7 +423,7 @@
               "matches": [
                 {
                   "id": "evt-bask-1",
-                  "sportIconToken": "sports:2",
+                  "sportIconToken": "sports:3",
                   "titleKey": "champ.normal.chinaChampionship",
                   "homeNameKey": "team.normal.beijingRoyalFighters",
                   "homeScore": "44",
@@ -443,7 +443,7 @@
               "matches": [
                 {
                   "id": "evt-bask-2",
-                  "sportIconToken": "sports:2",
+                  "sportIconToken": "sports:3",
                   "titleKey": "champ.normal.chinaChampionshipWomen",
                   "homeNameKey": "team.normal.sichuanYuandaWomen",
                   "homeScore": "50",
@@ -455,7 +455,7 @@
                 },
                 {
                   "id": "evt-bask-3",
-                  "sportIconToken": "sports:2",
+                  "sportIconToken": "sports:3",
                   "titleKey": "champ.normal.chinaChampionshipWomen",
                   "homeNameKey": "team.normal.hebeiYingliWomen",
                   "homeScore": "39",
@@ -1033,7 +1033,7 @@
               "matches": [
                 {
                   "id": "alt-bk-1",
-                  "sportIconToken": "sports:2",
+                  "sportIconToken": "sports:3",
                   "titleKey": "sidebar.normal.champAlternativeMatches",
                   "homeNameKey": "sidebar.normal.teamAlNassr",
                   "homeFlagToken": "player",
@@ -1259,7 +1259,7 @@
               "matches": [
                 {
                   "id": "es-bk-1",
-                  "sportIconToken": "sports:2",
+                  "sportIconToken": "sports:3",
                   "titleKey": "sidebar.normal.champEsoccerGgLeague",
                   "homeNameKey": "sidebar.normal.teamAtleticoAssault",
                   "homeFlagToken": "player",
@@ -1474,7 +1474,7 @@
               "matches": [
                 {
                   "id": "mb-bk-1",
-                  "sportIconToken": "sports:2",
+                  "sportIconToken": "sports:3",
                   "titleKey": "sidebar.normal.champInternationalLeague",
                   "homeNameKey": "sidebar.normal.teamSpainKoss",
                   "homeFlagToken": "flag:es",
