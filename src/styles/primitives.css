@@ -113,6 +113,8 @@
 
   --palette-live-bad: #ff575a; /* STATUS — Live badge/minute (--color-live) */
   --palette-score-live: #3da4ff; /* STATUS — Favorite-bet live score accent; INSPECTED — favorite bet live score (P8.12 user) */
+  --palette-sub-in: #33c71b; /* STATUS — Lineups substitution in arrow (--color-sub-in) */
+  --palette-sub-out: #ff5c60; /* STATUS — Lineups substitution out arrow (--color-sub-out) */
 
   /* =====================================================
      13. SCROLLBAR

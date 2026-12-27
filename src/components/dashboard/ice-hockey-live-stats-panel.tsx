@@ -90,40 +90,64 @@ export function IceHockeyLiveStatsPanel({
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col justify-center gap-1">
+      <div className="flex flex-1 flex-col justify-center gap-1.5">
         {ICE_HOCKEY_STATS.map((row) => {
           const total = row.home + row.away;
           const homePct = total > 0 ? Math.round((row.home / total) * 100) : 50;
           const awayPct = 100 - homePct;
 
-          return (
-            <div
-              key={row.label}
-              className="flex flex-col gap-1 rounded-sm bg-white/10 px-2.5 py-1"
-            >
-              <div className="flex items-center justify-between gap-2 text-sm leading-tight">
-                <span className="min-w-6 font-medium text-registration-legal-link tabular-nums">
+          if (activeTab === "visual") {
+            return (
+              <div
+                key={row.label}
+                className="grid grid-cols-[1.5rem_1fr_1.5rem] items-center gap-2 px-1"
+              >
+                <span className="text-sm font-medium text-registration-legal-link tabular-nums">
                   {row.home}
                 </span>
-                <span className="truncate text-center text-text-on-nav">
-                  {row.label}
-                </span>
-                <span className="min-w-6 text-right font-medium text-accent-cta tabular-nums">
+                <div className="flex min-w-0 flex-col gap-1">
+                  <span className="truncate text-center text-sm leading-none text-text-on-nav">
+                    {row.label}
+                  </span>
+                  <div className="flex h-1.5 w-full items-stretch overflow-hidden rounded-full bg-black/25">
+                    {homePct > 0 ? (
+                      <span
+                        className="h-full bg-registration-legal-link transition-[width]"
+                        style={{ width: `${homePct}%` }}
+                      />
+                    ) : null}
+                    {homePct > 0 && awayPct > 0 ? (
+                      <span aria-hidden className="w-0.5 shrink-0 bg-surface-main" />
+                    ) : null}
+                    {awayPct > 0 ? (
+                      <span
+                        className="h-full bg-accent-cta transition-[width]"
+                        style={{ width: `${awayPct}%` }}
+                      />
+                    ) : null}
+                  </div>
+                </div>
+                <span className="text-right text-sm font-medium text-accent-cta tabular-nums">
                   {row.away}
                 </span>
               </div>
-              {activeTab === "visual" ? (
-                <div className="flex h-1 w-full items-center gap-0.5 overflow-hidden rounded-full bg-black/25">
-                  <span
-                    className="h-full rounded-l-full bg-registration-legal-link transition-[width]"
-                    style={{ width: `${homePct}%` }}
-                  />
-                  <span
-                    className="h-full rounded-r-full bg-accent-cta transition-[width]"
-                    style={{ width: `${awayPct}%` }}
-                  />
-                </div>
-              ) : null}
+            );
+          }
+
+          return (
+            <div
+              key={row.label}
+              className="flex items-center justify-between gap-2 rounded-sm bg-white/10 px-2.5 py-1 text-sm leading-tight"
+            >
+              <span className="min-w-6 font-medium text-registration-legal-link tabular-nums">
+                {row.home}
+              </span>
+              <span className="truncate text-center text-text-on-nav">
+                {row.label}
+              </span>
+              <span className="min-w-6 text-right font-medium text-accent-cta tabular-nums">
+                {row.away}
+              </span>
             </div>
           );
         })}

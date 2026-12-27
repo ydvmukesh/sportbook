@@ -67,6 +67,8 @@
   --color-registration-legal-text: var(--color-registration-legal-text);
   --color-registration-legal-link: var(--color-registration-legal-link);
   --color-score-live: var(--color-score-live);
+  --color-sub-in: var(--color-sub-in);
+  --color-sub-out: var(--color-sub-out);
   --color-express-toolbar: var(--color-express-toolbar);
   --color-express-surface: var(--color-express-surface);
   --color-express-band: var(--color-express-band);

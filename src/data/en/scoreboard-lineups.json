@@ -1,0 +1,150 @@
+{
+  "sections": [
+    {
+      "id": "substitutions",
+      "title": "Substitutions",
+      "rows": [
+        {
+          "homeNumber": "45",
+          "homeName": "Dominick Jaglar",
+          "homeEvent": { "type": "sub", "title": "Substitution, 03:41" },
+          "awayName": "Torran Anderson",
+          "awayNumber": "21"
+        },
+        {
+          "homeNumber": "73",
+          "homeName": "Rasmus Nousiainen",
+          "awayName": "Rasmus Tirronen",
+          "awayNumber": "32"
+        },
+        {
+          "homeNumber": "",
+          "homeName": "",
+          "awayName": "Alex Forbes",
+          "awayNumber": "57"
+        }
+      ]
+    },
+    {
+      "id": "line-1",
+      "title": "1 Line",
+      "rows": [
+        {
+          "homeNumber": "1",
+          "homeName": "Vladislav Pestov",
+          "awayName": "Tristan Langan",
+          "awayNumber": "23",
+          "awayEvent": { "type": "goal", "count": 1 }
+        },
+        {
+          "homeNumber": "8",
+          "homeName": "Duggie Lagrone",
+          "awayName": "Julius Reini",
+          "awayNumber": "44"
+        },
+        {
+          "homeNumber": "11",
+          "homeName": "Kris Inglis",
+          "awayName": "Joose Antonen",
+          "awayNumber": "48"
+        },
+        {
+          "homeNumber": "22",
+          "homeName": "Travis Ewanyk",
+          "awayName": "Steven Seigo",
+          "awayNumber": "49"
+        },
+        {
+          "homeNumber": "77",
+          "homeName": "Maxim Eliseev",
+          "awayName": "Chris Dodero",
+          "awayNumber": "55"
+        },
+        {
+          "homeNumber": "82",
+          "homeName": "Tyson Laventure",
+          "awayName": "Liam Souliere",
+          "awayNumber": "70"
+        }
+      ]
+    },
+    {
+      "id": "line-2",
+      "title": "2 Line",
+      "rows": [
+        {
+          "homeNumber": "4",
+          "homeName": "Sean Strange",
+          "awayName": "Brady Risk",
+          "awayNumber": "9",
+          "awayEvent": { "type": "goal", "count": 2 }
+        },
+        {
+          "homeNumber": "9",
+          "homeName": "Matthew DeBoer",
+          "awayName": "Mick Messner",
+          "awayNumber": "10"
+        },
+        {
+          "homeNumber": "19",
+          "homeName": "Frederik Bjerrum",
+          "awayName": "Miihkali Teppo",
+          "awayNumber": "43"
+        },
+        {
+          "homeNumber": "20",
+          "homeName": "Evan Brand",
+          "awayName": "Juho Rautanen",
+          "awayNumber": "77",
+          "awayEvent": { "type": "goal", "count": 1 }
+        },
+        {
+          "homeNumber": "23",
+          "homeName": "Gary Haden",
+          "homeEvent": { "type": "goal", "count": 1 },
+          "awayName": "Cade Neilson",
+          "awayNumber": "94"
+        }
+      ]
+    },
+    {
+      "id": "line-3",
+      "title": "3 Line",
+      "rows": [
+        {
+          "homeNumber": "3",
+          "homeName": "Erich Hoffmann",
+          "awayName": "Jake Johnson",
+          "awayNumber": "3"
+        },
+        {
+          "homeNumber": "18",
+          "homeName": "Keaton Jameson",
+          "awayName": "Robert Lachowicz",
+          "awayNumber": "7",
+          "awayEvent": { "type": "goal", "count": 1 }
+        },
+        {
+          "homeNumber": "21",
+          "homeName": "Sebastian Bengtsson",
+          "homeEvent": { "type": "goal", "count": 1 },
+          "awayName": "Matthew Spencer",
+          "awayNumber": "24",
+          "awayEvent": { "type": "goal", "count": 1 }
+        },
+        {
+          "homeNumber": "26",
+          "homeName": "Josh Nelson",
+          "awayName": "Cole Kodsi",
+          "awayNumber": "67"
+        },
+        {
+          "homeNumber": "93",
+          "homeName": "Ben Brown",
+          "awayName": "Deven Sideroff",
+          "awayNumber": "95"
+        }
+      ]
+    }
+  ]
+}

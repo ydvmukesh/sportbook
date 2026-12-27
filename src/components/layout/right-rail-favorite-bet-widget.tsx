@@ -146,12 +146,12 @@ export function RightRailFavoriteBetWidget({
                     ) : null}
                   </Link>
                 </p>
-                <div className="mb-1.5 flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-surface-main px-2.5 py-0.5 text-sm font-bold text-nav-mid tabular-nums">
+                <div className="mb-1.5 flex min-w-0 items-center justify-between gap-2">
+                  <span className="shrink-0 rounded-full bg-surface-main px-2.5 py-0.5 text-sm font-bold text-nav-mid tabular-nums">
                     {item.oddsText ?? formatFavoriteBetOdds(item.odds)}
                   </span>
                   <SbTooltip content={t(locale, item.marketLabelKey)} side="top">
-                    <span className="text-xs text-text-primary">
+                    <span className="min-w-0 truncate text-xs text-text-primary">
                       {t(locale, item.marketLabelKey)}
                     </span>
                   </SbTooltip>
