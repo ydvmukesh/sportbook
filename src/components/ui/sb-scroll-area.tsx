@@ -61,7 +61,7 @@ export function SbScrollArea({
     >
       <ScrollAreaPrimitive.Viewport
         className={cn(
-          "min-h-0 w-full flex-1 rounded-[inherit] scroll-smooth",
+          "min-h-0 max-h-[inherit] w-full flex-1 rounded-[inherit] scroll-smooth",
           "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
           orientation === "vertical" && "[&>div]:!block [&>div]:w-full [&>div]:!min-w-0",
           orientation === "horizontal" && "[&>div]:!block [&>div]:w-full",
@@ -76,7 +76,7 @@ export function SbScrollArea({
           orientation="vertical"
           data-ui="sb-scrollbar-vertical"
           className={cn(
-            "z-10 flex w-[var(--scrollbar-size)] touch-none select-none bg-scrollbar-track p-0 transition-colors",
+            "z-10 flex w-[var(--scrollbar-size)] touch-none select-none bg-scrollbar-track p-0 transition-colors data-[state=hidden]:hidden",
             scrollbarClassName,
           )}
         >
@@ -89,7 +89,7 @@ export function SbScrollArea({
           orientation="horizontal"
           data-ui="sb-scrollbar-horizontal"
           className={cn(
-            "z-10 flex h-[var(--scrollbar-size)] flex-col touch-none select-none bg-scrollbar-track p-0 transition-colors",
+            "z-10 flex h-[var(--scrollbar-size)] flex-col touch-none select-none bg-scrollbar-track p-0 transition-colors data-[state=hidden]:hidden",
             scrollbarClassName,
           )}
         >

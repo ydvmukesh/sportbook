@@ -2,7 +2,7 @@
 
 import { useId, type RefObject } from "react";
 import { SbButton } from "@/components/ui/sb-button";
-import { SbModal } from "@/components/ui/sb-modal";
+import { SbModal, SbModalBadge } from "@/components/ui/sb-modal";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
 
@@ -37,12 +37,7 @@ export function ClearBetSlipDialog({
       initialFocusSelector='[data-ui="clear-bet-slip-confirm"]'
       returnFocusRef={returnFocusRef}
     >
-      <span
-        aria-hidden
-        className="mb-3 flex size-16 items-center justify-center rounded-full bg-modal-question text-lg font-semibold text-text-on-nav"
-      >
-        ?
-      </span>
+      <SbModalBadge variant="question" />
       <h2
         id={titleId}
         className="m-0 text-center text-clear-modal-title font-semibold text-modal-title"
@@ -51,7 +46,7 @@ export function ClearBetSlipDialog({
       </h2>
       <p
         id={bodyId}
-        className="mt-2 mb-5 text-center text-md leading-[1.35] text-modal-body"
+        className="mt-2 mb-5 text-center text-md leading-[1.35] text-sidebar-menu-section-label"
       >
         {t(locale, "betSlip.normal.clearConfirmBody")}
       </p>

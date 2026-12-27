@@ -8,6 +8,7 @@ import {
   type RefObject,
 } from "react";
 import { createPortal } from "react-dom";
+import { IconQuestionMark, IconX } from "@tabler/icons-react";
 import { cn } from "@/lib/cn";
 
 const TABBABLE_SELECTOR =
@@ -31,7 +32,10 @@ function TimesIcon({ className }: { className?: string }) {
   return (
     <span
       aria-hidden
-      className={cn("inline-block bg-text-muted", className)}
+      className={cn(
+        "inline-block bg-text-muted transition-colors group-hover:bg-text-primary",
+        className,
+      )}
       style={{
         maskImage: "url(/assets/ui/icon-times.svg)",
         WebkitMaskImage: "url(/assets/ui/icon-times.svg)",
@@ -43,6 +47,30 @@ function TimesIcon({ className }: { className?: string }) {
         WebkitMaskSize: "contain",
       }}
     />
+  );
+}
+
+/** Reusable 4.5rem circular modal badge with top-right half-circle highlight. */
+export function SbModalBadge({
+  variant = "question",
+}: {
+  variant?: "question" | "error";
+}) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "relative mb-3 flex size-[4.5rem] items-center justify-center overflow-hidden rounded-full text-text-on-nav",
+        variant === "error" ? "bg-red-500" : "bg-modal-question",
+      )}
+    >
+      <span className="pointer-events-none absolute inset-0 translate-x-[30%] -translate-y-[30%] rounded-[inherit] bg-white opacity-15" />
+      {variant === "error" ? (
+        <IconX className="relative z-10 size-8" stroke={2.5} />
+      ) : (
+        <IconQuestionMark className="relative z-10 size-9" stroke={2.5} />
+      )}
+    </span>
   );
 }
 
@@ -167,9 +195,9 @@ export function SbModal({
           type="button"
           aria-label={closeLabel}
           onClick={onClose}
-          className="absolute top-2.5 right-2.5 flex size-6 cursor-pointer items-center justify-center rounded border-0 bg-transparent p-0"
+          className="group absolute top-2.5 right-2.5 flex size-6 cursor-pointer items-center justify-center rounded border-0 bg-transparent p-0"
         >
-          <TimesIcon className="size-3" />
+          <TimesIcon className="size-4" />
         </button>
         {children}
       </div>

@@ -25,6 +25,8 @@ type BetSlipContextValue = {
   selections: BetSelection[];
   addSelection: (selection: BetSelection) => void;
   addSelections: (items: BetSelection[]) => void;
+  toggleBuilderOutcome: (selection: BetSelection, outcomeLabel: string) => void;
+  removeBuilderOutcome: (eventId: string, outcomeId: string) => void;
   removeSelection: (id: string) => void;
   clearAll: () => void;
   totalOdds: number;
@@ -76,6 +78,82 @@ export function BetSlipProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  const toggleBuilderOutcome = useCallback(
+    (selection: BetSelection, outcomeLabel: string) => {
+      setSelections((prev) => {
+        const existing = prev.find((s) => s.eventId === selection.eventId);
+        if (!existing) {
+          return [
+            ...prev,
+            {
+              ...selection,
+              incompatibleOutcomes: [
+                { id: selection.id, label: outcomeLabel, incompatible: false },
+              ],
+            },
+          ];
+        }
+        const currentList = existing.incompatibleOutcomes ?? [
+          {
+            id: existing.id,
+            label: outcomeLabel,
+            incompatible: false,
+          },
+        ];
+        const exists = currentList.some((o) => o.id === selection.id);
+        const nextList = exists
+          ? currentList.filter((o) => o.id !== selection.id)
+          : [
+              ...currentList,
+              { id: selection.id, label: outcomeLabel, incompatible: true },
+            ];
+        if (nextList.length === 0) {
+          return prev.filter((s) => s.eventId !== selection.eventId);
+        }
+        const normalized = nextList.map((o, idx) => ({
+          ...o,
+          incompatible: idx > 0,
+        }));
+        return prev.map((s) =>
+          s.eventId === selection.eventId
+            ? {
+                ...s,
+                id: normalized[0].id,
+                incompatibleOutcomes: normalized,
+              }
+            : s,
+        );
+      });
+    },
+    [],
+  );
+
+  const removeBuilderOutcome = useCallback(
+    (eventId: string, outcomeId: string) => {
+      setSelections((prev) =>
+        prev.flatMap((s) => {
+          if (s.eventId !== eventId) return [s];
+          const nextList = (s.incompatibleOutcomes ?? []).filter(
+            (o) => o.id !== outcomeId,
+          );
+          if (nextList.length === 0) return [];
+          const normalized = nextList.map((o, idx) => ({
+            ...o,
+            incompatible: idx > 0,
+          }));
+          return [
+            {
+              ...s,
+              id: normalized[0].id,
+              incompatibleOutcomes: normalized,
+            },
+          ];
+        }),
+      );
+    },
+    [],
+  );
+
   const removeSelection = useCallback((id: string) => {
     setSelections((prev) => prev.filter((s) => s.id !== id));
   }, []);
@@ -108,6 +186,8 @@ export function BetSlipProvider({ children }: { children: ReactNode }) {
       selections,
       addSelection,
       addSelections,
+      toggleBuilderOutcome,
+      removeBuilderOutcome,
       removeSelection,
       clearAll,
       totalOdds,
@@ -120,6 +200,8 @@ export function BetSlipProvider({ children }: { children: ReactNode }) {
       selections,
       addSelection,
       addSelections,
+      toggleBuilderOutcome,
+      removeBuilderOutcome,
       removeSelection,
       clearAll,
       totalOdds,

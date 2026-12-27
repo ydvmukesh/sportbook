@@ -2,6 +2,7 @@ import { cache } from "react";
 import { topCompetitionsRepository } from "@/repositories/top-competitions.repository";
 import { topGamesRepository } from "@/repositories/top-games.repository";
 import { dashboardRepository } from "@/repositories/dashboard.repository";
+import { eventMarketsRepository } from "@/repositories/event-markets.repository";
 import { expressDayRepository } from "@/repositories/express-day.repository";
 import { homeHeroRepository } from "@/repositories/home-hero.repository";
 import { rightRailFavoriteBetsRepository } from "@/repositories/right-rail-favorite-bets.repository";
@@ -54,6 +55,7 @@ export async function loadBettingShellData(
     topGames,
     rightRailFavoriteBets,
     rightRailMobileAppPromo,
+    eventMarkets,
   ] = await Promise.all([
     sportsMenuRepository.getSportsMenu(locale),
     sportsMenuLiveMetaRepository.getSportsMenuLiveMeta(locale),
@@ -62,6 +64,7 @@ export async function loadBettingShellData(
     topGamesRepository.getTopGames(locale),
     rightRailFavoriteBetsRepository.getRightRailFavoriteBets(locale),
     rightRailMobileAppRepository.getRightRailMobileAppPromo(locale),
+    eventMarketsRepository.getEventMarkets(locale),
   ]);
 
   return {
@@ -77,6 +80,7 @@ export async function loadBettingShellData(
     topGames,
     rightRailFavoriteBets,
     rightRailMobileAppPromo,
+    eventMarkets,
   };
 }
 

@@ -25,7 +25,7 @@ export type MarketGroupOutcome = {
 export type MarketGroupCardData = {
   id: string;
   title: string;
-  columns?: 1 | 2 | 3;
+  columns?: 1 | 2 | 3 | 4;
   hasInfo?: boolean;
   infoTooltip?: string;
   outcomes: MarketGroupOutcome[];
@@ -60,7 +60,9 @@ export function MarketGroupCard({
       ? "grid-cols-1"
       : group.columns === 3
         ? "grid-cols-3"
-        : "grid-cols-2";
+        : group.columns === 4
+          ? "grid-cols-2 lg:grid-cols-4"
+          : "grid-cols-2";
 
   return (
     <div className="overflow-hidden rounded-lg bg-champ-head">
@@ -131,7 +133,7 @@ export function MarketGroupCard({
                   onSelectOutcome(group.id, outcome);
                 }}
                 className={cn(
-                  "relative flex items-center justify-between gap-2 rounded-md border-0 px-2.5 py-1.5 text-sm transition-colors",
+                  "relative flex items-center justify-between gap-2 rounded-md border-0 px-2.5 py-1.75 text-sm transition-colors",
                   outcome.locked
                     ? "cursor-not-allowed bg-surface-main/75 text-scrollbar-thumb-hover"
                     : isSelected

@@ -32,6 +32,8 @@ Start with a working page. Add structure when a second consumer, a separate life
 
 **Next.js adaptation** — Keep route files thin. Put interactive behavior near the controls that need it. Inspect the import graph before moving a client boundary. Pass serializable data across the server/client boundary. Keep server-only credentials and modules out of client imports. Verify framework behavior against the installed version. [1][2]
 
+**Component decomposition** — Keep each component focused on one responsibility. When a feature component grows large with independent popovers, modals, or local state, extract focused sub-components into the same feature folder (avoiding nested render functions) and leave the parent as a thin orchestrator. [5][8][9]
+
 ### A2. Give each state one owner
 
 | Question | Default owner | Verification |
@@ -160,3 +162,5 @@ These sources inform the standard. Project decisions and scope remain local.
 5. [Bulletproof React · Project structure](https://github.com/alan2207/bulletproof-react/blob/master/docs/project-structure.md) — feature ownership and shared code.
 6. [OWASP · HTML5 Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html) — browser storage and sensitive data.
 7. [arc42 · Overview](https://arc42.org/overview/) — architecture decisions, quality scenarios and risks.
+8. [React · Thinking in React](https://react.dev/learn/thinking-in-react) — single-responsibility component hierarchy, minimal UI state, and state ownership.
+9. [Bulletproof React · Components and Styling](https://github.com/alan2207/bulletproof-react/blob/master/docs/components-and-styling.md) — extracting sub-components, avoiding nested render functions, and colocating feature internals.

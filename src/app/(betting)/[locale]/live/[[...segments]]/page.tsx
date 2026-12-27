@@ -61,15 +61,23 @@ export default async function LiveCatchAllPage({
     const match = findSportMenuMatchById(shell.sportsMenu, resolution.matchId);
     if (match) {
       return (
-        <SectionErrorBoundary locale={shell.locale}>
-          <Suspense fallback={<LiveMatchDetailSkeleton locale={shell.locale} />}>
-            <LiveMatchDetailView
-              locale={shell.locale}
-              matchId={resolution.matchId}
-              match={match}
-            />
-          </Suspense>
-        </SectionErrorBoundary>
+        <>
+          <SectionErrorBoundary locale={shell.locale}>
+            <Suspense fallback={<LiveMatchDetailSkeleton locale={shell.locale} />}>
+              <LiveMatchDetailView
+                locale={shell.locale}
+                matchId={resolution.matchId}
+                match={match}
+              />
+            </Suspense>
+          </SectionErrorBoundary>
+
+          <SectionErrorBoundary locale={shell.locale}>
+            <Suspense fallback={<ExpressDaySkeleton locale={shell.locale} />}>
+              <ExpressSection locale={shell.locale} />
+            </Suspense>
+          </SectionErrorBoundary>
+        </>
       );
     }
 
@@ -124,17 +132,25 @@ export default async function LiveCatchAllPage({
     }
 
     return (
-      <SectionErrorBoundary locale={locale}>
-        <Suspense fallback={<LiveMatchDetailSkeleton locale={locale} />}>
-          <LiveMatchDetailView
-            locale={locale}
-            matchId={eventSegment}
-            match={menuMatch}
-            event={matchedEvent}
-            championship={matchedChamp}
-          />
-        </Suspense>
-      </SectionErrorBoundary>
+      <>
+        <SectionErrorBoundary locale={locale}>
+          <Suspense fallback={<LiveMatchDetailSkeleton locale={locale} />}>
+            <LiveMatchDetailView
+              locale={locale}
+              matchId={eventSegment}
+              match={menuMatch}
+              event={matchedEvent}
+              championship={matchedChamp}
+            />
+          </Suspense>
+        </SectionErrorBoundary>
+
+        <SectionErrorBoundary locale={locale}>
+          <Suspense fallback={<ExpressDaySkeleton locale={locale} />}>
+            <ExpressSection locale={locale} />
+          </Suspense>
+        </SectionErrorBoundary>
+      </>
     );
   }
 

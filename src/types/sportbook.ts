@@ -333,6 +333,12 @@ export type BetSelection = {
   scoreText?: string;
   blocked?: boolean;
   expired?: boolean;
+  incompatible?: boolean;
+  incompatibleOutcomes?: {
+    id: string;
+    label: string;
+    incompatible?: boolean;
+  }[];
 };
 
 export type HeroBanner = {
@@ -359,6 +365,48 @@ export type HomeHeroFeed = {
 };
 
 /** Chrome feeds for `(betting)/layout` + `SportbookShell` (excludes home main column). */
+export type DrawerMarketOutcome = {
+  id: string;
+  label: string;
+  odds: number;
+  highlighted?: boolean;
+  locked?: boolean;
+  trend?: "up" | "down";
+};
+
+export type DrawerMarketGroup = {
+  id: string;
+  title: string;
+  columns?: 1 | 2 | 3 | 4;
+  hasInfo?: boolean;
+  infoTooltip?: string;
+  outcomes: DrawerMarketOutcome[];
+  category: "main" | "innings";
+  quickCategory?: "overs" | "deliveries" | "wickets";
+  statsCategory?: "players" | "wickets" | "teamStats";
+};
+
+export type PrematchPeriodItem = {
+  id: string;
+  label: string;
+};
+
+export type PrematchFilterCategory = {
+  id: string;
+  label: string;
+  count: number;
+  badge?: string;
+};
+
+export type EventMarketsFeed = {
+  betBuilderMarkets: DrawerMarketGroup[];
+  coreMarkets: DrawerMarketGroup[];
+  quickEventsMarkets: DrawerMarketGroup[];
+  statsMarkets: DrawerMarketGroup[];
+  prematchPeriodItems: PrematchPeriodItem[];
+  prematchFilterCategories: PrematchFilterCategory[];
+};
+
 export type BettingShellData = {
   locale: Locale;
   sportsMenu: SportsMenuFeed;
@@ -372,6 +420,7 @@ export type BettingShellData = {
   topGames: TopGamesFeed;
   rightRailFavoriteBets: RightRailFavoriteBetsFeed;
   rightRailMobileAppPromo: RightRailMobileAppPromoFeed;
+  eventMarkets: EventMarketsFeed;
 };
 
 export type HomePageData = BettingShellData & {

@@ -100,3 +100,35 @@ export function subscribeSelectedPeriod(onStoreChange: () => void): () => void {
 export function getServerSelectedPeriod(): PersistedDrawerPeriod {
   return "regular";
 }
+
+export type PersistedDrawerViewMode = "list" | "builder" | "players";
+
+const DETAIL_VIEW_MODE_STORAGE_KEY = "sportbook:detail-view-mode:v1";
+const DETAIL_VIEW_MODE_EVENT = "sportbook:detail-view-mode-change";
+
+export function readSelectedViewMode(): PersistedDrawerViewMode {
+  const raw = safeGetItem(DETAIL_VIEW_MODE_STORAGE_KEY);
+  if (raw === "list" || raw === "builder" || raw === "players") return raw;
+  return "list";
+}
+
+export function writeSelectedViewMode(mode: PersistedDrawerViewMode): void {
+  safeSetItem(DETAIL_VIEW_MODE_STORAGE_KEY, mode);
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event(DETAIL_VIEW_MODE_EVENT));
+  }
+}
+
+export function subscribeSelectedViewMode(onStoreChange: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("storage", onStoreChange);
+  window.addEventListener(DETAIL_VIEW_MODE_EVENT, onStoreChange);
+  return () => {
+    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener(DETAIL_VIEW_MODE_EVENT, onStoreChange);
+  };
+}
+
+export function getServerSelectedViewMode(): PersistedDrawerViewMode {
+  return "list";
+}

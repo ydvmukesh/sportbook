@@ -2,10 +2,11 @@
 
 import {
   IconChevronDown,
+  IconChevronUp,
   IconExclamationCircleFilled,
   IconShirtFilled,
 } from "@tabler/icons-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
 import {
   MarketGroupCard,
@@ -13,6 +14,7 @@ import {
 } from "@/components/dashboard/market-group-card";
 import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
+import { ToolbarDropdown } from "@/components/ui/toolbar-dropdown";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale, SportEvent } from "@/types/sportbook";
@@ -46,21 +48,21 @@ const HOME_FORMATION: PlayerNode[][] = [
 ];
 
 const AWAY_FORMATION: PlayerNode[][] = [
-  [{ id: "ap-22", shortName: "Raya D.", fullName: "David Raya", number: "22", position: "Goalkeeper" }],
+  [{ id: "ap-1", shortName: "Raya D.", fullName: "David Raya", number: "01", position: "Goalkeeper" }],
   [
-    { id: "ap-4", shortName: "White B.", fullName: "Ben White", number: "04", position: "Defender" },
+    { id: "ap-4", shortName: "White", fullName: "Ben White", number: "04", position: "Defender" },
     { id: "ap-2", shortName: "Saliba W.", fullName: "William Saliba", number: "02", position: "Defender" },
-    { id: "ap-6", shortName: "Gabriel", fullName: "Gabriel Magalhaes", number: "06", position: "Defender" },
+    { id: "ap-6", shortName: "Magalhaes G.", fullName: "Gabriel Magalhaes", number: "06", position: "Defender" },
+    { id: "ap-5", shortName: "Inkape", fullName: "Piero Hincapie", number: "05", position: "Defender" },
   ],
   [
-    { id: "ap-33", shortName: "Calafiori", fullName: "Riccardo Calafiori", number: "33", position: "Defender" },
-    { id: "ap-41", shortName: "Rice D.", fullName: "Declan Rice", number: "41", position: "Midfielder" },
+    { id: "ap-41", shortName: "Rice", fullName: "Declan Rice", number: "41", position: "Midfielder" },
+    { id: "ap-39", shortName: "Guimaraes B.", fullName: "Bruno Guimaraes", number: "39", position: "Midfielder" },
+  ],
+  [
+    { id: "ap-20", shortName: "Madueke", fullName: "Noni Madueke", number: "20", position: "Midfielder" },
     { id: "ap-8", shortName: "Odegaard", fullName: "Martin Odegaard", number: "08", position: "Midfielder" },
-    { id: "ap-23", shortName: "Merino", fullName: "Mikel Merino", number: "23", position: "Midfielder" },
-  ],
-  [
-    { id: "ap-7", shortName: "Saka B.", fullName: "Bukayo Saka", number: "07", position: "Forward" },
-    { id: "ap-19", shortName: "Trossard", fullName: "Leandro Trossard", number: "19", position: "Forward" },
+    { id: "ap-17", shortName: "Tzolis", fullName: "Christos Tzolis", number: "17", position: "Midfielder" },
   ],
   [{ id: "ap-29", shortName: "Havertz", fullName: "Kai Havertz", number: "29", position: "Forward" }],
 ];
@@ -70,9 +72,10 @@ function buildPlayerMarkets(player: PlayerNode): MarketGroupCardData[] {
     {
       id: `pl-${player.id}-anytime`,
       title: "Who Will Score Goal",
-      columns: 1,
+      columns: 2,
       outcomes: [
-        { id: "yes", label: `${player.fullName} To Score A Goal At Any Time - Yes`, odds: 14.5 },
+        { id: "yes", label: `${player.fullName} To Score A Goal At Any Time - Yes`, odds: 2.02 },
+        { id: "no", label: `${player.fullName} To Score A Goal At Any Time - No`, odds: 1.586 },
       ],
     },
     {
@@ -80,7 +83,7 @@ function buildPlayerMarkets(player: PlayerNode): MarketGroupCardData[] {
       title: "Player To Score A Goal Including Substitutions",
       columns: 1,
       outcomes: [
-        { id: "yes", label: `${player.fullName} To Score A Goal Including Substitutions - Yes`, odds: 12.1 },
+        { id: "yes", label: `${player.fullName} To Score A Goal Including Substitutions - Yes`, odds: 2.116 },
       ],
     },
     {
@@ -88,7 +91,7 @@ function buildPlayerMarkets(player: PlayerNode): MarketGroupCardData[] {
       title: "Who Will Score The First Goal In The Match?",
       columns: 1,
       outcomes: [
-        { id: "yes", label: `To Score First Goal ${player.fullName}`, odds: 36 },
+        { id: "yes", label: `To Score First Goal ${player.fullName}`, odds: 4.7 },
       ],
     },
     {
@@ -96,7 +99,16 @@ function buildPlayerMarkets(player: PlayerNode): MarketGroupCardData[] {
       title: "Player To Score Last Goal",
       columns: 1,
       outcomes: [
-        { id: "yes", label: `To Score Last Goal ${player.fullName}`, odds: 36 },
+        { id: "yes", label: `To Score Last Goal ${player.fullName}`, odds: 4.8 },
+      ],
+    },
+    {
+      id: `pl-${player.id}-total-goals`,
+      title: "Total Goals Scored By A Player",
+      columns: 2,
+      outcomes: [
+        { id: "o15", label: `${player.fullName} Will Score Over (1.5)`, odds: 7 },
+        { id: "u15", label: `${player.fullName} Will Score Under (1.5)`, odds: 1.07 },
       ],
     },
     {
@@ -110,6 +122,12 @@ function buildPlayerMarkets(player: PlayerNode): MarketGroupCardData[] {
     },
   ];
 }
+
+const STATS_PERIOD_OPTIONS = [
+  "Players' stats",
+  "Players' stats. 1st half",
+  "Players' stats. 2nd half",
+] as const;
 
 type BettingOnPlayersViewProps = {
   locale: Locale;
@@ -128,6 +146,27 @@ export function BettingOnPlayersView({
   const [selectedPlayerId, setSelectedPlayerId] = useState("hp-30");
   const [pinnedIds, setPinnedIds] = useState<string[]>([]);
   const [collapsedMap, setCollapsedMap] = useState<Record<string, boolean>>({});
+  const [statsPeriodOpen, setStatsPeriodOpen] = useState(false);
+  const [statsPeriod, setStatsPeriod] = useState<string>(STATS_PERIOD_OPTIONS[0]);
+  const statsPeriodRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!statsPeriodOpen) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (statsPeriodRef.current && !statsPeriodRef.current.contains(e.target as Node)) {
+        setStatsPeriodOpen(false);
+      }
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setStatsPeriodOpen(false);
+    };
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, [statsPeriodOpen]);
 
   const homeName = t(locale, event.home.nameKey);
   const awayName = t(locale, event.away.nameKey);
@@ -165,7 +204,7 @@ export function BettingOnPlayersView({
             {(
               [
                 { id: "home" as const, label: homeName, defaultPlayer: "hp-30" },
-                { id: "away" as const, label: awayName, defaultPlayer: "ap-7" },
+                { id: "away" as const, label: awayName, defaultPlayer: "ap-29" },
               ] as const
             ).map((tab) => {
               const active = teamSide === tab.id;
@@ -177,38 +216,109 @@ export function BettingOnPlayersView({
                     setTeamSide(tab.id);
                     setSelectedPlayerId(tab.defaultPlayer);
                   }}
-                  className={cn(
-                    "cursor-pointer border-0 border-b-2 bg-transparent pb-2 text-md font-medium transition-colors",
-                    active
-                      ? "border-accent-cta text-nav-mid"
-                      : "border-transparent text-text-muted hover:text-nav-mid",
-                  )}
+                  className="flex cursor-pointer justify-center border-0 bg-transparent p-0 text-md font-medium"
                 >
-                  {tab.label}
+                  <span
+                    className={cn(
+                      "border-b-2 pb-2 transition-colors",
+                      active
+                        ? "border-accent-cta text-nav-mid"
+                        : "border-transparent text-text-muted hover:text-nav-mid",
+                    )}
+                  >
+                    {tab.label}
+                  </span>
                 </button>
               );
             })}
           </div>
 
-          <div className="flex h-control items-center justify-between rounded-md border border-border-list bg-white px-3 text-md text-nav-mid">
-            <span>{t(locale, "match.normal.playersStats")}</span>
-            <IconChevronDown className="size-3.5 text-nav-mid" stroke={2} aria-hidden />
+          <div ref={statsPeriodRef} className="relative">
+            <button
+              type="button"
+              aria-expanded={statsPeriodOpen}
+              onClick={() => setStatsPeriodOpen((prev) => !prev)}
+              className={cn(
+                "flex h-control w-full cursor-pointer items-center justify-between rounded-md border bg-white px-3 text-md text-nav-mid transition-colors",
+                statsPeriodOpen ? "border-nav-mid" : "border-border-list",
+              )}
+            >
+              <span>{statsPeriod}</span>
+              {statsPeriodOpen ? (
+                <IconChevronUp className="size-3.5 text-nav-mid" stroke={2} aria-hidden />
+              ) : (
+                <IconChevronDown className="size-3.5 text-nav-mid" stroke={2} aria-hidden />
+              )}
+            </button>
+            {statsPeriodOpen ? (
+              <ToolbarDropdown
+                placement="below"
+                maxHeightRem={10}
+                align="left"
+                showArrow={false}
+                dataUi="players-stats-period-dropdown"
+                className="w-full overflow-hidden p-0"
+              >
+                <div className="flex flex-col">
+                  {STATS_PERIOD_OPTIONS.map((opt) => {
+                    const active = statsPeriod === opt;
+                    return (
+                      <button
+                        key={opt}
+                        type="button"
+                        onClick={() => {
+                          setStatsPeriod(opt);
+                          setStatsPeriodOpen(false);
+                        }}
+                        className={cn(
+                          "h-control w-full cursor-pointer border-0 border-b border-border-list px-3 text-left text-md transition-colors last:border-b-0",
+                          active
+                            ? "bg-sidebar-row-active text-nav-mid"
+                            : "bg-white text-nav-mid hover:bg-champ-head",
+                        )}
+                      >
+                        {opt}
+                      </button>
+                    );
+                  })}
+                </div>
+              </ToolbarDropdown>
+            ) : null}
           </div>
 
-          <div className="relative flex flex-col justify-between gap-3 overflow-hidden rounded-md border border-border-list bg-sidebar-menu-section-band/50 px-2 py-3">
+          <div className="relative flex flex-col overflow-hidden rounded-md border-2 border-nav-toggle-text-hover bg-white">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 left-1/2 h-14 w-36 -translate-x-1/2 border border-t-0 border-border-list"
+              className="pointer-events-none absolute top-0 left-0 z-[1] size-4 rounded-br-full border-r-2 border-b-2 border-nav-toggle-text-hover"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-10 left-1/2 size-24 -translate-x-1/2 rounded-full border border-border-list"
+              className="pointer-events-none absolute top-0 right-0 z-[1] size-4 rounded-bl-full border-b-2 border-l-2 border-nav-toggle-text-hover"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 left-1/2 z-[1] h-14 w-36 -translate-x-1/2 border-2 border-t-0 border-nav-toggle-text-hover"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-14 left-1/2 z-[1] h-4 w-14 -translate-x-1/2 rounded-b-full border-2 border-t-0 border-nav-toggle-text-hover"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-10 left-1/2 z-[1] size-20 -translate-x-1/2 rounded-full border-2 border-nav-toggle-text-hover"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-0 left-1/2 z-[1] size-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-nav-toggle-text-hover"
             />
 
             {formation.map((row, rIdx) => (
               <div
                 key={rIdx}
-                className="relative z-[1] flex items-start justify-around gap-1"
+                className={cn(
+                  "relative flex items-start justify-around gap-1 px-2 py-2.5",
+                  rIdx % 2 === 0 ? "bg-sidebar-menu-section-band" : "bg-white",
+                )}
               >
                 {row.map((player) => {
                   const selected = player.id === activePlayer.id;
@@ -217,12 +327,16 @@ export function BettingOnPlayersView({
                       key={player.id}
                       type="button"
                       onClick={() => setSelectedPlayerId(player.id)}
-                      className="flex min-w-0 flex-1 cursor-pointer flex-col items-center gap-0.5 border-0 bg-transparent p-0.5"
+                      className="group relative z-[2] flex min-w-0 flex-1 cursor-pointer flex-col items-center gap-0.5 border-0 bg-transparent p-0.5 focus:outline-none"
                     >
                       <span
                         className={cn(
-                          "max-w-full truncate text-xs font-medium",
-                          selected ? "text-accent-cta" : "text-nav-mid",
+                          "max-w-full truncate text-xs font-medium transition-colors",
+                          selected
+                            ? teamSide === "away"
+                              ? "text-text-primary"
+                              : "text-accent-cta"
+                            : "text-nav-mid",
                         )}
                       >
                         {player.shortName}
@@ -232,8 +346,10 @@ export function BettingOnPlayersView({
                           className={cn(
                             "size-8 transition-colors",
                             selected
-                              ? "text-accent-cta"
-                              : "text-slate-400 hover:text-nav-mid",
+                              ? teamSide === "away"
+                                ? "text-text-primary"
+                                : "text-accent-cta"
+                              : "text-slate-400 group-hover:text-nav-mid",
                           )}
                           aria-hidden
                         />
@@ -261,7 +377,7 @@ export function BettingOnPlayersView({
           </div>
 
           <span className="text-md font-bold text-text-primary">
-            {t(locale, "match.normal.playersStats")}
+            {statsPeriod}
           </span>
 
           <SbScrollArea

@@ -134,12 +134,16 @@ export function BetSlipPanel({
     selectAccount: true,
   });
   const effectiveTab = activeTab ?? couponTab;
-  const { selections, removeSelection, clearAll, totalOdds } = useBetSlip();
+  const { selections, removeSelection, removeBuilderOutcome, clearAll, totalOdds } = useBetSlip();
   const [prevSelections, setPrevSelections] = useState(selections);
   const [renderedSelections, setRenderedSelections] = useState(selections);
   const [leavingIds, setLeavingIds] = useState<string[]>([]);
+  const [boosterDismissed, setBoosterDismissed] = useState(false);
 
   if (selections !== prevSelections) {
+    if (selections.length < 4 && boosterDismissed) {
+      setBoosterDismissed(false);
+    }
     setPrevSelections(selections);
     const activeById = new Map(selections.map((s) => [s.id, s]));
     const nextLeaving = renderedSelections
@@ -423,25 +427,91 @@ export function BetSlipPanel({
                                     </span>
                                   ) : null}
                                 </p>
-                                <div className="mt-2 flex items-center gap-2">
-                                  <span
-                                    className={cn(
-                                      "inline-flex items-center rounded-full px-2.5 py-0.5 text-sm font-semibold tabular-nums",
-                                      sel.trend === "down"
-                                        ? "bg-live/15 text-live"
-                                        : sel.trend === "up"
-                                          ? "bg-accent-cta/15 text-accent-cta"
-                                          : isTicket
-                                            ? "bg-border-list text-nav-mid"
-                                            : "border border-border-list bg-surface-main text-nav-mid",
+                                {sel.incompatibleOutcomes && sel.incompatibleOutcomes.length > 0 ? (
+                                  <div className="mt-2 flex flex-col gap-1.5">
+                                    {sel.incompatibleOutcomes.map((item) =>
+                                      item.incompatible ? (
+                                        <div
+                                          key={item.id}
+                                          data-ui="bet-slip-incompatible-event"
+                                          className="relative flex items-center justify-between gap-2 overflow-hidden rounded-lg bg-text-primary/75 px-2.5 py-1.5"
+                                        >
+                                          <span className="truncate text-sm text-text-primary/60 select-none">
+                                            {item.label}
+                                          </span>
+                                          <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm font-semibold text-text-on-nav">
+                                            {t(locale, "betSlip.normal.incompatibleEvent")}
+                                          </span>
+                                          <button
+                                            type="button"
+                                            aria-label={t(locale, "betSlip.normal.removeSelection")}
+                                            onClick={() => removeBuilderOutcome(sel.eventId, item.id)}
+                                            className="relative z-10 shrink-0 cursor-pointer border-0 bg-transparent p-0 text-text-on-nav transition-colors hover:text-text-on-nav/80"
+                                          >
+                                            <IconX className="size-3.5" stroke={2} aria-hidden />
+                                          </button>
+                                        </div>
+                                      ) : (
+                                        <div
+                                          key={item.id}
+                                          className="flex items-center justify-between gap-2 px-1"
+                                        >
+                                          <span className="truncate text-sm text-nav-mid">
+                                            {item.label}
+                                          </span>
+                                          <button
+                                            type="button"
+                                            aria-label={t(locale, "betSlip.normal.removeSelection")}
+                                            onClick={() => removeBuilderOutcome(sel.eventId, item.id)}
+                                            className="shrink-0 cursor-pointer border-0 bg-transparent p-0 text-text-muted transition-colors hover:text-live"
+                                          >
+                                            <IconX className="size-3.5" stroke={2} aria-hidden />
+                                          </button>
+                                        </div>
+                                      ),
                                     )}
+                                  </div>
+                                ) : sel.incompatible ? (
+                                  <div
+                                    data-ui="bet-slip-incompatible-event"
+                                    className="relative mt-2 flex items-center justify-between gap-2 overflow-hidden rounded-lg bg-text-primary/75 px-2.5 py-1.5"
                                   >
-                                    {formatDisplayOdds(sel.odds)}
-                                  </span>
-                                  <span className="text-xs text-nav-mid">
-                                    1X2: {t(locale, sel.outcomeLabelKey)}
-                                  </span>
-                                </div>
+                                    <span className="truncate text-sm text-text-primary/60 select-none">
+                                      1X2: {t(locale, sel.outcomeLabelKey)}
+                                    </span>
+                                    <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm font-semibold text-text-on-nav">
+                                      {t(locale, "betSlip.normal.incompatibleEvent")}
+                                    </span>
+                                    <button
+                                      type="button"
+                                      aria-label={t(locale, "betSlip.normal.removeSelection")}
+                                      onClick={() => removeSelection(sel.id)}
+                                      className="relative z-10 shrink-0 cursor-pointer border-0 bg-transparent p-0 text-text-on-nav transition-colors hover:text-text-on-nav/80"
+                                    >
+                                      <IconX className="size-3.5" stroke={2} aria-hidden />
+                                    </button>
+                                  </div>
+                                ) : (
+                                  <div className="mt-2 flex items-center gap-2">
+                                    <span
+                                      className={cn(
+                                        "inline-flex items-center rounded-full px-2.5 py-0.5 text-sm font-semibold tabular-nums",
+                                        sel.trend === "down"
+                                          ? "bg-live/15 text-live"
+                                          : sel.trend === "up"
+                                            ? "bg-accent-cta/15 text-accent-cta"
+                                            : isTicket
+                                              ? "bg-border-list text-nav-mid"
+                                              : "border border-border-list bg-surface-main text-nav-mid",
+                                      )}
+                                    >
+                                      {formatDisplayOdds(sel.odds)}
+                                    </span>
+                                    <span className="text-xs text-nav-mid">
+                                      1X2: {t(locale, sel.outcomeLabelKey)}
+                                    </span>
+                                  </div>
+                                )}
                                 {isSinglesMode ? (
                                   <div className="mt-2.5 flex flex-col gap-1.5">
                                     <span className="text-xs text-nav-mid">
@@ -549,10 +619,31 @@ export function BetSlipPanel({
                               <IconInfoCircleFilled className="size-3.5 shrink-0" aria-hidden />
                             </button>
                           </SbTooltip>
+                          {selections.length >= 4 && !boosterDismissed ? (
+                            <button
+                              type="button"
+                              aria-label={t(locale, "betSlip.normal.deleteSelection")}
+                              onClick={() => setBoosterDismissed(true)}
+                              className="ml-auto inline-flex cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-text-muted transition-colors hover:text-live"
+                            >
+                              <IconX className="size-3.5" stroke={2} aria-hidden />
+                            </button>
+                          ) : null}
                         </div>
-                        <p className="mt-1 mb-0 leading-snug text-text-primary">
-                          {t(locale, "betSlip.normal.accumulatorBoosterBody")}
-                        </p>
+                        {selections.length >= 4 && !boosterDismissed ? (
+                          <div className="mt-2 flex items-center gap-2">
+                            <span className="inline-flex items-center rounded-full bg-accent-cta px-3 py-0.5 text-sm font-semibold text-text-on-nav tabular-nums">
+                              1.01
+                            </span>
+                            <span className="text-sm text-nav-mid">
+                              {t(locale, "betSlip.normal.accumulatorBoosterOdds")}
+                            </span>
+                          </div>
+                        ) : (
+                          <p className="mt-1 mb-0 leading-snug text-text-primary">
+                            {t(locale, "betSlip.normal.accumulatorBoosterBody")}
+                          </p>
+                        )}
                       </div>
                     </SmoothCollapse>
                   </div>

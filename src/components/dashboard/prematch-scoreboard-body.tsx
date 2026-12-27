@@ -133,6 +133,27 @@ export function PrematchScoreboardBody({
     setOpenTeamInfo(side);
   };
 
+  useEffect(() => {
+    if (!openTeamInfo) return;
+    window.dispatchEvent(
+      new CustomEvent("sportbook:close-floating-menus", {
+        detail: { source: "team-info" },
+      }),
+    );
+  }, [openTeamInfo]);
+
+  useEffect(() => {
+    const handleCloseFloating = (e: Event) => {
+      const custom = e as CustomEvent<{ source?: string }>;
+      if (custom.detail?.source !== "team-info") {
+        setOpenTeamInfo(null);
+      }
+    };
+    window.addEventListener("sportbook:close-floating-menus", handleCloseFloating);
+    return () =>
+      window.removeEventListener("sportbook:close-floating-menus", handleCloseFloating);
+  }, []);
+
   const scheduleCloseTeamPopover = () => {
     clearHoverTimer();
     hoverTimerRef.current = window.setTimeout(() => {
@@ -268,7 +289,10 @@ export function PrematchScoreboardBody({
     <div
       ref={containerRef}
       data-ui="prematch-scoreboard-body"
-      className="relative z-[3] my-auto flex flex-col items-center gap-1 text-center text-text-on-nav"
+      className={cn(
+        "relative my-auto flex flex-col items-center gap-1 text-center text-text-on-nav",
+        openTeamInfo ? "z-50" : "z-[3]",
+      )}
     >
       <div className="flex items-start gap-1">
         {timeGroups.map((group, idx) => (
