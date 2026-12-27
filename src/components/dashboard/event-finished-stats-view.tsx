@@ -23,6 +23,7 @@ type EventFinishedStatsViewProps = {
   awayFlagSrc?: string;
   homeScore: string;
   awayScore: string;
+  initialCollecting?: boolean;
   onBack: () => void;
 };
 
@@ -35,6 +36,7 @@ export function EventFinishedStatsView({
   awayFlagSrc,
   homeScore,
   awayScore,
+  initialCollecting = true,
   onBack,
 }: EventFinishedStatsViewProps) {
   const {
@@ -44,7 +46,7 @@ export function EventFinishedStatsView({
     awaySubstitutes,
     scorecardByTeam,
   } = useEventFinishedStatsData();
-  const [collecting, setCollecting] = useState(true);
+  const [collecting, setCollecting] = useState(initialCollecting);
   const [progress, setProgress] = useState(12);
   const [heroTab, setHeroTab] = useState<"stats" | "h2h" | "archive">("stats");
 

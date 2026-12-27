@@ -127,9 +127,8 @@ export default async function LiveCatchAllPage({
     }
 
     const menuMatch = findSportMenuMatchById(shell.sportsMenu, eventSegment);
-    if (!matchedEvent && !menuMatch) {
-      notFound();
-    }
+    const isNotFound =
+      (!matchedEvent && !menuMatch) || menuMatch?.demoState === "not-found";
 
     return (
       <>
@@ -141,6 +140,7 @@ export default async function LiveCatchAllPage({
               match={menuMatch}
               event={matchedEvent}
               championship={matchedChamp}
+              isNotFound={isNotFound}
             />
           </Suspense>
         </SectionErrorBoundary>

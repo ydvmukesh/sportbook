@@ -61,6 +61,7 @@ type EventMarketsDrawerProps = {
   onPeriodChange?: (period: DrawerPeriod) => void;
   isLoading?: boolean;
   isPrematch?: boolean;
+  forceEmptyMarkets?: boolean;
 };
 
 function readPersistedDrawerState(): PersistedMarketsDrawerState {
@@ -84,6 +85,7 @@ export function EventMarketsDrawer({
   onPeriodChange,
   isLoading = false,
   isPrematch,
+  forceEmptyMarkets = false,
 }: EventMarketsDrawerProps) {
   const isDetail = variant === "detail";
   const effectivePrematch = isPrematch ?? !event.isLive;
@@ -559,7 +561,8 @@ export function EventMarketsDrawer({
   const hasSubSections =
     selectedPeriod === "regular" &&
     Boolean(subSectionsNode && subSectionsNode.length > 0);
-  const hasNoMarkets = visiblePrimary.length === 0 && !hasSubSections;
+  const hasNoMarkets =
+    forceEmptyMarkets || (visiblePrimary.length === 0 && !hasSubSections);
 
   return (
     <div

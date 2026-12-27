@@ -118,6 +118,77 @@
               "statusKey": "match.normal.eventInProgress"
             }
           ]
+        },
+        {
+          "id": "cricket-demo-states",
+          "labelKey": "sidebar.normal.champDemoStates",
+          "iconToken": "sports:66",
+          "eventCount": 5,
+          "matches": [
+            {
+              "id": "demo-prematch-cpl",
+              "sportIconToken": "sports:66",
+              "titleKey": "sidebar.normal.champDemoStates",
+              "homeNameKey": "team.normal.india",
+              "homeFlagToken": "flag:in",
+              "awayNameKey": "team.normal.sriLanka",
+              "awayFlagToken": "flag:lk",
+              "demoState": "prematch",
+              "statusKey": "sidebar.normal.demoStatusPrematch"
+            },
+            {
+              "id": "demo-no-bets-bbl",
+              "sportIconToken": "sports:66",
+              "titleKey": "sidebar.normal.champDemoStates",
+              "homeNameKey": "team.normal.sydneyThunder",
+              "homeFlagToken": "flag:au",
+              "homeScore": "0/0 (0.0)",
+              "awayNameKey": "team.normal.sydneySixers",
+              "awayFlagToken": "flag:au",
+              "awayScore": "62/10",
+              "battingSide": "home",
+              "hasStream": true,
+              "demoState": "no-bets",
+              "statusKey": "sidebar.normal.demoStatusNoBets"
+            },
+            {
+              "id": "demo-finished-collecting",
+              "sportIconToken": "sports:66",
+              "titleKey": "sidebar.normal.champDemoStates",
+              "homeNameKey": "team.normal.india",
+              "homeFlagToken": "flag:in",
+              "homeScore": "259/6",
+              "awayNameKey": "team.normal.sriLanka",
+              "awayFlagToken": "flag:lk",
+              "awayScore": "242",
+              "demoState": "finished-collecting",
+              "statusKey": "sidebar.normal.demoStatusCollecting"
+            },
+            {
+              "id": "demo-finished-stats",
+              "sportIconToken": "sports:66",
+              "titleKey": "sidebar.normal.champDemoStates",
+              "homeNameKey": "team.normal.india",
+              "homeFlagToken": "flag:in",
+              "homeScore": "259/6",
+              "awayNameKey": "team.normal.sriLanka",
+              "awayFlagToken": "flag:lk",
+              "awayScore": "242",
+              "demoState": "finished-stats",
+              "statusKey": "sidebar.normal.demoStatusFinishedStats"
+            },
+            {
+              "id": "demo-not-found",
+              "sportIconToken": "sports:66",
+              "titleKey": "sidebar.normal.champDemoStates",
+              "homeNameKey": "team.normal.india",
+              "homeFlagToken": "flag:in",
+              "awayNameKey": "team.normal.sriLanka",
+              "awayFlagToken": "flag:lk",
+              "demoState": "not-found",
+              "statusKey": "sidebar.normal.demoStatusNotFound"
+            }
+          ]
         }
       ]
     },
@@ -275,6 +346,77 @@
               "battingSide": "home",
               "hasStream": true,
               "statusKey": "match.normal.eventInProgress"
+            }
+          ]
+        },
+        {
+          "id": "cricket-demo-states",
+          "labelKey": "sidebar.normal.champDemoStates",
+          "iconToken": "sports:66",
+          "eventCount": 5,
+          "matches": [
+            {
+              "id": "demo-prematch-cpl",
+              "sportIconToken": "sports:66",
+              "titleKey": "sidebar.normal.champDemoStates",
+              "homeNameKey": "team.normal.india",
+              "homeFlagToken": "flag:in",
+              "awayNameKey": "team.normal.sriLanka",
+              "awayFlagToken": "flag:lk",
+              "demoState": "prematch",
+              "statusKey": "sidebar.normal.demoStatusPrematch"
+            },
+            {
+              "id": "demo-no-bets-bbl",
+              "sportIconToken": "sports:66",
+              "titleKey": "sidebar.normal.champDemoStates",
+              "homeNameKey": "team.normal.sydneyThunder",
+              "homeFlagToken": "flag:au",
+              "homeScore": "0/0 (0.0)",
+              "awayNameKey": "team.normal.sydneySixers",
+              "awayFlagToken": "flag:au",
+              "awayScore": "62/10",
+              "battingSide": "home",
+              "hasStream": true,
+              "demoState": "no-bets",
+              "statusKey": "sidebar.normal.demoStatusNoBets"
+            },
+            {
+              "id": "demo-finished-collecting",
+              "sportIconToken": "sports:66",
+              "titleKey": "sidebar.normal.champDemoStates",
+              "homeNameKey": "team.normal.india",
+              "homeFlagToken": "flag:in",
+              "homeScore": "259/6",
+              "awayNameKey": "team.normal.sriLanka",
+              "awayFlagToken": "flag:lk",
+              "awayScore": "242",
+              "demoState": "finished-collecting",
+              "statusKey": "sidebar.normal.demoStatusCollecting"
+            },
+            {
+              "id": "demo-finished-stats",
+              "sportIconToken": "sports:66",
+              "titleKey": "sidebar.normal.champDemoStates",
+              "homeNameKey": "team.normal.india",
+              "homeFlagToken": "flag:in",
+              "homeScore": "259/6",
+              "awayNameKey": "team.normal.sriLanka",
+              "awayFlagToken": "flag:lk",
+              "awayScore": "242",
+              "demoState": "finished-stats",
+              "statusKey": "sidebar.normal.demoStatusFinishedStats"
+            },
+            {
+              "id": "demo-not-found",
+              "sportIconToken": "sports:66",
+              "titleKey": "sidebar.normal.champDemoStates",
+              "homeNameKey": "team.normal.india",
+              "homeFlagToken": "flag:in",
+              "awayNameKey": "team.normal.sriLanka",
+              "awayFlagToken": "flag:lk",
+              "demoState": "not-found",
+              "statusKey": "sidebar.normal.demoStatusNotFound"
             }
           ]
         }

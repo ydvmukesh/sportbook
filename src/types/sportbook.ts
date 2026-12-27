@@ -5,6 +5,14 @@ export type { Locale };
 
 export type SidebarLoadState = "loaded" | "loading" | "empty" | "error";
 
+export type DemoScreenState =
+  | "live"
+  | "prematch"
+  | "no-bets"
+  | "finished-collecting"
+  | "finished-stats"
+  | "not-found";
+
 /** Right-rail stream panel target (dashboard → shell callback; decoupled from provider types). */
 export type RightRailStreamTarget = {
   id: string;
@@ -132,6 +140,7 @@ export type SportMenuMatchNode = {
   isTop?: boolean;
   hasStream?: boolean;
   hideSubGames?: boolean;
+  demoState?: DemoScreenState;
   statusKey: string;
 };
 

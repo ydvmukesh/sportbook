@@ -26,6 +26,8 @@ import { CricketLiveStatsPanel } from "@/components/dashboard/cricket-live-stats
 import { EventFinishedStatsView } from "@/components/dashboard/event-finished-stats-view";
 import { EventMarketsDrawer } from "@/components/dashboard/event-markets-drawer";
 import { EventNotFoundState } from "@/components/dashboard/event-not-found-state";
+import { IceHockeyLiveStatsPanel } from "@/components/dashboard/ice-hockey-live-stats-panel";
+import { IceHockeyScoreboardBody } from "@/components/dashboard/ice-hockey-scoreboard-body";
 import { InlineStreamPlayer } from "@/components/dashboard/inline-stream-player";
 import { LiveMatchDetailSkeleton } from "@/components/dashboard/live-match-detail-skeleton";
 import { useRightRail } from "@/components/layout/right-rail-provider";
@@ -77,6 +79,7 @@ type LiveMatchDetailViewProps = {
   event?: SportEvent;
   championship?: Championship;
   isLoading?: boolean;
+  isNotFound?: boolean;
 };
 
 /** Middle-column live event detail view composing the scoreboard hero + shared `EventMarketsDrawer`. */
@@ -87,11 +90,15 @@ export function LiveMatchDetailView({
   event,
   championship,
   isLoading = false,
+  isNotFound = false,
 }: LiveMatchDetailViewProps) {
+  const demoState = match?.demoState;
   const [searchQuery, setSearchQuery] = useState("");
   const [zoneActive, setZoneActive] = useState(false);
   const [fullscreenActive, setFullscreenActive] = useState(false);
-  const [showFinishedStats, setShowFinishedStats] = useState(false);
+  const [showFinishedStats, setShowFinishedStats] = useState(
+    demoState === "finished-collecting" || demoState === "finished-stats",
+  );
   const { activeStreams, openStream, closeStream } = useRightRail();
   const [statsMenuOpen, setStatsMenuOpen] = useState(false);
   const [stadiumOpen, setStadiumOpen] = useState(false);
@@ -206,14 +213,17 @@ export function LiveMatchDetailView({
     return <LiveMatchDetailSkeleton locale={locale} />;
   }
 
-  const isEventMissing = !event && !match;
-  const isPrematchPreview = false;
+  const isEventMissing =
+    isNotFound || demoState === "not-found" || (!event && !match);
+  const isPrematchPreview =
+    demoState === "prematch" || (event ? !event.isLive : false);
+  const forceEmptyMarkets = demoState === "no-bets";
   const streamActive = activeStreams.some((s) => s.id === resolvedEvent.id);
   const showStatsPanel =
     !isPrematchPreview &&
     resolvedEvent.isLive &&
     selectedPeriod !== "stats" &&
-    (sportId === "cricket" || selectedPeriod === "quick");
+    (sportId === "cricket" || sportId === "ice-hockey" || selectedPeriod === "quick");
 
   const resolvedHomeFlagSrc = event?.home.flagSrc ?? match?.homeFlagSrc;
   const resolvedAwayFlagSrc = event?.away.flagSrc ?? match?.awayFlagSrc;
@@ -420,6 +430,7 @@ export function LiveMatchDetailView({
             awayFlagSrc={resolvedAwayFlagSrc}
             homeScore={homeScore}
             awayScore={awayScore}
+            initialCollecting={demoState !== "finished-stats"}
             onBack={() => setShowFinishedStats(false)}
           />
         ) : fullscreenActive ? (
@@ -455,19 +466,30 @@ export function LiveMatchDetailView({
                 />
               </div>
               {showStatsPanel ? (
-                <CricketLiveStatsPanel
-                  homeName={homeName}
-                  awayName={awayName}
-                  selectedPeriod={selectedPeriod}
-                  teamDropdownOpen={statsTeamOpen}
-                  onToggleTeamDropdown={() => {
-                    setStadiumOpen(false);
-                    setStandingsOpen(false);
-                    setStatsTeamOpen((prev) => !prev);
-                  }}
-                  onCloseTeamDropdown={() => setStatsTeamOpen(false)}
-                  teamDropdownRef={statsTeamRef}
-                />
+                sportId === "ice-hockey" ? (
+                  <IceHockeyLiveStatsPanel
+                    homeName={homeName}
+                    awayName={awayName || homeName}
+                    homeFlagSrc={resolvedHomeFlagSrc}
+                    awayFlagSrc={resolvedAwayFlagSrc}
+                    homeToken={match?.homeFlagToken ?? sportToken}
+                    awayToken={match?.awayFlagToken ?? sportToken}
+                  />
+                ) : (
+                  <CricketLiveStatsPanel
+                    homeName={homeName}
+                    awayName={awayName}
+                    selectedPeriod={selectedPeriod}
+                    teamDropdownOpen={statsTeamOpen}
+                    onToggleTeamDropdown={() => {
+                      setStadiumOpen(false);
+                      setStandingsOpen(false);
+                      setStatsTeamOpen((prev) => !prev);
+                    }}
+                    onCloseTeamDropdown={() => setStatsTeamOpen(false)}
+                    teamDropdownRef={statsTeamRef}
+                  />
+                )
               ) : null}
               <div
                 className={cn(
@@ -551,6 +573,19 @@ export function LiveMatchDetailView({
                     awayToken={match?.awayFlagToken ?? sportToken}
                     startTime={resolvedEvent.startTime}
                   />
+                ) : sportId === "ice-hockey" ? (
+                  <IceHockeyScoreboardBody
+                    homeName={homeName}
+                    awayName={awayName || homeName}
+                    homeScore={homeScore}
+                    awayScore={awayScore}
+                    homeFlagSrc={resolvedHomeFlagSrc}
+                    awayFlagSrc={resolvedAwayFlagSrc}
+                    homeToken={match?.homeFlagToken ?? sportToken}
+                    awayToken={match?.awayFlagToken ?? sportToken}
+                    homePeriods={event?.scoreSummary?.home?.map(String)}
+                    awayPeriods={event?.scoreSummary?.away?.map(String)}
+                  />
                 ) : (
                   <div className="relative z-[2] my-auto flex flex-col divide-y divide-white/10 overflow-hidden rounded-md bg-white/10">
                     <div className="flex min-h-6 items-center justify-between gap-3 px-3 py-1">
@@ -633,6 +668,11 @@ export function LiveMatchDetailView({
                     }}
                     dropdownRef={lineupsRef}
                   />
+                  {sportId === "ice-hockey" ? (
+                    <span className="border-b border-dotted border-text-on-nav/70 text-sm text-text-on-nav">
+                      Timeline
+                    </span>
+                  ) : null}
                   <MatchStandingsDropdown
                     locale={locale}
                     open={standingsOpen}
@@ -660,6 +700,7 @@ export function LiveMatchDetailView({
             period={selectedPeriod}
             onPeriodChange={handlePeriodChange}
             isPrematch={isPrematchPreview || !resolvedEvent.isLive}
+            forceEmptyMarkets={forceEmptyMarkets}
           />
         </div>
       ) : null}
