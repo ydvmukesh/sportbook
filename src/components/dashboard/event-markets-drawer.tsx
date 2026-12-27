@@ -39,6 +39,7 @@ import type { Locale, SportEvent } from "@/types/sportbook";
 type DrawerMarketGroup = MarketGroupCardData & {
   category: "main" | "innings";
   quickCategory?: "overs" | "deliveries" | "wickets";
+  statsCategory?: "players" | "wickets" | "teamStats";
 };
 
 const CORE_MARKETS: DrawerMarketGroup[] = [
@@ -255,6 +256,7 @@ const STATS_MARKETS: DrawerMarketGroup[] = [
     id: "stats-dismissal-2way",
     title: "Team 1, Method Of Next Batsman Dismissal (2Way). Stats",
     category: "innings",
+    statsCategory: "wickets",
     columns: 2,
     hasInfo: true,
     outcomes: [
@@ -266,6 +268,7 @@ const STATS_MARKETS: DrawerMarketGroup[] = [
     id: "stats-dismissal-6way",
     title: "Team 1, Method Of Next Batsman Dismissal (6Way). Stats",
     category: "innings",
+    statsCategory: "wickets",
     columns: 1,
     outcomes: [
       { id: "st-c", label: "Caught, Wicket 4", odds: 1.38 },
@@ -278,6 +281,7 @@ const STATS_MARKETS: DrawerMarketGroup[] = [
     id: "stats-next-wicket",
     title: "Team 1, When Will Next Wicket Fall. Stats",
     category: "innings",
+    statsCategory: "wickets",
     columns: 2,
     hasInfo: true,
     outcomes: [
@@ -289,6 +293,7 @@ const STATS_MARKETS: DrawerMarketGroup[] = [
     id: "stats-extras-eo",
     title: "Total Extras - Even/Odd. Stats",
     category: "main",
+    statsCategory: "teamStats",
     columns: 2,
     outcomes: [
       { id: "st-ee", label: "Even", odds: 1.9 },
@@ -299,6 +304,7 @@ const STATS_MARKETS: DrawerMarketGroup[] = [
     id: "stats-fours-eo",
     title: "Total 4's - Even/Odd. Stats",
     category: "main",
+    statsCategory: "players",
     columns: 2,
     outcomes: [
       { id: "st-4e", label: "Even", odds: 1.9 },
@@ -307,7 +313,15 @@ const STATS_MARKETS: DrawerMarketGroup[] = [
   },
 ];
 
-type MarketTab = "all" | "main" | "innings" | "overs" | "deliveries" | "wickets";
+type MarketTab =
+  | "all"
+  | "main"
+  | "innings"
+  | "overs"
+  | "deliveries"
+  | "wickets"
+  | "players"
+  | "teamStats";
 
 type DrawerPeriod = "regular" | "quick" | "stats";
 
@@ -454,6 +468,12 @@ export function EventMarketsDrawer({
         if (activeTab === "main" || activeTab === "innings") {
           return g.category === activeTab;
         }
+        if (activeTab === "players" || activeTab === "teamStats") {
+          return g.statsCategory === activeTab;
+        }
+        if (activeTab === "wickets" && selectedPeriod === "stats") {
+          return g.statsCategory === "wickets";
+        }
         return (g.quickCategory ?? "overs") === activeTab;
       })
       .filter((g) =>
@@ -545,6 +565,15 @@ export function EventMarketsDrawer({
   const wicketsCount = primarySourceGroups.filter(
     (g) => g.quickCategory === "wickets",
   ).length;
+  const playersCount = primarySourceGroups.filter(
+    (g) => g.statsCategory === "players",
+  ).length;
+  const statsWicketsCount = primarySourceGroups.filter(
+    (g) => g.statsCategory === "wickets",
+  ).length;
+  const teamStatsCount = primarySourceGroups.filter(
+    (g) => g.statsCategory === "teamStats",
+  ).length;
 
   const marketTabs =
     isDetail && selectedPeriod === "quick"
@@ -566,7 +595,26 @@ export function EventMarketsDrawer({
             label: `${t(locale, "match.normal.wicketsTab")} (${wicketsCount})`,
           },
         ] as const)
-      : ([
+      : isDetail && selectedPeriod === "stats"
+        ? ([
+            {
+              id: "all" as const,
+              label: `${t(locale, "match.normal.allMarketsTab")} (${primarySourceGroups.length})`,
+            },
+            {
+              id: "players" as const,
+              label: `${t(locale, "match.normal.playersTab")} (${playersCount})`,
+            },
+            {
+              id: "wickets" as const,
+              label: `${t(locale, "match.normal.wicketsTab")} (${statsWicketsCount})`,
+            },
+            {
+              id: "teamStats" as const,
+              label: `${t(locale, "match.normal.teamStatsTab")} (${teamStatsCount})`,
+            },
+          ] as const)
+        : ([
           {
             id: "all" as const,
             label: `${t(locale, "match.normal.allMarketsTab")} (${primarySourceGroups.length})`,

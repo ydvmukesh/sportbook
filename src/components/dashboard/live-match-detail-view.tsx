@@ -266,7 +266,8 @@ export function LiveMatchDetailView({
   const homeScore =
     event?.scoreText?.home ??
     (event?.score != null ? String(event.score.home) : match?.homeScore ?? "—");
-  const showStatsPanel = sportId === "cricket" || selectedPeriod === "quick";
+  const showStatsPanel =
+    selectedPeriod !== "stats" && (sportId === "cricket" || selectedPeriod === "quick");
 
   const awayScore =
     selectedPeriod === "quick"
@@ -575,12 +576,12 @@ export function LiveMatchDetailView({
                             {row.info ? (
                               <SbTooltip content={row.info} side="top">
                                 <span className="inline-flex cursor-default text-text-on-nav">
-                                  <IconInfoSmall className="size-4 shrink-0" stroke={2.5} aria-hidden />
+                                  <IconInfoSmall className="size-6 shrink-0" stroke={2.5} aria-hidden />
                                 </span>
                               </SbTooltip>
                             ) : (
                               <IconInfoSmall
-                                className="size-4 shrink-0 text-text-on-nav/60"
+                                className="size-6 shrink-0 text-text-on-nav/60"
                                 stroke={2.5}
                                 aria-hidden
                               />
@@ -623,323 +624,323 @@ export function LiveMatchDetailView({
               showStatsPanel && "px-2 py-2",
             )}
           >
-          <div className="relative z-[3] flex items-center justify-between gap-2">
-            <SbTooltip content={champTitle}>
-              <div className="flex min-w-0 items-center gap-1.5 text-sm font-normal text-text-on-nav">
-                <IconInfoCircleFilled className="size-3.5 shrink-0" aria-hidden />
-                <span className="truncate">{champTitle}</span>
-              </div>
-            </SbTooltip>
-            <div ref={stadiumRef} className="relative flex shrink-0 items-center gap-2.5">
-              {!showStatsPanel ? (
-                <SbTooltip content={t(locale, "match.normal.venueWeatherTooltip")} side="top">
-                  <div className="hidden cursor-default items-center gap-2.5 text-sm font-normal text-text-on-nav/90 sm:flex">
-                    <span className="inline-flex items-center gap-1">
-                      <IconCloudFilled className="size-3.5 shrink-0" aria-hidden />
-                      <span>+24°C</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <IconWind className="size-3.5 shrink-0" stroke={1.75} aria-hidden />
-                      <span>6.1</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <IconGauge className="size-3.5 shrink-0" stroke={1.75} aria-hidden />
-                      <span>759</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <IconDropletFilled className="size-3.5 shrink-0" aria-hidden />
-                      <span>67</span>
-                    </span>
-                  </div>
-                </SbTooltip>
-              ) : null}
-              <button
-                type="button"
-                aria-expanded={stadiumOpen}
-                onClick={() => setStadiumOpen((prev) => !prev)}
-                className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-sm font-normal text-text-on-nav/90 hover:text-text-on-nav"
-              >
-                <IconBuildingStadium className="size-4 shrink-0" stroke={1.75} aria-hidden />
-                {!showStatsPanel ? (
-                  <span className="hidden max-w-44 truncate md:inline">
-                    {champTitle}
-                  </span>
-                ) : null}
-                {stadiumOpen ? (
-                  <IconChevronUp className="size-3 shrink-0" stroke={2} aria-hidden />
-                ) : (
-                  <IconChevronDown className="size-3 shrink-0" stroke={2} aria-hidden />
-                )}
-              </button>
-              {stadiumOpen ? (
-                <div
-                  data-ui="event-stadium-dropdown"
-                  className="absolute top-full right-0 z-40 mt-2 w-[23rem] max-w-[calc(100vw-2rem)] rounded-lg border border-border-list bg-champ-head p-2 pr-0.5 text-text-primary shadow-lg"
-                >
-                  <SbScrollArea
-                    type="auto"
-                    className="max-h-[28rem]"
-                    viewportClassName="pr-2.5"
-                    scrollbarClassName="bg-champ-head"
-                    thumbClassName="bg-scrollbar-thumb-hover hover:bg-nav-mid"
-                  >
-                    <div className="group/stadium relative h-32 w-full overflow-hidden rounded-md">
-                      <Image
-                        src={stadiumSlides[stadiumSlide] ?? stadiumSlides[0]}
-                        alt={champTitle}
-                        fill
-                        sizes="360px"
-                        className="object-cover"
-                      />
-                      <SbTooltip content={t(locale, "common.normal.previous")}>
-                        <button
-                          type="button"
-                          aria-label={t(locale, "common.normal.previous")}
-                          onClick={() =>
-                            setStadiumSlide(
-                              (prev) =>
-                                (prev - 1 + stadiumSlides.length) %
-                                stadiumSlides.length,
-                            )
-                          }
-                          className="absolute top-1/2 left-1.5 z-[2] inline-flex size-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md border-0 bg-surface-main/85 text-nav-mid opacity-0 transition-opacity group-hover/stadium:opacity-100 hover:bg-surface-main"
-                        >
-                          <IconChevronLeft className="size-4" stroke={2} aria-hidden />
-                        </button>
-                      </SbTooltip>
-                      <SbTooltip content={t(locale, "common.normal.next")}>
-                        <button
-                          type="button"
-                          aria-label={t(locale, "common.normal.next")}
-                          onClick={() =>
-                            setStadiumSlide(
-                              (prev) => (prev + 1) % stadiumSlides.length,
-                            )
-                          }
-                          className="absolute top-1/2 right-1.5 z-[2] inline-flex size-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md border-0 bg-surface-main/85 text-nav-mid opacity-0 transition-opacity group-hover/stadium:opacity-100 hover:bg-surface-main"
-                        >
-                          <IconChevronRight className="size-4" stroke={2} aria-hidden />
-                        </button>
-                      </SbTooltip>
-                      <div className="absolute bottom-2 left-1/2 z-[2] flex -translate-x-1/2 items-center gap-1">
-                        {stadiumSlides.map((_, idx) => (
-                          <button
-                            key={idx}
-                            type="button"
-                            aria-label={`${idx + 1}/${stadiumSlides.length}`}
-                            onClick={() => setStadiumSlide(idx)}
-                            className={cn(
-                              "h-1.5 cursor-pointer rounded-full border-0 p-0 transition-all",
-                              stadiumSlide === idx
-                                ? "w-3.5 bg-surface-main"
-                                : "w-1.5 bg-surface-main/55 hover:bg-surface-main/80",
-                            )}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                    <div className="mt-2 flex items-center gap-2 rounded-md bg-surface-main px-3 py-2 text-md font-semibold text-text-primary">
-                      <SidebarSportIcon token={sportToken} className="size-4 shrink-0 text-nav-mid" />
-                      <span className="truncate">{champTitle}</span>
-                    </div>
-                    <ul className="m-0 mt-2 list-none divide-y divide-border-list rounded-md bg-surface-main p-0 text-sm">
-                      {[
-                        { Icon: IconMap, label: t(locale, "match.normal.venueAddress"), value: "Moore Park Rd" },
-                        { Icon: IconWorld, label: t(locale, "match.normal.venueCity"), value: "Sydney" },
-                        { Icon: IconId, label: t(locale, "match.normal.venueOwner"), value: "Government of New South Wales via Venues NSW" },
-                        { Icon: IconUsers, label: t(locale, "match.normal.venueCapacity"), value: "48000" },
-                        { Icon: IconFlag, label: t(locale, "match.normal.venueSurface"), value: "Grass" },
-                        { Icon: IconMail, label: t(locale, "match.normal.venueEmail"), value: "sydneycricketground.com.au" },
-                        { Icon: IconCalendar, label: t(locale, "match.normal.venueOpen"), value: "1848" },
-                        { Icon: IconPhone, label: t(locale, "match.normal.venuePhone"), value: "+61 2 9360 6601" },
-                        {
-                          Icon: IconDeviceMobile,
-                          label: t(locale, "match.normal.venueWebsite"),
-                          value: "www.sydneycricketground.com.au",
-                          href: "https://www.sydneycricketground.com.au",
-                        },
-                        { Icon: IconQrcode, label: t(locale, "match.normal.venueZip"), value: "2021" },
-                        { Icon: IconShirt, label: t(locale, "match.normal.venueTeams"), value: homeName },
-                      ].map(({ Icon, label, value, href }) => (
-                        <li key={label} className="flex items-start gap-2 px-3 py-2">
-                          <Icon className="mt-0.5 size-4 shrink-0 text-nav-mid" stroke={1.75} aria-hidden />
-                          <span className="min-w-0">
-                            <strong className="font-semibold text-text-primary">{label}:</strong>{" "}
-                            {href ? (
-                              <a
-                                href={href}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="text-registration-legal-link underline underline-offset-2"
-                              >
-                                {value}
-                              </a>
-                            ) : (
-                              <span className="text-text-primary">{value}</span>
-                            )}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </SbScrollArea>
+            <div className="relative z-[3] flex items-center justify-between gap-2">
+              <SbTooltip content={champTitle}>
+                <div className="flex min-w-0 items-center gap-1.5 text-sm font-normal text-text-on-nav">
+                  <IconInfoCircleFilled className="size-3.5 shrink-0" aria-hidden />
+                  <span className="truncate">{champTitle}</span>
                 </div>
-              ) : null}
-            </div>
-          </div>
-
-          <div className="relative z-[2] my-auto flex flex-col divide-y divide-white/10 overflow-hidden rounded-md bg-white/10">
-            <div className="flex min-h-6 items-center justify-between gap-3 px-3 py-1">
-              <div className="flex min-w-0 items-center gap-2">
-                {event?.home.flagSrc ? (
-                  <TeamFlagIcon src={event.home.flagSrc} label={homeName} />
-                ) : (
-                  <SidebarSportIcon
-                    token={match?.homeFlagToken ?? sportToken}
-                    className="size-5 shrink-0 text-text-on-nav"
-                  />
-                )}
-                <span className="truncate text-md font-normal text-text-on-nav">
-                  {homeName}
-                </span>
-              </div>
-              <div className="flex shrink-0 items-center gap-3 tabular-nums">
-                {event?.scoreSummary?.home ? (
-                  <span className="hidden text-sm font-normal text-text-on-nav/80 sm:inline">
-                    {event.scoreSummary.home.join("  ")}
-                  </span>
+              </SbTooltip>
+              <div ref={stadiumRef} className="relative flex shrink-0 items-center gap-2.5">
+                {!showStatsPanel ? (
+                  <SbTooltip content={t(locale, "match.normal.venueWeatherTooltip")} side="top">
+                    <div className="hidden cursor-default items-center gap-2.5 text-sm font-normal text-text-on-nav/90 sm:flex">
+                      <span className="inline-flex items-center gap-1">
+                        <IconCloudFilled className="size-3.5 shrink-0" aria-hidden />
+                        <span>+24°C</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <IconWind className="size-3.5 shrink-0" stroke={1.75} aria-hidden />
+                        <span>6.1</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <IconGauge className="size-3.5 shrink-0" stroke={1.75} aria-hidden />
+                        <span>759</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <IconDropletFilled className="size-3.5 shrink-0" aria-hidden />
+                        <span>67</span>
+                      </span>
+                    </div>
+                  </SbTooltip>
                 ) : null}
-                <span className="text-base font-bold text-registration-legal-link">
-                  {homeScore}
-                </span>
+                <button
+                  type="button"
+                  aria-expanded={stadiumOpen}
+                  onClick={() => setStadiumOpen((prev) => !prev)}
+                  className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-sm font-normal text-text-on-nav/90 hover:text-text-on-nav"
+                >
+                  <IconBuildingStadium className="size-4 shrink-0" stroke={1.75} aria-hidden />
+                  {!showStatsPanel ? (
+                    <span className="hidden max-w-44 truncate md:inline">
+                      {champTitle}
+                    </span>
+                  ) : null}
+                  {stadiumOpen ? (
+                    <IconChevronUp className="size-3 shrink-0" stroke={2} aria-hidden />
+                  ) : (
+                    <IconChevronDown className="size-3 shrink-0" stroke={2} aria-hidden />
+                  )}
+                </button>
+                {stadiumOpen ? (
+                  <div
+                    data-ui="event-stadium-dropdown"
+                    className="absolute top-full right-0 z-40 mt-2 w-[23rem] max-w-[calc(100vw-2rem)] rounded-lg border border-border-list bg-champ-head p-2 pr-0.5 text-text-primary shadow-lg"
+                  >
+                    <SbScrollArea
+                      type="auto"
+                      className="max-h-[28rem]"
+                      viewportClassName="pr-2.5"
+                      scrollbarClassName="bg-champ-head"
+                      thumbClassName="bg-scrollbar-thumb-hover hover:bg-nav-mid"
+                    >
+                      <div className="group/stadium relative h-32 w-full overflow-hidden rounded-md">
+                        <Image
+                          src={stadiumSlides[stadiumSlide] ?? stadiumSlides[0]}
+                          alt={champTitle}
+                          fill
+                          sizes="360px"
+                          className="object-cover"
+                        />
+                        <SbTooltip content={t(locale, "common.normal.previous")}>
+                          <button
+                            type="button"
+                            aria-label={t(locale, "common.normal.previous")}
+                            onClick={() =>
+                              setStadiumSlide(
+                                (prev) =>
+                                  (prev - 1 + stadiumSlides.length) %
+                                  stadiumSlides.length,
+                              )
+                            }
+                            className="absolute top-1/2 left-1.5 z-[2] inline-flex size-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md border-0 bg-surface-main/85 text-nav-mid opacity-0 transition-opacity group-hover/stadium:opacity-100 hover:bg-surface-main"
+                          >
+                            <IconChevronLeft className="size-4" stroke={2} aria-hidden />
+                          </button>
+                        </SbTooltip>
+                        <SbTooltip content={t(locale, "common.normal.next")}>
+                          <button
+                            type="button"
+                            aria-label={t(locale, "common.normal.next")}
+                            onClick={() =>
+                              setStadiumSlide(
+                                (prev) => (prev + 1) % stadiumSlides.length,
+                              )
+                            }
+                            className="absolute top-1/2 right-1.5 z-[2] inline-flex size-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md border-0 bg-surface-main/85 text-nav-mid opacity-0 transition-opacity group-hover/stadium:opacity-100 hover:bg-surface-main"
+                          >
+                            <IconChevronRight className="size-4" stroke={2} aria-hidden />
+                          </button>
+                        </SbTooltip>
+                        <div className="absolute bottom-2 left-1/2 z-[2] flex -translate-x-1/2 items-center gap-1">
+                          {stadiumSlides.map((_, idx) => (
+                            <button
+                              key={idx}
+                              type="button"
+                              aria-label={`${idx + 1}/${stadiumSlides.length}`}
+                              onClick={() => setStadiumSlide(idx)}
+                              className={cn(
+                                "h-1.5 cursor-pointer rounded-full border-0 p-0 transition-all",
+                                stadiumSlide === idx
+                                  ? "w-3.5 bg-surface-main"
+                                  : "w-1.5 bg-surface-main/55 hover:bg-surface-main/80",
+                              )}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                      <div className="mt-2 flex items-center gap-2 rounded-md bg-surface-main px-3 py-2 text-md font-semibold text-text-primary">
+                        <SidebarSportIcon token={sportToken} className="size-4 shrink-0 text-nav-mid" />
+                        <span className="truncate">{champTitle}</span>
+                      </div>
+                      <ul className="m-0 mt-2 list-none divide-y divide-border-list rounded-md bg-surface-main p-0 text-sm">
+                        {[
+                          { Icon: IconMap, label: t(locale, "match.normal.venueAddress"), value: "Moore Park Rd" },
+                          { Icon: IconWorld, label: t(locale, "match.normal.venueCity"), value: "Sydney" },
+                          { Icon: IconId, label: t(locale, "match.normal.venueOwner"), value: "Government of New South Wales via Venues NSW" },
+                          { Icon: IconUsers, label: t(locale, "match.normal.venueCapacity"), value: "48000" },
+                          { Icon: IconFlag, label: t(locale, "match.normal.venueSurface"), value: "Grass" },
+                          { Icon: IconMail, label: t(locale, "match.normal.venueEmail"), value: "sydneycricketground.com.au" },
+                          { Icon: IconCalendar, label: t(locale, "match.normal.venueOpen"), value: "1848" },
+                          { Icon: IconPhone, label: t(locale, "match.normal.venuePhone"), value: "+61 2 9360 6601" },
+                          {
+                            Icon: IconDeviceMobile,
+                            label: t(locale, "match.normal.venueWebsite"),
+                            value: "www.sydneycricketground.com.au",
+                            href: "https://www.sydneycricketground.com.au",
+                          },
+                          { Icon: IconQrcode, label: t(locale, "match.normal.venueZip"), value: "2021" },
+                          { Icon: IconShirt, label: t(locale, "match.normal.venueTeams"), value: homeName },
+                        ].map(({ Icon, label, value, href }) => (
+                          <li key={label} className="flex items-start gap-2 px-3 py-2">
+                            <Icon className="mt-0.5 size-4 shrink-0 text-nav-mid" stroke={1.75} aria-hidden />
+                            <span className="min-w-0">
+                              <strong className="font-semibold text-text-primary">{label}:</strong>{" "}
+                              {href ? (
+                                <a
+                                  href={href}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="text-registration-legal-link underline underline-offset-2"
+                                >
+                                  {value}
+                                </a>
+                              ) : (
+                                <span className="text-text-primary">{value}</span>
+                              )}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </SbScrollArea>
+                  </div>
+                ) : null}
               </div>
             </div>
 
-            {awayName ? (
+            <div className="relative z-[2] my-auto flex flex-col divide-y divide-white/10 overflow-hidden rounded-md bg-white/10">
               <div className="flex min-h-6 items-center justify-between gap-3 px-3 py-1">
                 <div className="flex min-w-0 items-center gap-2">
-                  {event?.away.flagSrc ? (
-                    <TeamFlagIcon src={event.away.flagSrc} label={awayName} />
+                  {event?.home.flagSrc ? (
+                    <TeamFlagIcon src={event.home.flagSrc} label={homeName} />
                   ) : (
                     <SidebarSportIcon
-                      token={match?.awayFlagToken ?? sportToken}
+                      token={match?.homeFlagToken ?? sportToken}
                       className="size-5 shrink-0 text-text-on-nav"
                     />
                   )}
                   <span className="truncate text-md font-normal text-text-on-nav">
-                    {awayName}
+                    {homeName}
                   </span>
-                  {sportId === "cricket" ? (
-                    <SidebarSportIcon
-                      token="sports:66"
-                      className="size-3.5 shrink-0 text-text-on-nav/90"
-                    />
-                  ) : null}
                 </div>
                 <div className="flex shrink-0 items-center gap-3 tabular-nums">
-                  {event?.scoreSummary?.away ? (
+                  {event?.scoreSummary?.home ? (
                     <span className="hidden text-sm font-normal text-text-on-nav/80 sm:inline">
-                      {event.scoreSummary.away.join("  ")}
+                      {event.scoreSummary.home.join("  ")}
                     </span>
                   ) : null}
-                  <span className="text-base font-bold text-accent-cta">
-                    {awayScore}
+                  <span className="text-base font-bold text-registration-legal-link">
+                    {homeScore}
                   </span>
                 </div>
               </div>
-            ) : null}
-          </div>
 
-          <div className="relative z-[2] flex justify-end border-t border-white/10 pt-1.5">
-            <div ref={standingsRef} className="relative">
-              <SbTooltip
-                content={t(locale, "match.normal.standings")}
-                side="top"
-                disableTooltip={standingsOpen}
-              >
-                <button
-                  type="button"
-                  aria-expanded={standingsOpen}
-                  aria-label={t(locale, "match.normal.standings")}
-                  onClick={() => {
-                    setStadiumOpen(false);
-                    setStatsMenuOpen(false);
-                    setStandingsOpen((prev) => !prev);
-                  }}
-                  className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-text-on-nav/80 transition-colors hover:text-text-on-nav"
-                >
-                  <IconTrophy className="size-4.5" stroke={1.75} aria-hidden />
-                  {standingsOpen ? (
-                    <IconChevronUp className="size-4" stroke={2} aria-hidden />
-                  ) : (
-                    <IconChevronDown className="size-4" stroke={2} aria-hidden />
-                  )}
-                </button>
-              </SbTooltip>
-              {standingsOpen ? (
-                <ToolbarDropdown
-                  placement="below"
-                  align="right"
-                  showArrow
-                  maxHeightRem={13.625}
-                  dataUi="standings-dropdown"
-                  className="h-[13.625rem] w-[21.125rem] max-w-[calc(100vw-2rem)] overflow-hidden p-0"
-                >
-                  <table className="w-full border-collapse text-sm tabular-nums">
-                    <thead>
-                      <tr className="bg-white text-text-muted">
-                        <th className="w-5 py-1 pl-2 pr-1 text-left font-normal" />
-                        <th className="py-1 pr-1.5 text-left font-normal" />
-                        <th className="px-0.5 py-1 text-center font-normal">MP</th>
-                        <th className="px-0.5 py-1 text-center font-normal">W</th>
-                        <th className="px-0.5 py-1 text-center font-normal">D</th>
-                        <th className="px-0.5 py-1 text-center font-normal">L</th>
-                        <th className="px-0.5 py-1 text-center font-normal">GS</th>
-                        <th className="px-0.5 py-1 text-center font-normal">GC</th>
-                        <th className="px-1 py-1 text-center font-normal">GD</th>
-                        <th className="py-1 pl-0.5 pr-2 text-center font-normal">Pts</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {STANDINGS_ROWS.map((row, idx) => {
-                        const rowTone =
-                          row.highlight === "blue"
-                            ? "text-blue-500"
-                            : row.highlight === "green"
-                              ? "text-accent-cta"
-                              : "text-text-primary";
-                        return (
-                          <tr
-                            key={row.rank}
-                            className={cn(
-                              idx % 2 === 0
-                                ? "bg-sidebar-menu-section-band"
-                                : "bg-white",
-                              rowTone,
-                            )}
-                          >
-                            <td className="py-1 pl-2 pr-1 text-left">{row.rank}</td>
-                            <td className="whitespace-nowrap py-1 pr-1.5 text-left">
-                              {row.team}
-                            </td>
-                            <td className="px-0.5 py-1 text-center">{row.mp}</td>
-                            <td className="px-0.5 py-1 text-center">{row.w}</td>
-                            <td className="px-0.5 py-1 text-center">{row.d}</td>
-                            <td className="px-0.5 py-1 text-center">{row.l}</td>
-                            <td className="px-0.5 py-1 text-center">{row.gs}</td>
-                            <td className="px-0.5 py-1 text-center">{row.gc}</td>
-                            <td className="whitespace-nowrap px-1 py-1 text-center">
-                              {row.gd}
-                            </td>
-                            <td className="py-1 pl-0.5 pr-2 text-center">{row.pts}</td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </ToolbarDropdown>
+              {awayName ? (
+                <div className="flex min-h-6 items-center justify-between gap-3 px-3 py-1">
+                  <div className="flex min-w-0 items-center gap-2">
+                    {event?.away.flagSrc ? (
+                      <TeamFlagIcon src={event.away.flagSrc} label={awayName} />
+                    ) : (
+                      <SidebarSportIcon
+                        token={match?.awayFlagToken ?? sportToken}
+                        className="size-5 shrink-0 text-text-on-nav"
+                      />
+                    )}
+                    <span className="truncate text-md font-normal text-text-on-nav">
+                      {awayName}
+                    </span>
+                    {sportId === "cricket" ? (
+                      <SidebarSportIcon
+                        token="sports:66"
+                        className="size-3.5 shrink-0 text-text-on-nav/90"
+                      />
+                    ) : null}
+                  </div>
+                  <div className="flex shrink-0 items-center gap-3 tabular-nums">
+                    {event?.scoreSummary?.away ? (
+                      <span className="hidden text-sm font-normal text-text-on-nav/80 sm:inline">
+                        {event.scoreSummary.away.join("  ")}
+                      </span>
+                    ) : null}
+                    <span className="text-base font-bold text-accent-cta">
+                      {awayScore}
+                    </span>
+                  </div>
+                </div>
               ) : null}
             </div>
-          </div>
+
+            <div className="relative z-[2] flex justify-end border-t border-white/10 pt-1.5">
+              <div ref={standingsRef} className="relative">
+                <SbTooltip
+                  content={t(locale, "match.normal.standings")}
+                  side="top"
+                  disableTooltip={standingsOpen}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={standingsOpen}
+                    aria-label={t(locale, "match.normal.standings")}
+                    onClick={() => {
+                      setStadiumOpen(false);
+                      setStatsMenuOpen(false);
+                      setStandingsOpen((prev) => !prev);
+                    }}
+                    className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-text-on-nav/80 transition-colors hover:text-text-on-nav"
+                  >
+                    <IconTrophy className="size-4.5" stroke={1.75} aria-hidden />
+                    {standingsOpen ? (
+                      <IconChevronUp className="size-4" stroke={2} aria-hidden />
+                    ) : (
+                      <IconChevronDown className="size-4" stroke={2} aria-hidden />
+                    )}
+                  </button>
+                </SbTooltip>
+                {standingsOpen ? (
+                  <ToolbarDropdown
+                    placement="below"
+                    align="right"
+                    showArrow
+                    maxHeightRem={13.625}
+                    dataUi="standings-dropdown"
+                    className="h-[13.625rem] w-[21.125rem] max-w-[calc(100vw-2rem)] overflow-hidden p-0"
+                  >
+                    <table className="w-full border-collapse text-sm tabular-nums">
+                      <thead>
+                        <tr className="bg-white text-text-muted">
+                          <th className="w-5 py-1 pl-2 pr-1 text-left font-normal" />
+                          <th className="py-1 pr-1.5 text-left font-normal" />
+                          <th className="px-0.5 py-1 text-center font-normal">MP</th>
+                          <th className="px-0.5 py-1 text-center font-normal">W</th>
+                          <th className="px-0.5 py-1 text-center font-normal">D</th>
+                          <th className="px-0.5 py-1 text-center font-normal">L</th>
+                          <th className="px-0.5 py-1 text-center font-normal">GS</th>
+                          <th className="px-0.5 py-1 text-center font-normal">GC</th>
+                          <th className="px-1 py-1 text-center font-normal">GD</th>
+                          <th className="py-1 pl-0.5 pr-2 text-center font-normal">Pts</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {STANDINGS_ROWS.map((row, idx) => {
+                          const rowTone =
+                            row.highlight === "blue"
+                              ? "text-blue-500"
+                              : row.highlight === "green"
+                                ? "text-accent-cta"
+                                : "text-text-primary";
+                          return (
+                            <tr
+                              key={row.rank}
+                              className={cn(
+                                idx % 2 === 0
+                                  ? "bg-sidebar-menu-section-band"
+                                  : "bg-white",
+                                rowTone,
+                              )}
+                            >
+                              <td className="py-1 pl-2 pr-1 text-left">{row.rank}</td>
+                              <td className="whitespace-nowrap py-1 pr-1.5 text-left">
+                                {row.team}
+                              </td>
+                              <td className="px-0.5 py-1 text-center">{row.mp}</td>
+                              <td className="px-0.5 py-1 text-center">{row.w}</td>
+                              <td className="px-0.5 py-1 text-center">{row.d}</td>
+                              <td className="px-0.5 py-1 text-center">{row.l}</td>
+                              <td className="px-0.5 py-1 text-center">{row.gs}</td>
+                              <td className="px-0.5 py-1 text-center">{row.gc}</td>
+                              <td className="whitespace-nowrap px-1 py-1 text-center">
+                                {row.gd}
+                              </td>
+                              <td className="py-1 pl-0.5 pr-2 text-center">{row.pts}</td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </ToolbarDropdown>
+                ) : null}
+              </div>
+            </div>
           </div>
         </div>
       </div>

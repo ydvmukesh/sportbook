@@ -1,7 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
-import { t } from "@/lib/i18n";
+import { useCallback, useMemo } from "react";
 import { filterDashboardBySport } from "@/lib/filter-dashboard";
 import { UPCOMING_EVENTS_FEED } from "@/lib/upcoming-dashboard";
 import {
@@ -29,7 +28,19 @@ export function FilteredBettingDashboard({
   championshipKeys,
   isLoading = false,
 }: FilteredBettingDashboardProps) {
-  const { selectedSportId, liveCoverage, dashboardTab } = useSportsNav();
+  const {
+    selectedSportId,
+    setSelectedSportId,
+    liveCoverage,
+    setLiveCoverage,
+    dashboardTab,
+    setDashboardTab,
+  } = useSportsNav();
+  const handleResetFilters = useCallback(() => {
+    setLiveCoverage("all");
+    setDashboardTab("matches");
+    setSelectedSportId("all");
+  }, [setLiveCoverage, setDashboardTab, setSelectedSportId]);
   const baseFeed =
     dashboardTab === "upcoming"
       ? UPCOMING_EVENTS_FEED
@@ -59,22 +70,13 @@ export function FilteredBettingDashboard({
     return <MatchFeedSkeleton locale={locale} />;
   }
 
-  if (filtered.championships.length === 0) {
-    return (
-      <section
-        aria-live="polite"
-        className="rounded bg-surface-main p-6 text-center text-sm text-text-muted shadow-sm"
-      >
-        {t(locale, "sports.normal.noEvents")}
-      </section>
-    );
-  }
-
   return (
     <MatchDashboardShell
       locale={locale}
       feed={filtered}
       sportsMenu={sportsMenu}
+      liveStreamOnly={liveCoverage === "stream"}
+      onResetFilters={handleResetFilters}
     />
   );
 }

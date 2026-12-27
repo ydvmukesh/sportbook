@@ -1,11 +1,14 @@
 import type { DashboardFeed, Locale, SportsMenuFeed } from "@/types/sportbook";
 import { BettingDashboardWithRail } from "@/components/dashboard/betting-dashboard-with-rail";
 import { MatchDashboardToolbar } from "./match-dashboard-toolbar";
+import { MatchFeedEmptyState } from "./match-feed-empty-state";
 
 type MatchDashboardShellProps = {
   locale: Locale;
   feed: DashboardFeed;
   sportsMenu?: SportsMenuFeed;
+  liveStreamOnly?: boolean;
+  onResetFilters?: () => void;
 };
 
 /** P5.7 — toolbar + feed stack for reference-aligned main-column listing. */
@@ -13,6 +16,8 @@ export function MatchDashboardShell({
   locale,
   feed,
   sportsMenu,
+  liveStreamOnly = false,
+  onResetFilters,
 }: MatchDashboardShellProps) {
   return (
     <div
@@ -24,7 +29,15 @@ export function MatchDashboardShell({
         championships={feed.championships}
         sportsMenu={sportsMenu}
       />
-      <BettingDashboardWithRail locale={locale} feed={feed} />
+      {feed.championships.length === 0 ? (
+        <MatchFeedEmptyState
+          locale={locale}
+          liveStreamOnly={liveStreamOnly}
+          onReset={onResetFilters ?? (() => {})}
+        />
+      ) : (
+        <BettingDashboardWithRail locale={locale} feed={feed} />
+      )}
     </div>
   );
 }

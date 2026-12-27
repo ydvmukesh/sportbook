@@ -4,6 +4,7 @@
       "previous": "Previous",
       "next": "Next",
       "cancel": "Cancel",
+      "reset": "Reset",
       "save": "Save",
       "clear": "Clear",
       "ok": "OK",
@@ -391,6 +392,8 @@
       "oversTab": "Overs",
       "deliveriesTab": "Deliveries",
       "wicketsTab": "Wickets",
+      "playersTab": "Players",
+      "teamStatsTab": "Team stats",
       "eventInProgress": "Event in progress",
       "eventInProgress2ndTest": "Event in progress / 2nd test",
       "eventInProgressT20": "Event in progress / T20",
@@ -537,6 +540,11 @@
   "matchDashboard": {
     "normal": {
       "breadcrumbs": "Sport path",
+      "emptyLiveStreamTitle": "Matches with a live stream not found",
+      "emptyFilteredTitle": "No matches found",
+      "emptyTryFilters": "Try changing the filters",
+      "filtersResetIn": "Filters will reset in",
+      "seconds": "seconds",
       "tabsLabel": "Match feed filters",
       "tabMatches": "Matches",
       "tabMatchesTooltip": "List of events",
