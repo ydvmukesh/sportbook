@@ -70,7 +70,7 @@ function FavoriteMatchesBody({
           ))}
         </ul>
       ) : (
-        <p className="m-0 rounded-sm bg-sidebar-surface p-3 px-2 text-center text-xs leading-[1.35] text-nav-mid">
+        <p className="m-0 rounded-sm bg-sidebar-surface p-3 px-4 text-center text-md leading-[1.35] text-nav-mid">
           {t(locale, "sidebar.normal.favoritesEmptyPress")}{" "}
           <IconStarFilled
             className="inline h-3.5 w-3.5 align-[-0.125rem] text-accent-cta"

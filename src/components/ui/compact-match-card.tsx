@@ -30,6 +30,8 @@ export type CompactMatchCardProps = {
   headerLabel: string;
   headerBadge?: string;
   streamAvailable?: boolean;
+  isStreamActive?: boolean;
+  onToggleStream?: () => void;
   showFavoriteStar?: boolean;
   isStarred?: boolean;
   onToggleStar?: () => void;
@@ -91,6 +93,8 @@ export function CompactMatchCard({
   headerLabel,
   headerBadge,
   streamAvailable = true,
+  isStreamActive = false,
+  onToggleStream,
   showFavoriteStar = true,
   isStarred = false,
   onToggleStar,
@@ -169,11 +173,20 @@ export function CompactMatchCard({
               <SbTooltip content={t(locale, "match.normal.stream")} side="top" align="end">
                 <button
                   type="button"
+                  aria-pressed={isStreamActive}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    onToggleStream?.();
+                  }}
                   className="pointer-events-auto shrink-0 cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid"
                   aria-label={t(locale, "match.normal.stream")}
                 >
                   <IconBrandYoutube
-                    className="h-3.5 w-3.5 shrink-0 text-nav-mid"
+                    className={cn(
+                      "h-3.5 w-3.5 shrink-0 transition-colors",
+                      isStreamActive ? "text-accent-cta" : "text-nav-mid",
+                    )}
                     stroke={1.75}
                     aria-hidden
                   />

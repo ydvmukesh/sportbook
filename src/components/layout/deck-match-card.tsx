@@ -2,6 +2,7 @@
 
 import { IconChevronDown } from "@tabler/icons-react";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
+import { useRightRail } from "@/components/layout/right-rail-provider";
 import { CompactMatchCard } from "@/components/ui/compact-match-card";
 import { cn } from "@/lib/cn";
 import { formatDisplayOdds } from "@/lib/format-display-odds";
@@ -36,6 +37,7 @@ export function DeckMatchCard({
   showFavoriteStar = true,
 }: DeckMatchCardProps) {
   const { addSelection, selections } = useBetSlip();
+  const { activeStreams, openStream, closeStream } = useRightRail();
   const [detailedOpen, setDetailedOpen] = useState(false);
   const home = t(locale, match.homeNameKey);
   const away = t(locale, match.awayNameKey);
@@ -47,6 +49,7 @@ export function DeckMatchCard({
       : []);
   const href = deckMatchHref(match);
   const isActive = match.active === true;
+  const isStreamActive = activeStreams.some((s) => s.id === match.id);
 
   return (
     <CompactMatchCard
@@ -54,6 +57,14 @@ export function DeckMatchCard({
       href={href}
       headerLabel={t(locale, match.headerKey)}
       showFavoriteStar={showFavoriteStar}
+      isStreamActive={isStreamActive}
+      onToggleStream={() => {
+        if (isStreamActive) {
+          closeStream(match.id);
+        } else {
+          openStream({ id: match.id, href });
+        }
+      }}
       home={{ name: home, score: match.homeScore }}
       away={{ name: away, score: match.awayScore, isBatting: hasLiveScores }}
       statusText={t(locale, match.metaKey)}

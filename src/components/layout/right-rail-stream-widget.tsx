@@ -9,6 +9,7 @@ import {
   IconBrandWindows,
   IconX,
 } from "@tabler/icons-react";
+import { StreamLoadingWave } from "@/components/ui/stream-loading-wave";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
@@ -18,12 +19,14 @@ type RightRailStreamWidgetProps = {
   locale: Locale;
   stream: RightRailStreamItem;
   onClose: (id: string) => void;
+  isLoading?: boolean;
 };
 
 export function RightRailStreamWidget({
   locale,
   stream,
   onClose,
+  isLoading = false,
 }: RightRailStreamWidgetProps) {
   const [titleHovered, setTitleHovered] = useState(false);
 
@@ -83,15 +86,21 @@ export function RightRailStreamWidget({
       </div>
 
       <div className="mx-1.5 flex min-h-[9.5rem] flex-col items-center justify-center gap-2.5 bg-[radial-gradient(50%_50%,var(--color-text-primary)_0,var(--color-stream-outer)_100%)] px-3 py-4 text-center">
-        <p className="m-0 text-sm font-medium text-text-on-nav">
-          {t(locale, "match.normal.streamLoginPrompt")}
-        </p>
-        <button
-          type="button"
-          className="cursor-pointer rounded border-0 bg-accent-cta px-4 py-1.5 text-sm font-semibold text-text-on-nav uppercase transition-colors hover:bg-accent-cta-hover"
-        >
-          {t(locale, "match.normal.streamLoginButton")}
-        </button>
+        {isLoading ? (
+          <StreamLoadingWave />
+        ) : (
+          <>
+            <p className="m-0 text-sm font-medium text-text-on-nav">
+              {t(locale, "match.normal.streamLoginPrompt")}
+            </p>
+            <button
+              type="button"
+              className="cursor-pointer rounded border-0 bg-accent-cta px-4 py-1.5 text-sm font-semibold text-text-on-nav uppercase transition-colors hover:bg-accent-cta-hover"
+            >
+              {t(locale, "match.normal.streamLoginButton")}
+            </button>
+          </>
+        )}
       </div>
 
       <div className="flex items-center justify-end gap-2 px-2.5 py-1">

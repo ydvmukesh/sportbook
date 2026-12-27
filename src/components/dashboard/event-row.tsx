@@ -14,6 +14,7 @@ import {
   IconUsers,
 } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { useRightRail } from "@/components/layout/right-rail-provider";
 import { cn } from "@/lib/cn";
 import {
   feedDoubleChanceGroupClassName,
@@ -86,6 +87,8 @@ export function EventRow({
   const [showSubGames, setShowSubGames] = useState(false);
   const [showAllMarkets, setShowAllMarkets] = useState(false);
   const [openSubGameId, setOpenSubGameId] = useState<string | null>(null);
+  const { activeStreams, openStream, closeStream } = useRightRail();
+  const isStreamActive = activeStreams.some((s) => s.id === event.id);
   const eventSlug = event.slug ?? event.id;
   const eventHref = champHref
     ? `${champHref}/${eventSlug}`
@@ -199,11 +202,23 @@ export function EventRow({
                     <SbTooltip content={t(locale, "match.normal.stream")}>
                       <button
                         type="button"
+                        aria-pressed={isStreamActive}
                         aria-label={t(locale, "match.normal.stream")}
-                        onClick={() =>
-                          onOpenStream?.({ id: event.id, href: eventHref })
-                        }
-                        className="inline-flex cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-text-primary transition-colors hover:text-scrollbar-thumb-hover"
+                        onClick={() => {
+                          if (isStreamActive) {
+                            closeStream(event.id);
+                          } else if (onOpenStream) {
+                            onOpenStream({ id: event.id, href: eventHref });
+                          } else {
+                            openStream({ id: event.id, href: eventHref });
+                          }
+                        }}
+                        className={cn(
+                          "inline-flex cursor-pointer items-center justify-center border-0 bg-transparent p-0 transition-colors",
+                          isStreamActive
+                            ? "text-accent-cta"
+                            : "text-text-primary hover:text-scrollbar-thumb-hover",
+                        )}
                       >
                         <IconBrandYoutube className="size-3.5" stroke={1.75} aria-hidden />
                       </button>
