@@ -20,6 +20,7 @@ import {
 import { CompactMatchCard } from "@/components/ui/compact-match-card";
 import { MatchDashboardToolbarHead } from "@/components/ui/match-dashboard-toolbar-head";
 import { SbScrollArea } from "@/components/ui/sb-scroll-area";
+import { SearchableToolbarDropdown } from "@/components/ui/searchable-toolbar-dropdown";
 import {
   TOOLBAR_DROPDOWN_VIEWPORT_MARGIN_PX,
   ToolbarDropdown,
@@ -560,13 +561,17 @@ export function MatchDashboardToolbar({
             </SbTooltip>
 
             {allSportsOpen ? (
-              <ToolbarDropdown
+              <SearchableToolbarDropdown
                 dropdownRef={allSportsDropdownRef}
                 dataUi="toolbar-all-sports-dropdown"
                 placement={dropdownPlacement}
+                scrollHeightMode="dynamic"
                 maxHeightRem={Math.max(8, dropdownMaxHeightRem - 2.5)}
                 align="right"
                 showArrow
+                searchValue={allSportsSearch}
+                onSearchChange={setAllSportsSearch}
+                searchPlaceholder={t(locale, "matchDashboard.normal.search")}
                 onMouseEnter={cancelClose}
                 onMouseLeave={scheduleClose}
                 overlay={
@@ -589,23 +594,6 @@ export function MatchDashboardToolbar({
                       onMouseLeave={scheduleClose}
                     />
                   ) : null
-                }
-                header={
-                  <div className="relative border-b border-border-list bg-white">
-                    <input
-                      type="search"
-                      value={allSportsSearch}
-                      onChange={(e) => setAllSportsSearch(e.target.value)}
-                      placeholder={t(locale, "matchDashboard.normal.search")}
-                      aria-label={t(locale, "matchDashboard.normal.search")}
-                      className="h-8 w-full border-0 bg-transparent pr-8 pl-2.5 text-md text-text-primary placeholder:text-text-muted focus-visible:outline-none"
-                    />
-                    <IconSearch
-                      className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-nav-mid"
-                      stroke={2}
-                      aria-hidden
-                    />
-                  </div>
                 }
               >
                 {(() => {
@@ -705,7 +693,7 @@ export function MatchDashboardToolbar({
                     </div>
                   );
                 })()}
-              </ToolbarDropdown>
+              </SearchableToolbarDropdown>
             ) : null}
           </div>
           <div

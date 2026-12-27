@@ -405,6 +405,7 @@
       "eventFinishedCollecting": "The match you selected has already finished. Please bear with us while we collect its stats",
       "otherEvents": "Other events",
       "nothingFound": "Nothing found",
+      "tryAdjustingFilter": "Try adjusting filter settings",
       "nothingFoundDesc": "Events might have been postponed or canceled. Please choose one of the sections below",
       "prematchBets": "Pre-match bets",
       "goToLive": "Go to live",

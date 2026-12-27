@@ -1,6 +1,6 @@
 "use client";
 
-import { IconSearch } from "@tabler/icons-react";
+import { IconCircleXFilled, IconSearch } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 
@@ -38,6 +38,7 @@ export function SbSearchInput({
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const inputRef = useRef<HTMLInputElement>(null);
   const isOpen = controlledOpen ?? uncontrolledOpen;
+  const hasValue = Boolean(value && value.length > 0 && !readOnly && onChange);
 
   const setOpen = (next: boolean) => {
     if (controlledOpen === undefined) {
@@ -80,10 +81,27 @@ export function SbSearchInput({
         onChange={onChange ? (e) => onChange(e.target.value) : undefined}
         placeholder={placeholder}
         className={cn(
-          "h-[1.75rem] w-[11.875rem] max-w-full rounded-md border border-white/15 bg-primary-hover pr-8 pl-2.5 text-sm text-text-on-nav placeholder:text-nav-toggle-text outline-none",
+          "h-[1.75rem] w-[11.875rem] max-w-full rounded-md border border-white/15 bg-primary-hover pl-2.5 text-sm text-text-on-nav placeholder:text-nav-toggle-text outline-none [&::-webkit-search-cancel-button]:hidden",
+          hasValue ? "pr-12" : "pr-8",
           inputClassName,
         )}
       />
+      {hasValue ? (
+        <button
+          type="button"
+          aria-label="Clear search"
+          onClick={() => {
+            onChange?.("");
+            inputRef.current?.focus();
+          }}
+          className={cn(
+            "absolute top-1/2 inline-flex size-4 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 text-text-on-nav/85 transition-colors hover:text-text-on-nav",
+            collapsible ? "right-7" : "right-8",
+          )}
+        >
+          <IconCircleXFilled className="size-3.5" aria-hidden />
+        </button>
+      ) : null}
       {collapsible ? (
         <button
           type="button"

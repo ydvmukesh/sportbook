@@ -561,8 +561,14 @@ export function EventMarketsDrawer({
   const hasSubSections =
     selectedPeriod === "regular" &&
     Boolean(subSectionsNode && subSectionsNode.length > 0);
+  const isFilterFilteredEmpty =
+    !forceEmptyMarkets &&
+    (searchQuery.trim().length > 0 || activeTab !== "all") &&
+    visiblePrimary.length === 0 &&
+    !hasSubSections;
   const hasNoMarkets =
-    forceEmptyMarkets || (visiblePrimary.length === 0 && !hasSubSections);
+    forceEmptyMarkets ||
+    (!isFilterFilteredEmpty && visiblePrimary.length === 0 && !hasSubSections);
 
   return (
     <div
@@ -719,7 +725,7 @@ export function EventMarketsDrawer({
               onChange={setSearchQuery}
               placeholder={t(locale, "match.normal.searchMarketsPlaceholder")}
               ariaLabel={t(locale, "match.normal.searchMarketsPlaceholder")}
-              inputClassName="w-28 sm:w-36"
+              inputClassName="w-36 sm:w-48"
             />
           </div>
           <SbTooltip
@@ -757,6 +763,13 @@ export function EventMarketsDrawer({
           locale={locale}
           event={event}
           searchQuery={searchQuery}
+        />
+      ) : isFilterFilteredEmpty ? (
+        <NoBetsState
+          locale={locale}
+          roundedBottom={isDetail}
+          title={t(locale, "match.normal.nothingFound")}
+          subtitle={t(locale, "match.normal.tryAdjustingFilter")}
         />
       ) : hasNoMarkets ? (
         <NoBetsState locale={locale} roundedBottom={isDetail} />

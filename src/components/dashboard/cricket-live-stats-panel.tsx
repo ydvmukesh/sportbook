@@ -47,6 +47,10 @@ const QUICK_AWAY_OVERS = [
 
 const CRICKET_STATS_BY_TEAM = {
   away: {
+    fallenWickets: [
+      { player: "Sam Harper", score: "1 - 45" },
+      { player: "Finn Allen", score: "2 - 68" },
+    ],
     batsmen: [
       { name: "Finn Allen", info: "Not out", r: "41", b: "27", fours: "6", sixes: "1", sr: "151.85" },
       { name: "Sam Harper", info: "Not out", r: "27", b: "22", fours: "3", sixes: "1", sr: "122.73" },
@@ -74,6 +78,7 @@ const CRICKET_STATS_BY_TEAM = {
     ],
   },
   home: {
+    fallenWickets: [] as readonly { player: string; score: string }[],
     batsmen: [
       { name: "Josh Inglis", info: "Yet to bat", r: "0", b: "0", fours: "0", sixes: "0", sr: "0.00" },
       { name: "Mitchell Marsh", info: "Yet to bat", r: "0", b: "0", fours: "0", sixes: "0", sr: "0.00" },
@@ -124,8 +129,13 @@ export function CricketLiveStatsPanel({
       ? QUICK_AWAY_OVERS
       : CRICKET_STATS_BY_TEAM[statsTeam].overs;
 
+  const activeFallenWickets =
+    selectedPeriod === "quick"
+      ? QUICK_FALLEN_WICKETS
+      : CRICKET_STATS_BY_TEAM[statsTeam].fallenWickets;
+
   return (
-    <div className="relative z-[2] flex h-full min-h-0 flex-col border-b border-white/15 pb-2 lg:border-r lg:border-b-0 lg:border-white/15 lg:pb-0">
+    <div className="relative z-[2] flex h-full min-h-0 flex-col border-b border-white/15 pb-2 pl-2 lg:border-r lg:border-b-0 lg:border-white/15 lg:pb-0">
       <div
         ref={teamDropdownRef}
         className="relative flex h-7 shrink-0 items-center justify-center border-b border-white/15 px-3"
@@ -187,18 +197,18 @@ export function CricketLiveStatsPanel({
         scrollbarClassName="bg-transparent"
         thumbClassName="bg-white/30 hover:bg-white/50"
       >
-        {selectedPeriod === "quick" ? (
+        {activeFallenWickets.length > 0 ? (
           <table className="w-full border-separate border-spacing-px text-sm tabular-nums text-text-on-nav">
             <caption className="py-1 text-center text-text-on-nav/75">
               Fallen wickets
             </caption>
             <tbody className={STATS_TBODY_CORNERS}>
-              {QUICK_FALLEN_WICKETS.map((fw) => (
-                <tr key={fw.player}>
-                  <td className="max-w-0 truncate bg-white/10 py-1 pl-2.5 pr-2 text-left">
+              {activeFallenWickets.map((fw, idx) => (
+                <tr key={`${fw.score}-${idx}`}>
+                  <td className="h-6 max-w-0 truncate bg-white/10 py-1 pl-2.5 pr-2 text-left">
                     {fw.player}
                   </td>
-                  <td className="w-16 bg-white/10 px-2 py-1 text-center">
+                  <td className="h-6 w-16 bg-white/10 px-2 py-1 text-center">
                     {fw.score}
                   </td>
                 </tr>
