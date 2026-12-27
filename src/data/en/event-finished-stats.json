@@ -1,0 +1,46 @@
+{
+  "homeStartingLineup": [
+    "Abhishek Sharma",
+    "Axar Patel",
+    "Gurnoor Brar",
+    "Mohammed Siraj",
+    "Naman Dhir",
+    "Shivam Dube",
+    "Tilak Varma",
+    "Vaibhav Suryavanshi",
+    "Varun Chakravarthy",
+    "Ishan Kishan",
+    "Shreyas Iyer"
+  ],
+  "awayStartingLineup": [
+    "Chamindu Wickramasinghe",
+    "Dasun Shanaka",
+    "Eshan Malinga",
+    "Janith Liyanage",
+    "Kamindu Mendis",
+    "Nuwan Thushara",
+    "Pathum Nissanka",
+    "Sineth Jayawardena",
+    "Tharindu Ratnayake",
+    "Vijayakanth Viyaskanth",
+    "Kusal Mendis"
+  ],
+  "homeSubstitutes": ["Rinku Singh", "Arshdeep Singh", "Ravi Bishnoi"],
+  "awaySubstitutes": ["Dunith Wellalage", "Maheesh Theekshana"],
+  "scorecardByTeam": {
+    "home": [
+      { "name": "Vaibhav Suryavanshi", "r": 66, "b": 25, "fours": 5, "sixes": 7, "sr": "264" },
+      { "name": "Abhishek Sharma", "r": 6, "b": 4, "fours": 0, "sixes": 1, "sr": "150" },
+      { "name": "Ishan Kishan", "r": 15, "b": 7, "fours": 2, "sixes": 1, "sr": "214.29" },
+      { "name": "Shreyas Iyer", "r": 51, "b": 26, "fours": 4, "sixes": 3, "sr": "196.15" },
+      { "name": "Tilak Varma", "r": 44, "b": 21, "fours": 3, "sixes": 2, "sr": "209.52" },
+      { "name": "Shivam Dube", "r": 39, "b": 18, "fours": 2, "sixes": 3, "sr": "216.67" }
+    ],
+    "away": [
+      { "name": "Pathum Nissanka", "r": 58, "b": 32, "fours": 6, "sixes": 2, "sr": "181.25" },
+      { "name": "Kusal Mendis", "r": 42, "b": 24, "fours": 4, "sixes": 2, "sr": "175" },
+      { "name": "Kamindu Mendis", "r": 37, "b": 22, "fours": 3, "sixes": 1, "sr": "168.18" },
+      { "name": "Dasun Shanaka", "r": 49, "b": 20, "fours": 3, "sixes": 4, "sr": "245" }
+    ]
+  }
+}

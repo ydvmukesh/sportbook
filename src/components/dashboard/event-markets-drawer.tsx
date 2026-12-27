@@ -16,6 +16,7 @@ import { EventMarketsPeriodMenu } from "@/components/dashboard/event-markets-per
 import { EventMarketsSettingsMenu } from "@/components/dashboard/event-markets-settings-menu";
 import { EventMarketsViewModeMenu } from "@/components/dashboard/event-markets-view-mode-menu";
 import { MarketGroupCard } from "@/components/dashboard/market-group-card";
+import { NoBetsState } from "@/components/dashboard/no-bets-state";
 import { EventMarketsDrawerSkeleton } from "@/components/dashboard/live-match-detail-skeleton";
 import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import { SbSearchInput } from "@/components/ui/sb-search-input";
@@ -555,6 +556,10 @@ export function EventMarketsDrawer({
   const hasHiddenPrematchTabs =
     isDetail && effectivePrematch && visibleMarketTabs.length < marketTabs.length;
   const showViewModeLabel = effectiveToolbarWidth >= 780;
+  const hasSubSections =
+    selectedPeriod === "regular" &&
+    Boolean(subSectionsNode && subSectionsNode.length > 0);
+  const hasNoMarkets = visiblePrimary.length === 0 && !hasSubSections;
 
   return (
     <div
@@ -601,7 +606,7 @@ export function EventMarketsDrawer({
               menuRef={periodRef}
             />
           ) : null}
-          {!(isDetail && effectivePrematch && viewMode !== "list") ? (
+          {!hasNoMarkets && !(isDetail && effectivePrematch && viewMode !== "list") ? (
             <>
               {visibleMarketTabs.map((tab) => (
                 <button
@@ -641,7 +646,7 @@ export function EventMarketsDrawer({
           ) : null}
         </div>
         <div className="flex shrink-0 items-stretch">
-          {isDetail && effectivePrematch ? (
+          {!hasNoMarkets && isDetail && effectivePrematch ? (
             <EventMarketsViewModeMenu
               locale={locale}
               viewMode={viewMode}
@@ -750,6 +755,8 @@ export function EventMarketsDrawer({
           event={event}
           searchQuery={searchQuery}
         />
+      ) : hasNoMarkets ? (
+        <NoBetsState locale={locale} roundedBottom={isDetail} />
       ) : isDetail ? (
         <SbScrollArea
           type="auto"

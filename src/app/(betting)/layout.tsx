@@ -16,7 +16,10 @@ export default async function BettingLayout({
     <SportbookShell
       data={data}
       mainContent={
-        <EventMarketsDataProvider data={data.eventMarkets}>
+        <EventMarketsDataProvider
+          data={data.eventMarkets}
+          finishedStats={data.eventFinishedStats}
+        >
           {children}
         </EventMarketsDataProvider>
       }

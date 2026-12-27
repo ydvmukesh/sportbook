@@ -44,7 +44,12 @@ export function MatchStandingsDropdown({
           aria-expanded={open}
           aria-label={t(locale, "match.normal.standings")}
           onClick={onToggle}
-          className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-text-on-nav/80 transition-colors hover:text-text-on-nav"
+          className={cn(
+            "inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 transition-colors",
+            open
+              ? "text-text-on-nav"
+              : "text-text-on-nav/80 hover:text-text-on-nav",
+          )}
         >
           <IconTrophy className="size-4.5" stroke={1.75} aria-hidden />
           {open ? (

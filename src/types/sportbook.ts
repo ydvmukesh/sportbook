@@ -407,6 +407,26 @@ export type EventMarketsFeed = {
   prematchFilterCategories: PrematchFilterCategory[];
 };
 
+export type ScorecardRow = {
+  name: string;
+  r: number;
+  b: number;
+  fours: number;
+  sixes: number;
+  sr: string;
+};
+
+export type EventFinishedStatsFeed = {
+  homeStartingLineup: string[];
+  awayStartingLineup: string[];
+  homeSubstitutes: string[];
+  awaySubstitutes: string[];
+  scorecardByTeam: {
+    home: ScorecardRow[];
+    away: ScorecardRow[];
+  };
+};
+
 export type BettingShellData = {
   locale: Locale;
   sportsMenu: SportsMenuFeed;
@@ -421,6 +441,7 @@ export type BettingShellData = {
   rightRailFavoriteBets: RightRailFavoriteBetsFeed;
   rightRailMobileAppPromo: RightRailMobileAppPromoFeed;
   eventMarkets: EventMarketsFeed;
+  eventFinishedStats: EventFinishedStatsFeed;
 };
 
 export type HomePageData = BettingShellData & {

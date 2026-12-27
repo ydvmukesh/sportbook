@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  IconBrandYoutube,
   IconBuildingStadium,
   IconChartBar,
   IconChevronDown,
@@ -15,14 +16,19 @@ import {
   IconSoccerField,
   IconTrophy,
   IconWind,
+  IconWindowMaximize,
 } from "@tabler/icons-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { CricketLiveStatsPanel } from "@/components/dashboard/cricket-live-stats-panel";
+import { EventFinishedStatsView } from "@/components/dashboard/event-finished-stats-view";
 import { EventMarketsDrawer } from "@/components/dashboard/event-markets-drawer";
+import { EventNotFoundState } from "@/components/dashboard/event-not-found-state";
+import { InlineStreamPlayer } from "@/components/dashboard/inline-stream-player";
 import { LiveMatchDetailSkeleton } from "@/components/dashboard/live-match-detail-skeleton";
+import { useRightRail } from "@/components/layout/right-rail-provider";
 import { MatchLineupsDropdown } from "@/components/dashboard/match-lineups-dropdown";
 import { MatchStadiumDropdown } from "@/components/dashboard/match-stadium-dropdown";
 import { MatchStandingsDropdown } from "@/components/dashboard/match-standings-dropdown";
@@ -84,6 +90,9 @@ export function LiveMatchDetailView({
 }: LiveMatchDetailViewProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [zoneActive, setZoneActive] = useState(false);
+  const [fullscreenActive, setFullscreenActive] = useState(false);
+  const [showFinishedStats, setShowFinishedStats] = useState(false);
+  const { activeStreams, openStream, closeStream } = useRightRail();
   const [statsMenuOpen, setStatsMenuOpen] = useState(false);
   const [stadiumOpen, setStadiumOpen] = useState(false);
   const [lineupsOpen, setLineupsOpen] = useState(false);
@@ -197,7 +206,9 @@ export function LiveMatchDetailView({
     return <LiveMatchDetailSkeleton locale={locale} />;
   }
 
+  const isEventMissing = !event && !match;
   const isPrematchPreview = false;
+  const streamActive = activeStreams.some((s) => s.id === resolvedEvent.id);
   const showStatsPanel =
     !isPrematchPreview &&
     resolvedEvent.isLive &&
@@ -257,13 +268,17 @@ export function LiveMatchDetailView({
                 aria-label={t(locale, "match.normal.fieldZone")}
                 onClick={() => setZoneActive((prev) => !prev)}
                 className={cn(
-                  "inline-flex size-7 cursor-pointer items-center justify-center rounded-md border-0 transition-colors",
+                  "inline-flex size-7 cursor-pointer items-center justify-center rounded-none border-0 border-b-2 bg-transparent transition-colors",
                   zoneActive
-                    ? "bg-champ-head text-nav-mid"
-                    : "bg-transparent text-text-on-nav/85 hover:bg-champ-head hover:text-nav-mid",
+                    ? "border-accent-cta text-text-on-nav"
+                    : "border-transparent text-text-on-nav/80 hover:text-text-on-nav",
                 )}
               >
-                <IconSoccerField className="size-4" stroke={1.75} aria-hidden />
+                <IconSoccerField
+                  className="size-4"
+                  stroke={zoneActive ? 2.25 : 1.75}
+                  aria-hidden
+                />
               </button>
             </SbTooltip>
             <span aria-hidden="true" className="h-4 w-px bg-white/15" />
@@ -279,10 +294,10 @@ export function LiveMatchDetailView({
                   aria-label={t(locale, "match.normal.stats")}
                   onClick={() => setStatsMenuOpen((prev) => !prev)}
                   className={cn(
-                    "inline-flex h-7 cursor-pointer items-center gap-1 rounded-md border-0 px-1.5 transition-colors",
+                    "inline-flex h-7 cursor-pointer items-center gap-1 rounded-none border-0 border-b-2 bg-transparent px-1.5 transition-colors",
                     statsMenuOpen
-                      ? "bg-champ-head text-nav-mid"
-                      : "bg-transparent text-text-on-nav/85 hover:bg-champ-head hover:text-nav-mid",
+                      ? "border-accent-cta text-text-on-nav"
+                      : "border-transparent text-text-on-nav/80 hover:text-text-on-nav",
                   )}
                 >
                   <IconChartBar className="size-4" stroke={1.75} aria-hidden />
@@ -313,7 +328,12 @@ export function LiveMatchDetailView({
                       <li key={key}>
                         <button
                           type="button"
-                          onClick={() => setStatsMenuOpen(false)}
+                          onClick={() => {
+                            if (key === "match.normal.stats") {
+                              setShowFinishedStats(true);
+                            }
+                            setStatsMenuOpen(false);
+                          }}
                           className="flex w-full cursor-pointer items-center justify-between gap-2 border-0 bg-transparent px-2.5 py-1.5 text-left text-sm text-nav-mid transition-colors hover:bg-champ-head"
                         >
                           <span className="truncate">{t(locale, key)}</span>
@@ -327,6 +347,55 @@ export function LiveMatchDetailView({
                 </ToolbarDropdown>
               ) : null}
             </div>
+            <SbTooltip content={t(locale, "match.normal.fullscreen")} side="top">
+              <button
+                type="button"
+                aria-pressed={fullscreenActive}
+                aria-label={t(locale, "match.normal.fullscreen")}
+                onClick={() => setFullscreenActive((prev) => !prev)}
+                className={cn(
+                  "inline-flex size-7 cursor-pointer items-center justify-center rounded-none border-0 border-b-2 bg-transparent transition-colors",
+                  fullscreenActive
+                    ? "border-accent-cta text-text-on-nav"
+                    : "border-transparent text-text-on-nav/80 hover:text-text-on-nav",
+                )}
+              >
+                <IconWindowMaximize
+                  className="size-4"
+                  stroke={fullscreenActive ? 2.25 : 1.75}
+                  aria-hidden
+                />
+              </button>
+            </SbTooltip>
+            <SbTooltip content={t(locale, "match.normal.liveStreamTooltip")} side="top">
+              <button
+                type="button"
+                aria-pressed={streamActive}
+                aria-label={t(locale, "match.normal.liveStreamTooltip")}
+                onClick={() => {
+                  if (streamActive) {
+                    closeStream(resolvedEvent.id);
+                  } else {
+                    openStream({
+                      id: resolvedEvent.id,
+                      href: `${liveHref}/${resolvedEvent.id}`,
+                    });
+                  }
+                }}
+                className={cn(
+                  "inline-flex size-7 cursor-pointer items-center justify-center rounded-none border-0 border-b-2 bg-transparent transition-colors",
+                  streamActive
+                    ? "border-accent-cta text-text-on-nav"
+                    : "border-transparent text-text-on-nav/80 hover:text-text-on-nav",
+                )}
+              >
+                <IconBrandYoutube
+                  className="size-4"
+                  stroke={streamActive ? 2.25 : 1.75}
+                  aria-hidden
+                />
+              </button>
+            </SbTooltip>
             <SbSearchInput
               value={searchQuery}
               onChange={setSearchQuery}
@@ -336,235 +405,261 @@ export function LiveMatchDetailView({
           </div>
         </div>
 
-        {/* Match scoreboard hero banner */}
-        <div
-          className={cn(
-            "relative h-[14.5rem] rounded-b-lg text-text-on-nav",
-            showStatsPanel
-              ? "grid grid-cols-1 lg:grid-cols-2"
-              : "flex flex-col justify-between px-3 py-2",
-          )}
-          style={{ background: "var(--gradient-scoreboard-backdrop)" }}
-        >
-          <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-b-lg">
-            <Image
-              src="https://v3.cdnpost24.com/genfiles/cms/media_asset/413/365184359_29.webp?v=2876"
-              alt=""
-              fill
-              sizes="(min-width: 1024px) 1254px, 100vw"
-              className="object-cover"
-              style={{
-                maskImage: "var(--mask-scoreboard-bg)",
-                WebkitMaskImage: "var(--mask-scoreboard-bg)",
-              }}
-            />
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 z-[1]"
-              style={{ background: "var(--gradient-scoreboard-overlay)" }}
-            />
-          </div>
-          {showStatsPanel ? (
-            <CricketLiveStatsPanel
-              homeName={homeName}
-              awayName={awayName}
-              selectedPeriod={selectedPeriod}
-              teamDropdownOpen={statsTeamOpen}
-              onToggleTeamDropdown={() => {
-                setStadiumOpen(false);
-                setStandingsOpen(false);
-                setStatsTeamOpen((prev) => !prev);
-              }}
-              onCloseTeamDropdown={() => setStatsTeamOpen(false)}
-              teamDropdownRef={statsTeamRef}
-            />
-          ) : null}
-          <div
-            className={cn(
-              "relative z-[2] flex h-full min-h-0 min-w-0 flex-col justify-between",
-              showStatsPanel && "px-2 py-2",
-            )}
-          >
-            <div className="relative z-[3] flex items-center justify-between gap-2">
-              <SbTooltip content={champTitle}>
-                <div className="flex min-w-0 items-center gap-1.5 text-sm font-normal text-text-on-nav">
-                  <IconInfoCircleFilled className="size-3.5 shrink-0" aria-hidden />
-                  <span className="truncate">{champTitle}</span>
-                </div>
-              </SbTooltip>
-              <div ref={stadiumRef} className="relative flex shrink-0 items-center gap-2.5">
-                {!showStatsPanel ? (
-                  <SbTooltip content={t(locale, "match.normal.venueWeatherTooltip")} side="top">
-                    <div className="hidden cursor-default items-center gap-2.5 text-sm font-normal text-text-on-nav/90 sm:flex">
-                      <span className="inline-flex items-center gap-1">
-                        <IconCloudFilled className="size-3.5 shrink-0" aria-hidden />
-                        <span>+24°C</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <IconWind className="size-3.5 shrink-0" stroke={1.75} aria-hidden />
-                        <span>6.1</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <IconGauge className="size-3.5 shrink-0" stroke={1.75} aria-hidden />
-                        <span>759</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <IconDropletFilled className="size-3.5 shrink-0" aria-hidden />
-                        <span>67</span>
-                      </span>
+        {isEventMissing ? (
+          <EventNotFoundState locale={locale} />
+        ) : showFinishedStats ? (
+          <EventFinishedStatsView
+            locale={locale}
+            champTitle={champTitle}
+            homeName={homeName}
+            awayName={awayName}
+            homeFlagSrc={event?.home.flagSrc}
+            awayFlagSrc={event?.away.flagSrc}
+            homeScore={homeScore}
+            awayScore={awayScore}
+            onBack={() => setShowFinishedStats(false)}
+          />
+        ) : fullscreenActive ? (
+          <InlineStreamPlayer locale={locale} />
+        ) : (
+          <>
+            {/* Match scoreboard hero banner */}
+            <div
+              className={cn(
+                "relative h-[14.5rem] rounded-b-lg text-text-on-nav",
+                showStatsPanel
+                  ? "grid grid-cols-1 lg:grid-cols-2"
+                  : "flex flex-col justify-between px-3 py-2",
+              )}
+              style={{ background: "var(--gradient-scoreboard-backdrop)" }}
+            >
+              <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-b-lg">
+                <Image
+                  src="https://v3.cdnpost24.com/genfiles/cms/media_asset/413/365184359_29.webp?v=2876"
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 1254px, 100vw"
+                  className="object-cover"
+                  style={{
+                    maskImage: "var(--mask-scoreboard-bg)",
+                    WebkitMaskImage: "var(--mask-scoreboard-bg)",
+                  }}
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 z-[1]"
+                  style={{ background: "var(--gradient-scoreboard-overlay)" }}
+                />
+              </div>
+              {showStatsPanel ? (
+                <CricketLiveStatsPanel
+                  homeName={homeName}
+                  awayName={awayName}
+                  selectedPeriod={selectedPeriod}
+                  teamDropdownOpen={statsTeamOpen}
+                  onToggleTeamDropdown={() => {
+                    setStadiumOpen(false);
+                    setStandingsOpen(false);
+                    setStatsTeamOpen((prev) => !prev);
+                  }}
+                  onCloseTeamDropdown={() => setStatsTeamOpen(false)}
+                  teamDropdownRef={statsTeamRef}
+                />
+              ) : null}
+              <div
+                className={cn(
+                  "relative z-[2] flex h-full min-h-0 min-w-0 flex-col justify-between",
+                  showStatsPanel && "px-2 py-2",
+                )}
+              >
+                <div className="relative z-[3] flex items-center justify-between gap-2">
+                  <SbTooltip content={champTitle}>
+                    <div className="flex min-w-0 items-center gap-1.5 text-sm font-normal text-text-on-nav">
+                      <IconInfoCircleFilled className="size-3.5 shrink-0" aria-hidden />
+                      <span className="truncate">{champTitle}</span>
                     </div>
                   </SbTooltip>
-                ) : null}
-                <button
-                  type="button"
-                  aria-expanded={stadiumOpen}
-                  onClick={() => setStadiumOpen((prev) => !prev)}
-                  className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-sm font-normal text-text-on-nav/90 hover:text-text-on-nav"
-                >
-                  <IconBuildingStadium className="size-4 shrink-0" stroke={1.75} aria-hidden />
-                  {!showStatsPanel ? (
-                    <span className="hidden max-w-44 truncate md:inline">
-                      {champTitle}
-                    </span>
-                  ) : null}
-                  {stadiumOpen ? (
-                    <IconChevronUp className="size-3 shrink-0" stroke={2} aria-hidden />
-                  ) : (
-                    <IconChevronDown className="size-3 shrink-0" stroke={2} aria-hidden />
+                  <div ref={stadiumRef} className="relative flex shrink-0 items-center gap-2.5">
+                    {!showStatsPanel ? (
+                      <SbTooltip content={t(locale, "match.normal.venueWeatherTooltip")} side="top">
+                        <div className="hidden cursor-default items-center gap-2.5 text-sm font-normal text-text-on-nav/90 sm:flex">
+                          <span className="inline-flex items-center gap-1">
+                            <IconCloudFilled className="size-3.5 shrink-0" aria-hidden />
+                            <span>+24°C</span>
+                          </span>
+                          <span className="inline-flex items-center gap-1">
+                            <IconWind className="size-3.5 shrink-0" stroke={1.75} aria-hidden />
+                            <span>6.1</span>
+                          </span>
+                          <span className="inline-flex items-center gap-1">
+                            <IconGauge className="size-3.5 shrink-0" stroke={1.75} aria-hidden />
+                            <span>759</span>
+                          </span>
+                          <span className="inline-flex items-center gap-1">
+                            <IconDropletFilled className="size-3.5 shrink-0" aria-hidden />
+                            <span>67</span>
+                          </span>
+                        </div>
+                      </SbTooltip>
+                    ) : null}
+                    <button
+                      type="button"
+                      aria-expanded={stadiumOpen}
+                      onClick={() => setStadiumOpen((prev) => !prev)}
+                      className={cn(
+                    "inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-sm font-normal transition-colors",
+                    stadiumOpen
+                      ? "text-text-on-nav"
+                      : "text-text-on-nav/90 hover:text-text-on-nav",
                   )}
-                </button>
-                {stadiumOpen ? (
-                  <MatchStadiumDropdown
+                    >
+                      <IconBuildingStadium className="size-4 shrink-0" stroke={1.75} aria-hidden />
+                      {!showStatsPanel ? (
+                        <span className="hidden max-w-44 truncate md:inline">
+                          {champTitle}
+                        </span>
+                      ) : null}
+                      {stadiumOpen ? (
+                        <IconChevronUp className="size-4 shrink-0" stroke={2} aria-hidden />
+                      ) : (
+                        <IconChevronDown className="size-4 shrink-0" stroke={2} aria-hidden />
+                      )}
+                    </button>
+                    {stadiumOpen ? (
+                      <MatchStadiumDropdown
+                        locale={locale}
+                        champTitle={champTitle}
+                        sportToken={sportToken}
+                        homeName={homeName}
+                        stadiumSlides={stadiumSlides}
+                      />
+                    ) : null}
+                  </div>
+                </div>
+
+                {isPrematchPreview || !resolvedEvent.isLive ? (
+                  <PrematchScoreboardBody
                     locale={locale}
-                    champTitle={champTitle}
-                    sportToken={sportToken}
                     homeName={homeName}
-                    stadiumSlides={stadiumSlides}
+                    awayName={awayName || homeName}
+                    homeFlagSrc={event?.home.flagSrc}
+                    awayFlagSrc={event?.away.flagSrc}
+                    homeToken={match?.homeFlagToken ?? sportToken}
+                    awayToken={match?.awayFlagToken ?? sportToken}
+                    startTime={resolvedEvent.startTime}
                   />
-                ) : null}
-              </div>
-            </div>
+                ) : (
+                  <div className="relative z-[2] my-auto flex flex-col divide-y divide-white/10 overflow-hidden rounded-md bg-white/10">
+                    <div className="flex min-h-6 items-center justify-between gap-3 px-3 py-1">
+                      <div className="flex min-w-0 items-center gap-2">
+                        {event?.home.flagSrc ? (
+                          <TeamFlagIcon src={event.home.flagSrc} label={homeName} />
+                        ) : (
+                          <SidebarSportIcon
+                            token={match?.homeFlagToken ?? sportToken}
+                            className="size-5 shrink-0 text-text-on-nav"
+                          />
+                        )}
+                        <span className="truncate text-md font-normal text-text-on-nav">
+                          {homeName}
+                        </span>
+                      </div>
+                      <div className="flex shrink-0 items-center gap-3 tabular-nums">
+                        {event?.scoreSummary?.home ? (
+                          <span className="hidden text-sm font-normal text-text-on-nav/80 sm:inline">
+                            {event.scoreSummary.home.join("  ")}
+                          </span>
+                        ) : null}
+                        <span className="text-base font-bold text-registration-legal-link">
+                          {homeScore}
+                        </span>
+                      </div>
+                    </div>
 
-            {isPrematchPreview || !resolvedEvent.isLive ? (
-              <PrematchScoreboardBody
-                locale={locale}
-                homeName={homeName}
-                awayName={awayName || homeName}
-                homeFlagSrc={event?.home.flagSrc}
-                awayFlagSrc={event?.away.flagSrc}
-                homeToken={match?.homeFlagToken ?? sportToken}
-                awayToken={match?.awayFlagToken ?? sportToken}
-                startTime={resolvedEvent.startTime}
-              />
-            ) : (
-            <div className="relative z-[2] my-auto flex flex-col divide-y divide-white/10 overflow-hidden rounded-md bg-white/10">
-              <div className="flex min-h-6 items-center justify-between gap-3 px-3 py-1">
-                <div className="flex min-w-0 items-center gap-2">
-                  {event?.home.flagSrc ? (
-                    <TeamFlagIcon src={event.home.flagSrc} label={homeName} />
-                  ) : (
-                    <SidebarSportIcon
-                      token={match?.homeFlagToken ?? sportToken}
-                      className="size-5 shrink-0 text-text-on-nav"
-                    />
-                  )}
-                  <span className="truncate text-md font-normal text-text-on-nav">
-                    {homeName}
-                  </span>
-                </div>
-                <div className="flex shrink-0 items-center gap-3 tabular-nums">
-                  {event?.scoreSummary?.home ? (
-                    <span className="hidden text-sm font-normal text-text-on-nav/80 sm:inline">
-                      {event.scoreSummary.home.join("  ")}
-                    </span>
-                  ) : null}
-                  <span className="text-base font-bold text-registration-legal-link">
-                    {homeScore}
-                  </span>
-                </div>
-              </div>
-
-              {awayName ? (
-                <div className="flex min-h-6 items-center justify-between gap-3 px-3 py-1">
-                  <div className="flex min-w-0 items-center gap-2">
-                    {event?.away.flagSrc ? (
-                      <TeamFlagIcon src={event.away.flagSrc} label={awayName} />
-                    ) : (
-                      <SidebarSportIcon
-                        token={match?.awayFlagToken ?? sportToken}
-                        className="size-5 shrink-0 text-text-on-nav"
-                      />
-                    )}
-                    <span className="truncate text-md font-normal text-text-on-nav">
-                      {awayName}
-                    </span>
-                    {sportId === "cricket" ? (
-                      <SidebarSportIcon
-                        token="sports:66"
-                        className="size-3.5 shrink-0 text-text-on-nav/90"
-                      />
+                    {awayName ? (
+                      <div className="flex min-h-6 items-center justify-between gap-3 px-3 py-1">
+                        <div className="flex min-w-0 items-center gap-2">
+                          {event?.away.flagSrc ? (
+                            <TeamFlagIcon src={event.away.flagSrc} label={awayName} />
+                          ) : (
+                            <SidebarSportIcon
+                              token={match?.awayFlagToken ?? sportToken}
+                              className="size-5 shrink-0 text-text-on-nav"
+                            />
+                          )}
+                          <span className="truncate text-md font-normal text-text-on-nav">
+                            {awayName}
+                          </span>
+                          {sportId === "cricket" ? (
+                            <SidebarSportIcon
+                              token="sports:66"
+                              className="size-3.5 shrink-0 text-text-on-nav/90"
+                            />
+                          ) : null}
+                        </div>
+                        <div className="flex shrink-0 items-center gap-3 tabular-nums">
+                          {event?.scoreSummary?.away ? (
+                            <span className="hidden text-sm font-normal text-text-on-nav/80 sm:inline">
+                              {event.scoreSummary.away.join("  ")}
+                            </span>
+                          ) : null}
+                          <span className="text-base font-bold text-accent-cta">
+                            {awayScore}
+                          </span>
+                        </div>
+                      </div>
                     ) : null}
                   </div>
-                  <div className="flex shrink-0 items-center gap-3 tabular-nums">
-                    {event?.scoreSummary?.away ? (
-                      <span className="hidden text-sm font-normal text-text-on-nav/80 sm:inline">
-                        {event.scoreSummary.away.join("  ")}
-                      </span>
-                    ) : null}
-                    <span className="text-base font-bold text-accent-cta">
-                      {awayScore}
-                    </span>
-                  </div>
-                </div>
-              ) : null}
-            </div>
-            )}
+                )}
 
-            <div className="relative z-[2] flex items-center justify-between border-t border-white/10 pt-1.5">
-              <MatchLineupsDropdown
-                locale={locale}
-                homeName={homeName}
-                awayName={awayName}
-                homeFlagSrc={event?.home.flagSrc}
-                awayFlagSrc={event?.away.flagSrc}
-                homeFlagToken={match?.homeFlagToken ?? sportToken}
-                awayFlagToken={match?.awayFlagToken ?? sportToken}
-                open={lineupsOpen}
-                onToggle={() => {
-                  setStadiumOpen(false);
-                  setStatsMenuOpen(false);
-                  setStandingsOpen(false);
-                  setLineupsOpen((prev) => !prev);
-                }}
-                dropdownRef={lineupsRef}
-              />
-              <MatchStandingsDropdown
-                locale={locale}
-                open={standingsOpen}
-                onToggle={() => {
-                  setStadiumOpen(false);
-                  setStatsMenuOpen(false);
-                  setLineupsOpen(false);
-                  setStandingsOpen((prev) => !prev);
-                }}
-                dropdownRef={standingsRef}
-              />
+                <div className="relative z-[2] flex items-center justify-between border-t border-white/10 pt-1.5">
+                  <MatchLineupsDropdown
+                    locale={locale}
+                    homeName={homeName}
+                    awayName={awayName}
+                    homeFlagSrc={event?.home.flagSrc}
+                    awayFlagSrc={event?.away.flagSrc}
+                    homeFlagToken={match?.homeFlagToken ?? sportToken}
+                    awayFlagToken={match?.awayFlagToken ?? sportToken}
+                    open={lineupsOpen}
+                    onToggle={() => {
+                      setStadiumOpen(false);
+                      setStatsMenuOpen(false);
+                      setStandingsOpen(false);
+                      setLineupsOpen((prev) => !prev);
+                    }}
+                    dropdownRef={lineupsRef}
+                  />
+                  <MatchStandingsDropdown
+                    locale={locale}
+                    open={standingsOpen}
+                    onToggle={() => {
+                      setStadiumOpen(false);
+                      setStatsMenuOpen(false);
+                      setLineupsOpen(false);
+                      setStandingsOpen((prev) => !prev);
+                    }}
+                    dropdownRef={standingsRef}
+                  />
+                </div>
+              </div>
             </div>
-          </div>
+          </>
+        )}
+      </div>
+
+      {!isEventMissing && !showFinishedStats ? (
+        <div className="rounded-lg">
+          <EventMarketsDrawer
+            locale={locale}
+            event={resolvedEvent}
+            variant="detail"
+            period={selectedPeriod}
+            onPeriodChange={handlePeriodChange}
+            isPrematch={isPrematchPreview || !resolvedEvent.isLive}
+          />
         </div>
-      </div>
-
-      {/* Shared markets drawer (same UI, hover states, pin/collapse & Bet Slip wiring as home page) */}
-      <div className="rounded-lg">
-        <EventMarketsDrawer
-          locale={locale}
-          event={resolvedEvent}
-          variant="detail"
-          period={selectedPeriod}
-          onPeriodChange={handlePeriodChange}
-          isPrematch={isPrematchPreview || !resolvedEvent.isLive}
-        />
-      </div>
+      ) : null}
     </section>
   );
 }

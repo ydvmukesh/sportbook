@@ -6,6 +6,7 @@ import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { TeamFlagIcon } from "@/components/ui/team-flag-icon";
 import { ToolbarDropdown } from "@/components/ui/toolbar-dropdown";
+import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
 
@@ -46,7 +47,12 @@ export function MatchLineupsDropdown({
           aria-expanded={open}
           aria-label={t(locale, "match.normal.lineups")}
           onClick={onToggle}
-          className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-text-on-nav/80 transition-colors hover:text-text-on-nav"
+          className={cn(
+            "inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 transition-colors",
+            open
+              ? "text-text-on-nav"
+              : "text-text-on-nav/80 hover:text-text-on-nav",
+          )}
         >
           <IconShirtFilled className="size-4" aria-hidden />
           {open ? (
