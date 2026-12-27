@@ -35,6 +35,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { EventMarketsDrawer } from "@/components/dashboard/event-markets-drawer";
 import { LiveMatchDetailSkeleton } from "@/components/dashboard/live-match-detail-skeleton";
+import { PrematchScoreboardBody } from "@/components/dashboard/prematch-scoreboard-body";
 import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import { SbSearchInput } from "@/components/ui/sb-search-input";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
@@ -266,8 +267,6 @@ export function LiveMatchDetailView({
   const homeScore =
     event?.scoreText?.home ??
     (event?.score != null ? String(event.score.home) : match?.homeScore ?? "—");
-  const showStatsPanel =
-    selectedPeriod !== "stats" && (sportId === "cricket" || selectedPeriod === "quick");
 
   const awayScore =
     selectedPeriod === "quick"
@@ -311,6 +310,13 @@ export function LiveMatchDetailView({
   if (isLoading) {
     return <LiveMatchDetailSkeleton locale={locale} />;
   }
+
+  const isPrematchPreview = true;
+  const showStatsPanel =
+    !isPrematchPreview &&
+    resolvedEvent.isLive &&
+    selectedPeriod !== "stats" &&
+    (sportId === "cricket" || selectedPeriod === "quick");
 
   return (
     <section
@@ -788,6 +794,18 @@ export function LiveMatchDetailView({
               </div>
             </div>
 
+            {isPrematchPreview || !resolvedEvent.isLive ? (
+              <PrematchScoreboardBody
+                locale={locale}
+                homeName={homeName}
+                awayName={awayName || homeName}
+                homeFlagSrc={event?.home.flagSrc}
+                awayFlagSrc={event?.away.flagSrc}
+                homeToken={match?.homeFlagToken ?? sportToken}
+                awayToken={match?.awayFlagToken ?? sportToken}
+                startTime={resolvedEvent.startTime}
+              />
+            ) : (
             <div className="relative z-[2] my-auto flex flex-col divide-y divide-white/10 overflow-hidden rounded-md bg-white/10">
               <div className="flex min-h-6 items-center justify-between gap-3 px-3 py-1">
                 <div className="flex min-w-0 items-center gap-2">
@@ -849,6 +867,7 @@ export function LiveMatchDetailView({
                 </div>
               ) : null}
             </div>
+            )}
 
             <div className="relative z-[2] flex justify-end border-t border-white/10 pt-1.5">
               <div ref={standingsRef} className="relative">
@@ -953,6 +972,7 @@ export function LiveMatchDetailView({
           variant="detail"
           period={selectedPeriod}
           onPeriodChange={handlePeriodChange}
+          isPrematch={isPrematchPreview || !resolvedEvent.isLive}
         />
       </div>
     </section>

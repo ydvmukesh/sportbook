@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { SbRollingValue } from "@/components/ui/sb-rolling-digit";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
 
@@ -95,7 +96,7 @@ export function MatchFeedEmptyState({
           ) : null}
         </svg>
         <span className="absolute text-base font-semibold tabular-nums text-text-primary">
-          {secondsLeft}
+          <SbRollingValue value={secondsLeft} />
         </span>
       </div>
 

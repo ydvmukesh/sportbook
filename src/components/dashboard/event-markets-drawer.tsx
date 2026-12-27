@@ -7,11 +7,18 @@ import {
   IconChevronsDown,
   IconChevronsUp,
   IconChevronUp,
+  IconInfoCircleFilled,
+  IconLayoutGrid,
+  IconMenu2,
+  IconSearch,
   IconSettings,
+  IconTool,
+  IconUserCheck,
   IconX,
 } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
+import { BettingOnPlayersView } from "@/components/dashboard/betting-on-players-view";
 import {
   MarketGroupCard,
   type MarketGroupCardData,
@@ -313,6 +320,29 @@ const STATS_MARKETS: DrawerMarketGroup[] = [
   },
 ];
 
+const PREMATCH_PERIOD_ITEMS = [
+  { id: "regular", label: "Regular time" },
+  { id: "1h", label: "1st half" },
+  { id: "2h", label: "2nd half" },
+  { id: "corners", label: "Corners" },
+  { id: "corners-1h", label: "Corners. 1st half" },
+  { id: "corners-2h", label: "Corners. 2nd half" },
+  { id: "duel-1", label: "Duel between Players (1st half)" },
+  { id: "duel-2", label: "Duel between Players (2nd half)" },
+] as const;
+
+const PREMATCH_FILTER_CATEGORIES = [
+  { id: "all", label: "All markets", count: 1304 },
+  { id: "popular", label: "Popular", count: 300 },
+  { id: "total", label: "Total", count: 100 },
+  { id: "handicap", label: "Handicap", count: 14 },
+  { id: "players", label: "Players", count: 2 },
+  { id: "goals", label: "Goals", count: 238 },
+  { id: "intervals", label: "Intervals", count: 93 },
+  { id: "result-total", label: "Result + Total", count: 153 },
+  { id: "asian", label: "Asian markets", count: 46 },
+] as const;
+
 type MarketTab =
   | "all"
   | "main"
@@ -321,7 +351,9 @@ type MarketTab =
   | "deliveries"
   | "wickets"
   | "players"
-  | "teamStats";
+  | "teamStats"
+  | "popular"
+  | "total";
 
 type DrawerPeriod = "regular" | "quick" | "stats";
 
@@ -333,6 +365,7 @@ type EventMarketsDrawerProps = {
   period?: DrawerPeriod;
   onPeriodChange?: (period: DrawerPeriod) => void;
   isLoading?: boolean;
+  isPrematch?: boolean;
 };
 
 function readPersistedDrawerState(): PersistedMarketsDrawerState {
@@ -355,8 +388,10 @@ export function EventMarketsDrawer({
   period,
   onPeriodChange,
   isLoading = false,
+  isPrematch,
 }: EventMarketsDrawerProps) {
   const isDetail = variant === "detail";
+  const effectivePrematch = isPrematch ?? !event.isLive;
   const { addSelection, selections } = useBetSlip();
   const [activeTab, setActiveTab] = useState<MarketTab>("all");
   const [searchOpen, setSearchOpen] = useState(false);
@@ -384,19 +419,56 @@ export function EventMarketsDrawer({
   const [detailColumns, setDetailColumns] = useState<1 | 2>(2);
   const [draftColumns, setDraftColumns] = useState<1 | 2>(2);
   const [notificationOpen, setNotificationOpen] = useState(false);
+  const [instantEnabled, setInstantEnabled] = useState(false);
+  const [instantScore, setInstantScore] = useState(false);
+  const [instantCorners, setInstantCorners] = useState(false);
+  const [instantYellowCards, setInstantYellowCards] = useState(false);
   const [matchDetailsEnabled, setMatchDetailsEnabled] = useState(false);
   const [scoreNotification, setScoreNotification] = useState(false);
+  const [matchCorners, setMatchCorners] = useState(false);
+  const [matchYellowCards, setMatchYellowCards] = useState(false);
+  const [prematchPeriodLabel, setPrematchPeriodLabel] = useState("Regular time");
+  const [filterMenuOpen, setFilterMenuOpen] = useState(false);
+  const [filterMenuQuery, setFilterMenuQuery] = useState("");
+  const [selectedFilterCategory, setSelectedFilterCategory] = useState("all");
+  const [viewModeOpen, setViewModeOpen] = useState(false);
+  const [viewMode, setViewMode] = useState<"list" | "builder" | "players">("list");
   const [authErrorOpen, setAuthErrorOpen] = useState(false);
   const periodRef = useRef<HTMLDivElement>(null);
+  const filterMenuRef = useRef<HTMLDivElement>(null);
+  const viewModeRef = useRef<HTMLDivElement>(null);
   const settingsRef = useRef<HTMLDivElement>(null);
   const notificationRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!periodOpen && !settingsOpen && !notificationOpen && !authErrorOpen) return;
+    if (
+      !periodOpen &&
+      !filterMenuOpen &&
+      !viewModeOpen &&
+      !settingsOpen &&
+      !notificationOpen &&
+      !authErrorOpen
+    ) {
+      return;
+    }
     const handleOutside = (e: MouseEvent) => {
       const target = e.target as Node;
       if (periodOpen && periodRef.current && !periodRef.current.contains(target)) {
         setPeriodOpen(false);
+      }
+      if (
+        filterMenuOpen &&
+        filterMenuRef.current &&
+        !filterMenuRef.current.contains(target)
+      ) {
+        setFilterMenuOpen(false);
+      }
+      if (
+        viewModeOpen &&
+        viewModeRef.current &&
+        !viewModeRef.current.contains(target)
+      ) {
+        setViewModeOpen(false);
       }
       if (settingsOpen && settingsRef.current && !settingsRef.current.contains(target)) {
         setSettingsOpen(false);
@@ -412,6 +484,8 @@ export function EventMarketsDrawer({
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setPeriodOpen(false);
+        setFilterMenuOpen(false);
+        setViewModeOpen(false);
         setSettingsOpen(false);
         setNotificationOpen(false);
         setAuthErrorOpen(false);
@@ -423,7 +497,7 @@ export function EventMarketsDrawer({
       document.removeEventListener("mousedown", handleOutside);
       document.removeEventListener("keydown", handleKey);
     };
-  }, [periodOpen, settingsOpen, notificationOpen, authErrorOpen]);
+  }, [periodOpen, filterMenuOpen, viewModeOpen, settingsOpen, notificationOpen, authErrorOpen]);
 
   useEffect(() => {
     writeMarketsDrawerState({
@@ -465,6 +539,8 @@ export function EventMarketsDrawer({
     return [...groups]
       .filter((g) => {
         if (activeTab === "all") return true;
+        if (activeTab === "popular") return g.category === "main";
+        if (activeTab === "total") return g.category === "innings";
         if (activeTab === "main" || activeTab === "innings") {
           return g.category === activeTab;
         }
@@ -576,7 +652,22 @@ export function EventMarketsDrawer({
   ).length;
 
   const marketTabs =
-    isDetail && selectedPeriod === "quick"
+    isDetail && effectivePrematch
+      ? ([
+          {
+            id: "all" as const,
+            label: `${t(locale, "match.normal.allMarketsTab")} (${primarySourceGroups.length})`,
+          },
+          {
+            id: "popular" as const,
+            label: `${t(locale, "match.normal.popularTab")} (${mainCount})`,
+          },
+          {
+            id: "total" as const,
+            label: `${t(locale, "match.normal.totalTab")} (${inningsCount})`,
+          },
+        ] as const)
+      : isDetail && selectedPeriod === "quick"
       ? ([
           {
             id: "all" as const,
@@ -702,13 +793,15 @@ export function EventMarketsDrawer({
                 aria-expanded={periodOpen}
                 aria-haspopup="listbox"
                 onClick={() => {
+                  setFilterMenuOpen(false);
+                  setViewModeOpen(false);
                   setSettingsOpen(false);
                   setNotificationOpen(false);
                   setPeriodOpen((prev) => !prev);
                 }}
                 className="flex h-full min-w-[10.5rem] cursor-pointer items-center justify-between gap-2 border-0 border-r border-white/15 bg-transparent pr-3 text-md font-normal text-text-on-nav"
               >
-                <span>{activePeriodLabel}</span>
+                <span>{effectivePrematch ? prematchPeriodLabel : activePeriodLabel}</span>
                 {periodOpen ? (
                   <IconChevronUp className="size-3.5 shrink-0" stroke={2} aria-hidden />
                 ) : (
@@ -718,64 +811,292 @@ export function EventMarketsDrawer({
               {periodOpen ? (
                 <ToolbarDropdown
                   placement="below"
-                  maxHeightRem={12}
+                  maxHeightRem={effectivePrematch ? 16 : 12}
                   align="left"
                   showArrow={false}
                   dataUi="period-selector-dropdown"
-                  className="w-44 overflow-hidden p-0"
+                  className={cn("overflow-hidden p-0", effectivePrematch ? "w-52" : "w-44")}
                 >
-                  <div role="listbox" aria-label={activePeriodLabel} className="flex flex-col">
-                    {periodOptions.map((opt) => {
-                      const active = selectedPeriod === opt.id;
-                      return (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          role="option"
-                          aria-selected={active}
-                          onClick={() => {
-                            if (onPeriodChange) {
-                              onPeriodChange(opt.id);
-                            } else {
-                              writeSelectedPeriod(opt.id);
-                            }
-                            setActiveTab("all");
-                            setPeriodOpen(false);
-                          }}
-                          className={cn(
-                            "h-control w-full cursor-pointer border-0 border-b border-border-list px-3 text-left text-md font-normal transition-colors last:border-b-0",
-                            active
-                              ? "bg-sidebar-row-active text-nav-mid"
-                              : "bg-white text-nav-mid hover:bg-champ-head",
-                          )}
-                        >
-                          {opt.label}
-                        </button>
-                      );
-                    })}
+                  <div
+                    role="listbox"
+                    aria-label={effectivePrematch ? prematchPeriodLabel : activePeriodLabel}
+                    className="flex flex-col"
+                  >
+                    {effectivePrematch
+                      ? PREMATCH_PERIOD_ITEMS.map((opt) => {
+                          const active = prematchPeriodLabel === opt.label;
+                          return (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              role="option"
+                              aria-selected={active}
+                              onClick={() => {
+                                setPrematchPeriodLabel(opt.label);
+                                setPeriodOpen(false);
+                              }}
+                              className={cn(
+                                "h-control w-full cursor-pointer truncate border-0 border-b border-border-list px-3 text-left text-md font-normal transition-colors last:border-b-0",
+                                active
+                                  ? "bg-sidebar-row-active text-nav-mid"
+                                  : "bg-white text-nav-mid hover:bg-champ-head",
+                              )}
+                            >
+                              {opt.label}
+                            </button>
+                          );
+                        })
+                      : periodOptions.map((opt) => {
+                          const active = selectedPeriod === opt.id;
+                          return (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              role="option"
+                              aria-selected={active}
+                              onClick={() => {
+                                if (onPeriodChange) {
+                                  onPeriodChange(opt.id);
+                                } else {
+                                  writeSelectedPeriod(opt.id);
+                                }
+                                setActiveTab("all");
+                                setPeriodOpen(false);
+                              }}
+                              className={cn(
+                                "h-control w-full cursor-pointer border-0 border-b border-border-list px-3 text-left text-md font-normal transition-colors last:border-b-0",
+                                active
+                                  ? "bg-sidebar-row-active text-nav-mid"
+                                  : "bg-white text-nav-mid hover:bg-champ-head",
+                              )}
+                            >
+                              {opt.label}
+                            </button>
+                          );
+                        })}
                   </div>
                 </ToolbarDropdown>
               ) : null}
             </div>
           ) : null}
-          {marketTabs.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveTab(tab.id)}
-              className={cn(
-                "cursor-pointer border-0 border-b-2 bg-transparent py-2 text-md font-medium transition-colors",
-                activeTab === tab.id
-                  ? "border-accent-cta text-text-on-nav"
-                  : "border-transparent text-nav-toggle-text hover:text-text-on-nav",
-              )}
-            >
-              {tab.label}
-            </button>
-          ))}
+          {!(isDetail && effectivePrematch && viewMode === "players") ? (
+            <>
+              {marketTabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={cn(
+                    "cursor-pointer border-0 border-b-2 bg-transparent py-2 text-md font-medium transition-colors",
+                    activeTab === tab.id
+                      ? "border-accent-cta text-text-on-nav"
+                      : "border-transparent text-nav-toggle-text hover:text-text-on-nav",
+                  )}
+                >
+                  {tab.label}
+                </button>
+              ))}
+              {isDetail && effectivePrematch ? (
+                <div ref={filterMenuRef} className="relative flex items-center self-center">
+                  <SbTooltip
+                    content={t(locale, "match.normal.filterMarkets")}
+                    side="top"
+                    disableTooltip={filterMenuOpen}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={filterMenuOpen}
+                      aria-label={t(locale, "match.normal.filterMarkets")}
+                      onClick={() => {
+                        setPeriodOpen(false);
+                        setViewModeOpen(false);
+                        setSettingsOpen(false);
+                        setNotificationOpen(false);
+                        setFilterMenuOpen((prev) => !prev);
+                      }}
+                      className={cn(
+                        "inline-flex h-7 cursor-pointer items-center gap-0.5 rounded-md border-0 px-1.5 transition-colors",
+                        filterMenuOpen
+                          ? "bg-champ-head text-nav-mid"
+                          : "bg-transparent text-text-on-nav/80 hover:bg-champ-head hover:text-nav-mid",
+                      )}
+                    >
+                      <IconMenu2 className="size-4" stroke={1.75} aria-hidden />
+                      {filterMenuOpen ? (
+                        <IconChevronUp className="size-3" stroke={2} aria-hidden />
+                      ) : (
+                        <IconChevronDown className="size-3" stroke={2} aria-hidden />
+                      )}
+                    </button>
+                  </SbTooltip>
+                  {filterMenuOpen ? (
+                    <ToolbarDropdown
+                      placement="below"
+                      maxHeightRem={19}
+                      align="left"
+                      showArrow
+                      dataUi="prematch-filter-markets-dropdown"
+                      className="w-56 overflow-hidden p-0"
+                    >
+                      <div className="flex flex-col">
+                        <div className="flex items-center gap-2 border-b border-border-list bg-sidebar-menu-section-band px-2.5 py-2">
+                          <input
+                            type="text"
+                            value={filterMenuQuery}
+                            onChange={(e) => setFilterMenuQuery(e.target.value)}
+                            placeholder={t(locale, "match.normal.search")}
+                            className="w-full border-0 bg-transparent text-sm text-nav-mid placeholder:text-text-muted focus:outline-none"
+                          />
+                          <IconSearch className="size-4 shrink-0 text-nav-mid" stroke={2} aria-hidden />
+                        </div>
+                        <div className="flex flex-col">
+                          {PREMATCH_FILTER_CATEGORIES.filter((cat) =>
+                            cat.label.toLowerCase().includes(filterMenuQuery.trim().toLowerCase()),
+                          ).map((cat) => {
+                            const active = selectedFilterCategory === cat.id;
+                            return (
+                              <button
+                                key={cat.id}
+                                type="button"
+                                onClick={() => {
+                                  setSelectedFilterCategory(cat.id);
+                                  if (cat.id === "all" || cat.id === "popular" || cat.id === "total") {
+                                    setActiveTab(cat.id);
+                                  }
+                                  setFilterMenuOpen(false);
+                                }}
+                                className={cn(
+                                  "flex h-control w-full cursor-pointer items-center justify-between border-0 border-b border-border-list px-3 text-sm transition-colors last:border-b-0",
+                                  active
+                                    ? "bg-sidebar-row-active text-nav-mid"
+                                    : "bg-white text-nav-mid hover:bg-champ-head",
+                                )}
+                              >
+                                <span>{cat.label}</span>
+                                <span className="tabular-nums">{cat.count}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </ToolbarDropdown>
+                  ) : null}
+                </div>
+              ) : null}
+            </>
+          ) : null}
         </div>
         <div className="flex items-stretch">
-          <div className="flex items-center gap-2 pr-2.5">
+          {isDetail && effectivePrematch ? (
+            <div
+              ref={viewModeRef}
+              className="relative flex items-center gap-2 border-r border-white/15 px-3"
+            >
+              <span className="hidden whitespace-nowrap text-md font-normal text-text-on-nav/80 sm:inline">
+                {viewMode === "builder"
+                  ? t(locale, "match.normal.betBuilder")
+                  : viewMode === "players"
+                    ? t(locale, "match.normal.bettingOnPlayers")
+                    : t(locale, "match.normal.listOfMarkets")}
+              </span>
+              <button
+                type="button"
+                aria-expanded={viewModeOpen}
+                aria-label={t(locale, "match.normal.listOfMarkets")}
+                onClick={() => {
+                  setPeriodOpen(false);
+                  setFilterMenuOpen(false);
+                  setSettingsOpen(false);
+                  setNotificationOpen(false);
+                  setViewModeOpen((prev) => !prev);
+                }}
+                className={cn(
+                  "inline-flex h-7 cursor-pointer items-center gap-0.5 rounded-md border-0 px-1.5 transition-colors",
+                  viewModeOpen
+                    ? "bg-champ-head text-nav-mid"
+                    : "bg-transparent text-text-on-nav/80 hover:bg-champ-head hover:text-nav-mid",
+                )}
+              >
+                {viewMode === "builder" ? (
+                  <IconTool className="size-4" stroke={1.75} aria-hidden />
+                ) : viewMode === "players" ? (
+                  <IconUserCheck className="size-4" stroke={1.75} aria-hidden />
+                ) : (
+                  <IconLayoutGrid className="size-4" stroke={1.75} aria-hidden />
+                )}
+                {viewModeOpen ? (
+                  <IconChevronUp className="size-3" stroke={2} aria-hidden />
+                ) : (
+                  <IconChevronDown className="size-3" stroke={2} aria-hidden />
+                )}
+              </button>
+              <SbTooltip
+                content={
+                  viewMode === "builder"
+                    ? t(locale, "match.normal.betBuilderInfo")
+                    : viewMode === "players"
+                      ? t(locale, "match.normal.bettingOnPlayersInfo")
+                      : t(locale, "match.normal.generalBetsInfo")
+                }
+                side="top"
+              >
+                <span className="inline-flex cursor-default text-text-on-nav/80 hover:text-text-on-nav">
+                  <IconInfoCircleFilled className="size-4" aria-hidden />
+                </span>
+              </SbTooltip>
+              {viewModeOpen ? (
+                <ToolbarDropdown
+                  placement="below"
+                  maxHeightRem={10}
+                  align="center"
+                  showArrow
+                  dataUi="prematch-view-mode-dropdown"
+                  className="w-48 overflow-hidden p-0"
+                >
+                  <div className="flex flex-col">
+                    {(
+                      [
+                        {
+                          id: "list" as const,
+                          label: t(locale, "match.normal.listOfMarkets"),
+                          Icon: IconLayoutGrid,
+                        },
+                        {
+                          id: "builder" as const,
+                          label: t(locale, "match.normal.betBuilder"),
+                          Icon: IconTool,
+                        },
+                        {
+                          id: "players" as const,
+                          label: t(locale, "match.normal.bettingOnPlayers"),
+                          Icon: IconUserCheck,
+                        },
+                      ] as const
+                    ).map(({ id, label, Icon }) => (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => {
+                          setViewMode(id);
+                          setViewModeOpen(false);
+                        }}
+                        className={cn(
+                          "flex h-control w-full cursor-pointer items-center gap-2 border-0 border-b border-border-list px-3 text-left text-md transition-colors last:border-b-0",
+                          viewMode === id
+                            ? "bg-sidebar-row-active text-nav-mid"
+                            : "bg-white text-nav-mid hover:bg-champ-head",
+                        )}
+                      >
+                        <Icon className="size-4 shrink-0" stroke={1.75} aria-hidden />
+                        <span>{label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </ToolbarDropdown>
+              ) : null}
+            </div>
+          ) : null}
+          <div className="flex items-center gap-2 px-2.5">
             {isDetail && selectedPeriod === "regular" ? (
               <div ref={notificationRef} className="relative">
                   <SbTooltip
@@ -810,13 +1131,57 @@ export function EventMarketsDrawer({
                   {notificationOpen ? (
                     <ToolbarDropdown
                       placement="below"
-                      maxHeightRem={14}
+                      maxHeightRem={20}
                       align="right"
                       showArrow
                       dataUi="notification-settings-dropdown"
                       className="w-64 p-3"
                     >
                       <div className="flex flex-col gap-3">
+                        {effectivePrematch ? (
+                          <>
+                            <div className="flex items-center justify-between gap-3">
+                              <span className="text-sm font-normal uppercase text-nav-mid">
+                                {t(locale, "match.normal.instantNotifications")}
+                              </span>
+                              <button
+                                type="button"
+                                role="switch"
+                                aria-checked={instantEnabled}
+                                aria-label={t(locale, "match.normal.instantNotifications")}
+                                onClick={() => setInstantEnabled((prev) => !prev)}
+                                className={cn(
+                                  "inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-0 p-0.5 transition-colors",
+                                  instantEnabled ? "bg-accent-cta" : "bg-sidebar-row-active",
+                                )}
+                              >
+                                <span
+                                  aria-hidden
+                                  className={cn(
+                                    "size-4 rounded-full transition-transform",
+                                    instantEnabled
+                                      ? "translate-x-4 bg-white"
+                                      : "translate-x-0 bg-nav-mid/60",
+                                  )}
+                                />
+                              </button>
+                            </div>
+                            <div className="flex flex-col gap-2 border-b border-border-list pb-3">
+                              <SbCheckbox checked={instantScore} onChange={setInstantScore}>
+                                {t(locale, "match.normal.score")}
+                              </SbCheckbox>
+                              <SbCheckbox checked={instantCorners} onChange={setInstantCorners}>
+                                {t(locale, "match.normal.corners")}
+                              </SbCheckbox>
+                              <SbCheckbox
+                                checked={instantYellowCards}
+                                onChange={setInstantYellowCards}
+                              >
+                                {t(locale, "match.normal.yellowCards")}
+                              </SbCheckbox>
+                            </div>
+                          </>
+                        ) : null}
                         <div className="flex items-center justify-between gap-3">
                           <span className="text-sm font-normal uppercase text-nav-mid">
                             {t(locale, "match.normal.matchDetails")}
@@ -843,16 +1208,40 @@ export function EventMarketsDrawer({
                             />
                           </button>
                         </div>
-                        <SbCheckbox
-                          checked={scoreNotification}
-                          onChange={setScoreNotification}
-                        >
-                          {t(locale, "match.normal.score")}
-                        </SbCheckbox>
+                        <div className="flex flex-col gap-2">
+                          <SbCheckbox
+                            checked={scoreNotification}
+                            onChange={setScoreNotification}
+                          >
+                            {t(locale, "match.normal.score")}
+                          </SbCheckbox>
+                          {effectivePrematch ? (
+                            <>
+                              <SbCheckbox checked={matchCorners} onChange={setMatchCorners}>
+                                {t(locale, "match.normal.corners")}
+                              </SbCheckbox>
+                              <SbCheckbox
+                                checked={matchYellowCards}
+                                onChange={setMatchYellowCards}
+                              >
+                                {t(locale, "match.normal.yellowCards")}
+                              </SbCheckbox>
+                            </>
+                          ) : null}
+                        </div>
                         <div className="grid grid-cols-2 gap-2">
                           <button
                             type="button"
-                            disabled={!matchDetailsEnabled && !scoreNotification}
+                            disabled={
+                              !instantEnabled &&
+                              !instantScore &&
+                              !instantCorners &&
+                              !instantYellowCards &&
+                              !matchDetailsEnabled &&
+                              !scoreNotification &&
+                              !matchCorners &&
+                              !matchYellowCards
+                            }
                             onClick={() => {
                               setNotificationOpen(false);
                               setAuthErrorOpen(true);
@@ -863,10 +1252,25 @@ export function EventMarketsDrawer({
                           </button>
                           <button
                             type="button"
-                            disabled={!matchDetailsEnabled && !scoreNotification}
+                            disabled={
+                              !instantEnabled &&
+                              !instantScore &&
+                              !instantCorners &&
+                              !instantYellowCards &&
+                              !matchDetailsEnabled &&
+                              !scoreNotification &&
+                              !matchCorners &&
+                              !matchYellowCards
+                            }
                             onClick={() => {
+                              setInstantEnabled(false);
+                              setInstantScore(false);
+                              setInstantCorners(false);
+                              setInstantYellowCards(false);
                               setMatchDetailsEnabled(false);
                               setScoreNotification(false);
+                              setMatchCorners(false);
+                              setMatchYellowCards(false);
                             }}
                             className="h-control cursor-pointer rounded-md border-0 bg-sidebar-row-active text-md font-medium uppercase text-nav-mid transition-colors hover:bg-champ-head disabled:cursor-not-allowed disabled:opacity-60"
                           >
@@ -878,7 +1282,7 @@ export function EventMarketsDrawer({
                   ) : null}
                 </div>
             ) : null}
-            {isDetail ? (
+            {isDetail && !(effectivePrematch && viewMode === "players") ? (
                 <div ref={settingsRef} className="relative">
                   <SbTooltip
                     content={t(locale, "match.normal.marketSettings")}
@@ -1005,7 +1409,13 @@ export function EventMarketsDrawer({
         </div>
       </div>
 
-      {isDetail ? (
+      {isDetail && effectivePrematch && viewMode === "players" ? (
+        <BettingOnPlayersView
+          locale={locale}
+          event={event}
+          searchQuery={searchQuery}
+        />
+      ) : isDetail ? (
         <SbScrollArea
           type="auto"
           className="max-h-[53.125rem] rounded-b-lg"
