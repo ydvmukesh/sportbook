@@ -189,7 +189,7 @@ export function ToolbarNestedFlyout({
                   onToggleStar={() => onToggleStar(m.id)}
                   home={{
                     name: t(locale, m.homeNameKey),
-                    flagSrc: resolveFlagSrc(m.homeFlagToken),
+                    flagSrc: m.homeFlagSrc ?? resolveFlagSrc(m.homeFlagToken),
                     score: m.homeScore,
                     isBatting: m.battingSide === "home",
                   }}
@@ -197,7 +197,7 @@ export function ToolbarNestedFlyout({
                     m.awayNameKey
                       ? {
                           name: t(locale, m.awayNameKey),
-                          flagSrc: resolveFlagSrc(m.awayFlagToken),
+                          flagSrc: m.awayFlagSrc ?? resolveFlagSrc(m.awayFlagToken),
                           score: m.awayScore,
                           isBatting: m.battingSide === "away",
                         }

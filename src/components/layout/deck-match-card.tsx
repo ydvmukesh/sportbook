@@ -65,8 +65,8 @@ export function DeckMatchCard({
           openStream({ id: match.id, href });
         }
       }}
-      home={{ name: home, score: match.homeScore }}
-      away={{ name: away, score: match.awayScore, isBatting: hasLiveScores }}
+      home={{ name: home, flagSrc: match.homeFlagSrc, score: match.homeScore }}
+      away={{ name: away, flagSrc: match.awayFlagSrc, score: match.awayScore, isBatting: hasLiveScores }}
       statusText={t(locale, match.metaKey)}
       statusPosition="belowHeader"
       isActive={isActive}

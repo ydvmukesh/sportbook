@@ -62,7 +62,7 @@ export function LeftSidebarDeck({
 
   return (
     <div
-      className="flex flex-col divide-y divide-nav-chrome-fg/15 overflow-hidden rounded-lg bg-sidebar-deck-row shadow-[var(--shadow-deck-elevated)]"
+      className="flex flex-col gap-0.25"
       data-region="left-sidebar-deck-stack"
     >
       <LeftSidebarDeckSection
@@ -70,7 +70,6 @@ export function LeftSidebarDeck({
         region="left-sidebar-favorites"
         titleMessageKey="sidebar.normal.favoriteMatches"
         icon={<IconStar className="size-4.5 shrink-0" stroke={1.75} aria-hidden />}
-        stacked
       >
         <FavoriteMatchesPanel
           locale={locale}
@@ -83,7 +82,6 @@ export function LeftSidebarDeck({
         region="left-sidebar-recommended"
         titleMessageKey="sidebar.normal.recommended"
         icon={<IconThumbUp className="size-4.5 shrink-0" stroke={1.75} aria-hidden />}
-        stacked
       >
         <RecommendedPanel
           locale={locale}
@@ -96,10 +94,9 @@ export function LeftSidebarDeck({
         region="left-sidebar-top-competitions"
         titleMessageKey="sidebar.normal.topCompetitions"
         icon={<IconTrophy className="size-4.5 shrink-0" stroke={1.75} aria-hidden />}
-        stacked
       >
         {topCompetitions.items.length > 0 ? (
-          <div className="flex flex-col overflow-hidden rounded-sm bg-sidebar-row-active">
+          <div className="flex flex-col overflow-hidden rounded-t-none rounded-b-lg bg-sidebar-row-active">
             <ul className="m-0 list-none divide-y divide-deck-match-border p-0">
               {topCompetitions.items.map((item) => {
                 const isActive = item.active === true;
@@ -110,11 +107,11 @@ export function LeftSidebarDeck({
                       href={item.href ?? `#champ-${item.id}`}
                       className={cn(
                         "flex w-full items-center gap-2 p-2 px-3 no-underline transition-colors",
-                        "text-md font-normal text-text-primary",
+                        "text-md font-normal",
                         "focus-visible:outline-2 focus-visible:outline-offset-[-0.125rem] focus-visible:outline-nav-mid",
                         isActive
-                          ? "bg-deck-match-link-active"
-                          : "hover:bg-sidebar-subrow-hover",
+                          ? "bg-nav-mid/70 text-text-on-nav"
+                          : "text-text-primary hover:bg-sidebar-subrow-hover",
                       )}
                       aria-current={isActive ? "page" : undefined}
                     >
@@ -153,7 +150,7 @@ export function LeftSidebarDeck({
           />
         }
         defaultExpanded
-        stacked
+        collapsible={false}
       >
         {slide ? (
           <div

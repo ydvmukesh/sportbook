@@ -914,8 +914,8 @@ export function BetSlipPanel({
                 aria-labelledby="sb-coupon-tab-my-bets"
                 className="flex flex-col p-2"
               >
-                <div className="flex min-h-24 flex-col rounded-md bg-surface-main p-2">
-                  <p className="m-0 px-1 py-3 text-center text-xs leading-[1.45] text-balance text-nav-mid">
+                <div className="flex min-h-[8.75rem] flex-col items-center justify-center rounded-md bg-surface-main p-3">
+                  <p className="m-0 px-1 text-center text-md leading-snug text-balance text-text-primary">
                     {t(locale, "betSlip.normal.myBetsEmpty")}
                   </p>
                 </div>

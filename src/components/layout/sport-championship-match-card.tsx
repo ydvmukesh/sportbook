@@ -12,6 +12,7 @@ import { useState } from "react";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
+import { TeamFlagIcon } from "@/components/ui/team-flag-icon";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import { buildLocalePath } from "@/lib/locale";
@@ -109,7 +110,11 @@ export function SportChampionshipMatchCard({
           </SbTooltip>
         </div>
         <div className="pointer-events-none relative z-10 flex items-center gap-1.5 text-sm leading-snug text-text-primary">
-          <SidebarSportIcon token={match.homeFlagToken} className="size-4 shrink-0" />
+          {match.homeFlagSrc ? (
+            <TeamFlagIcon src={match.homeFlagSrc} label={t(locale, match.homeNameKey)} />
+          ) : (
+            <SidebarSportIcon token={match.homeFlagToken} className="size-4 shrink-0" />
+          )}
           {match.homeExtraCount ? (
             <span className="shrink-0 rounded-full bg-border-list px-1 text-2xs font-semibold text-text-primary">
               {match.homeExtraCount}
@@ -141,7 +146,9 @@ export function SportChampionshipMatchCard({
         </div>
         {match.awayNameKey ? (
           <div className="pointer-events-none relative z-10 flex items-center gap-1.5 text-sm text-text-primary">
-            {match.awayFlagToken ? (
+            {match.awayFlagSrc ? (
+              <TeamFlagIcon src={match.awayFlagSrc} label={t(locale, match.awayNameKey)} />
+            ) : match.awayFlagToken ? (
               <SidebarSportIcon token={match.awayFlagToken} className="size-4 shrink-0" />
             ) : null}
             <span className="min-w-0 flex-1 truncate">

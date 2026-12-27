@@ -39,6 +39,9 @@ export type SidebarDeckMatchCard = {
   metaKey: string;
   homeNameKey: string;
   awayNameKey: string;
+  /** Optional runtime country/team flag image; falls back to SVG when absent. */
+  homeFlagSrc?: string;
+  awayFlagSrc?: string;
   /** Reference scoreline (Top Games). */
   homeScore?: string;
   awayScore?: string;
@@ -114,11 +117,15 @@ export type SportMenuMatchNode = {
   titleKey: string;
   homeNameKey: string;
   homeFlagToken: string;
+  /** Optional runtime country/team flag image; falls back to `homeFlagToken` SVG. */
+  homeFlagSrc?: string;
   homeScore?: string;
   homePeriodScores?: string[];
   homeExtraCount?: string;
   awayNameKey?: string;
   awayFlagToken?: string;
+  /** Optional runtime country/team flag image; falls back to `awayFlagToken` SVG. */
+  awayFlagSrc?: string;
   awayScore?: string;
   awayPeriodScores?: string[];
   battingSide?: "home" | "away";

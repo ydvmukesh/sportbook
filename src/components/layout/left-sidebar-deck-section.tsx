@@ -19,6 +19,8 @@ type LeftSidebarDeckSectionProps = {
   trailing?: ReactNode;
   children?: ReactNode;
   defaultExpanded?: boolean;
+  /** Whether the section can be collapsed via the chevron toggle (default true). */
+  collapsible?: boolean;
   /** Stacked deck band (no per-row outer radius). */
   stacked?: boolean;
 };
@@ -36,10 +38,12 @@ export function LeftSidebarDeckSection({
   trailing,
   children,
   defaultExpanded = false,
+  collapsible = true,
   stacked = false,
 }: LeftSidebarDeckSectionProps) {
   const panelId = useId();
   const [expanded, setExpanded] = useState(defaultExpanded);
+  const isExpanded = collapsible ? expanded : true;
   const resolvedTitle = title ?? (titleMessageKey ? t(locale, titleMessageKey) : "");
   const ariaLabel = typeof resolvedTitle === "string" ? resolvedTitle : region;
 
@@ -49,37 +53,52 @@ export function LeftSidebarDeckSection({
     <section
       data-region={region}
       aria-label={ariaLabel}
-      className={cn("flex flex-col", stacked ? "gap-0" : "gap-1")}
+      className={cn(
+        "flex flex-col",
+        stacked || (isExpanded && children != null) ? "gap-0" : "gap-1",
+      )}
     >
       <div
         className={cn(
           "flex items-stretch overflow-hidden bg-sidebar-deck-row",
-          !stacked && "rounded-lg shadow-[var(--shadow-deck-inset-ring)]",
+          !stacked &&
+            (isExpanded && children != null
+              ? "rounded-t-lg shadow-[var(--shadow-deck-inset-ring)]"
+              : "rounded-lg shadow-[var(--shadow-deck-inset-ring)]"),
         )}
       >
-        <button
-          type="button"
-          className={cn(
-            "flex min-w-0 flex-1 cursor-pointer items-center gap-2 border-0 bg-transparent",
-            "min-h-8 p-2 text-left text-md font-normal text-text-on-nav",
-            "hover:bg-black/10 focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-text-on-nav",
-          )}
-          aria-expanded={expanded}
-          aria-controls={panelId}
-          onClick={toggleExpanded}
-        >
-          {icon}
-          <span className="truncate">{resolvedTitle}</span>
-        </button>
+        {collapsible ? (
+          <button
+            type="button"
+            className={cn(
+              "flex min-w-0 flex-1 cursor-pointer items-center gap-2 border-0 bg-transparent",
+              "min-h-8 p-2 text-left text-md font-normal text-text-on-nav",
+              "hover:bg-black/10 focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-text-on-nav",
+            )}
+            aria-expanded={isExpanded}
+            aria-controls={panelId}
+            onClick={toggleExpanded}
+          >
+            {icon}
+            <span className="truncate">{resolvedTitle}</span>
+          </button>
+        ) : (
+          <div className="flex min-h-8 min-w-0 flex-1 items-center gap-2 p-2 text-left text-md font-normal text-text-on-nav">
+            {icon}
+            <span className="truncate">{resolvedTitle}</span>
+          </div>
+        )}
         {trailing}
-        <LeftSidebarSectionToggle
-          locale={locale}
-          expanded={expanded}
-          controlsId={panelId}
-          onToggle={toggleExpanded}
-        />
+        {collapsible ? (
+          <LeftSidebarSectionToggle
+            locale={locale}
+            expanded={isExpanded}
+            controlsId={panelId}
+            onToggle={toggleExpanded}
+          />
+        ) : null}
       </div>
-      {expanded && children != null ? (
+      {isExpanded && children != null ? (
         <div id={panelId} className="flex flex-col gap-1">
           {children}
         </div>

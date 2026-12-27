@@ -759,7 +759,7 @@
       "settingsBalance": "Balance",
       "settingsPotentialWinnings": "Potential winnings",
       "settingsSelectAccount": "Select account",
-      "myBetsEmpty": "You have no settled bets yet (mock).",
+      "myBetsEmpty": "Please log in to your account or register",
       "clearAll": "Clear bet slip",
       "clearConfirmTitle": "Clear bet slip?",
       "clearConfirmBody": "All selections will be deleted from the bet slip",

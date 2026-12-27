@@ -137,21 +137,20 @@ export function RightRail({
                   />
                 ) : (
                   <>
-                    {activeStreams.length > 0 ? (
-                      activeStreams.map((stream) => (
-                        <RightRailStreamWidget
-                          key={stream.id}
-                          locale={locale}
-                          stream={stream}
-                          onClose={closeStream}
-                        />
-                      ))
-                    ) : slipHasSelections ? null : (
+                    {activeStreams.map((stream) => (
+                      <RightRailStreamWidget
+                        key={stream.id}
+                        locale={locale}
+                        stream={stream}
+                        onClose={closeStream}
+                      />
+                    ))}
+                    {!slipHasSelections ? (
                       <RegistrationWidget
                         locale={locale}
                         registrationReference={registrationReference}
                       />
-                    )}
+                    ) : null}
                     <div
                       data-region="right-rail-bet-slip-band"
                       className="flex flex-col gap-1"

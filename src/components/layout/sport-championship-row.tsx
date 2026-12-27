@@ -59,7 +59,7 @@ export function SportChampionshipRow({
       : null;
 
   const rowClassName = cn(
-    "flex min-w-0 flex-1 cursor-pointer items-center gap-2 border-0 bg-transparent py-1.5 px-2 text-left text-md leading-snug no-underline",
+    "flex min-w-0 flex-1 cursor-pointer items-center gap-1 border-0 bg-transparent py-1.5 px-2 text-left text-md leading-snug no-underline",
     isSelected
       ? "text-text-on-nav"
       : "text-text-primary hover:bg-sidebar-subrow-hover",

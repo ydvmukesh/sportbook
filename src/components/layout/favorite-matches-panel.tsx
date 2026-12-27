@@ -1,6 +1,6 @@
 "use client";
 
-import { IconStarFilled } from "@tabler/icons-react";
+import { IconStar, IconStarFilled } from "@tabler/icons-react";
 import { useState } from "react";
 import { SectionErrorBoundary } from "@/components/ui/section-error-boundary";
 import { SectionStatus } from "@/components/ui/section-status";
@@ -70,14 +70,16 @@ function FavoriteMatchesBody({
           ))}
         </ul>
       ) : (
-        <p className="m-0 rounded-sm bg-sidebar-surface p-3 px-4 text-center text-md leading-[1.35] text-nav-mid">
-          {t(locale, "sidebar.normal.favoritesEmptyPress")}{" "}
-          <IconStarFilled
-            className="inline h-3.5 w-3.5 align-[-0.125rem] text-accent-cta"
-            aria-hidden
-          />{" "}
-          {t(locale, "sidebar.normal.favoritesEmptySuffix")}
-        </p>
+        <div className="m-0 flex h-30 flex-col items-center justify-center rounded-t-none rounded-b-lg bg-sidebar-surface p-3 px-4 text-center text-md leading-[1.35] text-nav-mid">
+          <p className="">
+            {t(locale, "sidebar.normal.favoritesEmptyPress")}{" "}
+            <IconStar
+              className="inline h-3.5 w-3.5 align-[-0.125rem] text-accent-cta"
+              aria-hidden
+            />{" "}
+            {t(locale, "sidebar.normal.favoritesEmptySuffix")}
+          </p>
+        </div>
       )}
     </div>
   );

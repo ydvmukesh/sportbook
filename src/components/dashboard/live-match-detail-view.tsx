@@ -215,6 +215,9 @@ export function LiveMatchDetailView({
     selectedPeriod !== "stats" &&
     (sportId === "cricket" || selectedPeriod === "quick");
 
+  const resolvedHomeFlagSrc = event?.home.flagSrc ?? match?.homeFlagSrc;
+  const resolvedAwayFlagSrc = event?.away.flagSrc ?? match?.awayFlagSrc;
+
   return (
     <section
       data-region="live-match-detail"
@@ -413,8 +416,8 @@ export function LiveMatchDetailView({
             champTitle={champTitle}
             homeName={homeName}
             awayName={awayName}
-            homeFlagSrc={event?.home.flagSrc}
-            awayFlagSrc={event?.away.flagSrc}
+            homeFlagSrc={resolvedHomeFlagSrc}
+            awayFlagSrc={resolvedAwayFlagSrc}
             homeScore={homeScore}
             awayScore={awayScore}
             onBack={() => setShowFinishedStats(false)}
@@ -507,11 +510,11 @@ export function LiveMatchDetailView({
                       aria-expanded={stadiumOpen}
                       onClick={() => setStadiumOpen((prev) => !prev)}
                       className={cn(
-                    "inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-sm font-normal transition-colors",
-                    stadiumOpen
-                      ? "text-text-on-nav"
-                      : "text-text-on-nav/90 hover:text-text-on-nav",
-                  )}
+                        "inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-sm font-normal transition-colors",
+                        stadiumOpen
+                          ? "text-text-on-nav"
+                          : "text-text-on-nav/90 hover:text-text-on-nav",
+                      )}
                     >
                       <IconBuildingStadium className="size-4 shrink-0" stroke={1.75} aria-hidden />
                       {!showStatsPanel ? (
@@ -542,8 +545,8 @@ export function LiveMatchDetailView({
                     locale={locale}
                     homeName={homeName}
                     awayName={awayName || homeName}
-                    homeFlagSrc={event?.home.flagSrc}
-                    awayFlagSrc={event?.away.flagSrc}
+                    homeFlagSrc={resolvedHomeFlagSrc}
+                    awayFlagSrc={resolvedAwayFlagSrc}
                     homeToken={match?.homeFlagToken ?? sportToken}
                     awayToken={match?.awayFlagToken ?? sportToken}
                     startTime={resolvedEvent.startTime}
@@ -552,8 +555,8 @@ export function LiveMatchDetailView({
                   <div className="relative z-[2] my-auto flex flex-col divide-y divide-white/10 overflow-hidden rounded-md bg-white/10">
                     <div className="flex min-h-6 items-center justify-between gap-3 px-3 py-1">
                       <div className="flex min-w-0 items-center gap-2">
-                        {event?.home.flagSrc ? (
-                          <TeamFlagIcon src={event.home.flagSrc} label={homeName} />
+                        {resolvedHomeFlagSrc ? (
+                          <TeamFlagIcon src={resolvedHomeFlagSrc} label={homeName} />
                         ) : (
                           <SidebarSportIcon
                             token={match?.homeFlagToken ?? sportToken}
@@ -579,8 +582,8 @@ export function LiveMatchDetailView({
                     {awayName ? (
                       <div className="flex min-h-6 items-center justify-between gap-3 px-3 py-1">
                         <div className="flex min-w-0 items-center gap-2">
-                          {event?.away.flagSrc ? (
-                            <TeamFlagIcon src={event.away.flagSrc} label={awayName} />
+                          {resolvedAwayFlagSrc ? (
+                            <TeamFlagIcon src={resolvedAwayFlagSrc} label={awayName} />
                           ) : (
                             <SidebarSportIcon
                               token={match?.awayFlagToken ?? sportToken}
@@ -617,8 +620,8 @@ export function LiveMatchDetailView({
                     locale={locale}
                     homeName={homeName}
                     awayName={awayName}
-                    homeFlagSrc={event?.home.flagSrc}
-                    awayFlagSrc={event?.away.flagSrc}
+                    homeFlagSrc={resolvedHomeFlagSrc}
+                    awayFlagSrc={resolvedAwayFlagSrc}
                     homeFlagToken={match?.homeFlagToken ?? sportToken}
                     awayFlagToken={match?.awayFlagToken ?? sportToken}
                     open={lineupsOpen}

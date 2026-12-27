@@ -49,7 +49,7 @@ function RecommendedBody({ locale, initialState }: RecommendedPanelProps) {
       {state.stale ? (
         <SectionStatus locale={locale} state={state} onRetry={retry} />
       ) : null}
-      <div className="flex flex-col overflow-hidden rounded-sm bg-surface-main">
+      <div className="flex flex-col overflow-hidden rounded-t-none rounded-b-lg bg-surface-main">
         <ul className="m-0 list-none divide-y divide-deck-match-border p-0">
           {items.map((item) => (
             <li key={item.id}>

@@ -34,18 +34,18 @@ export function RightRailStreamWidget({
     <section
       data-region="right-rail-stream-widget"
       aria-label={t(locale, "match.normal.stream")}
+      onMouseEnter={() => setTitleHovered(true)}
+      onMouseLeave={() => setTitleHovered(false)}
       className="overflow-hidden rounded-lg bg-nav-mid text-text-on-nav"
     >
-      <div className="flex items-center justify-between gap-2 px-2.5 py-1.5">
+      <div className="flex items-center justify-between gap-2 px-2 py-1.5">
         <a
           href={stream.href}
           onClick={(e) => e.preventDefault()}
-          onMouseEnter={() => setTitleHovered(true)}
-          onMouseLeave={() => setTitleHovered(false)}
           onFocus={() => setTitleHovered(true)}
           onBlur={() => setTitleHovered(false)}
           className={cn(
-            "truncate text-sm font-medium text-text-on-nav",
+            "truncate text-md font-medium text-text-on-nav",
             titleHovered ? "underline" : "no-underline",
           )}
         >
@@ -85,7 +85,7 @@ export function RightRailStreamWidget({
         </div>
       </div>
 
-      <div className="mx-1.5 flex min-h-[9.5rem] flex-col items-center justify-center gap-2.5 bg-[radial-gradient(50%_50%,var(--color-text-primary)_0,var(--color-stream-outer)_100%)] px-3 py-4 text-center">
+      <div className="mx-0.5 flex min-h-[9rem] flex-col items-center justify-center gap-2.5 bg-[radial-gradient(50%_50%,var(--color-text-primary)_0,var(--color-stream-outer)_100%)] px-3 py-4 text-center">
         {isLoading ? (
           <StreamLoadingWave />
         ) : (
@@ -103,7 +103,7 @@ export function RightRailStreamWidget({
         )}
       </div>
 
-      <div className="flex items-center justify-end gap-2 px-2.5 py-1">
+      <div className="flex items-center justify-end gap-2 px-2 py-1.5">
         <IconBrandAndroid className="size-3.5 text-text-on-nav" aria-hidden />
         <IconBrandApple className="size-3.5 text-text-on-nav" aria-hidden />
         <IconBrandWindows className="size-3.5 text-text-on-nav" aria-hidden />

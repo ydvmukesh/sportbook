@@ -107,9 +107,9 @@ export function RightRailFavoriteBetWidget({
               <article
                 key={item.id}
                 aria-hidden={!isActiveSlide}
-                className="w-[92%] shrink-0 rounded-md border border-border-list bg-sidebar-menu-section-band p-2"
+                className="flex w-[92%] shrink-0 flex-col rounded-md border border-border-list bg-sidebar-menu-section-band p-1.5"
               >
-                <div className="mb-1.5 flex items-center justify-between gap-1.5 border-b border-surface-main pb-1.5">
+                <div className="mb-1 flex items-center justify-between gap-1.5 border-b border-surface-main pb-1">
                   <Link
                     href={`#champ-${item.id}`}
                     title={t(locale, item.detailKey)}
@@ -130,7 +130,7 @@ export function RightRailFavoriteBetWidget({
                     </span>
                   ) : null}
                 </div>
-                <p className="mb-2 text-sm font-medium leading-snug tracking-[-0.01em] text-sidebar-menu-section-label">
+                <p className="mb-1.5 text-sm font-medium leading-tight tracking-[-0.01em] text-sidebar-menu-section-label">
                   <Link
                     href={`#event-${item.eventId}`}
                     tabIndex={isActiveSlide ? undefined : -1}
@@ -146,8 +146,8 @@ export function RightRailFavoriteBetWidget({
                     ) : null}
                   </Link>
                 </p>
-                <div className="mb-2 flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-surface-main px-3 py-1 text-sm font-bold text-nav-mid tabular-nums">
+                <div className="mb-1.5 flex items-center justify-between gap-2">
+                  <span className="rounded-full bg-surface-main px-2.5 py-0.5 text-sm font-bold text-nav-mid tabular-nums">
                     {item.oddsText ?? formatFavoriteBetOdds(item.odds)}
                   </span>
                   <SbTooltip content={t(locale, item.marketLabelKey)} side="top">
@@ -161,7 +161,7 @@ export function RightRailFavoriteBetWidget({
                   variant="primary"
                   size="sm"
                   tabIndex={isActiveSlide ? undefined : -1}
-                  className="w-full"
+                  className="mt-auto h-6 max-h-6 min-h-6 w-full py-0"
                   onClick={handleAddToBetSlip}
                 >
                   {t(locale, "rightRail.normal.favoriteBet.addToBetSlip")}

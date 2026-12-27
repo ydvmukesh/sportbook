@@ -108,7 +108,7 @@ function SportMenuRow({
         <button
           type="button"
           className={cn(
-            "flex min-w-0 flex-1 cursor-pointer items-center gap-2 border-0 py-1.5 px-2 text-left text-md",
+            "flex min-w-0 flex-1 cursor-pointer items-center gap-1 border-0 py-1.5 px-2 text-left text-md",
             labelTone,
             selected
               ? "bg-nav-mid"
@@ -276,8 +276,8 @@ export function LeftSidebarSportsTree({
   const extraSections =
     liveCoverage === "stream"
       ? menu.additionalSections
-          .map((s) => ({ ...s, items: filterMenuByStream(s.items) }))
-          .filter((s) => s.items.length > 0)
+        .map((s) => ({ ...s, items: filterMenuByStream(s.items) }))
+        .filter((s) => s.items.length > 0)
       : menu.additionalSections;
 
   return (
