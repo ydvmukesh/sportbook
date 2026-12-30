@@ -496,7 +496,7 @@ No `rgb()` / `hsl()` / `oklch()` color literals were found in TSX except inside 
 
 Representative hardcoded shadows:
 
-- `right-rail-collapsed-edge.tsx` `shadow-[0_4px_16px_rgb(0_0_0_/_25%)]`
+- `betting-panel-collapsed-edge.tsx` `shadow-[0_4px_16px_rgb(0_0_0_/_25%)]`
 - `championship-group.tsx` `shadow-[0_0.25rem_0.75rem_rgb(29_66_104_/_0.25)]` — page-navy RGB, theme-dependent
 - `left-sidebar-deck.tsx` / skeleton `shadow-[0_2px_6px_rgb(0_0_0_/_12%)]`
 - `hero-banner.tsx` after-gradient `rgb(43_196_245/35%)` and `rgb(26_79_168/55%)`
@@ -541,8 +541,8 @@ These currently equal `#ffffff`, same as `--palette-white`. They are **theme-byp
 | `sb-scroll-select.tsx` | portal coordinates | No |
 | `championship-group.tsx` | portal coordinates | Surface uses `bg-white` |
 | `left-sidebar-sports-menu-header.tsx` | portal coordinates | Surface tokenized |
-| `right-rail-favorite-bet-widget.tsx` | carousel transform | No |
-| `right-rail-collapsed-edge.tsx` | maxHeight calc | No |
+| `favorite-bet-widget.tsx` | carousel transform | No |
+| `betting-panel-collapsed-edge.tsx` | maxHeight calc | No |
 
 ### Hardcoded spacing, font size, radius, z-index
 
@@ -658,7 +658,7 @@ Static dependency tracing only. No values were changed.
 |---------|---------------|------------------|------------------|----------------------|----------------|---------------------|
 | Header | `--color-page-bg`, `--layout-site-header-height` | `--palette-navy-page` | Yes for color; height is layout | `SiteChrome` comment still says ~146px; runtime `--site-header-actual-height` | `site-chrome.tsx`, `tokens.css` | Static; rendered height unverified |
 | Left sidebar | `--color-primary`, `--color-sidebar-column`, `--layout-sidebar-width`, `--layout-collapsed-rail-width` | primary / `--palette-navy-sidebar` | Mostly yes | hover-peek shadow token unused; `divide-white/15` | `left-sidebar-shell.tsx`, deck, tree | Static |
-| Right sidebar | `--layout-right-rail-width`, surface/nav tokens | white / primary | Mostly yes | flyout `shadow-[rgb(0_0_0)]`; some `bg-white` | `right-rail.tsx`, collapsed edge | Static |
+| Right sidebar | `--layout-betting-panel-width`, surface/nav tokens | white / primary | Mostly yes | flyout `shadow-[rgb(0_0_0)]`; some `bg-white` | `betting-panel.tsx`, collapsed edge | Static |
 | Main content | `--color-surface-main`, `--color-page-bg` | white / page navy | Yes for shell | hero/game hardcoded gradients | `sportbook-shell.tsx`, promo | Static |
 | Dashboard | `--color-champ-head`, odds tokens, `--color-text-primary` | row-active / navy text | Mostly yes | sticky shadow RGB; some `text-white` | championship, event-row, odds-cell | Static |
 | Cards | `--color-surface-main`, deck/border tokens | white / list surface | Partial | game-card hex gradients | promo, favorite bet, express | Static |
@@ -777,7 +777,7 @@ So 11px `text-xs` is a **documented retained exception**, not an accidental left
 ### Spacing and layout
 
 - Space tokens: 4px steps 0–24px, matching AGENTS P1.5 estimated scale.
-- Sidebar widths: `--layout-sidebar-width` / `--layout-right-rail-width` = `15.875rem` (254px).
+- Sidebar widths: `--layout-sidebar-width` / `--layout-betting-panel-width` = `15.875rem` (254px).
 - Column gap token: `0.5rem` (8px), consumed by the betting grid. AGENTS still mentions ~12px / 8px in older notes.
 - Control height: `--layout-control-height: 2rem` (32px) → `h-control`. Many controls use `min-h-8` instead, which is also 32px at default spacing.
 - Header token: `5.625rem` (90px). `SiteChrome` uses that as min-height and then measures actual height.
@@ -955,7 +955,7 @@ Limitations:
 ### DS-004 — `bg-white` / `text-white` bypass tokens
 
 - **Classification:** THEME SCALABILITY RISK
-- **Files:** 10 files `bg-white` (37 matches), 14 files `text-white` (39 matches). Examples: `bet-slip-panel.tsx`, skeletons, `right-rail-stream-widget.tsx`, `event-markets-drawer.tsx`.
+- **Files:** 10 files `bg-white` (37 matches), 14 files `text-white` (39 matches). Examples: `bet-slip-panel.tsx`, skeletons, `stream-widget.tsx`, `event-markets-drawer.tsx`.
 - **Current implementation:** Tailwind default white beside tokenized `bg-surface-main` / `text-text-on-nav`.
 - **Technical impact:** current pixels likely still white.
 - **Multi-theme impact:** a non-white surface/on-nav theme would leave these nodes behind.
@@ -1280,9 +1280,9 @@ Visual-lock items DS-009 and DS-011 need measurement before any code change.
 - `src/components/a11y/sb-tooltip.tsx`
 - `src/components/layout/site-chrome.tsx`
 - `src/components/layout/left-sidebar-shell.tsx`
-- `src/components/layout/right-rail.tsx`
+- `src/components/layout/betting-panel/betting-panel.tsx`
 - `src/components/layout/left-sidebar-skeleton.tsx`
-- `src/components/layout/right-rail-skeleton.tsx`
+- `src/components/layout/betting-panel/betting-panel-skeleton.tsx`
 - `src/components/bet-slip/clear-bet-slip-dialog.tsx`
 - `src/components/promo/game-cards-strip.tsx`
 - `src/components/promo/hero-banner.tsx`

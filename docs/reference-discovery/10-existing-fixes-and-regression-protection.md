@@ -26,7 +26,7 @@ Dedicated record of verified bug fixes, browser workarounds, layout locks, and r
 - **Existing solution:** Set `--layout-page-gutter-desktop`, `--layout-column-gap-left`, and `--layout-column-gap-right` to `var(--space-2)` (`8px`); zeroed main horizontal insets; defined `--layout-betting-panel-right: calc(var(--layout-page-gutter-desktop) + var(--layout-scrollbar-gutter));` with proper spaces and referenced it in `betting-panel.tsx`.
 - **Why the solution must be preserved:** Keeps left/right outer gutters (`8px`) and column gaps (`8px`) balanced while keeping `BettingPanel` clear of the Windows scrollbar.
 - **Related implementation dependencies:** `FIX-001`, `FIX-005`.
-- **Regression risk:** High — removing spaces in `calc()` or changing `--layout-main-track-margin-right` breaks right-rail alignment.
+- **Regression risk:** High — removing spaces in `calc()` or changing `--layout-main-track-margin-right` breaks betting-panel alignment.
 - **Required verification before future changes:** Visual inspection at `1920×1080` + `npm run check:css-vars`.
 - **Existing evidence references:** `references/USER-CORRECTIONS.md`.
 

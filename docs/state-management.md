@@ -33,7 +33,7 @@ Bulletproof-style **client state** rules for this repo. No Zustand/Redux. UI res
 | Left sidebar collapsed | `LeftSidebarProvider` | In-memory | **No** |
 | Right rail collapsed | `BettingPanelProvider` | In-memory | **No** |
 | Active stream widgets | `BettingPanelProvider` (`activeStreams`) | In-memory | **No** |
-| Mobile app promo dismissed | `BettingPanelMobileAppWidget` + `right-rail-app-promo-storage.ts` | `localStorage` + external store | **Yes** (dismiss persists) |
+| Mobile app promo dismissed | `BettingPanelMobileAppWidget` + `betting-panel-app-promo-storage.ts` | `localStorage` + external store | **Yes** (dismiss persists) |
 | Favorites section resource | `FavoriteMatchesPanel` | Client + server action retry | Independent of providers |
 | Registration mock submit | `RegistrationWidget` | Local action state | N/A |
 | Toolbar stars / dropdown UI | `MatchDashboardToolbar` | Local `useState` | **No** (main remount) |
@@ -61,7 +61,7 @@ Providers live on `[locale]/(betting)/layout.tsx`, so **`children` (home vs live
 | Module | Key / API | Hydration pattern |
 |--------|-----------|-------------------|
 | [`bet-slip-storage.ts`](../src/lib/bet-slip-storage.ts) | `sportbook:coupon:v1` | `readSavedCouponStorageRaw` / `getServerSavedCouponStorageRaw("")` |
-| [`right-rail-app-promo-storage.ts`](../src/lib/betting-panel-app-promo-storage.ts) | `sportbook:right-rail-app-promo:dismissed` | `getClientPromoDismissSnapshot` / `getServerPromoDismissSnapshot()` → `null` until client |
+| [`betting-panel-app-promo-storage.ts`](../src/lib/betting-panel-app-promo-storage.ts) | `sportbook:betting-panel-app-promo:dismissed` | `getClientPromoDismissSnapshot` / `getServerPromoDismissSnapshot()` → `null` until client |
 | [`safe-storage.ts`](../src/lib/safe-storage.ts) | — | try/catch for iframe / quota |
 
 ---
@@ -70,7 +70,7 @@ Providers live on `[locale]/(betting)/layout.tsx`, so **`children` (home vs live
 
 | ID | Issue | Status | Implementation |
 |----|--------|--------|----------------|
-| ARCH-009 | Promo dismiss mismatch SSR vs client | **Resolved (NEXT-002)** | `useSyncExternalStore` in `right-rail-mobile-app-widget.tsx` |
+| ARCH-009 | Promo dismiss mismatch SSR vs client | **Resolved (NEXT-002)** | `useSyncExternalStore` in `mobile-app-widget.tsx` |
 | ARCH-010 | Coupon read during provider init | **Resolved (NEXT-002)** | `useSyncExternalStore` raw string in `bet-slip-provider.tsx` |
 
 ### Test plan (regression)

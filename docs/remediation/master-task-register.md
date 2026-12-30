@@ -524,7 +524,7 @@ When a task field below says **Default**, it means the matching default from thi
 - **Primary:** SP-02. **Supporting:** SP-11.
 - **Audit IDs:** ARCH-009, SEC-005, LAY-020, ARCH-010, SEC-013. **MASTER:** MASTER-003, MASTER-002.
 - **Classification:** IMPLEMENTATION. **Priority:** P2. **Effort:** S. **Regression risk:** Medium.
-- **Evidence status:** ARCH-009 / SEC-005 are VERIFIED_CURRENT: [`right-rail-mobile-app-widget.tsx`](../../src/components/layout/right-rail-mobile-app-widget.tsx) line ~35 has `useState(() => readMobileAppPromoDismissed())`. ARCH-010 is historical.
+- **Evidence status:** ARCH-009 / SEC-005 are VERIFIED_CURRENT: [`mobile-app-widget.tsx`](../../src/components/layout/betting-panel/mobile-app-widget.tsx) line ~35 has `useState(() => readMobileAppPromoDismissed())`. ARCH-010 is historical.
 - **Current implementation:** `localStorage` is read during the first render, which causes a hydration mismatch (reproduced in 04B).
 - **Verified problem:** A console hydration warning after reload once the promo has been dismissed.
 - **Source paths:** The promo widget; the coupon initializer in `bet-slip-provider.tsx`.
@@ -533,7 +533,7 @@ When a task field below says **Default**, it means the matching default from thi
 - **Scope / Exclusions:** These two initializers only.
 - **Dependencies:** TEST-001.
 - **Concurrent conflicts:** none known; check at the gate.
-- **Required tests:** Extend `right-rail-mobile-app.spec` with a console-warning check; `bet-slip-save-load`.
+- **Required tests:** Extend `betting-panel-mobile-app.spec` with a console-warning check; `bet-slip-save-load`.
 - **Browser verification:** Reload with the promo dismissed and check for a promo flash.
 - **Visual restrictions:** A brief flash must be measured and either accepted or masked.
 - **Acceptance criteria:** No hydration warning, and save/load stays green.

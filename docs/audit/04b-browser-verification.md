@@ -29,7 +29,7 @@ Other confirmed runtime results:
 - Visible column gaps measured **8px** in expanded and collapsed combinations. Rails did not overlap main.
 - Auto-collapse settles to collapsed rails in the 1024–1278 band and expands at ≥1280. A manual collapse at 1280 was overwritten to expanded after leaving the band.
 - First-paint collapse remains **UNVERIFIED**.
-- Promo dismiss reproduces a Next.js hydration mismatch: server HTML includes `right-rail-mobile-app`; client omits it.
+- Promo dismiss reproduces a Next.js hydration mismatch: server HTML includes `betting-panel-mobile-app`; client omits it.
 - Home ↔ live navigation resets slip selections and sidebar collapse. Saved coupon remains in `localStorage`.
 - `text-lg` computes to **18px**. `SbButton` `sm` computes to **28px**. Clear-slip panel computes to **312.7375 × 211.9**. Hover emphasis computes to **`#246094`**.
 - Local dev response has no `X-Frame-Options` or CSP `frame-ancestors`. A bounded iframe follows iframe dimensions.
@@ -240,9 +240,9 @@ Evidence: [`evidence/04b/b04-1024-collapsed.png`](evidence/04b/b04-1024-collapse
 - **Viewport:** 1920×1080
 - **Actions:** confirm promo visible; dismiss; reload
 - **Actual:**
-  - After dismiss, promo gone; `sportbook:right-rail-app-promo:dismissed=1`
+  - After dismiss, promo gone; `sportbook:betting-panel-app-promo:dismissed=1`
   - Reload: Next.js overlay **Recoverable Error / Hydration failed**
-  - Diff text: server rendered `section data-region="right-rail-mobile-app"`; client omitted it
+  - Diff text: server rendered `section data-region="betting-panel-mobile-app"`; client omitted it
   - Fetched HTML still contained the promo; client DOM did not
 - **Result:** **FAIL**
 - **Findings:** ARCH-009, LAY-020
@@ -423,7 +423,7 @@ Recoverable Error
 Hydration failed because the server rendered HTML didn't match the client.
 ...
 - <section
-- data-region="right-rail-mobile-app"
+- data-region="betting-panel-mobile-app"
 ```
 
 Server HTML still contained the promo. Client DOM did not. This confirms ARCH-009 / LAY-020.
@@ -526,7 +526,7 @@ Structural differences vs reference remain: placeholder header, mock data, table
 
 1. **Scrollbar gap 1.4375px vs required 3px** on overflowing left rail, right rail, filled bet slip, and horizontal game strip. Thickness 4px is confirmed. LAY-002 / DS-011.
 2. **Promo hydration mismatch** after dismiss + reload. ARCH-009 / LAY-020.
-3. **Right-rail scrollbar compensation asymmetry:** right root margin `-4px` vs left `-5.44px`, with the right bar extending into outer padding. LAY-011. Visual severity OBSERVED; geometry confirmed.
+3. **Betting-panel scrollbar compensation asymmetry:** right root margin `-4px` vs left `-5.44px`, with the right bar extending into outer padding. LAY-011. Visual severity OBSERVED; geometry confirmed.
 
 Not classified as defects without owner approval:
 

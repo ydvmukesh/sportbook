@@ -380,7 +380,7 @@ ARCH-019 remains SUITABLE IMPLEMENTATION for current English-only scope.
 
 Catalog top-level groups include `common`, `app`, `nav`, `sidebar`, `signup`, `betSlip`, `match`, `hero`, and others. Nested `normal` / `success` / `error` / `validation` objects are the project convention. Empty `success` / `error` / `validation` objects exist; flatten skips them, so they add no keys.
 
-USER-CORRECTIONS requires shared labels such as Previous / Next to use `common.normal.*`. `SbCarouselStepper` does that. Duplicate unused keys `rightRail.normal.favoriteBet.previous` / `next` still exist in the catalog.
+USER-CORRECTIONS requires shared labels such as Previous / Next to use `common.normal.*`. `SbCarouselStepper` does that. Duplicate unused keys `bettingPanel.normal.favoriteBet.previous` / `next` still exist in the catalog.
 
 ### 8.4 Adding a second language
 

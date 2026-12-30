@@ -486,7 +486,7 @@
     },
     {
       "id": "ARCH-005",
-      "title": "Bet slip depends on right-rail layout widgets",
+      "title": "Bet slip depends on betting-panel layout widgets",
       "source": "02-frontend-architecture.md",
       "master": "MASTER-034",
       "disposition": "DEFERRED",
@@ -496,7 +496,7 @@
     },
     {
       "id": "ARCH-006",
-      "title": "Match row opens right-rail streams",
+      "title": "Match row opens betting-panel streams",
       "source": "02-frontend-architecture.md",
       "master": "MASTER-035",
       "disposition": "DEFERRED",
@@ -1396,7 +1396,7 @@
     },
     {
       "id": "PERF-009",
-      "title": "Capture-phase scroll listener on the collapsed right-rail edge — **POTENTIAL PERFORMANCE RISK**",
+      "title": "Capture-phase scroll listener on the collapsed betting-panel edge — **POTENTIAL PERFORMANCE RISK**",
       "source": "06a1-static-performance.md",
       "master": "MASTER-107",
       "disposition": "TASK",
@@ -2066,7 +2066,7 @@
     },
     {
       "id": "UX-004",
-      "title": "Collapsed right-rail actions lean on hover",
+      "title": "Collapsed betting-panel actions lean on hover",
       "source": "06c2-accessibility-ux.md",
       "master": "MASTER-152",
       "disposition": "DEFERRED",
@@ -2189,7 +2189,7 @@
     },
     "MASTER-034": {
       "category": "ARCH",
-      "finding": "Bet slip depends on right-rail layout widgets",
+      "finding": "Bet slip depends on betting-panel layout widgets",
       "priority": "P2",
       "decision": "DEFER",
       "phase": "P7-P11",
@@ -2200,7 +2200,7 @@
     },
     "MASTER-035": {
       "category": "ARCH",
-      "finding": "Match row opens right-rail streams",
+      "finding": "Match row opens betting-panel streams",
       "priority": "P2",
       "decision": "DEFER",
       "phase": "P7-P11",
@@ -3096,7 +3096,7 @@
     },
     "MASTER-107": {
       "category": "PERF",
-      "finding": "Capture-phase scroll listener on the collapsed right-rail edge — **POTENTIAL PERFORMANCE RISK**",
+      "finding": "Capture-phase scroll listener on the collapsed betting-panel edge — **POTENTIAL PERFORMANCE RISK**",
       "priority": "P2",
       "decision": "DEFER",
       "phase": "P7-P11",
@@ -3715,7 +3715,7 @@
     },
     "MASTER-152": {
       "category": "UX",
-      "finding": "Collapsed right-rail actions lean on hover",
+      "finding": "Collapsed betting-panel actions lean on hover",
       "priority": "P2",
       "decision": "DEFER",
       "phase": "P7-P11",

@@ -367,13 +367,13 @@
     },
     {
       "id": "ARCH-005",
-      "title": "Bet slip depends on right-rail layout widgets",
+      "title": "Bet slip depends on betting-panel layout widgets",
       "source": "02-frontend-architecture.md",
       "master": "MASTER-034"
     },
     {
       "id": "ARCH-006",
-      "title": "Match row opens right-rail streams",
+      "title": "Match row opens betting-panel streams",
       "source": "02-frontend-architecture.md",
       "master": "MASTER-035"
     },
@@ -913,7 +913,7 @@
     },
     {
       "id": "PERF-009",
-      "title": "Capture-phase scroll listener on the collapsed right-rail edge — **POTENTIAL PERFORMANCE RISK**",
+      "title": "Capture-phase scroll listener on the collapsed betting-panel edge — **POTENTIAL PERFORMANCE RISK**",
       "source": "06a1-static-performance.md",
       "master": "MASTER-107"
     },

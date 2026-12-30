@@ -94,8 +94,8 @@ Types live in [`src/types/sportbook.ts`](../src/types/sportbook.ts). Mock source
 | `RecommendedFeed` | `recommendedRepository` | `recommended.json` | Personalized rail |
 | `TopCompetitionsFeed` | `topCompetitionsRepository` | `top-competitions.json` | |
 | `TopGamesFeed` | `topGamesRepository` | `top-games.json` | Carousel slides |
-| `RightRailFavoriteBetsFeed` | `rightRailFavoriteBetsRepository` | `right-rail-favorite-bets.json` | |
-| `RightRailMobileAppPromoFeed` | `rightRailMobileAppRepository` | `right-rail-mobile-app.json` | |
+| `BettingPanelFavoriteBetsFeed` | `bettingPanelFavoriteBetsRepository` | `betting-panel-favorite-bets.json` | |
+| `BettingPanelMobileAppPromoFeed` | `bettingPanelMobileAppRepository` | `betting-panel-mobile-app.json` | |
 | `DashboardFeed` | `dashboardRepository` | `dashboard-feed.json` | Nested `championships[].events[]` with markets |
 | `ExpressDayFeed` | `expressDayRepository` | `express-day.json` | Dual panels (`panels[]`) |
 | `HomeHeroFeed` | `homeHeroRepository` | `home-hero.json` | Heroes + game strip |
@@ -111,7 +111,7 @@ Types live in [`src/types/sportbook.ts`](../src/types/sportbook.ts). Mock source
 
 | Tier | Feeds | Loader behavior |
 |------|-------|-------------------|
-| **Essential** | `sportsMenu`, `sportsMenuLiveMeta`, `registrationReference`, `topCompetitions`, `topGames`, right-rail promos | Single `Promise.all` — a thrown repo rejects the whole shell load (layout `error.tsx`) |
+| **Essential** | `sportsMenu`, `sportsMenuLiveMeta`, `registrationReference`, `topCompetitions`, `topGames`, betting-panel promos | Single `Promise.all` — a thrown repo rejects the whole shell load (layout `error.tsx`) |
 | **Optional (isolated)** | `favoriteMatches`, `recommended` | `settleResource` via injectable `HomePageLoaders`; failure → `ResourceState` error without blocking other shell or main feeds |
 
 Denormalized `favoriteMatches` / `recommended` on `BettingShellData` remain convenience snapshots (`data ?? []`) for props that still expect plain feeds.

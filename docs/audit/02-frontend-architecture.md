@@ -18,13 +18,13 @@ Sportbook is a Next.js App Router frontend with two routes, a shared application
 The strongest confirmed issues are:
 
 1. **CONFIRMED RULE VIOLATION:** four client modules import JSON directly, contrary to the documented rule that UI must not import JSON in client modules.
-2. **CONFIRMED DEFECT:** `RightRailMobileAppWidget` initializes dismissed state from `localStorage` during render, so a previously dismissed promo can hydrate differently from the server HTML.
+2. **CONFIRMED DEFECT:** `BettingPanelMobileAppWidget` initializes dismissed state from `localStorage` during render, so a previously dismissed promo can hydrate differently from the server HTML.
 
 Important architectural concerns that are not classified as defects:
 
 - Live route still loads the full `HomePageData` payload, including home-main feeds that are not rendered when `mainContent` is supplied.
 - `SportbookShell` is reused across routes, but still owns home-feature composition.
-- Feature modules cross-import: bet slip embeds right-rail widgets; match rows open right-rail streams.
+- Feature modules cross-import: bet slip embeds betting-panel widgets; match rows open betting-panel streams.
 - Interactive providers live in the page-level shell, not the root layout, so client route changes remount that state.
 - Collapse state is mirrored onto the grid through DOM attributes after paint.
 
@@ -83,9 +83,9 @@ flowchart TD
   jsonData["src/data/en JSON"]
   types["src/types/sportbook.ts"]
   shell["SportbookShell server"]
-  providers["BetSlip / SportsNav / LeftSidebar / RightRail providers"]
+  providers["BetSlip / SportsNav / LeftSidebar / BettingPanel providers"]
   left["SportsSidebar"]
-  right["RightRail"]
+  right["BettingPanel"]
   homeMain["HomeHero / FilteredDashboard / ExpressDay"]
   liveMain["LiveMatchDetailView"]
   betSlip["BetSlipPanel"]
@@ -163,9 +163,9 @@ UI modules import types, i18n, and shared UI. They do not import `@/repositories
 
 | From | To | Why it matters |
 |------|----|----------------|
-| `bet-slip-panel.tsx` lines 26–27 | `RightRailFavoriteBetWidget`, `RightRailRegistrationFooter` | Bet slip feature depends on layout widgets |
-| `event-row.tsx` lines 16, 73, 183 | `useRightRail().openStream` | Dashboard row controls right-rail stream state |
-| `right-rail.tsx` / `mobile-edge-rail.tsx` / `mobile-chrome.tsx` | `BetSlipPanel`, `RegistrationWidget` | Layout composes those features; expected for a shell rail |
+| `bet-slip-panel.tsx` lines 26–27 | `BettingPanelFavoriteBetWidget`, `BettingPanelRegistrationFooter` | Bet slip feature depends on layout widgets |
+| `event-row.tsx` lines 16, 73, 183 | `useBettingPanel().openStream` | Dashboard row controls betting-panel stream state |
+| `betting-panel.tsx` / `mobile-edge-rail.tsx` / `mobile-chrome.tsx` | `BetSlipPanel`, `RegistrationWidget` | Layout composes those features; expected for a shell rail |
 | `filter-dashboard.ts` line 1 | `LiveMenuCoverage` from `sports-nav-provider.tsx` | Shared lib depends on a client feature module |
 | `championship-group.tsx`, `live-match-detail-view.tsx` | `SidebarSportIcon` | Dashboard reuses a layout icon helper |
 
@@ -202,9 +202,9 @@ The repository layer is thin: each module imports one JSON file, rejects non-`en
 
 Targeted tracing of shell, rails, bet slip, dashboard, providers, lib, services, and repositories found **no cycle**. Example non-cycle:
 
-- `right-rail.tsx` imports `BetSlipPanel`
-- `BetSlipPanel` imports `RightRailFavoriteBetWidget`
-- `RightRailFavoriteBetWidget` imports `useBetSlip`, not `RightRail` or `BetSlipPanel`
+- `betting-panel.tsx` imports `BetSlipPanel`
+- `BetSlipPanel` imports `BettingPanelFavoriteBetWidget`
+- `BettingPanelFavoriteBetWidget` imports `useBetSlip`, not `BettingPanel` or `BetSlipPanel`
 
 Status: **INSUFFICIENT EVIDENCE** to claim the entire `src/` graph is cycle-free; **no cycle found** on audited paths.
 
@@ -265,7 +265,7 @@ export default async function Home() {
 **Shared chrome needs most of the payload on both routes.** `SportbookShell` always renders left sidebar and right rail from:
 
 - `sportsMenu`, `favoriteMatches`, `recommended`, `topCompetitions`, `topGames`
-- `rightRailFavoriteBets`, `rightRailMobileAppPromo`
+- `bettingPanelFavoriteBets`, `bettingPanelMobileAppPromo`
 
 **Home-main feeds are not rendered on the live route** when `mainContent` is provided:
 
@@ -312,13 +312,13 @@ Root layout does not wrap `SportbookShell`. Each page mounts its own shell and p
 |------|------------|----------------------|----------------|------------|---------------|
 | `bet-slip-provider.tsx` | Context + storage | `useState`, `localStorage` via helper | children only | Yes | No |
 | `sports-nav-provider.tsx` | Filter/expand state | `usePathname`, `useState` | children only | Yes | No |
-| `left-sidebar-provider.tsx` / `right-rail-provider.tsx` | Collapse/stream state | `useState`, `matchMedia` via hook | children only | Yes | No |
-| `sports-sidebar.tsx` / `right-rail.tsx` | Consume collapse context | context hooks | feeds from shell | Yes | Unlikely without moving providers |
+| `left-sidebar-provider.tsx` / `betting-panel-provider.tsx` | Collapse/stream state | `useState`, `matchMedia` via hook | children only | Yes | No |
+| `sports-sidebar.tsx` / `betting-panel.tsx` | Consume collapse context | context hooks | feeds from shell | Yes | Unlikely without moving providers |
 | `odds-cell.tsx` | Add selection | `useBetSlip` | outcome props | Yes | No |
 | `hero-carousel.tsx` | Timer/index | `useState`, `setInterval`, `matchMedia` | heroes | Yes | No |
 | `registration-widget.tsx` | Tab/submit mock | `useState` | locale | Yes | No |
 | `site-chrome.tsx` | Header height | `ResizeObserver` | children | Yes | No |
-| `left-sidebar-grid-sync.tsx` / `right-rail-grid-sync.tsx` | DOM attrs | `useEffect`, `document.querySelector` | none | Yes for current grid CSS | Could later lift attrs to React props |
+| `left-sidebar-grid-sync.tsx` / `betting-panel-grid-sync.tsx` | DOM attrs | `useEffect`, `document.querySelector` | none | Yes for current grid CSS | Could later lift attrs to React props |
 | `event-markets-drawer.tsx` | Drawer UI + storage | `useState`, `localStorage` | event | Yes | No |
 | `sb-scroll-area.tsx` / `sb-tooltip.tsx` | Radix primitives | library client APIs | children | Yes | No |
 
@@ -327,10 +327,10 @@ Root layout does not wrap `SportbookShell`. Each page mounts its own shell and p
 These are client entry points, but the inspected source shows no hooks or browser APIs:
 
 - `left-sidebar-skeleton.tsx`
-- `right-rail-skeleton.tsx`
+- `betting-panel-skeleton.tsx`
 - `sb-loading-dots.tsx`
 - `smooth-collapse.tsx` (CSS-only collapse)
-- `right-rail-registration-footer.tsx`
+- `registration-footer.tsx`
 
 They are pulled into client graphs by interactive parents. Marking them `"use client"` is redundant if a server parent imported them, but today their parents are already client modules. Scope reduction is **OPTIONAL** and unmeasured. No bundle-size claim is made.
 
@@ -377,11 +377,11 @@ Line count was not used as a defect criterion.
 
 ### 7.3 Right rail
 
-`RightRail` owns collapsed vs expanded chrome, registration visibility based on slip selections, bet slip band, streams, and mobile app promo. It depends on `useRightRail` and `useBetSlip`. That is feature composition inside a layout column, which matches the current product chrome.
+`BettingPanel` owns collapsed vs expanded chrome, registration visibility based on slip selections, bet slip band, streams, and mobile app promo. It depends on `useBettingPanel` and `useBetSlip`. That is feature composition inside a layout column, which matches the current product chrome.
 
 ### 7.4 Dashboard
 
-`FilteredBettingDashboard` → `MatchDashboardShell` → `BettingDashboard` → `ChampionshipGroup` → `EventRow` is a clear stack. `EventRow` also owns stream opening through right-rail context and conditionally mounts `EventMarketsDrawer`. Presentation and betting actions are mixed in the row, which is normal for this UI density. The cross-feature stream call is the maintainability issue, not the row’s size.
+`FilteredBettingDashboard` → `MatchDashboardShell` → `BettingDashboard` → `ChampionshipGroup` → `EventRow` is a clear stack. `EventRow` also owns stream opening through betting-panel context and conditionally mounts `EventMarketsDrawer`. Presentation and betting actions are mixed in the row, which is normal for this UI density. The cross-feature stream call is the maintainability issue, not the row’s size.
 
 ### 7.5 Registration
 
@@ -408,8 +408,8 @@ Line count was not used as a defect criterion.
 Based on responsibilities and imports, not size:
 
 - `SportbookShell` mixes layout with home-feature knowledge
-- `BetSlipPanel` depends on right-rail widgets
-- `EventRow` depends on right-rail stream actions
+- `BetSlipPanel` depends on betting-panel widgets
+- `EventRow` depends on betting-panel stream actions
 - Direct JSON in registration and live-meta headers
 
 No split is recommended solely to reduce file length.
@@ -434,7 +434,7 @@ No split is recommended solely to reduce file length.
     <BetSlipProvider>
       <SportsNavProvider initialSportId="">
         <LeftSidebarProvider>
-          <RightRailProvider>
+          <BettingPanelProvider>
           <SbTooltipProvider>
 ```
 
@@ -447,10 +447,10 @@ The shell does not contain odds, registration, or slip business rules. It does c
 | Feature | Independent? | Constraint |
 |---------|--------------|------------|
 | Hero / express | Mostly | Home composition lives in shell |
-| Dashboard | Partial | Filter depends on sports-nav; rows open right-rail streams |
+| Dashboard | Partial | Filter depends on sports-nav; rows open betting-panel streams |
 | Left sidebar | Partial | Sports-nav context is app-wide |
 | Right rail | Partial | Composes registration + bet slip |
-| Bet slip | Partial | Embeds right-rail favorite widget and registration footer |
+| Bet slip | Partial | Embeds betting-panel favorite widget and registration footer |
 | Live match | Yes for main view | Still requires full shell payload |
 
 ### Adding a route
@@ -469,12 +469,12 @@ Shared layout is reusable across the two existing routes. Root layout is not the
 | Saved coupon snapshot | `BetSlipProvider` | `BetSlipSaveLoad` | save/load/refresh | same key | page shell mount | mirrors storage | read on init |
 | Sports filter / LIVE-SPORTS / expand | `SportsNavProvider` | sidebar, dashboard filter, mobile rail | context setters | none | page shell mount | `hasExpandedRows` derived from expand set + live path | pathname used for collapse-all |
 | Left collapse | `LeftSidebarProvider` | sidebar, collapse button, grid sync | toggle + auto-collapse | none | page shell mount | grid `data-left-collapsed` mirrors React state | DOM attribute after effect |
-| Right collapse + streams | `RightRailProvider` | right rail, event rows, grid sync | toggle/expand/open/close | none | page shell mount | grid `data-right-collapsed` mirrors React state | DOM attribute after effect |
+| Right collapse + streams | `BettingPanelProvider` | right rail, event rows, grid sync | toggle/expand/open/close | none | page shell mount | grid `data-right-collapsed` mirrors React state | DOM attribute after effect |
 | Pin events | `BettingDashboard` local state | championship order | local toggle | none | dashboard mount | sorted feed derived | none |
 | Registration tab/submit | `RegistrationWidget` local | form UI | local | none | widget mount | none | none |
 | Slip UI (stake, tabs, settings) | `BetSlipPanel` local | panel only | local | none | panel mount | rendered selections for animation | local animation state |
 | Markets drawer UI | `EventMarketsDrawer` local | drawer | local | `sb_markets_drawer_state_v1` | drawer mount | none | write on change |
-| Mobile app promo dismiss | `RightRailMobileAppWidget` local | widget | close handler | `sportbook:right-rail-app-promo:dismissed` | widget mount | none | read on init |
+| Mobile app promo dismiss | `BettingPanelMobileAppWidget` local | widget | close handler | `sportbook:betting-panel-app-promo:dismissed` | widget mount | none | read on init |
 | Header height CSS var | `SiteChrome` | sticky sidebar CSS | ResizeObserver | none | chrome mount | `--site-header-actual-height` | DOM style |
 
 ### Global state assessment
@@ -502,7 +502,7 @@ Collapse is React state, then copied to `[data-layout=betting-grid]` attributes 
 
 `readSavedCoupon()` returns `null` when `window` is undefined. `BetSlipProvider` initializes `savedSnapshot` with that function. Default save/load tab is `"save"`, and the save button depends on in-memory selections, not `savedSnapshot`. First-paint mismatch from `savedSnapshot` is therefore **not confirmed**.
 
-`RightRailMobileAppWidget` is different: it is mounted in the expanded right rail, initializes `dismissed` from `localStorage`, and returns `null` when dismissed. Server HTML includes the widget; a returning visitor’s first client render can omit it. That is a confirmed hydration defect.
+`BettingPanelMobileAppWidget` is different: it is mounted in the expanded right rail, initializes `dismissed` from `localStorage`, and returns `null` when dismissed. Server HTML includes the widget; a returning visitor’s first client render can omit it. That is a confirmed hydration defect.
 
 `EventMarketsDrawer` also reads `localStorage` in `useState` initializers, but the drawer mounts only after the user expands markets. That is a later client mount, not initial SSR hydration of the home tree. Residual risk remains if the drawer is ever server-rendered open.
 
@@ -511,7 +511,7 @@ Collapse is React state, then copied to `[data-layout=betting-grid]` attributes 
 | Helper | Read failure | Write failure |
 |--------|--------------|---------------|
 | `bet-slip-storage.ts` | try/catch, returns null | `writeSavedCoupon` has no try/catch |
-| `right-rail-app-promo-storage.ts` | try/catch | try/catch |
+| `betting-panel-app-promo-storage.ts` | try/catch | try/catch |
 | markets drawer | try/catch | try/catch |
 
 ---
@@ -528,7 +528,7 @@ Observations:
 - `HomePageData` is the shell contract.
 - `ExpressDayBundle` is a deprecated alias of `ExpressDayPanel` and has no remaining imports.
 - Component props are mostly local to each file.
-- Feature UI types such as `LiveMenuCoverage` and `RightRailStreamItem` live next to providers, except `filter-dashboard.ts` imports the sports-nav type.
+- Feature UI types such as `LiveMenuCoverage` and `BettingPanelStreamItem` live next to providers, except `filter-dashboard.ts` imports the sports-nav type.
 - Registration country/currency JSON has no shared types in `sportbook.ts`.
 - No explicit `any` or non-null assertion search hits except `heroes[index]!` in `hero-carousel.tsx` line 38, after a `count === 0` guard.
 - Repositories assert JSON as feed types (`as DashboardFeed`, etc.). Storage asserts parsed coupon JSON.
@@ -561,7 +561,7 @@ class JsonDashboardRepository implements IDashboardRepository {
 }
 ```
 
-Inspected remaining modules: favorite-matches, recommended, top-competitions, top-games, express-day, right-rail-favorite-bets, right-rail-mobile-app, sports-menu. All match this pattern.
+Inspected remaining modules: favorite-matches, recommended, top-competitions, top-games, express-day, betting-panel-favorite-bets, betting-panel-mobile-app, sports-menu. All match this pattern.
 
 ### Service responsibility
 
@@ -670,13 +670,13 @@ import registrationCurrencies from "@/data/en/registration-currencies.json";
 - **Regression risk:** Home layout order
 - **Acceptance:** Home and live routes still share chrome; home section order unchanged unless intentionally redesigned
 
-### ARCH-005 — Bet slip depends on right-rail layout widgets
+### ARCH-005 — Bet slip depends on betting-panel layout widgets
 
 - **Category:** Cross-feature coupling
 - **Evidence:** `bet-slip-panel.tsx` lines 26–27 and 495–503
-- **Observed:** Empty slip embeds `RightRailFavoriteBetWidget`; panel also imports `RightRailRegistrationFooter`
+- **Observed:** Empty slip embeds `BettingPanelFavoriteBetWidget`; panel also imports `BettingPanelRegistrationFooter`
 - **Principle:** Feature modules should not need another feature’s layout widgets unless that composition is intentional
-- **Impact:** Bet slip cannot move without right-rail UI
+- **Impact:** Bet slip cannot move without betting-panel UI
 - **Confidence:** VERIFIED
 - **Classification:** MAINTAINABILITY CONCERN
 - **Action:** DEFER
@@ -685,13 +685,13 @@ import registrationCurrencies from "@/data/en/registration-currencies.json";
 - **Regression risk:** Empty-slip favorite carousel
 - **Acceptance:** Empty slip still shows the favorite widget if that remains a product requirement
 
-### ARCH-006 — Match row opens right-rail streams
+### ARCH-006 — Match row opens betting-panel streams
 
 - **Category:** Cross-feature coupling
 - **Evidence:** `event-row.tsx` lines 16, 73, 183
-- **Observed:** Dashboard row calls `useRightRail().openStream`
+- **Observed:** Dashboard row calls `useBettingPanel().openStream`
 - **Principle:** Feature communication through a narrow shared action is acceptable; hidden layout coupling is not
-- **Impact:** Dashboard rows require `RightRailProvider`
+- **Impact:** Dashboard rows require `BettingPanelProvider`
 - **Confidence:** VERIFIED
 - **Classification:** MAINTAINABILITY CONCERN
 - **Action:** KEEP for now
@@ -719,7 +719,7 @@ import registrationCurrencies from "@/data/en/registration-currencies.json";
 ### ARCH-008 — Collapse state mirrored through DOM attributes
 
 - **Category:** State ownership
-- **Evidence:** `left-sidebar-grid-sync.tsx` lines 10–16; `right-rail-grid-sync.tsx` lines 10–16; `betting-layout-classes.ts` lines 11–13
+- **Evidence:** `left-sidebar-grid-sync.tsx` lines 10–16; `betting-panel-grid-sync.tsx` lines 10–16; `betting-layout-classes.ts` lines 11–13
 - **Observed:** React collapse state is copied to grid data attributes after mount
 - **Principle:** One owner, explicit sync
 - **Impact:** Works with current CSS. First paint may use expanded tracks until effects run. Auto-collapse also runs after mount.
@@ -734,11 +734,11 @@ import registrationCurrencies from "@/data/en/registration-currencies.json";
 ### ARCH-009 — Mobile app promo hydration from localStorage
 
 - **Category:** SSR / hydration
-- **Evidence:** `right-rail-mobile-app-widget.tsx` lines 35 and 46–47; `right-rail-app-promo-storage.ts` lines 3–8; widget mounted from `right-rail.tsx` lines 158–162
+- **Evidence:** `mobile-app-widget.tsx` lines 35 and 46–47; `betting-panel-app-promo-storage.ts` lines 3–8; widget mounted from `betting-panel.tsx` lines 158–162
 - **Observed:** Server read returns `false`. Client initializer reads `localStorage`. If dismissed, first client render returns `null` while server HTML included the widget.
 - **Excerpt:**
 
-```35:47:src/components/layout/right-rail-mobile-app-widget.tsx
+```35:47:src/components/layout/betting-panel/mobile-app-widget.tsx
   const [dismissed, setDismissed] = useState(() => readMobileAppPromoDismissed());
   const [platform, setPlatform] = useState<MobileAppPlatformId>("android");
   ...
@@ -976,7 +976,7 @@ Do not add RTK Query, TanStack Query, Axios, Redux, or similar in this step.
 
 - Split live-route payload (ARCH-003)
 - Move home section composition out of the shell (ARCH-004)
-- Decouple bet slip from right-rail widgets (ARCH-005)
+- Decouple bet slip from betting-panel widgets (ARCH-005)
 - Move `LiveMenuCoverage` out of the client provider module (ARCH-007) — small, optional before API
 - Drawer storage restore (ARCH-011)
 - Presentational `"use client"` cleanup (ARCH-017)
@@ -1021,13 +1021,13 @@ Do not add RTK Query, TanStack Query, Axios, Redux, or similar in this step.
 - `src/components/bet-slip/bet-slip-provider.tsx`
 - `src/components/sports/sports-nav-provider.tsx`
 - `src/components/layout/left-sidebar-provider.tsx`
-- `src/components/layout/right-rail-provider.tsx`
+- `src/components/layout/shell/betting-panel-provider.tsx`
 - `src/components/layout/left-sidebar-grid-sync.tsx`
-- `src/components/layout/right-rail-grid-sync.tsx`
+- `src/components/layout/shell/betting-panel-grid-sync.tsx`
 - `src/hooks/use-lg-auto-collapse.ts`
 - `src/lib/bet-slip-storage.ts`
-- `src/lib/right-rail-app-promo-storage.ts`
-- `src/components/layout/right-rail-mobile-app-widget.tsx`
+- `src/lib/betting-panel-app-promo-storage.ts`
+- `src/components/layout/betting-panel/mobile-app-widget.tsx`
 - `src/components/bet-slip/bet-slip-save-load.tsx`
 - `src/components/dashboard/event-markets-drawer.tsx`
 

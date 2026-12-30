@@ -25,7 +25,7 @@ Use the most specific matching scope from `src/` or repo areas:
 - `hero` (`src/components/promo/hero-carousel.tsx`, `home-hero-block.tsx`, `game-cards-strip.tsx`)
 - `dashboard` (`src/components/dashboard/*`)
 - `sports-nav` (`src/components/layout/sports-nav/*`)
-- `betting-panel` (`src/components/layout/betting-panel/*`, `right-rail*`)
+- `betting-panel` (`src/components/layout/betting-panel/*`, `betting-panel*`)
 - `bet-slip` (`src/components/bet-slip/*`)
 - `registration` (`src/components/registration/*`)
 - `results` (`src/components/results/*`, `src/app/[locale]/(betting)/results/*`)

@@ -206,7 +206,7 @@ Aligned with [React — components](https://react.dev/learn/your-first-component
 
 - Path: `src/components/{feature}/kebab-case.tsx` using **domain-based folders** (`layout/shell`, `layout/sports-nav`, `layout/betting-panel`, `layout/mobile`, `dashboard`, `bet-slip`, `registration`, `promo`, `results`, `statistic`, `sections`, `ui`, `a11y`). New code must use domain-based folder and component names.
 - **One primary component per file** when possible. Unexported helpers may stay in-file; shared non-UI logic → `src/lib/`.
-- **Documented multi-export exceptions:** skeleton/status modules (`left-sidebar-skeleton.tsx`, `right-rail-skeleton.tsx`); `mobile-sheet.tsx` (`SheetOverlay`, `BottomSheet`).
+- **Documented multi-export exceptions:** skeleton/status modules (`left-sidebar-skeleton.tsx`, `betting-panel-skeleton.tsx`); `mobile-sheet.tsx` (`SheetOverlay`, `BottomSheet`).
 
 ### Export names
 

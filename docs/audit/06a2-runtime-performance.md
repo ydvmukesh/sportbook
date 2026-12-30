@@ -342,7 +342,7 @@ Requested width 1279 produced `innerWidth` 1279 and `clientWidth` 1264, but `mat
 
 ### M10 interaction long tasks
 
-Long tasks above 50 ms were observed on odds click, drawer open, and both sidebar collapses. The largest recorded interaction-adjacent task was 255 ms on right-rail collapse.
+Long tasks above 50 ms were observed on odds click, drawer open, and both sidebar collapses. The largest recorded interaction-adjacent task was 255 ms on betting-panel collapse.
 
 ---
 
@@ -411,7 +411,7 @@ Production results apply to build `uqlh9eStGA7qP92hLCtsk`, created from source h
 | PERF-006 | INSUFFICIENT EVIDENCE | HTML decoded `/` is 454,987 B and includes embedded RSC data. A separate split of sports-menu bytes inside that document was not isolated. |
 | PERF-007 | INSUFFICIENT EVIDENCE | Initial JS decoded total is 893,858 B across 6 files. The catalog’s share of that JS was not isolated. |
 | PERF-008 | UNVERIFIED | Scroll ran, but handler counts, frame duration, and forced layout were not reliably measured. |
-| PERF-009 | UNVERIFIED | Collapsed-edge scroll path was not isolated. Right-rail collapse itself produced long tasks of 255 ms and 192 ms. |
+| PERF-009 | UNVERIFIED | Collapsed-edge scroll path was not isolated. Betting-panel collapse itself produced long tasks of 255 ms and 192 ms. |
 | PERF-010 | INSUFFICIENT EVIDENCE | One odds click produced layout shifts and long tasks, and the slip updated. React commit count on dev was 2, but component fan-out was not attributed. |
 | PERF-011 | UNVERIFIED | Tooltip instance cost was not isolated. |
 | PERF-012 | CONFIRMED BOTTLENECK | The 433,428 B decoded / 119,054 B transfer chunk containing drawer and calendar markers is requested on the initial `/` load. |

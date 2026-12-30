@@ -11,8 +11,8 @@
     "option": "B",
     "approach": "PromoDismissSnapshot null | true | false via useSyncExternalStore; render only when === false",
     "files": [
-      "src/lib/right-rail-app-promo-storage.ts",
-      "src/components/layout/right-rail-mobile-app-widget.tsx"
+      "src/lib/betting-panel-app-promo-storage.ts",
+      "src/components/layout/betting-panel/mobile-app-widget.tsx"
     ]
   },
   "completedAt": "2026-12-21",
@@ -20,8 +20,8 @@
   "verifiedProblem": {
     "promo": {
       "source": "docs/audit/04b-browser-verification.md B04-12",
-      "symptom": "After dismiss + reload, server HTML included data-region=right-rail-mobile-app; client omitted it — React hydration mismatch",
-      "priorCode": "useState(() => readMobileAppPromoDismissed()) in right-rail-mobile-app-widget.tsx"
+      "symptom": "After dismiss + reload, server HTML included data-region=betting-panel-mobile-app; client omitted it — React hydration mismatch",
+      "priorCode": "useState(() => readMobileAppPromoDismissed()) in mobile-app-widget.tsx"
     },
     "betSlip": {
       "source": "master-task-register scope + ARCH-010 hygiene",
@@ -32,13 +32,13 @@
   "implementation": {
     "approach": "useSyncExternalStore with server snapshots (false / empty string) — React 19 hydration-safe external store pattern; avoids react-hooks/set-state-in-effect from raw mount setState",
     "files": [
-      "src/components/layout/right-rail-mobile-app-widget.tsx",
-      "src/lib/right-rail-app-promo-storage.ts",
+      "src/components/layout/betting-panel/mobile-app-widget.tsx",
+      "src/lib/betting-panel-app-promo-storage.ts",
       "src/components/bet-slip/bet-slip-provider.tsx",
       "src/lib/bet-slip-storage.ts"
     ],
     "storageKeysUnchanged": [
-      "sportbook:right-rail-app-promo:dismissed",
+      "sportbook:betting-panel-app-promo:dismissed",
       "sportbook:coupon:v1"
     ],
     "manualCouponLoadPreserved": true,
@@ -47,13 +47,13 @@
   "hydrationEvidence": {
     "before": "04B FAIL — promo mismatch after dismiss reload",
     "after": {
-      "playwright": "tests/right-rail-mobile-app.spec.ts › NEXT-002 no React hydration error after dismiss reload — pass (2 reloads, localStorage dismissed)",
+      "playwright": "tests/betting-panel-mobile-app.spec.ts › NEXT-002 no React hydration error after dismiss reload — pass (2 reloads, localStorage dismissed)",
       "consoleFilter": "/hydration|did not match|Hydration failed/i on error + pageerror"
     }
   },
   "promoVerification": {
     "freshContextDismissReload": "P4.7 + NEXT-002 specs",
-    "persistence": "localStorage key sportbook:right-rail-app-promo:dismissed=1",
+    "persistence": "localStorage key sportbook:betting-panel-app-promo:dismissed=1",
     "visibleFlashAfterDismissReload": "VISIBLE_FLASH_CONFIRMED — see next-002-promo-flash-measure.json",
     "flashMeasure": "docs/remediation/evidence/next-002-promo-flash-measure.json (S-023 pre / S-024 post)"
   },
@@ -73,7 +73,7 @@
     "lint": "pass (0 errors)",
     "typecheck": "pass",
     "checkCssVars": "pass",
-    "rightRailMobileApp": "2/2 pass",
+    "bettingPanelMobileApp": "2/2 pass",
     "betSlipSaveLoad": "1/1 pass",
     "testIntegration": "4/4 pass"
   },

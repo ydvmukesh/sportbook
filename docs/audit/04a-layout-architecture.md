@@ -65,7 +65,7 @@ No visual measurements were taken. Step 04B must measure scrollbar geometry, gap
 flowchart TD
   html["html h-full data-theme=default"]
   body["body flex min-h-full flex-col"]
-  providers["BetSlip / SportsNav / LeftSidebar / RightRail / Tooltip providers"]
+  providers["BetSlip / SportsNav / LeftSidebar / BettingPanel / Tooltip providers"]
   shell["SportbookShell max-w 1920 flex col"]
   chrome["SiteChrome sticky lg header"]
   grid["BettingLayoutGrid"]
@@ -73,7 +73,7 @@ flowchart TD
   left["SportsSidebar md+"]
   main["main#main-content"]
   mobileRight["MobileEdgeRail max-md"]
-  right["RightRail lg+"]
+  right["BettingPanel lg+"]
   tabletBar["MobileBottomBar md to lg-1"]
   support["FloatingSupportButton"]
 
@@ -143,7 +143,7 @@ Shell wrapper:
 
 | Concern | Implementation |
 |---------|----------------|
-| Sidebar widths | `--layout-sidebar-width` / `--layout-right-rail-width` = `15.875rem` (254px). Tablet left `md:w-44`. Collapsed `2rem`. |
+| Sidebar widths | `--layout-sidebar-width` / `--layout-betting-panel-width` = `15.875rem` (254px). Tablet left `md:w-44`. Collapsed `2rem`. |
 | Max heights | `--sidebar-max-height: calc(100vh - header - --space-4)` |
 | Sticky | `SiteChrome` `lg:sticky lg:top-0 lg:z-30`; sidebars `lg:sticky` at `--sticky-sidebar-top`; champ heads sticky under header |
 | Overflow ancestors | `SbScrollArea` root `overflow-hidden`; left collapsed `@lg` `overflow-visible` for hover-peek; main `overflow-x-clip` |
@@ -154,7 +154,7 @@ Shell wrapper:
 
 - **Document:** long main content can scroll the page. Championship sticky headers listen to `window.scrollY`.
 - **Left/right rails `@lg`:** internal `SbScrollArea`, max height `--sidebar-max-height`.
-- **Bet slip:** nested `SbScrollArea` inside the right-rail scroll area.
+- **Bet slip:** nested `SbScrollArea` inside the betting-panel scroll area.
 - **Mobile icon rail:** native `overflow-y-auto`, not `SbScrollArea`.
 - **Game cards:** horizontal `SbScrollArea`.
 
@@ -220,7 +220,7 @@ Left [`LeftSidebarShell`](../../src/components/layout/left-sidebar-shell.tsx):
 - `@lg` collapsed: overflow visible for peek
 - hover/focus peek expands an absolute 254px panel over main (`z-40`)
 
-Right [`RightRail`](../../src/components/layout/right-rail.tsx):
+Right [`BettingPanel`](../../src/components/layout/betting-panel/betting-panel.tsx):
 
 - collapsed: toolbar + vertical edge strips / flyouts
 - expanded: `SbScrollArea` with registration (if slip empty), slip, mobile app
@@ -237,12 +237,12 @@ export function LeftSidebarProvider({ children }: { children: ReactNode }) {
   }, []);
 ```
 
-Same pattern in `RightRailProvider`. Manual toggle works until the next `matchMedia` change, which forces collapsed true inside 1024–1279 and false outside that band.
+Same pattern in `BettingPanelProvider`. Manual toggle works until the next `matchMedia` change, which forces collapsed true inside 1024–1279 and false outside that band.
 
 ### Hover-peek, popovers, nested menus
 
 - Left peek is local `useState` in the shell, not context.
-- Right collapsed flyouts live in `RightRailCollapsedEdge`; slip popover measures `getBoundingClientRect` and caps height with `100vh`.
+- Right collapsed flyouts live in `BettingPanelCollapsedEdge`; slip popover measures `getBoundingClientRect` and caps height with `100vh`.
 - Sports tree expand is `SportsNavProvider` state.
 - Nested championship rows expand inside the left scroll area.
 
@@ -374,7 +374,7 @@ If (1) and (2) cancel, content width returns toward the rail width, and the over
 
 Right rail negative margin is only `-size`, while padding is `size+gap`. That is asymmetric with the left rail. Possible leftover gap or overflow into the column gutter. Unverified visually.
 
-Bet slip nests a second `SbScrollArea` inside the right-rail scroller. Nested overflow ownership can produce dual scrollbars. Needs 04B.
+Bet slip nests a second `SbScrollArea` inside the betting-panel scroller. Nested overflow ownership can produce dual scrollbars. Needs 04B.
 
 ### Column spacing calculation
 
@@ -458,7 +458,7 @@ Current routes:
 | Surface | Expanded loading | Expanded loaded | Collapsed loading | Collapsed loaded | Empty | Error |
 |---------|------------------|-----------------|-------------------|------------------|-------|-------|
 | Left sidebar | `LeftSidebarExpandedSkeleton` | deck + tabs + tree | `LeftSidebarCollapsedSkeleton` | `LeftSidebarCollapsedRail` | status card / collapsed `—` | status card / collapsed `!` |
-| Right rail | `RightRailExpandedSkeleton` | reg/slip/app | `RightRailCollapsedSkeleton` | collapsed edge | status card | status card |
+| Right rail | `BettingPanelExpandedSkeleton` | reg/slip/app | `BettingPanelCollapsedSkeleton` | collapsed edge | status card | status card |
 | Main dashboard | none | hero + feed + express | n/a | n/a | row-level empty odds | none at shell |
 | Live route | `Suspense fallback={null}` | live detail | n/a | n/a | missing match UI in detail view | none |
 
@@ -483,7 +483,7 @@ Right expanded skeleton uses `h-9` fields while some loaded controls use `h-cont
 - Live `fallback={null}` can blank main content during suspend.
 - No `loading.tsx` / `error.tsx`.
 - Empty successful menu shows status UI, not a skeleton. Correct distinction in code.
-- Collapsed vs expanded skeletons exist and respect `collapsed` in `SportsSidebar` / `RightRail`.
+- Collapsed vs expanded skeletons exist and respect `collapsed` in `SportsSidebar` / `BettingPanel`.
 - Because loading is unreachable, current users never see those skeletons. Layout-shift risk is latent until API/loading wiring.
 
 Main dashboard, cards, and navigation have no dedicated loading skeletons.
@@ -565,7 +565,7 @@ Championship sticky uses `window.scrollY`, which is document scroll, not rail sc
 | Prior ID | Still true? | Layout relevance | 04A status |
 |----------|-------------|------------------|------------|
 | ARCH-008 grid DOM sync | Yes | First paint / multi-instance | Reconfirmed statically; shift unverified |
-| ARCH-009 promo hydration | Yes | Right-rail layout jump if dismissed promo hydrates wrong | Still a confirmed code defect from Step 02; browser warning not captured |
+| ARCH-009 promo hydration | Yes | Betting-panel layout jump if dismissed promo hydrates wrong | Still a confirmed code defect from Step 02; browser warning not captured |
 | ARCH-012 provider remount | Yes | Route change resets collapse/slip | Static App Router inference; 04B should navigate home ↔ live |
 | DS scrollbar 4px / gap | Size token still 4px; gap still `0.09rem` | Owner now requires 3px gap | Gap is now a confirmed requirement mismatch |
 | DS collapsed rail 32px | Token/classes still 32px | Layout width | Static match; rendered width unverified |
@@ -673,7 +673,7 @@ Boundary tests: `767/768`, `1023/1024`, `1279/1280`.
 ### LAY-005 — Grid collapse sync after paint
 
 - **Classification:** POTENTIAL RISK
-- **Files:** `left-sidebar-grid-sync.tsx:10-16`, `right-rail-grid-sync.tsx:10-16`, `betting-layout-classes.ts:11-13`
+- **Files:** `left-sidebar-grid-sync.tsx:10-16`, `betting-panel-grid-sync.tsx:10-16`, `betting-layout-classes.ts:11-13`
 - **Observed:** attributes set in `useEffect`; CSS has no SSR collapsed attrs.
 - **Evidence:** static. Shift not filmed.
 - **Expected:** no unnecessary layout shift.
@@ -751,7 +751,7 @@ Boundary tests: `767/768`, `1023/1024`, `1279/1280`.
 ### LAY-011 — Left/right scrollbar compensation asymmetry
 
 - **Classification:** POTENTIAL RISK
-- **Files:** `left-sidebar-shell.tsx:112-113`, `right-rail.tsx:113`
+- **Files:** `left-sidebar-shell.tsx:112-113`, `betting-panel.tsx:113`
 - **Observed:** left subtracts `size+gap`; right subtracts `size` only.
 - **Evidence:** static. Necessity of negative margins unverified.
 - **Expected:** consistent column spacing; no double-counted reserve.
@@ -764,7 +764,7 @@ Boundary tests: `767/768`, `1023/1024`, `1279/1280`.
 ### LAY-012 — Nested bet-slip ScrollArea
 
 - **Classification:** POTENTIAL RISK
-- **Files:** `right-rail.tsx:110-167`, `bet-slip-panel.tsx:199,696`
+- **Files:** `betting-panel.tsx:110-167`, `bet-slip-panel.tsx:199,696`
 - **Observed:** slip scroller inside rail scroller.
 - **Evidence:** static.
 - **Expected:** usable scroll ownership.
@@ -868,7 +868,7 @@ Boundary tests: `767/768`, `1023/1024`, `1279/1280`.
 ### LAY-020 — Promo hydration still open
 
 - **Classification:** CONFIRMED DEFECT (from Step 02; layout-visible)
-- **Files:** `right-rail-mobile-app-widget.tsx:35`
+- **Files:** `mobile-app-widget.tsx:35`
 - **Observed:** dismiss state read during render from `localStorage`.
 - **Evidence:** code path. Browser warning not captured in 04A.
 - **Expected:** no hydration mismatch / layout jump.
@@ -924,11 +924,11 @@ Do not implement in this step.
 - `src/lib/betting-layout-classes.ts`
 - `src/components/layout/site-chrome.tsx`
 - `src/components/layout/left-sidebar-shell.tsx`, `sports-sidebar.tsx`, `left-sidebar-provider.tsx`, `left-sidebar-grid-sync.tsx`
-- `src/components/layout/right-rail.tsx`, `right-rail-provider.tsx`, `right-rail-grid-sync.tsx`, `right-rail-collapsed-edge.tsx`
+- `src/components/layout/betting-panel/betting-panel.tsx`, `betting-panel-provider.tsx`, `betting-panel-grid-sync.tsx`, `betting-panel-collapsed-edge.tsx`
 - `src/hooks/use-lg-auto-collapse.ts`
 - `src/components/layout/mobile-icon-rail.tsx`, `mobile-edge-rail.tsx`, `mobile-chrome.tsx`, `mobile-sheet.tsx`
 - `src/components/ui/sb-scroll-area.tsx`
-- `src/components/layout/left-sidebar-skeleton.tsx`, `right-rail-skeleton.tsx`
+- `src/components/layout/left-sidebar-skeleton.tsx`, `betting-panel-skeleton.tsx`
 - `src/styles/tokens.css` layout/scrollbar/header tokens
 - `src/lib/viewport-bounds.ts`
 - `next.config.ts`

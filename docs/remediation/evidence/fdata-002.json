@@ -10,7 +10,7 @@
   "formatterDesign": {
     "module": "src/lib/format-display-odds.ts",
     "formatDisplayOdds": "Number(odds.toFixed(3)).toString() — central default for match/slip/express/deck/drawer odds display",
-    "formatFavoriteBetOdds": "odds.toFixed(2) — fallback only when mock oddsText absent (right-rail favorite bet)"
+    "formatFavoriteBetOdds": "odds.toFixed(2) — fallback only when mock oddsText absent (betting-panel favorite bet)"
   },
   "originalImplementations": [
     {
@@ -39,7 +39,7 @@
       "migrated": true
     },
     {
-      "path": "src/components/layout/right-rail-favorite-bet-widget.tsx",
+      "path": "src/components/layout/betting-panel/favorite-bet-widget.tsx",
       "legacy": "item.oddsText ?? item.odds.toFixed(2)",
       "inputType": "number + optional oddsText",
       "migrated": "formatFavoriteBetOdds for fallback"
@@ -63,7 +63,7 @@
       "reason": "bonus multiplier not decimal odds"
     },
     {
-      "path": "src/components/layout/right-rail-favorite-bet-widget.tsx",
+      "path": "src/components/layout/betting-panel/favorite-bet-widget.tsx",
       "behavior": "oddsText from JSON when present",
       "reason": "preformatted mock copy preserved"
     },
@@ -78,7 +78,7 @@
     "bet-slip-panel.tsx L438 L638 (display)",
     "express-day-panel.tsx L149 L184",
     "sidebar-deck-match-card.tsx L129",
-    "right-rail-favorite-bet-widget.tsx L151 (fallback)",
+    "favorite-bet-widget.tsx L151 (fallback)",
     "event-markets-drawer.tsx L546"
   ],
   "remainingDuplicates": [],

@@ -118,7 +118,7 @@ flowchart TD
   filter["filter-dashboard.ts + sports-tree stream filter"]
   slip["BetSlipProvider in-memory selections"]
   coupon["localStorage sportbook:coupon:v1"]
-  promo["localStorage sportbook:right-rail-app-promo:dismissed"]
+  promo["localStorage sportbook:betting-panel-app-promo:dismissed"]
   drawerStore["localStorage sb_markets_drawer_state_v1"]
 
   homePage --> service
@@ -173,7 +173,7 @@ flowchart TD
 | Express panels | `express-day.json` | repository → `ExpressDaySection` | Local stepper; add legs to slip |
 | Registration | Messages + country/currency JSON + hardcoded `+91` | Direct JSON in field modules | Mock submit sets local `submitted` |
 | Bet slip | In-memory `BetSelection[]` | `BetSlipProvider` | Stake, tabs, settings, and baseline-odds draft local to panel; optional coupon save/load |
-| Right-rail widgets | favorite-bets JSON, mobile-app JSON, promo storage | repositories → rail | Carousel index; promo dismiss |
+| Betting-panel widgets | favorite-bets JSON, mobile-app JSON, promo storage | repositories → rail | Carousel index; promo dismiss |
 
 ### Previously unexamined dependencies
 
@@ -222,7 +222,7 @@ Do not assume every JSON file becomes an API endpoint. Owner-confirmed requireme
 |------|------------------------|
 | `registration-countries.json` | Short static reference list for mock registration |
 | `registration-currencies.json` | Three mock currencies |
-| `right-rail-mobile-app.json` | Download / QR promo chrome |
+| `betting-panel-mobile-app.json` | Download / QR promo chrome |
 | `home-hero.json` | Marketing banners and game-card chrome; may later mix CMS and product data |
 | `src/messages/en.json` | Localization catalog, not a product feed |
 
@@ -263,8 +263,8 @@ export async function getHomePageData(locale: Locale = "en"): Promise<HomePageDa
     dashboard,
     expressDay,
     homeHero,
-    rightRailFavoriteBets,
-    rightRailMobileAppPromo,
+    bettingPanelFavoriteBets,
+    bettingPanelMobileAppPromo,
   ] = await Promise.all([
     sportsMenuRepository.getSportsMenu(locale),
     favoriteMatchesRepository.getFavoriteMatches(locale),
@@ -274,8 +274,8 @@ export async function getHomePageData(locale: Locale = "en"): Promise<HomePageDa
     dashboardRepository.getDashboardFeed(locale),
     expressDayRepository.getExpressDay(locale),
     homeHeroRepository.getHomeHero(locale),
-    rightRailFavoriteBetsRepository.getRightRailFavoriteBets(locale),
-    rightRailMobileAppRepository.getRightRailMobileAppPromo(locale),
+    bettingPanelFavoriteBetsRepository.getBettingPanelFavoriteBets(locale),
+    bettingPanelMobileAppRepository.getBettingPanelMobileAppPromo(locale),
   ]);
 ```
 
@@ -393,7 +393,7 @@ Primary file: [`src/types/sportbook.ts`](../../src/types/sportbook.ts) (308 line
 | Page contract | `HomePageData` | `sportbook.ts` lines 296–307 |
 | Load-state union | `SidebarLoadState` | `sportbook.ts` line 3 |
 | Slip snapshot | `BetSelection`, `SavedCouponSnapshot` | `sportbook.ts`; `bet-slip-storage.ts` |
-| UI / provider | `LiveMenuCoverage`, `RightRailStreamItem`, `SbScrollSelectOption` | Next to providers / `sb-scroll-select.tsx` |
+| UI / provider | `LiveMenuCoverage`, `BettingPanelStreamItem`, `SbScrollSelectOption` | Next to providers / `sb-scroll-select.tsx` |
 | Drawer-only | `DrawerOutcome`, `DrawerMarketGroup` | `event-markets-drawer.tsx` |
 | Registration lists | none | JSON inferred only |
 
@@ -477,13 +477,13 @@ Step 02 §9 is the baseline. This matrix adds data source, reset, recommended re
 | Saved coupon snapshot | `BetSlipProvider` + `bet-slip-storage.ts` | `localStorage` `sportbook:coupon:v1` | Save/load panel | Browser storage | Yes, key version `v1` | Explicit save overwrite; no TTL | Persist only saved coupon, not live slip, unless owner says otherwise | 04B: key remained after navigation | Stale coupon policy; load-after-save UI not fully retested in 04B |
 | Sports filter / LIVE-SPORTS / expand | `SportsNavProvider` | Defaults + user | Sidebar, dashboard, mobile rail | Page shell mount | None | Route remount; collapse-all path | Keep client state | 04B did not independently confirm filter persistence | Should LIVE/SPORTS survive navigation? |
 | Left / right collapse | Rail providers + `useLgAutoCollapse` | Default `false`; media band 1024–1279 | Shell, rails, grid sync | Page shell mount | None | Route remount; resize band overwrite | Keep client state; product must confirm resize overwrite | 04B: collapse resets on navigation; manual collapse at 1280 overwritten after leaving band | Should manual expand persist across the `lg` band? |
-| Active streams | `RightRailProvider` | Event-row stream open | Right rail widgets | Page shell mount | None | Close; remount | Client session state | Code only | None recorded |
+| Active streams | `BettingPanelProvider` | Event-row stream open | Right rail widgets | Page shell mount | None | Close; remount | Client session state | Code only | None recorded |
 | Pin events | `BettingDashboard` | User pin | Championship order | Dashboard mount | None | Remount / leave home main | Local UI state | Code only | Persist pins? Unconfirmed |
 | Registration tab / mock submit | `RegistrationWidget` | Default `oneClick` | Form | Widget mount | None | Tab change clears `submitted` | Mock local state | Code; 04B registration sheet screenshot exists | Real registration is a non-goal now |
 | Registration field values | Field modules / uncontrolled inputs | Defaults `in` / `eur` / `inr` | FormData via hidden inputs | Field mount | None | Tab unmount | Local form state | Code | Future validation owner |
 | Slip UI stake / tabs / settings / baseline odds | `BetSlipPanel` | Defaults stake `300`, settings flags, empty baseline string | Panel | Panel mount | None | Remount; baseline closes when slip empties | Local UI state | Code; working-tree `baseline-odds-panel.tsx` | Currency / max-stake source later; whether baseline odds must persist or affect placement |
 | Markets drawer chrome | `EventMarketsDrawer` | Defaults + `sb_markets_drawer_state_v1` | Drawer | Drawer mount | Yes | Storage parse fallback | Persist chrome only | ARCH-011 | Whether drawer prefs are product requirements |
-| Mobile app promo dismiss | `RightRailMobileAppWidget` | `localStorage` read during render | Widget visibility | Widget mount | Yes | Close handler | Persist preference **after** hydration-safe init | ARCH-009; 04B hydration FAIL | None; defect is confirmed |
+| Mobile app promo dismiss | `BettingPanelMobileAppWidget` | `localStorage` read during render | Widget visibility | Widget mount | Yes | Close handler | Persist preference **after** hydration-safe init | ARCH-009; 04B hydration FAIL | None; defect is confirmed |
 | Header height CSS var | `SiteChrome` | ResizeObserver | Sticky CSS | Chrome mount | None | Unmount | Layout measurement, not product data | Step 04 | None |
 | Live / sports counts | JSON / hardcoded JSX | Mock constants | Headers / collapsed rail | Module lifetime | None | Reload | Feed props, not client JSON | DATA-001 / DATA-002 | Whether counts become server aggregates |
 
@@ -527,7 +527,7 @@ Do not move all of this state into a global store. Current Context owners match 
 - Missing optional fields generally degrade (null odds, missing flags, missing match).
 - A repository throw can crash the route; feature isolation does not exist.
 - `HomeHeroBlock` returns `null` when `heroes.length === 0`, which also hides the game strip (`home-hero-block.tsx` lines 11–12).
-- Right-rail `state="empty"` is not derived from empty favorite-bet slides.
+- Betting-panel `state="empty"` is not derived from empty favorite-bet slides.
 
 ### Minimum future test-only harness
 
@@ -595,7 +595,7 @@ Impact is architectural, not a time estimate. No endpoints, methods, auth, or re
 | Express panels | `express-day.json` | repository | Preformatted dates, combined odds | Repository | MEDIUM — dates and bonus already denormalized | express UI | Whether combined odds are server-calculated | Keep panel type | MEDIUM |
 | Registration | messages + static lists | Client JSON + local state | Mock form | Broken for lists | LOW now (non-goal); HIGH if real registration is later required | registration modules | Full registration contract, if ever in scope | Keep mock; fix list ownership only | HIGH |
 | Bet slip | In-memory selections | `BetSlipProvider` | `BetSelection` | Client state | MEDIUM — placement is unwired; coupon is local | provider, panel, storage | If placement exists later: accept/reject, odds change, currency | Do not persist live slip without a product decision | HIGH |
-| Right-rail favorite bets | favorite-bets JSON | repository | Slide model + optional `oddsText` | Repository | MEDIUM | widget, repository | Slide vs event identity | Keep | MEDIUM |
+| Betting-panel favorite bets | favorite-bets JSON | repository | Slide model + optional `oddsText` | Repository | MEDIUM | widget, repository | Slide vs event identity | Keep | MEDIUM |
 | Mobile app promo | mobile-app JSON + dismiss flag | repository + localStorage | Asset paths | Repository + storage | LOW | widget, storage | Asset hosting only | Keep; fix hydration separately (`ARCH-009`) | HIGH |
 | Markets drawer | Hardcoded constants | Component | English labels + mock odds | None | HIGH — drawer is not on the feed path | `event-markets-drawer.tsx` | Extended market payload, if required | Treat as mock until a market contract exists | HIGH |
 | i18n | `en.json` | `i18n.ts` | Key lookup | Catalog helper | LOW for English-only; UNKNOWN for more locales | messages, `t()` | Locale list; key ownership | Keep catalog | HIGH |
@@ -715,7 +715,7 @@ Existing ARCH / LAY findings are referenced, not restated as new defects.
 ### DATA-005 — Odds display formatting is duplicated and inconsistent
 
 - **Classification:** MAINTAINABILITY CONCERN
-- **Evidence:** `odds-cell.tsx` line 76; `bet-slip-panel.tsx` lines 378, 574; `sidebar-deck-match-card.tsx` lines 47–50; `express-day-panel.tsx` lines 18–19; `right-rail-favorite-bet-widget.tsx` line 150
+- **Evidence:** `odds-cell.tsx` line 76; `bet-slip-panel.tsx` lines 378, 574; `sidebar-deck-match-card.tsx` lines 47–50; `express-day-panel.tsx` lines 18–19; `favorite-bet-widget.tsx` line 150
 - **Current implementation:** Mix of `toFixed(3)`, `toFixed(2)`, integer short-circuit, and optional preformatted `oddsText`.
 - **Current impact:** Same numeric odds can render differently by surface. Favorite-bet `1.744` vs two-decimal fallback is intentional in mock JSON.
 - **Future integration impact:** Precision rules from a backend would need one formatter.
@@ -806,7 +806,7 @@ Existing ARCH / LAY findings are referenced, not restated as new defects.
 ### DATA-012 — Identifier namespaces differ across feeds
 
 - **Classification:** API READINESS RISK
-- **Evidence:** dashboard `evt-*`; menu `ind-sl-odi-2`; express `229827`; favorite-bet `right-rail-fav-*`; recommended `rec-*`
+- **Evidence:** dashboard `evt-*`; menu `ind-sl-odi-2`; express `229827`; favorite-bet `betting-panel-fav-*`; recommended `rec-*`
 - **Current implementation:** Slip `eventId` is copied from whichever surface was clicked. One event per slip is enforced by `eventId`.
 - **Current impact:** The same real-world match can occupy multiple slip slots if ids differ.
 - **Future integration impact:** Deduping and live updates need one id space.
@@ -1039,7 +1039,7 @@ Optional mock-correctness fixes, not API blockers: DATA-004 slip label, DATA-011
 | `src/types/sportbook.ts` | Domain and page contracts |
 | `src/lib/i18n.ts`, `src/messages/en.json` | Localization |
 | `src/lib/filter-dashboard.ts` | Dashboard transforms |
-| `src/lib/bet-slip-storage.ts`, `src/lib/right-rail-app-promo-storage.ts` | Persistence |
+| `src/lib/bet-slip-storage.ts`, `src/lib/betting-panel-app-promo-storage.ts` | Persistence |
 | `src/components/layout/sportbook-shell.tsx` | Prop distribution and default `sidebarState` |
 | ARCH-002 client modules | Direct JSON |
 | `event-markets-drawer.tsx` | Hardcoded markets and storage |

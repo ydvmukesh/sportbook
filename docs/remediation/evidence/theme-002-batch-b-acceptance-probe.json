@@ -15,7 +15,7 @@
       "missing": "[data-region=\"registration-widget\"] button[type=\"submit\"]"
     },
     "collapsedBadge": {
-      "missing": "[data-ui=\"right-rail\"] [data-region=\"right-rail-collapsed\"] .bg-surface-main"
+      "missing": "[data-ui=\"betting-panel\"] [data-region=\"betting-panel-collapsed\"] .bg-surface-main"
     },
     "mobileAppBorder": {
       "color": "rgb(161, 188, 212)",
@@ -38,7 +38,7 @@
       "missing": "[data-region=\"registration-widget\"] button[type=\"submit\"]"
     },
     "collapsedBadge": {
-      "missing": "[data-ui=\"right-rail\"] [data-region=\"right-rail-collapsed\"] .bg-surface-main"
+      "missing": "[data-ui=\"betting-panel\"] [data-region=\"betting-panel-collapsed\"] .bg-surface-main"
     },
     "mobileAppBorder": {
       "color": "rgb(161, 188, 212)",
@@ -61,7 +61,7 @@
       "missing": "[data-region=\"registration-widget\"] button[type=\"submit\"]"
     },
     "collapsedBadge": {
-      "missing": "[data-ui=\"right-rail\"] [data-region=\"right-rail-collapsed\"] .bg-surface-main"
+      "missing": "[data-ui=\"betting-panel\"] [data-region=\"betting-panel-collapsed\"] .bg-surface-main"
     },
     "mobileAppBorder": {
       "color": "rgb(161, 188, 212)",
@@ -84,7 +84,7 @@
       "missing": "[data-region=\"registration-widget\"] button[type=\"submit\"]"
     },
     "collapsedBadge": {
-      "missing": "[data-ui=\"right-rail\"] [data-region=\"right-rail-collapsed\"] .bg-surface-main"
+      "missing": "[data-ui=\"betting-panel\"] [data-region=\"betting-panel-collapsed\"] .bg-surface-main"
     },
     "mobileAppBorder": {
       "color": "rgb(161, 188, 212)",
@@ -107,7 +107,7 @@
       "missing": "[data-region=\"registration-widget\"] button[type=\"submit\"]"
     },
     "collapsedBadge": {
-      "missing": "[data-ui=\"right-rail\"] [data-region=\"right-rail-collapsed\"] .bg-surface-main"
+      "missing": "[data-ui=\"betting-panel\"] [data-region=\"betting-panel-collapsed\"] .bg-surface-main"
     },
     "mobileAppBorder": {
       "color": "rgb(161, 188, 212)",
@@ -116,7 +116,7 @@
     }
   },
   "notes": {
-    "skeleton": "UNVERIFIED — right-rail-skeleton not mounted on loaded home",
+    "skeleton": "UNVERIFIED — betting-panel-skeleton not mounted on loaded home",
     "streamWidget": "not probed — widget optional mock"
   }
 }

@@ -42,7 +42,7 @@
     },
     {
       "session": "S-028",
-      "path": "src/components/layout/right-rail-registration-footer.tsx",
+      "path": "src/components/layout/betting-panel/registration-footer.tsx",
       "independentlyRequired": false,
       "importers": ["src/components/bet-slip/bet-slip-panel.tsx ('use client') only"],
       "reason": "No hooks/browser/handlers; composes SbButton inside client parent graph.",
@@ -68,7 +68,7 @@
         "action": "REMOVED S-028"
       },
       {
-        "path": "src/components/layout/right-rail-registration-footer.tsx",
+        "path": "src/components/layout/betting-panel/registration-footer.tsx",
         "explicitDirectiveIndependentlyRequired": false,
         "serverConsumers": [],
         "publicClientEntryPoint": false,

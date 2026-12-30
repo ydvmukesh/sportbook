@@ -19,7 +19,7 @@
     "sidebar-deck-match-card.tsx (P8 card)",
     "compact-match-card.tsx (P8 card)",
     "sport-championship-match-card.tsx (P8 card)",
-    "right-rail-skeleton.tsx (Batch B)",
+    "betting-panel-skeleton.tsx (Batch B)",
     "mobile-sports-bar.tsx (unused)",
     "SbCarouselStepper (already semantic onNav)"
   ],

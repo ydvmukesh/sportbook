@@ -5,11 +5,11 @@
   "completedAt": "2026-12-21",
   "acceptanceReviewAt": "2026-12-21",
   "scope": [
-    "src/components/layout/right-rail-stream-widget.tsx",
-    "src/components/layout/right-rail-mobile-app-widget.tsx",
-    "src/components/layout/right-rail-collapsed-edge.tsx",
-    "src/components/layout/right-rail-favorite-bet-widget.tsx",
-    "src/components/layout/right-rail-skeleton.tsx",
+    "src/components/layout/betting-panel/stream-widget.tsx",
+    "src/components/layout/betting-panel/mobile-app-widget.tsx",
+    "src/components/layout/betting-panel/betting-panel-collapsed-edge.tsx",
+    "src/components/layout/betting-panel/favorite-bet-widget.tsx",
+    "src/components/layout/betting-panel/betting-panel-skeleton.tsx",
     "src/components/bet-slip/bet-slip-panel.tsx",
     "src/components/registration/registration-phone-mega-field.tsx"
   ],
@@ -94,7 +94,7 @@
     "targetedSixPackWorkers1": "5-6/6 pass depending on run order (tooltip flake)"
   },
   "limitations": [
-    "right-rail-skeleton UNVERIFIED at runtime on home load",
+    "betting-panel-skeleton UNVERIFIED at runtime on home load",
     "registration submit hidden when slip has selection during probe",
     "collapsed rail badge not measured @ expanded desktop"
   ]

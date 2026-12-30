@@ -22,7 +22,7 @@ Static review found **no blocking performance defect**, one **confirmed configur
 | Runtime assets | 48 files / 116,323 B; one WebP is 63.5 % of bytes; 0 referenced-but-missing; 25 files (14,375 B) have no literal reference. Unreferenced files cost nothing at runtime. | PERF-002, PERF-003 |
 | Image components | 16×16 crest WebPs go through `next/image` (optimizer path) while sport icons use native `<img>`; SVG `next/image` sources are served as-is by Next. | PERF-004, PERF-005 |
 | Client data | `sports-menu.json` (52,582 source B / 30,503 B compact) flows as a prop into a Client Component; `en.json` (26,597 source B) is imported by `src/lib/i18n.ts`, which 57 modules import (49 of them Client Components). | PERF-006, PERF-007 |
-| Scroll listeners | `ChampionshipGroup` registers an always-on `window` scroll listener per group (layout reads each event). Right-rail collapsed edge registers a capture-phase scroll listener. | PERF-008, PERF-009 |
+| Scroll listeners | `ChampionshipGroup` registers an always-on `window` scroll listener per group (layout reads each event). Betting-panel collapsed edge registers a capture-phase scroll listener. | PERF-008, PERF-009 |
 | Bet slip / odds | Context value changes on every selection change; every `OddsCell` consumes it. Static fan-out risk, unmeasured. | PERF-010, PERF-011 |
 | Animations | Slip row keyframes animate `grid-template-rows`; `SmoothCollapse` transitions `grid-template-rows`; panel uses `transition-[max-height]` and card `transition-all`. No `backdrop-filter`/blur found. Global reduced-motion override present. | PERF-013, PERF-014 |
 | Lazy-load candidates | `EventMarketsDrawer` (721 lines, conditionally mounted) and `react-day-picker` (portal-only) are statically imported. | PERF-012 |
@@ -134,7 +134,7 @@ Reuse: ARCH-008 (collapse sync), ARCH-009, ARCH-012, ARCH-013. Static risks are 
 |---|---|---|---|---|---|
 | `championship-group.tsx:136–145` | `window` `scroll` (passive) + `resize` | **Always, once per group** | `getComputedStyle` + `getBoundingClientRect` per event, `setIsStuck` (bails out if unchanged) | yes | PERF-008 |
 | `championship-group.tsx:147–176` | `mousedown`/`keydown`/`scroll`(capture)/`resize` | only while a market dropdown is open | no | yes | SUITABLE |
-| `right-rail-collapsed-edge.tsx:50–57` | `resize` + `scroll` (**capture**) | while the collapsed edge is rendered (`right-rail.tsx:102`) | `getBoundingClientRect` + `setSlipTopPx` | yes | PERF-009 |
+| `betting-panel-collapsed-edge.tsx:50–57` | `resize` + `scroll` (**capture**) | while the collapsed edge is rendered (`betting-panel.tsx:102`) | `getBoundingClientRect` + `setSlipTopPx` | yes | PERF-009 |
 | `left-sidebar-sports-menu-header.tsx:154–212,214–242` | `resize`/`scroll`(capture), `pointerdown`/`keydown` | only while `open` | `getBoundingClientRect` | yes | SUITABLE |
 | `sb-scroll-select.tsx:229–265` | `resize`/`scroll`, scroll parents, `mousedown` | only while open | via `measureListPanel` | yes | SUITABLE |
 | `site-chrome.tsx:26–27` | `ResizeObserver` → `--site-header-actual-height` | always | observer-driven | yes | SUITABLE (var feeds sticky sidebar `max-height`, `tokens.css:160`) |
@@ -237,7 +237,7 @@ Files in `public/` that are never requested add **zero** bytes to page loads; th
 |---|---|---|
 | `next/image` — hero | `hero-banner.tsx:31–38` | `fill`, `priority`, `sizes="(min-width: 1024px) 1254px, 100vw"`, `alt=""`; container height reserved by `h-hero` (no CLS from height) |
 | `next/image` — crests | `team-flag-icon.tsx:12–19` (14×14), `express-day-panel.tsx:90,103` (16×16) | raster WebP via default loader |
-| `next/image` — flags/QR/other | `sb-scroll-select.tsx:106` (20×20), `registration-phone-mega-field.tsx:48`, `right-rail-mobile-app-widget.tsx:98,106` (96×118, 52×52) | SVG sources |
+| `next/image` — flags/QR/other | `sb-scroll-select.tsx:106` (20×20), `registration-phone-mega-field.tsx:48`, `mobile-app-widget.tsx:98,106` (96×118, 52×52) | SVG sources |
 | Native `<img>` | `sidebar-sport-icon.tsx:44,67` | 10 sport SVGs + `flag-in.svg`; no `width`/`height` attributes — size comes from `className` (default `h-5 w-5`), so space is reserved by CSS |
 | CSS `mask-image` | `bet-slip-panel.tsx:77–78` (`icon-settings.svg`), `baseline-odds-panel.tsx:28–29`, `clear-bet-slip-dialog.tsx:23–24` (`icon-times.svg`) | inline style `url(/assets/ui/…)` |
 | Inline gradients | `hero-banner.tsx:7–10`, `game-cards-strip.tsx` | no image fetch |
@@ -254,7 +254,7 @@ Files in `public/` that are never requested add **zero** bytes to page loads; th
 |---|---|---|
 | Hero Serie A WebP | `heroes[1]` in `home-hero.json`; `HeroCarousel` starts at `index` `0` (`hero-carousel.tsx:22`) and renders only `heroes[index]` (`:38`). Slide 0 = `hero-no-risk`, `variant: "brand"`, **no `imageSrc`** → gradient + `<h2>`. | **Not rendered at load** → PERF-001 |
 | Hero slide-0 `<h2>` text | gradient background (`HERO_GRADIENTS.brand`) + text, no network image | Probable text/box LCP — **UNVERIFIED** (needs runtime LCP) |
-| Left-sidebar / right-rail content | no large images | INSUFFICIENT EVIDENCE |
+| Left-sidebar / betting-panel content | no large images | INSUFFICIENT EVIDENCE |
 
 ### 6.3 Assessment
 
@@ -288,17 +288,17 @@ Reuse: Step 03 (tokens) is **not** repeated. Only meaningful performance items b
 
 | Item | Location | Property animated / cost | Status |
 |---|---|---|---|
-| Slip row enter/exit | `globals.css:213–232` (`sb-slip-row-enter/exit`) applied in `bet-slip-panel.tsx:268–269` | **`grid-template-rows`** 0fr↔1fr, 320 ms — triggers layout every frame on a right-rail subtree | PERF-013 |
+| Slip row enter/exit | `globals.css:213–232` (`sb-slip-row-enter/exit`) applied in `bet-slip-panel.tsx:268–269` | **`grid-template-rows`** 0fr↔1fr, 320 ms — triggers layout every frame on a betting-panel subtree | PERF-013 |
 | Slip card enter/exit | `globals.css:233–271` (`sb-slip-card-enter/exit`), `bet-slip-panel.tsx:282–283` | `opacity`/`transform` (compositor-friendly) **plus `box-shadow` inset** (paint) | PERF-013 (low) |
 | Slip card `transition-all` | `bet-slip-panel.tsx:280` | transitions every changed property incl. layout ones | PERF-013 |
 | Panel `transition-[max-height]` | `bet-slip-panel.tsx:177` | layout-affecting 200 ms transition when `max-h` is applied (`selections.length > 0`) | PERF-013 |
 | `SmoothCollapse` | `components/ui/smooth-collapse.tsx:26` | `transition-[grid-template-rows,opacity]` 300 ms | PERF-013 |
 | Popover keyframes (working tree only) | `sb-popover-enter/exit`, `globals.css:189–212` | `opacity` + `transform` | SUITABLE |
 | Loading dots | `sb-loading-dot-wave` | `transform` + `opacity` | SUITABLE |
-| Skeletons | `animate-pulse motion-reduce:animate-none` (`right-rail-skeleton.tsx:7`, `left-sidebar-skeleton.tsx:7`) | opacity | SUITABLE |
+| Skeletons | `animate-pulse motion-reduce:animate-none` (`betting-panel-skeleton.tsx:7`, `left-sidebar-skeleton.tsx:7`) | opacity | SUITABLE |
 | Reduced motion | `globals.css` global `@media (prefers-reduced-motion: reduce)` forcing `animation-duration/transition-duration: 0.01ms !important` (`globals.css:308–315`) | disables all motion | SUITABLE (blunt but effective) |
 | `backdrop-filter` / `blur-*` | **none** found in `src/` | — | SUITABLE |
-| Box-shadows | static on cards/tooltips (`left-sidebar-deck.tsx:68`, `sports-sidebar.tsx:109`, `right-rail-collapsed-edge.tsx:139,183`); sticky champ header shadow toggled by `isStuck` (`championship-group.tsx:225`) | paint cost only; static | SUITABLE, MEASUREMENT REQUIRED only if paint profiling flags it |
+| Box-shadows | static on cards/tooltips (`left-sidebar-deck.tsx:68`, `sports-sidebar.tsx:109`, `betting-panel-collapsed-edge.tsx:139,183`); sticky champ header shadow toggled by `isStuck` (`championship-group.tsx:225`) | paint cost only; static | SUITABLE, MEASUREMENT REQUIRED only if paint profiling flags it |
 | Gradients | hero slide gradients + `after:` brand sheen (`hero-banner.tsx`), `game-cards-strip.tsx` | single large painted surface (248 px band) | SUITABLE |
 | CSS size | `globals.css` 10,901 B / 318 lines; `tokens.css` 8,913 B; `primitives.css` 3,366 B. `reference-palette.css` (53,701 B) is **not imported** (`globals.css:2` is commented out) | Tailwind v4 generates utilities on demand; compiled CSS size **UNVERIFIED** | SUITABLE; measure in §11 |
 | Runtime style recalculation | `SiteChrome` ResizeObserver writes `--site-header-actual-height`; `--sidebar-max-height` and `--sticky-sidebar-top` depend on it | recalcs only when header height changes | SUITABLE |
@@ -427,15 +427,15 @@ Format: **Class** · locations · current implementation · evidence · impact �
 - **Impact:** scales with group count in real feeds; current mock scale is small.
 - **Action:** measure M10/M15 first. If confirmed, alternatives include a shared observer or `IntersectionObserver` sentinel — **not recommended without measurement**; sticky shadow visuals are P8-locked. **Specialist:** React performance. **Risk:** medium.
 
-### PERF-009 — Capture-phase scroll listener on the collapsed right-rail edge — **POTENTIAL PERFORMANCE RISK**
+### PERF-009 — Capture-phase scroll listener on the collapsed betting-panel edge — **POTENTIAL PERFORMANCE RISK**
 
-- `right-rail-collapsed-edge.tsx:42–57`: `window` `scroll` (capture) + `resize`; `getBoundingClientRect` + `setSlipTopPx` each event; mounted only in the collapsed desktop state (`right-rail.tsx:102`).
+- `betting-panel-collapsed-edge.tsx:42–57`: `window` `scroll` (capture) + `resize`; `getBoundingClientRect` + `setSlipTopPx` each event; mounted only in the collapsed desktop state (`betting-panel.tsx:102`).
 - **Evidence:** capture phase fires for nested scroll containers too; setter bails out when the rounded value is unchanged.
 - **Action:** measure M14/M15; no change now. **Specialist:** React performance. **Risk:** low–medium.
 
 ### PERF-010 — Bet-slip context fan-out — **POTENTIAL PERFORMANCE RISK**
 
-- `bet-slip-provider.tsx:87–113` (memoized value); consumers: `OddsCell` (`odds-cell.tsx:30`), `EventMarketsDrawer` (`:358`), `SidebarDeckMatchCard` (`:64`), `RightRail` (`:48`), `RightRailCollapsedEdge` (`:38`), `MobileEdgeRail`, `MobileChrome`, `BetSlipPanel`, favorite widget, express panel.
+- `bet-slip-provider.tsx:87–113` (memoized value); consumers: `OddsCell` (`odds-cell.tsx:30`), `EventMarketsDrawer` (`:358`), `SidebarDeckMatchCard` (`:64`), `BettingPanel` (`:48`), `BettingPanelCollapsedEdge` (`:38`), `MobileEdgeRail`, `MobileChrome`, `BetSlipPanel`, favorite widget, express panel.
 - **Evidence:** every `selections` change produces a new context value (and a new `saveSlipToStorage`), re-rendering all consumers; each `OddsCell` runs `selections.some(...)`. 69 odds nodes in mock data.
 - **Impact:** static scales with visible odds × selections; actual cost **unmeasured**.
 - **Action:** measure M9/M11/M16. Only if hotspots appear, consider splitting actions vs selection-ID set across contexts, or per-cell selection selectors. No `React.memo`/`useMemo` recommended now (no profiling justification). **Specialist:** React performance. **Risk:** medium (touches P8.34 working-tree files).
@@ -530,7 +530,7 @@ Format: **Class** · locations · current implementation · evidence · impact �
 | Data-file sizes, feed counts, sports-menu node count | Node over `src/data/en/*.json` | §3.2 |
 | `next/image` SVG handling | `node_modules/next/dist/shared/lib/get-img-props.js:247` | §6.1 |
 | Tabler in `optimizePackageImports` | `node_modules/next/dist/server/config.js:1085` | §9 |
-| Source reads | `hero-banner`, `hero-carousel`, `home-hero.json`, `odds-cell`, `bet-slip-provider`, `bet-slip-panel`, `championship-group`, `right-rail-collapsed-edge`, `sb-scroll-select`, `left-sidebar-sports-menu-header`, `sb-tooltip`, `event-markets-drawer`, `sidebar-sport-icon`, `team-flag-icon`, `globals.css`, `layout.tsx`, `next.config.ts`, `package.json` | §3–§10 |
+| Source reads | `hero-banner`, `hero-carousel`, `home-hero.json`, `odds-cell`, `bet-slip-provider`, `bet-slip-panel`, `championship-group`, `betting-panel-collapsed-edge`, `sb-scroll-select`, `left-sidebar-sports-menu-header`, `sb-tooltip`, `event-markets-drawer`, `sidebar-sport-icon`, `team-flag-icon`, `globals.css`, `layout.tsx`, `next.config.ts`, `package.json` | §3–§10 |
 | Prior audits | `docs/audit/01`–`05` (ARCH-002/003/008/009/012/013/020, DATA-004/005) | referenced, not repeated |
 
 ### Limitations

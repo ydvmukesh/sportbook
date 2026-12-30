@@ -92,7 +92,7 @@ Recorded at Step 07 execution start (user tree preserved; audit did not modify `
 | `cross-browser.spec.ts` | Smoke across browser projects | Multi-project |
 | `theme-tokens.spec.ts`, `token-computed-baseline.spec.ts` | Token / computed style anchors | Document root |
 | `left-sidebar-*.spec.ts` (10 files) | Container, collapse, deck sections, tabs, tree | Heavy `data-ui` / `data-region` |
-| `right-rail-*.spec.ts` (4 files) | Rail container, collapse, favorite bet, mobile app | `data-region` bet slip |
+| `betting-panel-*.spec.ts` (4 files) | Rail container, collapse, favorite bet, mobile app | `data-region` bet slip |
 | `registration-*.spec.ts` (3 files) | Reg chrome + phone mega field / scroll select | `getByRole`, `data-ui` |
 | `bet-slip-*.spec.ts` (3 files) | Panel chrome, save/load, P8.11 measure | Clear-slip **dialog** clicked in save/load flows |
 | `match-listing-*.spec.ts` (3 files) | Density, reference chrome, extended markets | **`[data-ui="match-dashboard-toolbar"]` visible** only |
@@ -159,7 +159,7 @@ Status: **Executed** = covered by Step 07 Playwright runs; **Static-only** = spe
 | Global / shell | `foundation.spec.ts`, `betting-layout-grid.spec.ts`, `p7-integration` landmarks | Site header deep chrome; routes beyond `/` | Partial — P7 landmark test passed |
 | Left sidebar | `left-sidebar-*.spec.ts`, collapse, deck order | Hover-peek pixel contract; live time-filter Escape staging | Static-only |
 | Main / dashboard | `match-listing-*.spec.ts`, reference-compare match crops | **Toolbar dropdown/flyout**, markets drawer expand | Static-only; toolbar **visible** in chrome spec only |
-| Right rail | `right-rail-*`, `registration-*`, `bet-slip-*` | Collapsed-edge hover; clear-slip focus trap | Partial — save/load flow **failed** on express copy |
+| Right rail | `betting-panel-*`, `registration-*`, `bet-slip-*` | Collapsed-edge hover; clear-slip focus trap | Partial — save/load flow **failed** on express copy |
 | Responsive | `mobile-*`, `tablet-layout`, `responsive-viewports` | 360px narrow; 1024 collapse (**04B**) | Executed — `responsive-viewports` @ desktop-reference |
 | State / bet slip | `bet-slip-save-load`, P7 odds path | **UX-006**, malformed `localStorage` shape | Partial — clear dialog exercised; UX-006 not asserted |
 | Express / accumulators | `express-panels*.spec.ts`, P7 add-to-slip | Mock label drift (**Lakers**) | **Failed** assertion in P7 |
@@ -190,7 +190,7 @@ Status: **Executed** = covered by Step 07 Playwright runs; **Static-only** = spe
 | Express bundle → slip | P7 second leg | **Currently failing** on label **Lakers** |
 | Sports filter client | `SportsNavProvider` | `sports-filter.spec.ts` |
 | Registration tabs mock | Client island | `registration-widget.spec.ts` |
-| Promo dismiss hydration | **ARCH-009** | `right-rail-mobile-app.spec.ts` — does not assert hydration mismatch |
+| Promo dismiss hydration | **ARCH-009** | `betting-panel-mobile-app.spec.ts` — does not assert hydration mismatch |
 | Strict Mode double effects | **ARCH-009** / React 19 | Not targeted in specs |
 
 Cross-reference **DATA-009**: load path validates array only — no item-shape tests.

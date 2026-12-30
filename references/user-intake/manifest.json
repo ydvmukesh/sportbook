@@ -166,19 +166,19 @@
       "region": "right-rail-full",
       "file": "p8-08-right-rail-full.png",
       "componentTargets": [
-        "src/components/layout/right-rail.tsx",
-        "src/components/layout/right-rail-collapse-button.tsx",
+        "src/components/layout/betting-panel/betting-panel.tsx",
+        "src/components/layout/betting-panel/betting-panel-collapse-button.tsx",
         "src/components/registration/registration-widget.tsx",
         "src/components/registration/registration-one-click-fields.tsx",
         "src/components/bet-slip/bet-slip-panel.tsx",
         "src/components/bet-slip/bet-slip-save-load.tsx",
-        "src/components/layout/right-rail-favorite-bet-widget.tsx",
-        "src/data/en/right-rail-favorite-bets.json",
+        "src/components/layout/betting-panel/favorite-bet-widget.tsx",
+        "src/data/en/betting-panel-favorite-bets.json",
         "src/messages/en.json",
         "src/styles/tokens.css"
       ],
       "compareTarget": {
-        "dataSb": "right-rail",
+        "dataSb": "betting-panel",
         "regressionCeiling": 0.75
       },
       "status": "IN_PROGRESS",
@@ -220,12 +220,12 @@
       "file": "p8-11-right-rail-bet-slip-band.png",
       "componentTargets": [
         "src/components/bet-slip/bet-slip-panel.tsx",
-        "src/components/layout/right-rail-favorite-bet-widget.tsx",
-        "src/components/layout/right-rail-registration-footer.tsx",
-        "src/components/layout/right-rail.tsx"
+        "src/components/layout/betting-panel/favorite-bet-widget.tsx",
+        "src/components/layout/betting-panel/registration-footer.tsx",
+        "src/components/layout/betting-panel/betting-panel.tsx"
       ],
       "compareTarget": {
-        "dataRegion": "right-rail-bet-slip-band",
+        "dataRegion": "betting-panel-bet-slip-band",
         "regressionCeiling": 0.88
       },
       "status": "IN_PROGRESS",
@@ -239,14 +239,14 @@
       "file": "p8-12-right-rail-bet-slip-band.png",
       "componentTargets": [
         "src/components/bet-slip/bet-slip-panel.tsx",
-        "src/components/layout/right-rail-favorite-bet-widget.tsx",
-        "src/components/layout/right-rail-registration-footer.tsx",
-        "src/components/layout/right-rail.tsx",
-        "src/data/en/right-rail-favorite-bets.json",
+        "src/components/layout/betting-panel/favorite-bet-widget.tsx",
+        "src/components/layout/betting-panel/registration-footer.tsx",
+        "src/components/layout/betting-panel/betting-panel.tsx",
+        "src/data/en/betting-panel-favorite-bets.json",
         "src/messages/en.json"
       ],
       "compareTarget": {
-        "dataRegion": "right-rail-bet-slip-band",
+        "dataRegion": "betting-panel-bet-slip-band",
         "regressionCeiling": 0.88
       },
       "status": "IN_PROGRESS",
@@ -289,8 +289,8 @@
       "region": "right-rail-mobile-app",
       "file": "p8-15-right-rail-mobile-app.png",
       "componentTargets": [
-        "src/components/layout/right-rail-mobile-app-widget.tsx",
-        "src/components/layout/right-rail.tsx"
+        "src/components/layout/betting-panel/mobile-app-widget.tsx",
+        "src/components/layout/betting-panel/betting-panel.tsx"
       ],
       "status": "IN_PROGRESS",
       "evidenceNotes": "Flush header tabs (Android active #276aa5 white, iOS inactive #205583 #a1bcd4, close X #276aa5/#205583); #e9eef2 body bg; phone+QR left; brand + MOBILE APPLICATION (#224f7c) + green Free download pill (#7eac2f, h-control, rounded-md/lg) right SCREENSHOT_DERIVED."
@@ -302,7 +302,7 @@
       "region": "right-rail-mobile-app-ios",
       "file": "p8-16-right-rail-mobile-app-ios.png",
       "componentTargets": [
-        "src/components/layout/right-rail-mobile-app-widget.tsx",
+        "src/components/layout/betting-panel/mobile-app-widget.tsx",
         "src/messages/en.json"
       ],
       "status": "IN_PROGRESS",
@@ -398,9 +398,9 @@
       "region": "right-rail-collapsed",
       "file": "p8-22-right-rail-collapsed.png",
       "componentTargets": [
-        "src/components/layout/right-rail.tsx",
-        "src/components/layout/right-rail-collapse-button.tsx",
-        "src/components/layout/right-rail-collapsed-edge.tsx"
+        "src/components/layout/betting-panel/betting-panel.tsx",
+        "src/components/layout/betting-panel/betting-panel-collapse-button.tsx",
+        "src/components/layout/betting-panel/betting-panel-collapsed-edge.tsx"
       ],
       "status": "IN_PROGRESS",
       "evidenceNotes": "Collapsed 32px desktop right rail: << collapse toggle (#205583 rounded-lg), vertical REGISTRATION green pill (#7eac2f, rounded-lg, compact auto height ~105px, uppercase white text), vertical Bet slip blue pill (#276aa5, rounded-lg, compact auto height ~78px, title-case white text — NOT flex-1 full-height!), and 32x32 mobile app icon button (#276aa5, rounded-lg) below Bet slip SCREENSHOT_DERIVED."
@@ -412,12 +412,12 @@
       "region": "right-rail-mobile-app-popover",
       "file": "p8-23-right-rail-mobile-app-popover.png",
       "componentTargets": [
-        "src/components/layout/right-rail-collapsed-edge.tsx",
-        "src/components/layout/right-rail.tsx",
-        "src/components/layout/right-rail-mobile-app-widget.tsx"
+        "src/components/layout/betting-panel/betting-panel-collapsed-edge.tsx",
+        "src/components/layout/betting-panel/betting-panel.tsx",
+        "src/components/layout/betting-panel/mobile-app-widget.tsx"
       ],
       "status": "IN_PROGRESS",
-      "evidenceNotes": "Hovering the collapsed right-rail mobile app icon button shows the 'Mobile application' tooltip above and pops out the RightRailMobileAppWidget card (~254px wide, Android/iOS tabs, QR phone, Free download CTA, drop shadow) to the left of the 32px rail SCREENSHOT_DERIVED."
+      "evidenceNotes": "Hovering the collapsed right-rail mobile app icon button shows the 'Mobile application' tooltip above and pops out the MobileAppWidget card (~254px wide, Android/iOS tabs, QR phone, Free download CTA, drop shadow) to the left of the 32px rail SCREENSHOT_DERIVED."
     },
     {
       "id": "P8.24",
@@ -426,8 +426,8 @@
       "region": "right-rail-betslip-popover",
       "file": "p8-24-right-rail-betslip-popover.jpg",
       "componentTargets": [
-        "src/components/layout/right-rail-collapsed-edge.tsx",
-        "src/components/layout/right-rail.tsx",
+        "src/components/layout/betting-panel/betting-panel-collapsed-edge.tsx",
+        "src/components/layout/betting-panel/betting-panel.tsx",
         "src/components/bet-slip/bet-slip-panel.tsx"
       ],
       "status": "IN_PROGRESS",

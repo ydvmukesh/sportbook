@@ -32,7 +32,7 @@ No CRITICAL fixes applied (none found). Owner approval required before any secur
 | 6 | Registration / phone fields | **PASS** | Mock only — [`mock-registration-action.ts`](../src/lib/mock-registration-action.ts) no network; phone stays client `useState` |
 | 7 | `localStorage` usage | **PASS** | Keys: coupon, promo dismiss, markets drawer UI — no credentials; [`safe-storage.ts`](../src/lib/safe-storage.ts) catches `SecurityError` |
 | 8 | External links `target="_blank"` | **PASS** | [`sbButtonLinkRel`](../src/components/ui/sb-button.tsx) adds `noopener noreferrer` |
-| 9 | Mock download links | **PASS** | [`right-rail-mobile-app.json`](../src/data/en/right-rail-mobile-app.json) — relative `/download/*`; clicks `preventDefault` in widget |
+| 9 | Mock download links | **PASS** | [`betting-panel-mobile-app.json`](../src/data/en/betting-panel-mobile-app.json) — relative `/download/*`; clicks `preventDefault` in widget |
 | 10 | i18n / user-generated HTML | **PASS** | Copy via `t()` from JSON messages; React text nodes — no raw HTML from users |
 | 11 | Next security headers (CSP, HSTS) | **N/A** | Not configured in [`next.config.ts`](../next.config.ts) — **SAFE_TO_DEFER** until production host policy |
 | 12 | Auth / sessions / CSRF | **N/A** | Out of scope — `API_CONTRACT_REQUIRED` |

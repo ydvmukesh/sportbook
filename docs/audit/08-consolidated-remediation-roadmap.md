@@ -128,8 +128,8 @@ Compact register below. For full per-finding titles, see source audit `###` sect
 | MASTER-031 | A11Y-024 | A11Y | (06c2 register table) | HISTORICAL_STILL_RELEVANT | P2 | DEFER | P7-P11 |
 | MASTER-032 | ARCH-003 | ARCH | Live route loads unused home-main feeds | HISTORICAL_STILL_RELEVANT | P2 | DEFER | P7-P11 |
 | MASTER-033 | ARCH-004 | ARCH | Shell owns home-feature composition | HISTORICAL_STILL_RELEVANT | P2 | DEFER | P7-P11 |
-| MASTER-034 | ARCH-005 | ARCH | Bet slip depends on right-rail layout widgets | HISTORICAL_STILL_RELEVANT | P2 | DEFER | P7-P11 |
-| MASTER-035 | ARCH-006 | ARCH | Match row opens right-rail streams | HISTORICAL_STILL_RELEVANT | P2 | DEFER | P7-P11 |
+| MASTER-034 | ARCH-005 | ARCH | Bet slip depends on betting-panel layout widgets | HISTORICAL_STILL_RELEVANT | P2 | DEFER | P7-P11 |
+| MASTER-035 | ARCH-006 | ARCH | Match row opens betting-panel streams | HISTORICAL_STILL_RELEVANT | P2 | DEFER | P7-P11 |
 | MASTER-036 | ARCH-007 | ARCH | Shared lib imports a client provider type | HISTORICAL_STILL_RELEVANT | P2 | DEFER | P7-P11 |
 | MASTER-037 | ARCH-008 | ARCH | Collapse state mirrored through DOM attributes | HISTORICAL_STILL_RELEVANT | P2 | DEFER | P7-P11 |
 | MASTER-038 | ARCH-012 | ARCH | Providers remount on route change | HISTORICAL_STILL_RELEVANT | P2 | DEFER | P7-P11 |
@@ -201,7 +201,7 @@ Compact register below. For full per-finding titles, see source audit `###` sect
 | MASTER-104 | PERF-006 | PERF | Sports-menu data serialized into a Client Component prop — **MEASUREMENT REQUIRED** | HISTORICAL_STILL_RELEVANT | P2 | DEFER | P7-P11 |
 | MASTER-105 | PERF-007 | PERF | Entire message catalog reachable from client chunks — **POTENTIAL PERFORMANCE RISK** | HISTORICAL_STILL_RELEVANT | P2 | DEFER | P7-P11 |
 | MASTER-106 | PERF-008 | PERF | Per-group always-on scroll listener with layout reads — **POTENTIAL PERFORMANCE RISK** | HISTORICAL_STILL_RELEVANT | P2 | DEFER | P7-P11 |
-| MASTER-107 | PERF-009 | PERF | Capture-phase scroll listener on the collapsed right-rail edge — **POTENTIAL PERFORMANCE RISK** | HISTORICAL_STILL_RELEVANT | P2 | DEFER | P7-P11 |
+| MASTER-107 | PERF-009 | PERF | Capture-phase scroll listener on the collapsed betting-panel edge — **POTENTIAL PERFORMANCE RISK** | HISTORICAL_STILL_RELEVANT | P2 | DEFER | P7-P11 |
 | MASTER-108 | PERF-010 | PERF | Bet-slip context fan-out — **POTENTIAL PERFORMANCE RISK** | HISTORICAL_STILL_RELEVANT | P2 | DEFER | P7-P11 |
 | MASTER-109 | PERF-011 | PERF | A Radix `Tooltip.Root` per control/odds cell — **MEASUREMENT REQUIRED** | HISTORICAL_STILL_RELEVANT | P2 | DEFER | P7-P11 |
 | MASTER-110 | PERF-012 | PERF | Eagerly imported, conditionally rendered features — **OPTIONAL IMPROVEMENT** | HISTORICAL_STILL_RELEVANT | P2 | DEFER | P7-P11 |
@@ -458,7 +458,7 @@ See **MASTER-013** original ID list in traceability JSON.
 | Clear-slip dialog | A11Y-004 trap | Save/load clicks Clear | Focus assert | Playwright | Med | P2 |
 | Toolbar dropdown | P8.37–39 | Toolbar visibility spec | QA-005 | New e2e post-ACCEPTED | High | P6 |
 | Desktop visual | Token P4 | reference-compare ceilings | Not acceptance | On-risk PR | Med | P11 |
-| Promo hydration | MASTER-003 fix | `right-rail-mobile-app.spec` | Hydration assert | `next build` + e2e | Med | P2/P9 |
+| Promo hydration | MASTER-003 fix | `betting-panel-mobile-app.spec` | Hydration assert | `next build` + e2e | Med | P2/P9 |
 | SmoothCollapse | A11Y-002 | Manual | Automated | Unit/e2e focus | Med | P3 |
 | Sidebar collapse | LAY-006 | Layout specs | 1024 band | Playwright + CDP | Med | P5 |
 | Coupon shape | MASTER-001 | Save/load happy path | Malformed storage | New cases | Med | P7 |

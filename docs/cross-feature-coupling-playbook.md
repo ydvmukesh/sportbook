@@ -66,7 +66,7 @@ flowchart BT
 | **S2 — Provider at shell** | Features use hooks from providers mounted in shell | `useBetSlip`, `useSportsNav`, `useBettingPanel` **only if** provider wraps both sides |
 | **S3 — Shared presentation** | Cross-feature **visual** reuse of a dumb component | `SidebarSportIcon` used in dashboard rows (today) |
 | **S4 — Feature → feature** | Feature A imports feature B module | **Review** — prefer S1 composition or S0 extract |
-| **S5 — Inverted** | Layout/widget imports feature internals beyond panel entry | **Trim** — e.g. bet-slip → right-rail footer widgets |
+| **S5 — Inverted** | Layout/widget imports feature internals beyond panel entry | **Trim** — e.g. bet-slip → betting-panel footer widgets |
 
 **Target shape (Bulletproof-aligned):** S0 + S1 + narrow S2; shrink S4/S5 over time.
 
@@ -129,9 +129,9 @@ flowchart BT
    `favoriteBetsFeed && selections.length === 0 ? <FavoriteBetWidget /> : null`  
    and registration footer **below** the panel, not inside it.
 
-3. Pass `favoriteBetsFeed` only to shell/right-rail, not into slip internals unless slip truly needs it.
+3. Pass `favoriteBetsFeed` only to shell/betting-panel, not into slip internals unless slip truly needs it.
 
-**Verify:** `bet-slip-panel.tsx` has no `@/components/layout/right-rail-*` imports.
+**Verify:** `bet-slip-panel.tsx` has no `@/components/layout/betting-panel-*` imports.
 
 ---
 
@@ -256,7 +256,7 @@ Boundary CI: `npm run check:import-boundaries` (see `scripts/check-import-bounda
 
 | Audit ID | Issue | Playbook |
 |----------|-------|----------|
-| ARCH-005 | Bet slip → right-rail widgets | P1 |
+| ARCH-005 | Bet slip → betting-panel widgets | P1 |
 | ARCH-006 | Event row → `useBettingPanel` | P2 |
 | ARCH-007 | lib → client provider types | P5 (fixed for filter-dashboard) |
 | ARCH-004 | Shell owns home default main | §3 inventory + remediation order #5 |

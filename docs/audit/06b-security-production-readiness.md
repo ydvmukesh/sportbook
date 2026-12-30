@@ -204,8 +204,8 @@ Current JSON under `src/data/en/` contains no `http://`, `https://`, or `javascr
 | Surface | Source of URL | Current behavior | Future untrusted-data note |
 |---|---|---|---|
 | Hero image | `home-hero.json` `imageSrc` → [`hero-banner.tsx`](../../src/components/promo/hero-banner.tsx) line 32 `next/image` | Local `/assets/...` path | Remote `src` would need `images` config and an allowlist. `next.config.ts` has no `images.remotePatterns`. |
-| Mobile-app download | [`right-rail-mobile-app.json`](../../src/data/en/right-rail-mobile-app.json) `downloadHref` `/download/apk` and `/download/ios` | Anchors set `href` and `onClick` `preventDefault` ([`right-rail-mobile-app-widget.tsx`](../../src/components/layout/right-rail-mobile-app-widget.tsx) lines 116–136) | Mock only. A later real download URL must be allowlisted. |
-| Stream title link | `stream.href` from event row, built as `eventHref` | [`right-rail-stream-widget.tsx`](../../src/components/layout/right-rail-stream-widget.tsx) lines 38–39 set `href` and `preventDefault` | `eventHref` is composed from locale, championship id, and slug ([`event-row.tsx`](../../src/components/dashboard/event-row.tsx) lines 73–77). |
+| Mobile-app download | [`betting-panel-mobile-app.json`](../../src/data/en/betting-panel-mobile-app.json) `downloadHref` `/download/apk` and `/download/ios` | Anchors set `href` and `onClick` `preventDefault` ([`mobile-app-widget.tsx`](../../src/components/layout/betting-panel/mobile-app-widget.tsx) lines 116–136) | Mock only. A later real download URL must be allowlisted. |
+| Stream title link | `stream.href` from event row, built as `eventHref` | [`stream-widget.tsx`](../../src/components/layout/betting-panel/stream-widget.tsx) lines 38–39 set `href` and `preventDefault` | `eventHref` is composed from locale, championship id, and slug ([`event-row.tsx`](../../src/components/dashboard/event-row.tsx) lines 73–77). |
 | Sports sub-links | `link.href` from `SportMenuSubLink` | [`left-sidebar-sports-tree.tsx`](../../src/components/layout/left-sidebar-sports-tree.tsx) line 180 `<a href={link.href}>`. Current `sports-menu.json` has no `subLinks` / `href` fields. | If menu JSON later carries hrefs from an API, those hrefs need a same-origin or allowlist check. |
 | Top competitions | `item.href ?? `#champ-${item.id}`` | [`left-sidebar-deck.tsx`](../../src/components/layout/left-sidebar-deck.tsx) line 153. Current `top-competitions.json` has no `href`. | Same future href concern. |
 | Hardcoded in-app hrefs | Toolbar, bottom actions, live cards | Paths such as `/`, `/en/live/${match.id}`, `/en/statistic` | Current values are application-owned. |
@@ -258,7 +258,7 @@ Three `localStorage` keys exist. No `sessionStorage` use was found. This section
 | Key | Module | Read | Write | Clear |
 |---|---|---|---|---|
 | `sportbook:coupon:v1` | [`src/lib/bet-slip-storage.ts`](../../src/lib/bet-slip-storage.ts) | lines 10–20, `try/catch`, `Array.isArray(selections)` | lines 23–29, no `try/catch` | lines 32–34, no `try/catch` |
-| `sportbook:right-rail-app-promo:dismissed` | [`src/lib/right-rail-app-promo-storage.ts`](../../src/lib/right-rail-app-promo-storage.ts) | lines 3–9, `try/catch`, `=== "1"` | lines 12–17, `try/catch` | none |
+| `sportbook:betting-panel-app-promo:dismissed` | [`src/lib/betting-panel-app-promo-storage.ts`](../../src/lib/betting-panel-app-promo-storage.ts) | lines 3–9, `try/catch`, `=== "1"` | lines 12–17, `try/catch` | none |
 | `sb_markets_drawer_state_v1` | [`event-markets-drawer.tsx`](../../src/components/dashboard/event-markets-drawer.tsx) lines 308–386 | lines 317–350, `try/catch`, partial shape | lines 375–386, `try/catch` | none |
 
 ### 6.2 Coupon `sportbook:coupon:v1`
@@ -273,13 +273,13 @@ Three `localStorage` keys exist. No `sessionStorage` use was found. This section
 
 **Namespacing.** Key uses the `sportbook:` prefix and a `v1` suffix.
 
-### 6.3 Promo dismiss `sportbook:right-rail-app-promo:dismissed`
+### 6.3 Promo dismiss `sportbook:betting-panel-app-promo:dismissed`
 
 **Validation depth.** Any value other than `"1"` is treated as not dismissed. That is enough for a boolean flag.
 
 **Write error handling.** Persist catches quota / privacy errors and ignores them.
 
-**Hydration.** [`right-rail-mobile-app-widget.tsx`](../../src/components/layout/right-rail-mobile-app-widget.tsx) line 35 initializes `dismissed` from `readMobileAppPromoDismissed()`. Server read returns `false`. ARCH-009. Step 04B confirmed the mismatch: server HTML included `right-rail-mobile-app`; the client omitted it after dismiss.
+**Hydration.** [`mobile-app-widget.tsx`](../../src/components/layout/betting-panel/mobile-app-widget.tsx) line 35 initializes `dismissed` from `readMobileAppPromoDismissed()`. Server read returns `false`. ARCH-009. Step 04B confirmed the mismatch: server HTML included `betting-panel-mobile-app`; the client omitted it after dismiss.
 
 **Namespacing.** Key uses the `sportbook:` prefix.
 
@@ -402,7 +402,7 @@ Live page wraps content in `<Suspense fallback={null}>` ([`page.tsx`](../../src/
 
 ### 9.2 Existing empty and error UI
 
-[`SportsSidebar`](../../src/components/layout/sports-sidebar.tsx) and [`RightRail`](../../src/components/layout/right-rail.tsx) accept `state` of `loaded | loading | empty | error` and can show `common.error.loadFailed`. Current routes call `getHomePageData("en")` and do not pass `sidebarState` or rail `state`. Step 04B marked sidebar loading/error skeletons **BLOCKED** because current routes never expose `sidebarState`. Step 05 recorded the same unreachable UI. Reused, not remeasured.
+[`SportsSidebar`](../../src/components/layout/sports-sidebar.tsx) and [`BettingPanel`](../../src/components/layout/betting-panel/betting-panel.tsx) accept `state` of `loaded | loading | empty | error` and can show `common.error.loadFailed`. Current routes call `getHomePageData("en")` and do not pass `sidebarState` or rail `state`. Step 04B marked sidebar loading/error skeletons **BLOCKED** because current routes never expose `sidebarState`. Step 05 recorded the same unreachable UI. Reused, not remeasured.
 
 Bet-slip empty copy exists for an empty selection list. That is a product empty state, not a load-failure boundary.
 
@@ -546,7 +546,7 @@ Finding IDs start at `SEC-001`. No unsupported severity ratings are assigned. Pr
 ### SEC-005 — Promo dismiss reads localStorage during render
 
 - **Classification:** PRODUCTION READINESS RISK
-- **File/line:** [`right-rail-mobile-app-widget.tsx`](../../src/components/layout/right-rail-mobile-app-widget.tsx) lines 35 and 46–47; [`right-rail-app-promo-storage.ts`](../../src/lib/right-rail-app-promo-storage.ts) lines 3–8
+- **File/line:** [`mobile-app-widget.tsx`](../../src/components/layout/betting-panel/mobile-app-widget.tsx) lines 35 and 46–47; [`betting-panel-app-promo-storage.ts`](../../src/lib/betting-panel-app-promo-storage.ts) lines 3–8
 - **Observed implementation:** `useState(() => readMobileAppPromoDismissed())`. Server read returns `false`. Reuses ARCH-009. Step 04B reproduced the hydration mismatch.
 - **Intended control:** First client render should match server HTML; dismiss can apply after hydration.
 - **Current impact:** Returning visitors who dismissed the promo can hit a hydration mismatch.
@@ -644,7 +644,7 @@ Finding IDs start at `SEC-001`. No unsupported severity ratings are assigned. Pr
 ### SEC-012 — Feed URLs and image sources are not allowlisted
 
 - **Classification:** POTENTIAL RISK
-- **File/line:** [`hero-banner.tsx`](../../src/components/promo/hero-banner.tsx) line 32; [`left-sidebar-sports-tree.tsx`](../../src/components/layout/left-sidebar-sports-tree.tsx) line 180; [`left-sidebar-deck.tsx`](../../src/components/layout/left-sidebar-deck.tsx) line 153; [`right-rail-mobile-app-widget.tsx`](../../src/components/layout/right-rail-mobile-app-widget.tsx) lines 116–132
+- **File/line:** [`hero-banner.tsx`](../../src/components/promo/hero-banner.tsx) line 32; [`left-sidebar-sports-tree.tsx`](../../src/components/layout/left-sidebar-sports-tree.tsx) line 180; [`left-sidebar-deck.tsx`](../../src/components/layout/left-sidebar-deck.tsx) line 153; [`mobile-app-widget.tsx`](../../src/components/layout/betting-panel/mobile-app-widget.tsx) lines 116–132
 - **Observed implementation:** Components bind `href` / `src` from data. Current `src/data/en/` JSON has no absolute URLs. Download and stream clicks `preventDefault`. `sports-menu.json` currently has no `href` fields.
 - **Intended control:** Untrusted URLs should be limited to expected schemes and hosts before they reach `href` or `next/image`.
 - **Current impact:** Low while feeds remain local project JSON.
@@ -742,7 +742,7 @@ Finding IDs start at `SEC-001`. No unsupported severity ratings are assigned. Pr
 ### SEC-019 — Sidebar and rail error UI is unreachable on current routes
 
 - **Classification:** MAINTAINABILITY CONCERN
-- **File/line:** [`sports-sidebar.tsx`](../../src/components/layout/sports-sidebar.tsx) lines 36–38 and 60–78; [`right-rail.tsx`](../../src/components/layout/right-rail.tsx) lines 31–44 and 85–99; [`page.tsx`](../../src/app/page.tsx) lines 4–6
+- **File/line:** [`sports-sidebar.tsx`](../../src/components/layout/sports-sidebar.tsx) lines 36–38 and 60–78; [`betting-panel.tsx`](../../src/components/layout/betting-panel/betting-panel.tsx) lines 31–44 and 85–99; [`page.tsx`](../../src/app/page.tsx) lines 4–6
 - **Observed implementation:** Empty/error UI exists. Current pages do not pass `state`. Step 04B B04-10 **BLOCKED**. Step 05 recorded the same.
 - **Intended control:** Load failure should be able to reach the existing error UI, or the unused path should stay documented as mock-only.
 - **Current impact:** Users never see those error branches on current mock routes.
@@ -854,7 +854,7 @@ Finding IDs start at `SEC-001`. No unsupported severity ratings are assigned. Pr
 ### SEC-027 — Promo and drawer storage writes fail soft
 
 - **Classification:** CONFIGURED CONTROL
-- **File/line:** [`right-rail-app-promo-storage.ts`](../../src/lib/right-rail-app-promo-storage.ts) lines 12–17; [`event-markets-drawer.tsx`](../../src/components/dashboard/event-markets-drawer.tsx) lines 375–386
+- **File/line:** [`betting-panel-app-promo-storage.ts`](../../src/lib/betting-panel-app-promo-storage.ts) lines 12–17; [`event-markets-drawer.tsx`](../../src/components/dashboard/event-markets-drawer.tsx) lines 375–386
 - **Observed implementation:** Writes catch quota / privacy errors.
 - **Intended control:** Non-critical UI persistence should not crash the page.
 - **Current impact:** Dismiss and drawer prefs fail soft. Coupon writes do not (SEC-004).
@@ -929,7 +929,7 @@ Deferred backend work stays on the section 11 checklist.
 - `.gitignore` rules for `.env*`, `.vercel`, and `.next/`
 - Local scripts `lint`, `typecheck`, `check:css-vars`, `check`, and `verify`
 - `SbButton` `noopener noreferrer` helper for `_blank`
-- Storage keys `sportbook:coupon:v1` and `sportbook:right-rail-app-promo:dismissed`
+- Storage keys `sportbook:coupon:v1` and `sportbook:betting-panel-app-promo:dismissed`
 - Coupon read `try/catch` and `Array.isArray` guard, until a stricter validator replaces it
 - Promo and drawer write `try/catch`
 - Mock `preventDefault` on registration submit, download clicks, and stream title click
@@ -956,15 +956,15 @@ Do not restore older intake chrome, add a persistence framework, or choose an au
 | Ignore rules | [`.gitignore`](../../.gitignore) |
 | CI | [`.github/workflows/playwright.yml`](../../.github/workflows/playwright.yml) |
 | Coupon storage | [`src/lib/bet-slip-storage.ts`](../../src/lib/bet-slip-storage.ts) |
-| Promo storage | [`src/lib/right-rail-app-promo-storage.ts`](../../src/lib/right-rail-app-promo-storage.ts) |
+| Promo storage | [`src/lib/betting-panel-app-promo-storage.ts`](../../src/lib/betting-panel-app-promo-storage.ts) |
 | Drawer storage | [`src/components/dashboard/event-markets-drawer.tsx`](../../src/components/dashboard/event-markets-drawer.tsx) lines 308–386 |
-| Promo widget hydration | [`src/components/layout/right-rail-mobile-app-widget.tsx`](../../src/components/layout/right-rail-mobile-app-widget.tsx) |
+| Promo widget hydration | [`src/components/layout/betting-panel/mobile-app-widget.tsx`](../../src/components/layout/betting-panel/mobile-app-widget.tsx) |
 | Save/Load UI | [`src/components/bet-slip/bet-slip-save-load.tsx`](../../src/components/bet-slip/bet-slip-save-load.tsx) |
 | Slip provider | [`src/components/bet-slip/bet-slip-provider.tsx`](../../src/components/bet-slip/bet-slip-provider.tsx) |
 | Registration mock submit | [`src/components/registration/registration-widget.tsx`](../../src/components/registration/registration-widget.tsx) |
 | i18n fallback | [`src/lib/i18n.ts`](../../src/lib/i18n.ts) lines 38–41 |
 | App routes | `src/app/page.tsx`, `src/app/layout.tsx`, `src/app/en/live/[matchId]/page.tsx` |
-| Download JSON | [`src/data/en/right-rail-mobile-app.json`](../../src/data/en/right-rail-mobile-app.json) |
+| Download JSON | [`src/data/en/betting-panel-mobile-app.json`](../../src/data/en/betting-panel-mobile-app.json) |
 | ARCH-009 / 010 / 011 / 018 | [`docs/audit/02-frontend-architecture.md`](02-frontend-architecture.md) |
 | DATA-009 | [`docs/audit/05-data-api-readiness.md`](05-data-api-readiness.md) |
 | Iframe and local headers | [`docs/audit/04b-browser-verification.md`](04b-browser-verification.md) section 10; [`evidence/04b/b04-iframe-host.png`](evidence/04b/b04-iframe-host.png) |

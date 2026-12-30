@@ -109,7 +109,7 @@ Reuses **SEO-003**, **SEO-004**, **SEO-008**, **SEO-009** from [`06c1-seo-intern
 | **Decorative + redundant** | `TeamFlagIcon` — parent `role="img"` + `aria-label` | **SUITABLE** (`team-flag-icon.tsx` 11–19) |
 | **Informative (conditional)** | Hero WEBP — paired **sr-only** title/subtitle (`hero-banner.tsx` 31–41) | **SUITABLE** for clone; revisit if hero becomes primary marketing |
 | **Informative (gap)** | Express leg crests — team name in adjacent text only (`express-day-panel.tsx` 90–107) | **SEO-009 / A11Y-020** — optional `alt` or explicit `role="presentation"` |
-| **Functional** | QR block — parent `button` has `aria-label` (`right-rail-mobile-app-widget.tsx` 95–113) | **SUITABLE** |
+| **Functional** | QR block — parent `button` has `aria-label` (`mobile-app-widget.tsx` 95–113) | **SUITABLE** |
 
 ---
 
@@ -119,7 +119,7 @@ Reuses **SEO-003**, **SEO-004**, **SEO-008**, **SEO-009** from [`06c1-seo-intern
 
 CDP enumeration found **386** visible, layout-sized focusables; **49** additional nodes inside `aria-hidden="true"` ancestors still matched the focusable selector (market-header chevrons, closed `SmoothCollapse` slip controls).
 
-Observed tab sequence start: Skip link → Collapse block → deck/sidebar tree → site header chrome → hero controls → match feed → right-rail registration/bet slip (see browser log `snapshot-2026-12-20T13-26-05`).
+Observed tab sequence start: Skip link → Collapse block → deck/sidebar tree → site header chrome → hero controls → match feed → betting-panel registration/bet slip (see browser log `snapshot-2026-12-20T13-26-05`).
 
 | Check | Result |
 |-------|--------|
@@ -150,7 +150,7 @@ Observed tab sequence start: Skip link → Collapse block → deck/sidebar tree 
 | **Time filter menu** | Trigger | Staged Escape (calendar → menu) | pointerdown | N/A | `role="menu"` portal | N/A | **Partial** — calendar opened @ 252×251, not clipped |
 | **SbScrollSelect (Country)** | Search input when searchable | **No effect (2×)** | mousedown | N/A | Combobox | N/A | **Yes** |
 | **Radix tooltip** | N/A | Dismiss on blur/Esc (Radix) | N/A | N/A | Non-modal | N/A | **06C.2A:** hover-only path not exercised; focus **300 ms** sample **no** visible tooltip node — **INSUFFICIENT EVIDENCE** |
-| **Collapsed right-rail flyouts** | Hover/focus-within popovers | N/A | N/A | N/A | Not dialogs | N/A | Source: hover-primary (**UX-004**) |
+| **Collapsed betting-panel flyouts** | Hover/focus-within popovers | N/A | N/A | N/A | Not dialogs | N/A | Source: hover-primary (**UX-004**) |
 | **Markets drawer** | N/A | **Escape does not collapse** (`aria-expanded` stays **true** after Escape @ 1920) | Toggle on row | N/A | Inline expansion, not modal | N/A | **06C.2A runtime confirms** source note |
 
 ### A11Y-018 — 04B “two Escape” on odds-change
@@ -178,7 +178,7 @@ Reuses **LAY-006** (lg auto-collapse `use-lg-auto-collapse.ts`), **P3.2** hover-
 | **LIVE sub-filters** | All vs stream buttons; **no `aria-pressed`** (`left-sidebar-live-menu-header.tsx` 48–80) | **A11Y-021** |
 | **Sports time filter** | Submenus open on **mouseEnter** (`onMouseEnter` → `setActiveGroupId`) | **UX-005** keyboard/touch gap |
 | **Sports tree** | Expand chevron `aria-expanded`/`aria-controls`; row select separate button | **SUITABLE** |
-| **Right rail collapsed** | Vertical strips; slip/my bets secondary strip **hover/focus-within only** (`right-rail-collapsed-edge.tsx` 118–136) | **UX-004** touch alternative = expand rail |
+| **Right rail collapsed** | Vertical strips; slip/my bets secondary strip **hover/focus-within only** (`betting-panel-collapsed-edge.tsx` 118–136) | **UX-004** touch alternative = expand rail |
 | **Mobile icon rail** | `nav` + `aria-current` on sport | **SUITABLE** |
 | **Mobile edge rail** | Registration button lacks dedicated `aria-label` (visible text only) | **PARTIAL** — slip has `aria-label` |
 | **STATISTICS / Results** | Bottom bar only (USER-CORRECTIONS) | Not re-tested |
@@ -240,7 +240,7 @@ Measurements: **computed** foreground + effective solid background (alpha-blende
 | **320 CSS px reflow** | **06C.2A** emulation **320×800** | **No horizontal overflow** (`scrollWidth` **320**) |
 | **Touch targets** | CDP geometry @ 1920 | Many **< 24×24**: hero dots **6×6**; champ chevrons **~17×13**; row action icons **14×14**; carousel nav **22×22** |
 | **Horizontal scroll** | Not observed on home @ 1920 | **PASS** sampled |
-| **Hover-only** | Right-rail collapsed popovers; time-filter submenus | **UX-004**, **UX-005** |
+| **Hover-only** | Betting-panel collapsed popovers; time-filter submenus | **UX-004**, **UX-005** |
 
 Tablet registration: `MobileHeaderActions` uses `BottomSheet` @ `md` — structure per **§6** (not re-captured).
 
@@ -336,7 +336,7 @@ Tablet registration: `MobileHeaderActions` uses `BottomSheet` @ `md` — structu
 | **UX-001** | **UX INCONSISTENCY** | Duplicate expand controls on deck rows |
 | **UX-002** | **UX INCONSISTENCY** | LIVE/SPORTS vs registration tabs behave similarly but live subfilters differ |
 | **UX-003** | **UX INCONSISTENCY** | Loading text not from `common.normal.loading` |
-| **UX-004** | **UX INCONSISTENCY** | Collapsed right-rail actions lean on hover |
+| **UX-004** | **UX INCONSISTENCY** | Collapsed betting-panel actions lean on hover |
 | **UX-005** | **UX INCONSISTENCY** | Time filter submenus mouse-enter only |
 | **UX-006** | **CONFIRMED FUNCTIONAL DEFECT** | When slip has selections, empty-state copy can still appear in band text (observed mixed DOM text) |
 | **UX-007** | **SUITABLE IMPLEMENTATION** | Mock registration success `role="status"` |

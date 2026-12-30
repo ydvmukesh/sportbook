@@ -9,7 +9,7 @@
       "color": "rgb(29, 66, 104)"
     },
     {
-      "selector": "[data-ui=\"right-rail\"]",
+      "selector": "[data-ui=\"betting-panel\"]",
       "backgroundColor": "rgba(0, 0, 0, 0)",
       "color": "rgb(255, 255, 255)"
     },
@@ -31,7 +31,7 @@
       "color": "rgb(29, 66, 104)"
     },
     {
-      "selector": "[data-ui=\"right-rail\"]",
+      "selector": "[data-ui=\"betting-panel\"]",
       "backgroundColor": "rgba(0, 0, 0, 0)",
       "color": "rgb(255, 255, 255)"
     },

@@ -215,7 +215,7 @@ E2e guard: [`tests/responsive-viewports.spec.ts`](tests/responsive-viewports.spe
 |-------|----------|------|----------------|-------|
 | `< md` | hidden → chips | full width | bottom bar + dialogs | Differs from reference mobile |
 | `md` – `lg-1` | `SportsSidebar` w-44 | flex-1 | bottom bar + dialogs | Tablet interim |
-| `≥ lg` | `lg:w-sb-sidebar` (254px) | flex-1 | `RightRail` 254px | Desktop interim |
+| `≥ lg` | `lg:w-sb-sidebar` (254px) | flex-1 | `BettingPanel` 254px | Desktop interim |
 
 **P2** rewrites grid only; **P3+** align sections to reference mobile/desktop behaviors.
 
@@ -328,7 +328,7 @@ tests/
 | i18n | `src/messages/en.json`, `src/lib/i18n.ts` |
 | Repositories | `sports-menu`, `favorite-matches`, `recommended`, `top-competitions`, `top-games`, `dashboard`, `top-events`, `express-day`, `home-hero`, `betting-panel-favorite-bets`, `betting-panel-mobile-app` |
 | Services | `src/services/home-page.service.ts` |
-| Layout UI | `sportbook-shell.tsx`, `site-chrome.tsx`, `betting-layout-grid.tsx`, `left-sidebar-shell.tsx`, `left-sidebar-provider.tsx`, `left-sidebar-collapse-button.tsx`, `left-sidebar-grid-sync.tsx`, `left-sidebar-deck-section.tsx`, `favorite-matches-section.tsx`, `recommended-section.tsx`, `top-competitions-section.tsx`, `top-games-section.tsx`, `left-sidebar-sports-menu-tabs.tsx`, `left-sidebar-live-menu-header.tsx`, `left-sidebar-sports-tree.tsx`, `deck-match-card.tsx`, `mobile-icon-rail.tsx`, `mobile-edge-rail.tsx`, `mobile-sheet.tsx`, `mobile-header-actions.tsx`, `mobile-bottom-bar.tsx` (tablet), `sports-sidebar.tsx`, `right-rail.tsx`, `right-rail-provider.tsx`, `right-rail-collapse-button.tsx`, `right-rail-collapsed-edge.tsx`, `right-rail-grid-sync.tsx`, `right-rail-mobile-app-widget.tsx` (**P4** `sb-right-rail`) |
+| Layout UI | `sportbook-shell.tsx`, `betting-layout-grid.tsx`, `nav-sidebar-shell.tsx`, `nav-sidebar-provider.tsx`, `nav-sidebar-collapse-button.tsx`, `nav-sidebar-grid-sync.tsx`, `nav-sidebar-deck-section.tsx`, `favorite-matches-section.tsx`, `recommended-section.tsx`, `top-competitions-section.tsx`, `top-games-section.tsx`, `nav-sidebar-sports-menu-tabs.tsx`, `nav-sidebar-live-menu-header.tsx`, `nav-sidebar-sports-tree.tsx`, `deck-match-card.tsx`, `mobile-icon-rail.tsx`, `mobile-edge-rail.tsx`, `mobile-sheet.tsx`, `mobile-header-actions.tsx`, `mobile-bottom-bar.tsx` (tablet), `sports-sidebar.tsx`, `betting-panel.tsx`, `betting-panel-provider.tsx`, `betting-panel-collapse-button.tsx`, `betting-panel-collapsed-edge.tsx`, `betting-panel-grid-sync.tsx`, `mobile-app-widget.tsx` (**P4** `betting-panel`) |
 | Dashboard UI | `betting-dashboard.tsx`, `filtered-betting-dashboard.tsx`, `match-dashboard-toolbar.tsx`, `match-dashboard-shell.tsx`, `championship-group.tsx`, `event-row.tsx`, `event-row-controls.tsx`, `event-action-bar.tsx`, `odds-cell.tsx`, `express-day-section.tsx`, `express-day-panel.tsx` |
 | Client islands | `bet-slip-provider.tsx`, `bet-slip-panel.tsx`, `registration-widget.tsx`, `registration-phone-mega-field.tsx`, `registration-one-click-fields.tsx`, `sports-nav-provider.tsx`, `hero-carousel.tsx` |
 | Promo | `top-events-strip.tsx`, `hero-banner.tsx`, `game-cards-strip.tsx`, `home-hero-block.tsx` (P5.1–P5.2 `sb-main-hero*`) |
@@ -409,7 +409,7 @@ Statuses: `NOT_STARTED` | `PLANNED` | `APPROVED` | `IN_PROGRESS` | `PARTIAL` | `
 | P4.3 | Registration form fields (phone mega + one-click) | **ACCEPTED** (IN +91, SMS; structural gate) |
 | P4.3b | Registration reference chrome (user images) | **IMPLEMENTED** (tabs, promo, REGISTER, bonus ribbon) |
 | P4.4 | Coupon / bet slip reference chrome | **IMPLEMENTED** (nav tabs, settings, empty copy) |
-| P4.5 | Right-rail “Bet on the favorite” widget | **IMPLEMENTED** (carousel + add to slip; structural gate) |
+| P4.5 | Betting-panel “Bet on the favorite” widget | **IMPLEMENTED** (carousel + add to slip; structural gate) |
 | P4.6 | Save / Load bet slip | **IMPLEMENTED** (`coupon-save-load`, localStorage mock; `bet-slip-save-load.spec`) |
 | P4.7 | Mobile app promo block | **IMPLEMENTED** (Android/iOS tabs, QR mock, closable + `localStorage`; structural gate) |
 | **P5** | Middle content (per-section micro-tasks) | **IN_PROGRESS** |
@@ -680,12 +680,12 @@ _Last technical run: 2026-12-11, local `D:\Work\office\sportbook`. **Visual acce
 | 2026-12-10 | **P3.8 ACCEPTED**; **P3.9/P3.10** sport row icons (`iconToken`), counts, inset rows, expand toggles |
 | 2026-12-10 | **P3.9/P3.10 ACCEPTED**; **P3.11** mobile icon rail uses `SidebarSportIcon` + selection chrome |
 | 2026-12-10 | **P3.11 ACCEPTED**; **P3.12** `left-sidebar-crop.spec` — measured diff **0.529** vs `desktop-left-sidebar-top` |
-| 2026-12-10 | **P4.1** `sb-right-rail` @ **254px**; registration **By phone** + **One-click** (icons `imgi_540`/`imgi_541`); coupon **Bet slip** / **My bets** tabs |
-| 2026-12-10 | **P4.1 ACCEPTED** @ structural gate (user delegate); **P4.2** right collapse + `data-sb-right-collapsed` grid; `right-rail-collapse.spec` |
+| 2026-12-10 | **P4.1** `betting-panel` @ **254px**; registration **By phone** + **One-click** (icons `imgi_540`/`imgi_541`); coupon **Bet slip** / **My bets** tabs |
+| 2026-12-10 | **P4.1 ACCEPTED** @ structural gate (user delegate); **P4.2** right collapse + `data-right-collapsed` grid; `betting-panel-collapse.spec` |
 | 2026-12-10 | **P4.2 correction** — collapsed vertical edge + **Collapse/Expand** toggle; strip click expands only; hover peek removed on right |
 | 2026-12-10 | **P4.3** phone mega (+91 / `flag-in.svg`); SMS delivery select; one-click country/currency mocks |
 | 2026-12-10 | **P4.3b/P4.4** user reference images — reg promo/REGISTER/bonus; coupon nav strip + settings + empty copy |
-| 2026-12-10 | **P4.5** `right-rail-favorite-bet` carousel; `icon-coupon-champ.svg`; mock SA vs Bangladesh |
+| 2026-12-10 | **P4.5** `betting-panel-favorite-bet` carousel; `icon-coupon-champ.svg`; mock SA vs Bangladesh |
 | 2026-12-10 | **P5.1** `sb-main-hero` **248px** band; overlay arrows/dots; Serie A reference copy + green CTA |
 | 2026-12-10 | **P5.2** `sb-main-game-strip` compact row (no heading); game thumbs **PLACEHOLDER** |
 | 2026-12-10 | **P5.1 asset** Serie A banner WEBP (user CDN URL) → `public/assets/promo/hero-serie-a-1440x248.webp` |
@@ -706,7 +706,7 @@ _Last technical run: 2026-12-11, local `D:\Work\office\sportbook`. **Visual acce
 | 2026-12-11 | **Inspected hex** — semantic colors in `tokens.css` overridden from reference DevTools (body, sidebar, odds, CTA) |
 | 2026-12-11 | **P4.6** Save/Load coupon → `localStorage` key `sportbook:coupon:v1` |
 | 2026-12-11 | **P8 Cursor rule** — [`.cursor/rules/visual-refinement.mdc`](.cursor/rules/visual-refinement.mdc) `alwaysApply: true`; AGENTS remains roadmap SoT |
-| 2026-12-12 | **User corrections registry** — [`references/USER-CORRECTIONS.md`](references/USER-CORRECTIONS.md) + [`.cursor/rules/user-corrections.mdc`](.cursor/rules/user-corrections.mdc) `alwaysApply`; P8 sidebar/right-rail/token locks so user need not repeat manually |
+| 2026-12-12 | **User corrections registry** — [`references/USER-CORRECTIONS.md`](references/USER-CORRECTIONS.md) + [`.cursor/rules/user-corrections.mdc`](.cursor/rules/user-corrections.mdc) `alwaysApply`; P8 sidebar/betting-panel/token locks so user need not repeat manually |
 | 2026-12-13 | **P8 anti-rework** — [`references/P8-CHAT-PROMPT.md`](references/P8-CHAT-PROMPT.md), `p8-chat-prompt.mdc`, `p8-typography-color.mdc`; Turn A font/color CDP diff; chat INSPECTED row 0; intake **P8.9** country dropdown |
 | 2026-12-22 | **Architecture-first batch** — route identity + catch-all live URLs, REL/FDATA/FOUNDATION seams, DOC-001 traceability v2, CI-002 Node 22; `AGENTS.md` git/checkpoint sync (OD-07 hex still OPEN) |
 
@@ -715,7 +715,7 @@ _Last technical run: 2026-12-11, local `D:\Work\office\sportbook`. **Visual acce
 ## Known issues, limitations, and blockers
 
 - UI resembles a **generic dashboard**, not the reference clone — active correction via P1–P8.
-- Right rail **P4.1–P4.2** — structural chrome only; no right-rail crop harness yet; registration form density not reference-verified.
+- Betting panel **P4.1–P4.2** — structural chrome only; no betting-panel crop harness yet; registration form density not reference-verified.
 - Hero, game, and sidebar icons may remain **PLACEHOLDER** until each micro-task maps a verified file from [`references/assets/`](references/assets/).
 - Registration and “Place bet” are **mock only** (no backend).
 - `tokens.css` sidebar widths and colors are **ESTIMATED** vs **MEASURED** reference.

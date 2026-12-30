@@ -41,7 +41,7 @@
     "left-sidebar-live-menu-header.tsx",
     "left-sidebar-collapsed-rail.tsx",
     "left-sidebar-sports-menu-header.tsx — sportsEventsCount prop",
-    "right-rail.tsx, mobile-edge-rail.tsx, mobile-chrome.tsx, sportbook-shell.tsx (tablet-header-actions + MobileHeaderActions) — registrationReference",
+    "betting-panel.tsx, mobile-edge-rail.tsx, mobile-chrome.tsx, sportbook-shell.tsx (tablet-header-actions + MobileHeaderActions) — registrationReference",
     "registration-widget.tsx, registration-one-click-fields.tsx, registration-phone-mega-field.tsx"
   ],
   "sportsCount": {
@@ -116,10 +116,10 @@
       "additionalFiveFromS031ParallelRun": [
         {
           "test": "p7-integration.spec.ts:119 @ desktop-reference — service-fed home composes main column + side rails",
-          "assertion": "locator('[data-region=\"right-rail-mobile-app\"]').toBeVisible()",
+          "assertion": "locator('[data-region=\"betting-panel-mobile-app\"]').toBeVisible()",
           "error": "element(s) not found",
           "serialRerunWorkers1": "STILL FAILS (2/2 repeat)",
-          "classification": "NOT_FDATA_001 — NEXT-002 right-rail-app-promo-storage + useSyncExternalStore; widget hidden when localStorage dismiss snapshot ≠ false (git diff vs HEAD on right-rail-mobile-app-widget.tsx)"
+          "classification": "NOT_FDATA_001 — NEXT-002 betting-panel-app-promo-storage + useSyncExternalStore; widget hidden when localStorage dismiss snapshot ≠ false (git diff vs HEAD on mobile-app-widget.tsx)"
         },
         {
           "test": "p7-integration.spec.ts:137 @ desktop-reference — odds, express bundle, and coupon save/load share bet slip state",
@@ -180,7 +180,7 @@
     },
     "integrationSerialWorkers1": {
       "command": "npx playwright test tests/p7-integration.spec.ts --project=desktop-reference --project=mobile-reference --project=tablet-chrome --workers=1",
-      "result": "3 passed, 8 skipped, 1 failed (desktop service-fed — right-rail-mobile-app only)"
+      "result": "3 passed, 8 skipped, 1 failed (desktop service-fed — betting-panel-mobile-app only)"
     }
   },
   "acceptance": {

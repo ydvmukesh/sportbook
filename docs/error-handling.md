@@ -27,7 +27,7 @@ Failure routing for the mock-phase UI. **Convention source:** [`references/ERROR
 | **Missing route / live id** | `not-found.tsx`, `proxy.ts` rewrite | `app-not-found` | Unknown match id without shell wrap |
 | **Section fetch** | `ResourceState` + `SectionStatus` | `section-status` | Favorites retry, future independent feeds |
 | **Section render** | `SectionErrorBoundary` | `section-status` (`failure=unexpected`) | Isolated deck/widget throw |
-| **Shell sidebar (whole column)** | `SidebarLoadState` on `SportsSidebar` / `RightRail` | `left-sidebar-status`, collapsed `!` chip | **loading / empty / error** when wired (today default `loaded`) |
+| **Shell sidebar (whole column)** | `SidebarLoadState` on `SportsSidebar` / `BettingPanel` | `left-sidebar-status`, collapsed `!` chip | **loading / empty / error** when wired (today default `loaded`) |
 | **Mock submit** | `ActionState` + inline alert in widget | `registration-widget` | Register **pending** / **error** (no route error) |
 | **Bet slip actions** | Panel status + dialogs | `bet-slip-panel` | Save/load/clear messages |
 
@@ -70,13 +70,13 @@ Run after error, boundary, or storage changes (`desktop-reference` unless noted)
 | [`tests/next-001-error-not-found.spec.ts`](../tests/next-001-error-not-found.spec.ts) | 404 live match, `app-not-found`, `app-error` source markers |
 | [`tests/foundation-01-ui-state.spec.ts`](../tests/foundation-01-ui-state.spec.ts) | `ui-state` helpers / section status behavior |
 | [`tests/left-sidebar-favorites.spec.ts`](../tests/left-sidebar-favorites.spec.ts) | Favorites empty / deck chrome |
-| [`tests/right-rail-mobile-app.spec.ts`](../tests/right-rail-mobile-app.spec.ts) | Promo + **NEXT-002** hydration after dismiss |
+| [`tests/betting-panel-mobile-app.spec.ts`](../tests/betting-panel-mobile-app.spec.ts) | Promo + **NEXT-002** hydration after dismiss |
 | [`tests/bet-slip-save-load.spec.ts`](../tests/bet-slip-save-load.spec.ts) | Save/load + **NEXT-002** hydration with stored coupon |
 | [`tests/registration-widget.spec.ts`](../tests/registration-widget.spec.ts) | Registration chrome / submit path |
 | [`tests/p7-integration.spec.ts`](../tests/p7-integration.spec.ts) | Cross-shell smoke (layout + rails + main) |
 
 ```text
-npx playwright test tests/next-001-error-not-found.spec.ts tests/foundation-01-ui-state.spec.ts tests/left-sidebar-favorites.spec.ts tests/right-rail-mobile-app.spec.ts tests/bet-slip-save-load.spec.ts tests/registration-widget.spec.ts --project=desktop-reference
+npx playwright test tests/next-001-error-not-found.spec.ts tests/foundation-01-ui-state.spec.ts tests/left-sidebar-favorites.spec.ts tests/betting-panel-mobile-app.spec.ts tests/bet-slip-save-load.spec.ts tests/registration-widget.spec.ts --project=desktop-reference
 npm run test:integration
 ```
 

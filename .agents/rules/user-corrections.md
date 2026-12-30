@@ -1,5 +1,5 @@
 ---
-description: Locked user UI corrections, token rules, font scale, 32px control height, and sidebar/right-rail constraints
+description: Locked user UI corrections, token rules, font scale, 32px control height, and sidebar/betting-panel constraints
 trigger: always_on
 ---
 

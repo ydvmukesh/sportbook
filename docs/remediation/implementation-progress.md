@@ -371,7 +371,7 @@ OD-01 to OD-13. 12 are OPEN and OD-10 is RECOMMENDED; none are APPROVED. Details
 |---|---|
 | **ID** | `FOLLOWUP-001` (documentation only) |
 | **Title** | Favorite-bet band intercepts pointer on last remove control |
-| **Paths** | `src/components/bet-slip/bet-slip-panel.tsx` (`SmoothCollapse open={!hasTicket}` ~562); `src/components/layout/right-rail-favorite-bet-widget.tsx` |
+| **Paths** | `src/components/bet-slip/bet-slip-panel.tsx` (`SmoothCollapse open={!hasTicket}` ~562); `src/components/layout/betting-panel/favorite-bet-widget.tsx` |
 | **Viewport** | `desktop-reference` 1920×1080 |
 | **Repro** | Add England W1 + X → remove first selection (pointer OK) → with **one** selection left, expanded favorite band (`!hasTicket`) → `elementFromPoint` on Remove hits `div.pt-2` ancestor, **not** the remove `<button>` → Playwright `click()` times out. Keyboard focus + Enter removes successfully. |
 | **ACCESS-001?** | **Not introduced.** Pre-ACCESS `HEAD` `smooth-collapse.tsx` had no `inert`; favorite open rule and scroll layout unchanged. `inert` applies to **closed** collapses only; expanded favorite band is `inert={false}`. Two-selection removes: pointer clicks **succeed** (probe script). |
@@ -419,7 +419,7 @@ OD-01 to OD-13. 12 are OPEN and OD-10 is RECOMMENDED; none are APPROVED. Details
 
 **Evidence:** `test-results/integration/followup-001-pointer-regression.json`
 
-**Limitations:** Embedded favorite widget is desktop right-rail only (`favoriteBetsFeed` not passed in mobile/tablet sheets); sheet viewports validate pointer remove without favorite band. No production build. Tooltip instability remains out of scope.
+**Limitations:** Embedded favorite widget is desktop betting-panel only (`favoriteBetsFeed` not passed in mobile/tablet sheets); sheet viewports validate pointer remove without favorite band. No production build. Tooltip instability remains out of scope.
 
 **Result:** FOLLOWUP-001 **COMPLETED**. Stopped.
 
@@ -536,7 +536,7 @@ No direct component references to palette names; semantics and Tailwind utilitie
 
 **Gate:** HEAD `2157942`; theme switcher removed; `tailwindcss` **4.3.3**, `tailwind-merge` **3.7.3**, `clsx` **2.1.1**; `cn()` = `twMerge(clsx(...))` default config (no `extendTailwindMerge`).
 
-**Custom utility inventory (from `@theme inline`):** Typography `text-2xs|xs|sm|md|base|clear-modal-title`; weights `font-*`; leading `leading-base|tooltip`; heights `h-control`, `min/max-h-control`, `h-hero`, `h-odds-cell`, `min-h-match-row`, etc.; widths `w-sidebar`, `w-right-rail`, odds widths; spacing `gap-column-gap`, `spacing-0..6`; semantic colors `bg-nav-mid`, `text-text-on-nav`, `border-border-list`, … (full set in `globals.css` `@theme`).
+**Custom utility inventory (from `@theme inline`):** Typography `text-2xs|xs|sm|md|base|clear-modal-title`; weights `font-*`; leading `leading-base|tooltip`; heights `h-control`, `min/max-h-control`, `h-hero`, `h-odds-cell`, `min-h-match-row`, etc.; widths `w-sidebar`, `w-betting-panel`, odds widths; spacing `gap-column-gap`, `spacing-0..6`; semantic colors `bg-nav-mid`, `text-text-on-nav`, `border-border-list`, … (full set in `globals.css` `@theme`).
 
 **Verification:** 31 matrix cases via production `cn()` (`npx tsx` one-off). Evidence: [evidence/token-005-cn-merge.json](evidence/token-005-cn-merge.json).
 
@@ -659,7 +659,7 @@ No direct component references to palette names; semantics and Tailwind utilitie
 
 ### S-016 — 2026-12-21 — PH-03 THEME-002 Batch A (SP-05, SP-04, SP-08)
 
-**Gate:** `main` @ `849455c`; preserved unrelated dirty work; Batch A file list locked (5 layout files); P8 cards / toolbar / bet-slip / right-rail excluded.
+**Gate:** `main` @ `849455c`; preserved unrelated dirty work; Batch A file list locked (5 layout files); P8 cards / toolbar / bet-slip / betting-panel excluded.
 
 **Inventory:** **15** literal `white` utilities in **5** files → **0** after substitution (opacity-preserving `text-on-nav` semantic chain).
 
@@ -704,7 +704,7 @@ No direct component references to palette names; semantics and Tailwind utilitie
 
 **Batch A v2 closure:** Independent override probe — [evidence/theme-002-batch-a-v2-probe.json](evidence/theme-002-batch-a-v2-probe.json): `--color-nav-chrome-fg` moves expand border + deck divider without label change; `--color-text-on-nav` moves labels without border change; restore OK. Skeleton: **UNVERIFIED** (not on home load). Utilities `nav-chrome-fg` confirmed via `check:css-vars` @theme.
 
-**Batch B:** **32** → **0** literal `white` utilities in 7 files (right rail family, `bet-slip-panel`, registration phone mega-field). **No new tokens.** Surfaces → `bg-surface-main`; on-nav copy → `text-text-on-nav`; right-rail hairline → `border-text-on-nav/10`; right-rail skeleton shimmers → `bg-text-on-nav/*` (not `nav-chrome-fg`).
+**Batch B:** **32** → **0** literal `white` utilities in 7 files (right rail family, `bet-slip-panel`, registration phone mega-field). **No new tokens.** Surfaces → `bg-surface-main`; on-nav copy → `text-text-on-nav`; betting-panel hairline → `border-text-on-nav/10`; betting-panel skeleton shimmers → `bg-text-on-nav/*` (not `nav-chrome-fg`).
 
 **Verification**
 
@@ -762,9 +762,9 @@ No direct component references to palette names; semantics and Tailwind utilitie
 
 **Verified issue:** 04B promo dismiss + reload — server rendered mobile-app section, client omitted it (`ARCH-009` / `LAY-020`). `bet-slip-provider` lazy `readSavedCoupon()` scoped for defensive alignment (`ARCH-010` hygiene).
 
-**Fix:** `useSyncExternalStore` + server snapshots (`false` / `""`); storage helpers gained subscribe/notify (`right-rail-app-promo-storage.ts`, `bet-slip-storage.ts`). Keys and manual coupon load unchanged.
+**Fix:** `useSyncExternalStore` + server snapshots (`false` / `""`); storage helpers gained subscribe/notify (`betting-panel-app-promo-storage.ts`, `bet-slip-storage.ts`). Keys and manual coupon load unchanged.
 
-**Tests:** `right-rail-mobile-app.spec.ts` + new NEXT-002 hydration console assertion; `bet-slip-save-load.spec.ts`; `npm run test:integration` **4/4**; lint/typecheck/check:css-vars **pass**.
+**Tests:** `betting-panel-mobile-app.spec.ts` + new NEXT-002 hydration console assertion; `bet-slip-save-load.spec.ts`; `npm run test:integration` **4/4**; lint/typecheck/check:css-vars **pass**.
 
 **Evidence:** [evidence/next-002.json](evidence/next-002.json).
 
@@ -779,7 +779,7 @@ No direct component references to palette names; semantics and Tailwind utilitie
 | Classification | Result |
 |----------------|--------|
 | Painted visibility (dismissed reloads) | **VISIBLE_FLASH_CONFIRMED** — ~1.24–1.37s visible duration; first paint ~1.2–2.7s post-navigation |
-| Widget-attributed CLS | **INSUFFICIENT_EVIDENCE** (sources not `right-rail-mobile-app`) |
+| Widget-attributed CLS | **INSUFFICIENT_EVIDENCE** (sources not `betting-panel-mobile-app`) |
 | Collateral CLS near hide | ~0.00114 score ~50–400ms after hide (stepper-tagged sources) |
 
 **Register reconciliation:** Hydration/storage criteria **met**; visual gate **PENDING_OWNER** (flash measured, not accepted/masked). Task row stays **COMPLETED**; owner accept/mask tracked in [evidence/next-002.json](evidence/next-002.json) `openForOwner`. Stopped.
@@ -792,7 +792,7 @@ No direct component references to palette names; semantics and Tailwind utilitie
 
 **Before/after:** S-023 **VISIBLE_FLASH_CONFIRMED** ~1.3s painted when dismissed → S-024 **NO_FLASH_OBSERVED**.
 
-**Tests:** `right-rail-mobile-app.spec.ts` 2/2; lint/typecheck/check:css-vars pass.
+**Tests:** `betting-panel-mobile-app.spec.ts` 2/2; lint/typecheck/check:css-vars pass.
 
 **Visual owner gate:** **CLOSED** in [evidence/next-002.json](evidence/next-002.json). NEXT-002 fully closed (not double-counted; canonical **14** unchanged). Stopped.
 
@@ -834,7 +834,7 @@ No direct component references to palette names; semantics and Tailwind utilitie
 
 ### S-028 — 2026-12-21 — NEXT-003 acceptance reconciliation
 
-**Client graph:** Per Next 16 docs, child modules in a client import tree need not declare `'use client'`. Removed redundant directives from `sb-loading-dots.tsx`, `sports-menu-bottom-actions.tsx`, `right-rail-registration-footer.tsx` (importers: `sb-button`, `sports-sidebar`, `bet-slip-panel` only). **73 → 69** directives; **no measured bundle change**.
+**Client graph:** Per Next 16 docs, child modules in a client import tree need not declare `'use client'`. Removed redundant directives from `sb-loading-dots.tsx`, `sports-menu-bottom-actions.tsx`, `registration-footer.tsx` (importers: `sb-button`, `sports-sidebar`, `bet-slip-panel` only). **73 → 69** directives; **no measured bundle change**.
 
 **Layout gate:** A/B at `git HEAD` — same **3** `betting-layout-grid` failures (main bg transparent, gap 8px, chrome 90px) before and after all NEXT-003 directive edits → **BASELINE_FAILURE_AT_HEAD**, not NEXT-003 regression. Canonical `test:layout` still **UNMET**; task closure uses documented baseline exception.
 
@@ -874,4 +874,4 @@ No direct component references to palette names; semantics and Tailwind utilitie
 
 ### S-031R — 2026-12-21 — FDATA-001 acceptance reconciliation
 
-**Layout 8→3+5:** Additional five failures from S-031 parallel `test:layout` re-run @ `--workers=1`; only **p7-integration:119** (`right-rail-mobile-app`) fails consistently → **NEXT-002** dismiss storage (not FDATA-001). Other four **PASS** serial (parallel `page.goto`/slip timeouts). **Section specs:** 1489/8424/country/currency verified; Cricket strict + phone promo failures evidenced at **HEAD** / spec mismatch — **no FDATA-001 fix**. Evidence updated: [evidence/fdata-001.json](evidence/fdata-001.json) `acceptanceReconciliation`. Task remains **COMPLETED** (implementation criteria); canonical `test:layout` gate **UNMET** (baseline + concurrent p7). Stopped.
+**Layout 8→3+5:** Additional five failures from S-031 parallel `test:layout` re-run @ `--workers=1`; only **p7-integration:119** (`betting-panel-mobile-app`) fails consistently → **NEXT-002** dismiss storage (not FDATA-001). Other four **PASS** serial (parallel `page.goto`/slip timeouts). **Section specs:** 1489/8424/country/currency verified; Cricket strict + phone promo failures evidenced at **HEAD** / spec mismatch — **no FDATA-001 fix**. Evidence updated: [evidence/fdata-001.json](evidence/fdata-001.json) `acceptanceReconciliation`. Task remains **COMPLETED** (implementation criteria); canonical `test:layout` gate **UNMET** (baseline + concurrent p7). Stopped.

@@ -477,7 +477,7 @@ Inspection coverage for this inventory: route files, shell, layout primitives, s
 | | |
 |--|--|
 | Status | PARTIAL |
-| Files | `src/components/layout/right-rail.tsx` lines 39–172; registration, bet slip, favorite bets, stream, mobile app widgets |
+| Files | `src/components/layout/betting-panel/betting-panel.tsx` lines 39–172; registration, bet slip, favorite bets, stream, mobile app widgets |
 | Explanation | Expanded rail: collapse toolbar, optional streams, registration when slip empty, bet slip band, mobile app promo. Collapsed edge exists. |
 | Limitations | Mock registration/wagering only. Visual acceptance incomplete. |
 | Coverage | Right rail composition read |
@@ -517,7 +517,7 @@ Inspection coverage for this inventory: route files, shell, layout primitives, s
 | | |
 |--|--|
 | Status | VERIFIED implemented |
-| Files | `left-sidebar-provider.tsx` lines 20–25; `right-rail-provider.tsx`; `left-sidebar-grid-sync.tsx` lines 7–16; `right-rail-grid-sync.tsx`; collapse buttons and collapsed rails |
+| Files | `left-sidebar-provider.tsx` lines 20–25; `betting-panel-provider.tsx`; `left-sidebar-grid-sync.tsx` lines 7–16; `betting-panel-grid-sync.tsx`; collapse buttons and collapsed rails |
 | Explanation | Context booleans drive collapse. Grid sync writes `data-left-collapsed` / `data-right-collapsed` on `[data-layout=betting-grid]`. |
 | Limitations | Pixel match of collapsed chrome UNVERIFIED this pass. |
 | Coverage | Providers and grid sync read |
@@ -538,7 +538,7 @@ Inspection coverage for this inventory: route files, shell, layout primitives, s
 | | |
 |--|--|
 | Status | PARTIAL |
-| Files | `left-sidebar-skeleton.tsx` lines 13–150; `right-rail-skeleton.tsx`; `sb-loading-dots.tsx` lines 14–32; `sb-button.tsx` loading branch |
+| Files | `left-sidebar-skeleton.tsx` lines 13–150; `betting-panel-skeleton.tsx`; `sb-loading-dots.tsx` lines 14–32; `sb-button.tsx` loading branch |
 | Explanation | Sidebar/rail skeletons and button loading dots exist, with `role="status"` / `aria-busy`. |
 | Limitations | No App Router `loading.tsx`. Home route always passes loaded data. Live route suspense fallback is `null`. |
 | Coverage | Skeleton files and shell default state read |
@@ -548,7 +548,7 @@ Inspection coverage for this inventory: route files, shell, layout primitives, s
 | | |
 |--|--|
 | Status | PARTIAL |
-| Files | `LeftSidebarStatusCard` (`left-sidebar-skeleton.tsx` lines 153–189); right-rail status card; `filtered-betting-dashboard.tsx` lines 25–33; `match-odds-empty.tsx`; bet slip empty copy |
+| Files | `LeftSidebarStatusCard` (`left-sidebar-skeleton.tsx` lines 153–189); betting-panel status card; `filtered-betting-dashboard.tsx` lines 25–33; `match-odds-empty.tsx`; bet slip empty copy |
 | Explanation | Empty/error cards exist for sidebars. Filtered dashboard shows a no-events message. Missing odds render `MatchOddsEmpty`. |
 | Limitations | No route-level error boundary. Home data load has no UI error path because JSON import is local and synchronous after module load. `t()` returns the key if a string is missing (`i18n.ts` line 40). |
 | Coverage | Empty/error components and dashboard empty branch read |
@@ -608,7 +608,7 @@ Inspection coverage for this inventory: route files, shell, layout primitives, s
 | | |
 |--|--|
 | Status | VERIFIED |
-| Files | `bet-slip-provider.tsx`; `sports-nav-provider.tsx`; `left-sidebar-provider.tsx`; `right-rail-provider.tsx` |
+| Files | `bet-slip-provider.tsx`; `sports-nav-provider.tsx`; `left-sidebar-provider.tsx`; `betting-panel-provider.tsx` |
 | Explanation | React context only. No Redux / Zustand / Query client. |
 | Limitations | Bet slip selections are in-memory and clear on refresh unless saved to `localStorage`. |
 | Coverage | Provider files opened |
@@ -673,8 +673,8 @@ Inspection coverage for this inventory: route files, shell, layout primitives, s
 | `src/data/en/top-games.json` | `top-games.repository.ts` |
 | `src/data/en/express-day.json` | `express-day.repository.ts` |
 | `src/data/en/home-hero.json` | `home-hero.repository.ts` |
-| `src/data/en/right-rail-favorite-bets.json` | `right-rail-favorite-bets.repository.ts` |
-| `src/data/en/right-rail-mobile-app.json` | `right-rail-mobile-app.repository.ts` |
+| `src/data/en/betting-panel-favorite-bets.json` | `betting-panel-favorite-bets.repository.ts` |
+| `src/data/en/betting-panel-mobile-app.json` | `betting-panel-mobile-app.repository.ts` |
 | `src/data/en/sports-menu-live-meta.json` | Direct import in live menu header and collapsed rail |
 | `src/data/en/registration-countries.json` | Direct import in one-click fields |
 | `src/data/en/registration-currencies.json` | Direct import in one-click and phone fields |
@@ -692,8 +692,8 @@ Inspection coverage for this inventory: route files, shell, layout primitives, s
 | `top-games.repository.ts` | Top games slides |
 | `express-day.repository.ts` | Express / accumulator panels |
 | `home-hero.repository.ts` | Hero banners + game cards |
-| `right-rail-favorite-bets.repository.ts` | Favorite-bet carousel |
-| `right-rail-mobile-app.repository.ts` | Mobile app promo feed |
+| `betting-panel-favorite-bets.repository.ts` | Favorite-bet carousel |
+| `betting-panel-mobile-app.repository.ts` | Mobile app promo feed |
 
 All inspected repositories follow the same pattern: import `en` JSON, throw if `locale !== "en"`, return the JSON as the feed type.
 
@@ -719,7 +719,7 @@ Defined in `src/types/sportbook.ts`, including `HomePageData` (lines 296–307),
 | Bet slip React state | `bet-slip-provider.tsx` | In-memory selections |
 | Saved coupon | `src/lib/bet-slip-storage.ts` lines 3–34 | `localStorage` `sportbook:coupon:v1` |
 | Markets drawer | `event-markets-drawer.tsx` lines 308, 327, 383 | `localStorage` `sb_markets_drawer_state_v1` |
-| App promo dismiss | `src/lib/right-rail-app-promo-storage.ts` lines 1–16 | `localStorage` `sportbook:right-rail-app-promo:dismissed` |
+| App promo dismiss | `src/lib/betting-panel-app-promo-storage.ts` lines 1–16 | `localStorage` `sportbook:betting-panel-app-promo:dismissed` |
 | Sports filter / LIVE-SPORTS / expand | `sports-nav-provider.tsx` | In-memory |
 | Rail collapse | left/right providers + `useLgAutoCollapse` | In-memory |
 
@@ -923,7 +923,7 @@ These conflicts are recorded only. They were not fixed.
 - `src/components/layout/sportbook-shell.tsx`
 - `src/components/layout/site-chrome.tsx`
 - `src/components/layout/sports-sidebar.tsx`
-- `src/components/layout/right-rail.tsx`
+- `src/components/layout/betting-panel/betting-panel.tsx`
 - `src/components/ui/sb-scroll-area.tsx`
 - `src/components/layout/left-sidebar-skeleton.tsx`
 - `src/components/registration/registration-widget.tsx`

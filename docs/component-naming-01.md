@@ -18,7 +18,7 @@ Assessment: Cursor plan `COMPONENT-NAMING-01 Assessment` (2026-12-22). **This fi
 | NAME-004 / coupon | **Keep** `data-ui="coupon-save-load"` and `sportbook:coupon:v1`; UI copy remains **bet slip**. Documented in §15 glossary. |
 | Match vs Event | **Keep** dual vocabulary; document only — no `SportEvent` / `EventRow` renames in mock phase. |
 | NAME-001 | **Keep** `SportsSidebar` (optional rename to `LeftSidebar` deferred). |
-| Domain folders & symbols (2026-12-30) | **Completed** domain-based rename across `src/components/layout/{shell,sports-nav,betting-panel,mobile}/` (`LeftSidebar*` → `NavSidebar*` / `SportsNav*`, `RightRail*` → `BettingPanel*` / domain widgets), preserving `data-ui` / `data-region` DOM attributes for Playwright stability. |
+| Domain folders & symbols (2026-12-30) | **Completed** domain-based rename across `src/components/layout/{shell,sports-nav,betting-panel,mobile}/` (`LeftSidebar*` → `NavSidebar*` / `SportsNav*`, `BettingPanel*` → `BettingPanel*` / domain widgets), preserving `data-ui` / `data-region` DOM attributes for Playwright stability. |
 
 ## FINDINGS backlog (not implemented)
 

@@ -304,7 +304,7 @@ See **MASTER-013** original ID list in traceability JSON.
 | Clear-slip dialog | A11Y-004 trap | Save/load clicks Clear | Focus assert | Playwright | Med | P2 |
 | Toolbar dropdown | P8.37–39 | Toolbar visibility spec | QA-005 | New e2e post-ACCEPTED | High | P6 |
 | Desktop visual | Token P4 | reference-compare ceilings | Not acceptance | On-risk PR | Med | P11 |
-| Promo hydration | MASTER-003 fix | `right-rail-mobile-app.spec` | Hydration assert | `next build` + e2e | Med | P2/P9 |
+| Promo hydration | MASTER-003 fix | `betting-panel-mobile-app.spec` | Hydration assert | `next build` + e2e | Med | P2/P9 |
 | SmoothCollapse | A11Y-002 | Manual | Automated | Unit/e2e focus | Med | P3 |
 | Sidebar collapse | LAY-006 | Layout specs | 1024 band | Playwright + CDP | Med | P5 |
 | Coupon shape | MASTER-001 | Save/load happy path | Malformed storage | New cases | Med | P7 |

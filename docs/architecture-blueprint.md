@@ -141,8 +141,8 @@ flowchart TD
 | `src/lib/` | Pure helpers | `types` | None |
 | `src/components/ui`, `a11y` | Shared UI | `types`, `lib`, other `ui`/`a11y` | None |
 | `src/components/bet-slip` | Slip feature | `ui`, `a11y`, `lib`, `types`, slots from shell | None (post P1 bridge) |
-| `src/components/dashboard` | Main column | `ui`, `sports` providers, `lib`, `types`; **one** `layout/shell/right-rail-provider` via `betting-dashboard-with-rail.tsx` only | **Fixed:** `match-dashboard-shell` no longer imports `layout/` |
-| `src/components/layout` | Shell | May compose all features (S1) | `right-rail-favorite-bet-widget` → `useBetSlip` (S2, accepted) |
+| `src/components/dashboard` | Main column | `ui`, `sports` providers, `lib`, `types`; **one** `layout/shell/betting-panel-provider` via `betting-dashboard-with-rail.tsx` only | **Fixed:** `match-dashboard-shell` no longer imports `layout/` |
+| `src/components/layout` | Shell | May compose all features (S1) | `favorite-bet-widget` → `useBetSlip` (S2, accepted) |
 | `src/proxy.ts` | Edge | `data` JSON for menu ids | Exception — not a UI layer |
 
 Enforced in CI: `npm run check:import-boundaries`.
@@ -197,7 +197,7 @@ Enforced in CI: `npm run check:import-boundaries`.
 | Page feeds | Server: `getHomePageData` | Typed props into shell |
 | Bet slip selections | `BetSlipProvider` | In-memory; refresh clears |
 | Sports filter / LIVE vs SPORTS | `SportsNavProvider` | Client |
-| Sidebar / right rail collapse | `LeftSidebarProvider`, `RightRailProvider` + grid sync | Client; DOM attrs for grid |
+| Sidebar / betting panel collapse | `NavSidebarProvider`, `BettingPanelProvider` + grid sync | Client; DOM attrs for grid |
 | Section resource (loading/empty/error) | Section component + `ResourceState` | See [`references/ERROR-AND-UI-STATE-HANDLING.md`](../references/ERROR-AND-UI-STATE-HANDLING.md) |
 | Route render errors | `error.tsx`, `global-error.tsx` | Not for fetch/click failures |
 | localStorage (coupon, dismiss promo, etc.) | Feature modules with hydration-safe patterns | See audit ARCH-009/010 |
@@ -253,8 +253,8 @@ Full inventory, tiers (S0–S5), patterns (compose / callback / extract), decisi
 
 Highlights:
 
-- **OK:** shell composes `bet-slip`, `registration`, `dashboard`, `promo` (`RightRail`, mobile sheets).
-- **Trim first:** `bet-slip-panel` → right-rail footer widgets (ARCH-005); `event-row` → `useRightRail` (ARCH-006).
+- **OK:** shell composes `bet-slip`, `registration`, `dashboard`, `promo` (`BettingPanel`, mobile sheets).
+- **Trim first:** `bet-slip-panel` → betting-panel footer widgets (ARCH-005); `event-row` → `useBettingPanel` (ARCH-006).
 - **Data / route:** `(betting)/layout` uses `getBettingShellData`; home page adds main feeds via `getHomePageData` (ARCH-003). Provider remount on route change — product decision.
 
 ---
