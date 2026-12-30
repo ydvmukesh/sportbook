@@ -10,12 +10,12 @@ import {
   type ReactNode,
 } from "react";
 
-type LeftSidebarContextValue = {
+type NavSidebarContextValue = {
   collapsed: boolean;
   toggleCollapsed: () => void;
 };
 
-const LeftSidebarContext = createContext<LeftSidebarContextValue | null>(null);
+const NavSidebarContext = createContext<NavSidebarContextValue | null>(null);
 
 export function NavSidebarProvider({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
@@ -30,14 +30,14 @@ export function NavSidebarProvider({ children }: { children: ReactNode }) {
   );
 
   return (
-    <LeftSidebarContext.Provider value={value}>
+    <NavSidebarContext.Provider value={value}>
       {children}
-    </LeftSidebarContext.Provider>
+    </NavSidebarContext.Provider>
   );
 }
 
 export function useNavSidebar() {
-  const ctx = useContext(LeftSidebarContext);
+  const ctx = useContext(NavSidebarContext);
   if (!ctx) {
     throw new Error("useNavSidebar must be used within NavSidebarProvider");
   }

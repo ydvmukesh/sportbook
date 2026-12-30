@@ -20,7 +20,7 @@ const pickFn = () => {
     ),
     header: pick('[data-ui="match-markets-drawer"] > .bg-nav-mid'),
     sidebarTab: pick(
-      '[data-region="left-sidebar-sports-menu-tabs"] button',
+      '[data-region="nav-sidebar-sports-menu-tabs"] button',
     ),
   };
 };

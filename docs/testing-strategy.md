@@ -38,7 +38,7 @@ How tests are layered for this repo. **Not** visual acceptance — reference cro
 | **Static** | New import rules, tokens, types | Extend `check-import-boundaries.mjs`, `check:css-vars` |
 | **Contract / unit-style** | Pure `lib/` behavior changes | `foundation-01-ui-state.spec.ts`, `sports-route.spec.ts`, `format-display-odds.spec.ts` |
 | **Integration** | Cross-region behavior (slip, express, layout) | `p7-integration.spec.ts`, `bet-slip-save-load.spec.ts` |
-| **Feature chrome** | Section structure / data-ui contracts | `match-listing-*.spec.ts`, `left-sidebar-*.spec.ts` |
+| **Feature chrome** | Section structure / data-ui contracts | `match-listing-*.spec.ts`, `nav-sidebar-*.spec.ts` |
 | **Reference compare** | New crop harness or ceiling change | `tests/reference-compare/*` |
 | **P8 intake** | New manifest `compareTarget` | `test:p8-intake` |
 

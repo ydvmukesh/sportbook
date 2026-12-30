@@ -292,7 +292,7 @@ src/
     sports/               # SportsNavProvider
     bet-slip/             # BetSlipProvider, BetSlipPanel
     registration/         # RegistrationWidget
-    promo/                # HomeHeroBlock, HeroCarousel, game cards, top events
+    home/                 # HomeHeroBlock, HeroCarousel, game cards, top events
     a11y/                 # SkipLink
   data/en/                # dashboard-feed, sports-menu, top-events, express-day, home-hero
   lib/                    # i18n, filter-dashboard
@@ -402,7 +402,7 @@ Statuses: `NOT_STARTED` | `PLANNED` | `APPROVED` | `IN_PROGRESS` | `PARTIAL` | `
 | P3.9 | Sports tree row icons + counts | **ACCEPTED** (authorized glyphs + inset rows; structural gate) |
 | P3.10 | Sports row expand toggles | **ACCEPTED** (per-row Maximize/Collapse; mock body when no children) |
 | P3.11 | Mobile collapsed icon rail | **ACCEPTED** (sport SVG icons @ 48px rail; mobile-reference) |
-| P3.12 | Full left-sidebar crop compare | **ACCEPTED** (harness + measured ~53% diff; clone **NOT_ACCEPTED**) |
+| P3.12 | Full nav-sidebar crop compare | **ACCEPTED** (harness + measured ~53% diff; clone **NOT_ACCEPTED**) |
 | **P4** | Right sidebar | **IN_PROGRESS** |
 | P4.1 | Right rail container + registration/coupon chrome | **ACCEPTED** (254px + 2 reg tabs; **By phone** default; Bet slip / My bets; structural gate) |
 | P4.2 | Right rail collapse + collapsed edge | **ACCEPTED** (48px rail; vertical REG/Bet slip; click expand; single chevron on toggle) |
@@ -505,7 +505,7 @@ Harness: [`tests/reference-compare/left-sidebar-crop.spec.ts`](tests/reference-c
 |---------|------------------|----------|--------|
 | `desktop-left-sidebar-top` | **0.529** | ~47.1% | **MEASURED** — better than full viewport; y-offset vs full-page ref (manifest y=88 vs app below `SiteChrome`) |
 
-Method: stabilize expanded deck rows → **`[data-sb="left-sidebar"]` element screenshot** → top **254×380** slice resized to manifest → same RGB threshold **42**. Report: `test-results/reference-compare/p312-left-sidebar-report.json`. Regression ceiling **0.55** (not acceptance).
+Method: stabilize expanded deck rows → **`[data-sb="nav-sidebar"]` element screenshot** → top **254×380** slice resized to manifest → same RGB threshold **42**. Report: `test-results/reference-compare/p312-nav-sidebar-report.json`. Regression ceiling **0.55** (not acceptance).
 
 **Left sidebar visual clone (crop):** **NOT_ACCEPTED** — left column **P3 gate complete**; proceed **P4** right sidebar.
 
@@ -559,9 +559,9 @@ Method: `prefers-reduced-motion` + **`[data-sb="match-dashboard"]` screenshot** 
 
 ### P3.1 container verification (2026-12-10)
 
-**Scope:** `LeftSidebarShell` column only — width/position, background, borders, inner padding, alignment with main, responsive shell. **Exclude** P3.2–P3.10 UI (collapse control, deck sections, tabs, icons, featured card, sports-tree fidelity) from P3.1 acceptance.
+**Scope:** `NavSidebarShell` column only — width/position, background, borders, inner padding, alignment with main, responsive shell. **Exclude** P3.2–P3.10 UI (collapse control, deck sections, tabs, icons, featured card, sports-tree fidelity) from P3.1 acceptance.
 
-**Method:** Playwright computed layout + styles @ `desktop-reference` / `tablet-chrome` — [`tests/left-sidebar-container.spec.ts`](tests/left-sidebar-container.spec.ts). **Do not** use full-sidebar pixel diff vs `desktop-left-sidebar-top` as P3.1 acceptance (crop includes future-task content).
+**Method:** Playwright computed layout + styles @ `desktop-reference` / `tablet-chrome` — [`tests/nav-sidebar-container.spec.ts`](tests/nav-sidebar-container.spec.ts). **Do not** use full-sidebar pixel diff vs `desktop-left-sidebar-top` as P3.1 acceptance (crop includes future-task content).
 
 | Check | Target | Measured (local) | Status |
 |-------|--------|------------------|--------|
@@ -657,7 +657,7 @@ _Last technical run: 2026-12-11, local `D:\Work\office\sportbook`. **Visual acce
 | 2026-12-10 | **P2.5** reference crop compare harness; measured diff ~89% desktop / ~86% mobile viewport |
 | 2026-12-10 | Removed `--breakpoint-sb-*` from `@theme` (broke Tailwind v4 production `@media` codegen) |
 | 2026-12-10 | **Reference assets** permanent instruction added to AGENTS (`references/assets/`); roadmap unchanged; next task **P3.1** |
-| 2026-12-10 | **P3.1** `LeftSidebarShell` + inset surface tokens; crop `desktop-left-sidebar-top`; icons **PLACEHOLDER** |
+| 2026-12-10 | **P3.1** `NavSidebarShell` + inset surface tokens; crop `desktop-left-sidebar-top`; icons **PLACEHOLDER** |
 | 2026-12-10 | **P3.1 correction** — sports tree on blue; toolbar reserve (**P3.2**); crop for **P3.12** only |
 | 2026-12-10 | **P3.1 verification** — container-only metrics; tablet **w-44** fix; removed full-sidebar diff as P3.1 gate |
 | 2026-12-10 | **P3.1 ACCEPTED** (user) — next **P3.2** collapse control |
@@ -667,8 +667,8 @@ _Last technical run: 2026-12-11, local `D:\Work\office\sportbook`. **Visual acce
 | 2026-12-10 | **P3.2 ACCEPTED** (user) — **Pin block** on hover peek |
 | 2026-12-10 | **P3.3** favorite matches deck row; star/angle icons from `references/assets/` |
 | 2026-12-10 | **Sidebar tooltips** — `@radix-ui/react-tooltip`; `SbTooltip` on collapse rail + deck angle toggles (Maximize/Collapse) |
-| 2026-12-10 | **P3.2 hover peek fix** — collapsed @ lg: full `.sb-left-sidebar__panel` 254px overlay (toolbar position stable; not flyout-only absolute) |
-| 2026-12-10 | **P3.3 deck primitive** — `LeftSidebarDeckSection` (title, icon, toggle, `children`); favorites refactored; P3.4–P3.7 reuse pattern |
+| 2026-12-10 | **P3.2 hover peek fix** — collapsed @ lg: full `.sb-nav-sidebar__panel` 254px overlay (toolbar position stable; not flyout-only absolute) |
+| 2026-12-10 | **P3.3 deck primitive** — `SportsNavDeckSection` (title, icon, toggle, `children`); favorites refactored; P3.4–P3.7 reuse pattern |
 | 2026-12-10 | **P3.4** Recommended deck row; thumbs-up icon (`references/assets/imgi_347`); mock quick-game links body |
 | 2026-12-10 | **P3.4 ACCEPTED** (gate) — structural row + collapsible + tooltips; expanded game-link body **mock** until reference expanded evidence / P3.12 |
 | 2026-12-10 | **P3.3 ACCEPTED** (gate) — same structural bar as P3.4; favorites sublist mock |
@@ -679,7 +679,7 @@ _Last technical run: 2026-12-11, local `D:\Work\office\sportbook`. **Visual acce
 | 2026-12-10 | **P3.6 ACCEPTED**; **P3.8** LIVE/SPORTS bottom tabs + live All/stream subheader (`sports-menu-live-meta.json`) |
 | 2026-12-10 | **P3.8 ACCEPTED**; **P3.9/P3.10** sport row icons (`iconToken`), counts, inset rows, expand toggles |
 | 2026-12-10 | **P3.9/P3.10 ACCEPTED**; **P3.11** mobile icon rail uses `SidebarSportIcon` + selection chrome |
-| 2026-12-10 | **P3.11 ACCEPTED**; **P3.12** `left-sidebar-crop.spec` — measured diff **0.529** vs `desktop-left-sidebar-top` |
+| 2026-12-10 | **P3.11 ACCEPTED**; **P3.12** `nav-sidebar-crop.spec` — measured diff **0.529** vs `desktop-left-sidebar-top` |
 | 2026-12-10 | **P4.1** `betting-panel` @ **254px**; registration **By phone** + **One-click** (icons `imgi_540`/`imgi_541`); coupon **Bet slip** / **My bets** tabs |
 | 2026-12-10 | **P4.1 ACCEPTED** @ structural gate (user delegate); **P4.2** right collapse + `data-right-collapsed` grid; `betting-panel-collapse.spec` |
 | 2026-12-10 | **P4.2 correction** — collapsed vertical edge + **Collapse/Expand** toggle; strip click expands only; hover peek removed on right |

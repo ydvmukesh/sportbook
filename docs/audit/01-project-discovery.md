@@ -236,7 +236,7 @@ No separate architecture RFC, API contract, or prior external audit report was f
 | `@tabler/icons-react` | ^3.58.0 | 3.58.0 | Many layout/dashboard/registration/bet-slip files | VERIFIED used |
 | `clsx` | ^2.1.1 | 2.1.1 | `src/lib/cn.ts` line 1 | VERIFIED used |
 | `tailwind-merge` | ^3.7.3 | 3.7.3 | `src/lib/cn.ts` line 2 | VERIFIED used |
-| `react-day-picker` | ^10.0.3 | 10.0.3 | `src/components/ui/sb-calendar.tsx` line 4; calendar mounted from `left-sidebar-sports-menu-header.tsx` line 460 | VERIFIED used |
+| `react-day-picker` | ^10.0.3 | 10.0.3 | `src/components/ui/sb-calendar.tsx` line 4; calendar mounted from `sports-menu-header.tsx` line 460 | VERIFIED used |
 
 ### Development dependencies
 
@@ -258,8 +258,8 @@ No separate architecture RFC, API contract, or prior external audit report was f
 |------|---------|--------|
 | `date-fns` | Transitive dependency of `react-day-picker`; no direct `src/` import | UNVERIFIED as a direct app dependency |
 | HTTP clients (`axios`, `ky`, etc.) | Not declared | NOT IMPLEMENTED |
-| `src/components/layout/mobile-sports-bar.tsx` | File exists; no import of `MobileSportsBar` found | VERIFIED present; usage UNVERIFIED / appears unused |
-| `src/components/promo/top-events-strip.tsx` | Listed in `AGENTS.md` inventory; file not present | NOT IMPLEMENTED as a current file |
+| `src/components/layout/mobile/mobile-sports-bar.tsx` | File exists; no import of `MobileSportsBar` found | VERIFIED present; usage UNVERIFIED / appears unused |
+| `src/components/home/top-events-strip.tsx` | Listed in `AGENTS.md` inventory; file not present | NOT IMPLEMENTED as a current file |
 | `src/components/layout/top-games-section.tsx` | Named in P8.3 manifest `componentTargets`; file not present | UNVERIFIED / stale target path |
 
 No package changes are recommended in this discovery step.
@@ -403,7 +403,7 @@ sportbook/
 | `src/app/` | Root layout, home route, live-match route, global CSS entry |
 | `src/components/layout/` | Shell, header chrome, left sidebar, right rail, mobile rails/sheets, skeletons |
 | `src/components/dashboard/` | Match listing, odds, markets drawer, live match detail, express panels |
-| `src/components/promo/` | Hero carousel, banner, game cards strip |
+| `src/components/home/` | Hero carousel, banner, game cards strip |
 | `src/components/bet-slip/` | In-memory coupon, panel, save/load, clear confirm dialog |
 | `src/components/registration/` | Mock registration widget and fields |
 | `src/components/sports/` | Sports nav client state |
@@ -447,7 +447,7 @@ Inspection coverage for this inventory: route files, shell, layout primitives, s
 | | |
 |--|--|
 | Status | VERIFIED implemented |
-| Files | `src/components/layout/sportbook-shell.tsx` lines 34–115; `src/components/layout/betting-layout-grid.tsx` lines 12–17; `src/lib/betting-layout-classes.ts` lines 4–22 |
+| Files | `src/components/layout/shell/sportbook-shell.tsx` lines 34–115; `src/components/layout/shell/betting-layout-grid.tsx` lines 12–17; `src/lib/betting-layout-classes.ts` lines 4–22 |
 | Explanation | Providers wrap skip link, header, three-column/mobile grid, main, right rail, mobile bottom bar, support button. |
 | Limitations | Default `sidebarState` is `"loaded"` (line 37). Home page never passes loading/empty/error. |
 | Coverage | Shell and grid class helper read |
@@ -457,7 +457,7 @@ Inspection coverage for this inventory: route files, shell, layout primitives, s
 | | |
 |--|--|
 | Status | PARTIAL |
-| Files | `src/components/layout/site-chrome.tsx` lines 9–42; inline header in `sportbook-shell.tsx` lines 61–67 |
+| Files | `src/components/layout/shell/site-chrome.tsx` lines 9–42; inline header in `sportbook-shell.tsx` lines 61–67 |
 | Explanation | `SiteChrome` is a sticky height observer. Visible header is a compact brand bar plus mobile actions, not a full reference site header. Comment in `SiteChrome` still mentions ~146px. |
 | Limitations | Token `--layout-site-header-height` is `5.625rem` (90px) at `tokens.css` line 139. `AGENTS.md` still cites 146px. Visual match UNVERIFIED this pass. |
 | Coverage | Chrome + shell header read |
@@ -467,7 +467,7 @@ Inspection coverage for this inventory: route files, shell, layout primitives, s
 | | |
 |--|--|
 | Status | PARTIAL |
-| Files | `sports-sidebar.tsx`; `left-sidebar-shell.tsx`; deck/tree/tabs/collapse files under `src/components/layout/` |
+| Files | `sports-sidebar.tsx`; `nav-sidebar-shell.tsx`; deck/tree/tabs/collapse files under `src/components/layout/` |
 | Explanation | Expanded sidebar includes collapse control, deck sections, LIVE/SPORTS tabs, sports tree, bottom actions. Collapsed rail exists. Hover-peek classes exist on the shell. |
 | Limitations | Visual clone not accepted. Token collapsed rail width is `2rem` (32px) at `tokens.css` line 136; `AGENTS.md` P3.2 text still says 48px. |
 | Coverage | Sidebar entry components and load-state branching read |
@@ -517,7 +517,7 @@ Inspection coverage for this inventory: route files, shell, layout primitives, s
 | | |
 |--|--|
 | Status | VERIFIED implemented |
-| Files | `left-sidebar-provider.tsx` lines 20–25; `betting-panel-provider.tsx`; `left-sidebar-grid-sync.tsx` lines 7–16; `betting-panel-grid-sync.tsx`; collapse buttons and collapsed rails |
+| Files | `nav-sidebar-provider.tsx` lines 20–25; `betting-panel-provider.tsx`; `nav-sidebar-grid-sync.tsx` lines 7–16; `betting-panel-grid-sync.tsx`; collapse buttons and collapsed rails |
 | Explanation | Context booleans drive collapse. Grid sync writes `data-left-collapsed` / `data-right-collapsed` on `[data-layout=betting-grid]`. |
 | Limitations | Pixel match of collapsed chrome UNVERIFIED this pass. |
 | Coverage | Providers and grid sync read |
@@ -538,7 +538,7 @@ Inspection coverage for this inventory: route files, shell, layout primitives, s
 | | |
 |--|--|
 | Status | PARTIAL |
-| Files | `left-sidebar-skeleton.tsx` lines 13–150; `betting-panel-skeleton.tsx`; `sb-loading-dots.tsx` lines 14–32; `sb-button.tsx` loading branch |
+| Files | `sports-nav-skeleton.tsx` lines 13–150; `betting-panel-skeleton.tsx`; `sb-loading-dots.tsx` lines 14–32; `sb-button.tsx` loading branch |
 | Explanation | Sidebar/rail skeletons and button loading dots exist, with `role="status"` / `aria-busy`. |
 | Limitations | No App Router `loading.tsx`. Home route always passes loaded data. Live route suspense fallback is `null`. |
 | Coverage | Skeleton files and shell default state read |
@@ -548,7 +548,7 @@ Inspection coverage for this inventory: route files, shell, layout primitives, s
 | | |
 |--|--|
 | Status | PARTIAL |
-| Files | `LeftSidebarStatusCard` (`left-sidebar-skeleton.tsx` lines 153–189); betting-panel status card; `filtered-betting-dashboard.tsx` lines 25–33; `match-odds-empty.tsx`; bet slip empty copy |
+| Files | `NavSidebarStatusCard` (`sports-nav-skeleton.tsx` lines 153–189); betting-panel status card; `filtered-betting-dashboard.tsx` lines 25–33; `match-odds-empty.tsx`; bet slip empty copy |
 | Explanation | Empty/error cards exist for sidebars. Filtered dashboard shows a no-events message. Missing odds render `MatchOddsEmpty`. |
 | Limitations | No route-level error boundary. Home data load has no UI error path because JSON import is local and synchronous after module load. `t()` returns the key if a string is missing (`i18n.ts` line 40). |
 | Coverage | Empty/error components and dashboard empty branch read |
@@ -608,7 +608,7 @@ Inspection coverage for this inventory: route files, shell, layout primitives, s
 | | |
 |--|--|
 | Status | VERIFIED |
-| Files | `bet-slip-provider.tsx`; `sports-nav-provider.tsx`; `left-sidebar-provider.tsx`; `betting-panel-provider.tsx` |
+| Files | `bet-slip-provider.tsx`; `sports-nav-provider.tsx`; `nav-sidebar-provider.tsx`; `betting-panel-provider.tsx` |
 | Explanation | React context only. No Redux / Zustand / Query client. |
 | Limitations | Bet slip selections are in-memory and clear on refresh unless saved to `localStorage`. |
 | Coverage | Provider files opened |
@@ -705,8 +705,8 @@ Defined in `src/types/sportbook.ts`, including `HomePageData` (lines 296–307),
 
 | File | Line | Import |
 |------|------|--------|
-| `src/components/layout/left-sidebar-live-menu-header.tsx` | 9 | `@/data/en/sports-menu-live-meta.json` |
-| `src/components/layout/left-sidebar-collapsed-rail.tsx` | 16 | `@/data/en/sports-menu-live-meta.json` |
+| `src/components/layout/sports-nav/live-menu-header.tsx` | 9 | `@/data/en/sports-menu-live-meta.json` |
+| `src/components/layout/shell/nav-sidebar-collapsed-rail.tsx` | 16 | `@/data/en/sports-menu-live-meta.json` |
 | `src/components/registration/registration-one-click-fields.tsx` | 8–9 | countries + currencies JSON |
 | `src/components/registration/registration-phone-mega-field.tsx` | 11 | currencies JSON |
 
@@ -920,12 +920,12 @@ These conflicts are recorded only. They were not fixed.
 
 ### UI inventory anchors
 
-- `src/components/layout/sportbook-shell.tsx`
-- `src/components/layout/site-chrome.tsx`
-- `src/components/layout/sports-sidebar.tsx`
+- `src/components/layout/shell/sportbook-shell.tsx`
+- `src/components/layout/shell/site-chrome.tsx`
+- `src/components/layout/sports-nav/sports-sidebar.tsx`
 - `src/components/layout/betting-panel/betting-panel.tsx`
 - `src/components/ui/sb-scroll-area.tsx`
-- `src/components/layout/left-sidebar-skeleton.tsx`
+- `src/components/layout/sports-nav/sports-nav-skeleton.tsx`
 - `src/components/registration/registration-widget.tsx`
 - `src/components/bet-slip/clear-bet-slip-dialog.tsx`
 

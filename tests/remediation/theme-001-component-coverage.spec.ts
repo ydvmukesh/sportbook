@@ -59,29 +59,29 @@ const SHARED_TARGETS: Target[] = [
     properties: ["backgroundColor"],
   },
   {
-    id: "left-sidebar-panel",
+    id: "nav-sidebar-panel",
     component: "Left sidebar panel (painted surface)",
-    selector: '[data-ui="left-sidebar"]',
-    sourceFile: "src/components/layout/left-sidebar-shell.tsx",
-    region: "left-sidebar",
+    selector: '[data-ui="nav-sidebar"]',
+    sourceFile: "src/components/layout/shell/nav-sidebar-shell.tsx",
+    region: "nav-sidebar",
     expectedPrimitive: "--palette-primary",
     properties: ["backgroundColor"],
   },
   {
     id: "sports-tab-active",
     component: "LIVE/SPORTS tab (active)",
-    selector: '[data-region="left-sidebar-sports-menu-tabs"] [role="tab"][aria-selected="true"]',
-    sourceFile: "src/components/layout/left-sidebar-sports-menu-tabs.tsx",
-    region: "left-sidebar",
+    selector: '[data-region="nav-sidebar-sports-menu-tabs"] [role="tab"][aria-selected="true"]',
+    sourceFile: "src/components/layout/sports-nav/sports-menu-tabs.tsx",
+    region: "nav-sidebar",
     expectedPrimitive: "--palette-primary",
     properties: ["backgroundColor", "color"],
   },
   {
     id: "sport-row-btn",
     component: "Sports tree row",
-    selector: '[data-region="left-sidebar-sports-tree"] li button',
-    sourceFile: "src/components/layout/left-sidebar-sports-tree.tsx",
-    region: "left-sidebar",
+    selector: '[data-region="nav-sidebar-sports-tree"] li button',
+    sourceFile: "src/components/layout/sports-nav/sports-tree.tsx",
+    region: "nav-sidebar",
     expectedPrimitive: "--palette-white",
     properties: ["backgroundColor", "color"],
   },
@@ -89,7 +89,7 @@ const SHARED_TARGETS: Target[] = [
     id: "main-hero",
     component: "Hero band",
     selector: '[data-ui="main-hero"]',
-    sourceFile: "src/components/promo/home-hero-block.tsx",
+    sourceFile: "src/components/home/home-hero-block.tsx",
     region: "main",
     expectedPrimitive: "--palette-hero-from",
     properties: ["backgroundColor", "backgroundImage"],
@@ -135,7 +135,7 @@ const SHARED_TARGETS: Target[] = [
     id: "game-strip-tile",
     component: "Game strip (first tile)",
     selector: '[data-region="main-game-strip"] [data-ui="game-strip-card"] > span:first-child',
-    sourceFile: "src/components/promo/game-cards-strip.tsx",
+    sourceFile: "src/components/home/game-cards-strip.tsx",
     region: "main",
     expectedPrimitive: null,
     properties: ["backgroundImage"],
@@ -472,7 +472,7 @@ async function runCoverage(
   }
 
   const collapse = page
-    .locator('[data-region="left-sidebar-panel"]')
+    .locator('[data-region="nav-sidebar-panel"]')
     .getByRole("button", { name: /Collapse block|Expand block/i })
     .first();
   if (await collapse.isVisible().catch(() => false)) {

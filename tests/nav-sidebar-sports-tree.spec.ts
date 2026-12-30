@@ -12,7 +12,7 @@ test("P3.9/P3.10 sports rows show icon, count, and expand toggle", async ({
 }) => {
   await page.goto("/");
 
-  const tree = page.locator('[data-region="left-sidebar-sports-tree"]');
+  const tree = page.locator('[data-region="nav-sidebar-sports-tree"]');
   await expect(tree.getByText("Top")).toBeVisible();
 
   const football = tree.locator('[data-sport-id="football"]');

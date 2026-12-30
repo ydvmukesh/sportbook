@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
 
-type LeftSidebarCollapseButtonProps = {
+type NavSidebarCollapseButtonProps = {
   locale: Locale;
   collapsed: boolean;
   hoverPeek: boolean;
@@ -25,7 +25,7 @@ export function NavSidebarCollapseButton({
   locale,
   collapsed,
   hoverPeek,
-}: LeftSidebarCollapseButtonProps) {
+}: NavSidebarCollapseButtonProps) {
   const { toggleCollapsed } = useNavSidebar();
 
   const showRailOnly = collapsed && !hoverPeek;

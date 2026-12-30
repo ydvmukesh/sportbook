@@ -65,7 +65,7 @@ No visual measurements were taken. Step 04B must measure scrollbar geometry, gap
 flowchart TD
   html["html h-full data-theme=default"]
   body["body flex min-h-full flex-col"]
-  providers["BetSlip / SportsNav / LeftSidebar / BettingPanel / Tooltip providers"]
+  providers["BetSlip / SportsNav / NavSidebar / BettingPanel / Tooltip providers"]
   shell["SportbookShell max-w 1920 flex col"]
   chrome["SiteChrome sticky lg header"]
   grid["BettingLayoutGrid"]
@@ -109,7 +109,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
 ### SportbookShell
 
-[`sportbook-shell.tsx`](../../src/components/layout/sportbook-shell.tsx) is a Server Component that mounts client providers, then:
+[`sportbook-shell.tsx`](../../src/components/layout/shell/sportbook-shell.tsx) is a Server Component that mounts client providers, then:
 
 - skip link
 - `SiteChrome` + placeholder header
@@ -119,7 +119,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
 Shell wrapper:
 
-```59:59:src/components/layout/sportbook-shell.tsx
+```59:59:src/components/layout/shell/sportbook-shell.tsx
             <div className="relative mx-auto flex min-h-full w-full max-w-[var(--viewport-desktop-compare-width)] flex-col bg-page pb-0 md:pb-14 lg:pb-0">
 ```
 
@@ -213,7 +213,7 @@ Do not assume runtime behaviour from CSS alone. First paint, auto-collapse, and 
 
 ### Expanded / collapsed
 
-Left [`LeftSidebarShell`](../../src/components/layout/left-sidebar-shell.tsx):
+Left [`NavSidebarShell`](../../src/components/layout/shell/nav-sidebar-shell.tsx):
 
 - `data-collapsed` from React context
 - collapsed width `w-collapsed-rail`
@@ -228,8 +228,8 @@ Right [`BettingPanel`](../../src/components/layout/betting-panel/betting-panel.t
 
 ### Automatic vs manual collapse
 
-```20:26:src/components/layout/left-sidebar-provider.tsx
-export function LeftSidebarProvider({ children }: { children: ReactNode }) {
+```20:26:src/components/layout/shell/nav-sidebar-provider.tsx
+export function NavSidebarProvider({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   useLgAutoCollapse(setCollapsed);
   const toggleCollapsed = useCallback(() => {
@@ -258,7 +258,7 @@ If measured header is taller than the token fallback, sticky offset updates afte
 
 ### Grid synchronization (ARCH-008)
 
-```10:16:src/components/layout/left-sidebar-grid-sync.tsx
+```10:16:src/components/layout/shell/nav-sidebar-grid-sync.tsx
   useEffect(() => {
     const grid = document.querySelector('[data-layout="betting-grid"]');
     if (!grid) return;
@@ -401,7 +401,7 @@ Grid `gap` is `0` at `lg`; the gap tracks are explicit columns. Tablet uses flex
 
 Comment drift:
 
-```8:10:src/components/layout/betting-layout-grid.tsx
+```8:10:src/components/layout/shell/betting-layout-grid.tsx
 /**
  * P2.2 — desktop: 5-track grid (sidebar | 12px | main | 8px | right rail).
  * Gutter tracks show page background between columns.
@@ -457,7 +457,7 @@ Current routes:
 
 | Surface | Expanded loading | Expanded loaded | Collapsed loading | Collapsed loaded | Empty | Error |
 |---------|------------------|-----------------|-------------------|------------------|-------|-------|
-| Left sidebar | `LeftSidebarExpandedSkeleton` | deck + tabs + tree | `LeftSidebarCollapsedSkeleton` | `LeftSidebarCollapsedRail` | status card / collapsed `—` | status card / collapsed `!` |
+| Left sidebar | `NavSidebarExpandedSkeleton` | deck + tabs + tree | `NavSidebarCollapsedSkeleton` | `NavSidebarCollapsedRail` | status card / collapsed `—` | status card / collapsed `!` |
 | Right rail | `BettingPanelExpandedSkeleton` | reg/slip/app | `BettingPanelCollapsedSkeleton` | collapsed edge | status card | status card |
 | Main dashboard | none | hero + feed + express | n/a | n/a | row-level empty odds | none at shell |
 | Live route | `Suspense fallback={null}` | live detail | n/a | n/a | missing match UI in detail view | none |
@@ -673,7 +673,7 @@ Boundary tests: `767/768`, `1023/1024`, `1279/1280`.
 ### LAY-005 — Grid collapse sync after paint
 
 - **Classification:** POTENTIAL RISK
-- **Files:** `left-sidebar-grid-sync.tsx:10-16`, `betting-panel-grid-sync.tsx:10-16`, `betting-layout-classes.ts:11-13`
+- **Files:** `nav-sidebar-grid-sync.tsx:10-16`, `betting-panel-grid-sync.tsx:10-16`, `betting-layout-classes.ts:11-13`
 - **Observed:** attributes set in `useEffect`; CSS has no SSR collapsed attrs.
 - **Evidence:** static. Shift not filmed.
 - **Expected:** no unnecessary layout shift.
@@ -751,7 +751,7 @@ Boundary tests: `767/768`, `1023/1024`, `1279/1280`.
 ### LAY-011 — Left/right scrollbar compensation asymmetry
 
 - **Classification:** POTENTIAL RISK
-- **Files:** `left-sidebar-shell.tsx:112-113`, `betting-panel.tsx:113`
+- **Files:** `nav-sidebar-shell.tsx:112-113`, `betting-panel.tsx:113`
 - **Observed:** left subtracts `size+gap`; right subtracts `size` only.
 - **Evidence:** static. Necessity of negative margins unverified.
 - **Expected:** consistent column spacing; no double-counted reserve.
@@ -842,7 +842,7 @@ Boundary tests: `767/768`, `1023/1024`, `1279/1280`.
 ### LAY-018 — Tablet interim widths
 
 - **Classification:** INSUFFICIENT EVIDENCE
-- **Files:** `left-sidebar-shell.tsx:82` `md:w-44`; right rail `hidden lg:flex`
+- **Files:** `nav-sidebar-shell.tsx:82` `md:w-44`; right rail `hidden lg:flex`
 - **Observed:** tablet is not the 254px desktop contract.
 - **Evidence:** static. Reference tablet match unverified.
 - **Expected:** support tablet layouts; match reference when evidence exists.
@@ -919,16 +919,16 @@ Do not implement in this step.
 ### Layout
 
 - `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/en/live/[matchId]/page.tsx`
-- `src/components/layout/sportbook-shell.tsx`
-- `src/components/layout/betting-layout-grid.tsx`
+- `src/components/layout/shell/sportbook-shell.tsx`
+- `src/components/layout/shell/betting-layout-grid.tsx`
 - `src/lib/betting-layout-classes.ts`
-- `src/components/layout/site-chrome.tsx`
-- `src/components/layout/left-sidebar-shell.tsx`, `sports-sidebar.tsx`, `left-sidebar-provider.tsx`, `left-sidebar-grid-sync.tsx`
+- `src/components/layout/shell/site-chrome.tsx`
+- `src/components/layout/shell/nav-sidebar-shell.tsx`, `sports-sidebar.tsx`, `nav-sidebar-provider.tsx`, `nav-sidebar-grid-sync.tsx`
 - `src/components/layout/betting-panel/betting-panel.tsx`, `betting-panel-provider.tsx`, `betting-panel-grid-sync.tsx`, `betting-panel-collapsed-edge.tsx`
 - `src/hooks/use-lg-auto-collapse.ts`
-- `src/components/layout/mobile-icon-rail.tsx`, `mobile-edge-rail.tsx`, `mobile-chrome.tsx`, `mobile-sheet.tsx`
+- `src/components/layout/mobile/mobile-icon-rail.tsx`, `mobile-edge-rail.tsx`, `mobile-chrome.tsx`, `mobile-sheet.tsx`
 - `src/components/ui/sb-scroll-area.tsx`
-- `src/components/layout/left-sidebar-skeleton.tsx`, `betting-panel-skeleton.tsx`
+- `src/components/layout/sports-nav/sports-nav-skeleton.tsx`, `betting-panel-skeleton.tsx`
 - `src/styles/tokens.css` layout/scrollbar/header tokens
 - `src/lib/viewport-bounds.ts`
 - `next.config.ts`

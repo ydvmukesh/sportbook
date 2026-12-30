@@ -1,6 +1,6 @@
 import { ExpressDaySection } from "@/components/dashboard/express-day-section";
 import { FilteredBettingDashboard } from "@/components/dashboard/filtered-betting-dashboard";
-import { HomeHeroBlock } from "@/components/promo/home-hero-block";
+import { HomeHeroBlock } from "@/components/home/home-hero-block";
 import { LiveLeagueTilesStrip } from "@/components/dashboard/live-league-tiles-strip";
 import { LiveMatchCardsStrip } from "@/components/dashboard/live-match-cards-strip";
 import {

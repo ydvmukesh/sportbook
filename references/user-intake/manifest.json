@@ -22,14 +22,14 @@
       "id": "P8.1",
       "received": "2026-12-11",
       "viewport": "1920x1080",
-      "region": "left-sidebar",
+      "region": "nav-sidebar",
       "file": "p8-01-left-sidebar.png",
       "componentTargets": [
-        "src/components/layout/left-sidebar-shell.tsx",
-        "src/components/layout/sports-sidebar.tsx"
+        "src/components/layout/shell/nav-sidebar-shell.tsx",
+        "src/components/layout/sports-nav/sports-sidebar.tsx"
       ],
       "compareTarget": {
-        "dataSb": "left-sidebar",
+        "dataSb": "nav-sidebar",
         "regressionCeiling": 0.72
       },
       "status": "PARTIAL",
@@ -39,14 +39,14 @@
       "id": "P8.2",
       "received": "2026-12-11",
       "viewport": "1920x1080",
-      "region": "left-sidebar",
+      "region": "nav-sidebar",
       "file": "p8-02-left-sidebar.png",
       "componentTargets": [
-        "src/components/layout/left-sidebar-shell.tsx",
-        "src/components/layout/sports-sidebar.tsx"
+        "src/components/layout/shell/nav-sidebar-shell.tsx",
+        "src/components/layout/sports-nav/sports-sidebar.tsx"
       ],
       "compareTarget": {
-        "dataSb": "left-sidebar",
+        "dataSb": "nav-sidebar",
         "regressionCeiling": 0.68
       },
       "status": "SUPERSEDED",
@@ -56,18 +56,18 @@
       "id": "P8.3",
       "received": "2026-12-11",
       "viewport": "1920x1080",
-      "region": "left-sidebar",
+      "region": "nav-sidebar",
       "file": "p8-03-left-sidebar.png",
       "componentTargets": [
-        "src/components/layout/left-sidebar-shell.tsx",
-        "src/components/layout/left-sidebar-collapse-button.tsx",
-        "src/components/layout/left-sidebar-deck-section.tsx",
-        "src/components/layout/sports-sidebar.tsx",
-        "src/components/layout/top-games-section.tsx",
-        "src/components/layout/deck-match-card.tsx",
-        "src/components/layout/left-sidebar-sports-menu-tabs.tsx",
-        "src/components/layout/left-sidebar-live-menu-header.tsx",
-        "src/components/layout/left-sidebar-sports-tree.tsx",
+        "src/components/layout/shell/nav-sidebar-shell.tsx",
+        "src/components/layout/shell/nav-sidebar-collapse-button.tsx",
+        "src/components/layout/sports-nav/sports-nav-deck-section.tsx",
+        "src/components/layout/sports-nav/sports-sidebar.tsx",
+        "src/components/layout/sports-nav/top-games-section.tsx",
+        "src/components/layout/sports-nav/deck-match-card.tsx",
+        "src/components/layout/sports-nav/sports-menu-tabs.tsx",
+        "src/components/layout/sports-nav/live-menu-header.tsx",
+        "src/components/layout/sports-nav/sports-tree.tsx",
         "src/styles/tokens.css",
         "src/data/en/top-games.json",
         "src/data/en/sports-menu.json",
@@ -75,7 +75,7 @@
         "src/messages/en.json"
       ],
       "compareTarget": {
-        "dataSb": "left-sidebar",
+        "dataSb": "nav-sidebar",
         "regressionCeiling": 0.65
       },
       "status": "IN_PROGRESS",
@@ -88,7 +88,7 @@
       "region": "sb-tooltip-deck-stream",
       "file": "p8-04-deck-stream-tooltip.png",
       "componentTargets": [
-        "src/components/a11y/sb-tooltip.tsx",
+        "src/components/ui/sb-tooltip.tsx",
         "src/styles/tokens.css",
         "src/app/globals.css"
       ],
@@ -99,12 +99,12 @@
       "id": "P8.5",
       "received": "2026-12-12",
       "viewport": "1920x1080",
-      "region": "left-sidebar-sports-menu-band",
+      "region": "nav-sidebar-sports-menu-band",
       "file": "p8-05-left-sidebar-sports-menu.png",
       "componentTargets": [
-        "src/components/layout/left-sidebar-sports-menu-tabs.tsx",
-        "src/components/layout/left-sidebar-live-menu-header.tsx",
-        "src/components/layout/left-sidebar-sports-tree.tsx",
+        "src/components/layout/sports-nav/sports-menu-tabs.tsx",
+        "src/components/layout/sports-nav/live-menu-header.tsx",
+        "src/components/layout/sports-nav/sports-tree.tsx",
         "src/components/ui/sidebar-sport-icon.tsx",
         "src/data/en/sports-menu.json",
         "src/data/en/sports-menu-live-meta.json",
@@ -112,7 +112,7 @@
         "src/styles/tokens.css"
       ],
       "compareTarget": {
-        "dataSb": "left-sidebar",
+        "dataSb": "nav-sidebar",
         "regressionCeiling": 0.65
       },
       "status": "SUPERSEDED",
@@ -122,12 +122,12 @@
       "id": "P8.6",
       "received": "2026-12-12",
       "viewport": "1920x1080",
-      "region": "left-sidebar-sports-menu-band-atoz",
+      "region": "nav-sidebar-sports-menu-band-atoz",
       "file": "p8-06-left-sidebar-sports-menu-atoz.png",
       "componentTargets": [
-        "src/components/layout/left-sidebar-sports-menu-tabs.tsx",
-        "src/components/layout/left-sidebar-live-menu-header.tsx",
-        "src/components/layout/left-sidebar-sports-tree.tsx",
+        "src/components/layout/sports-nav/sports-menu-tabs.tsx",
+        "src/components/layout/sports-nav/live-menu-header.tsx",
+        "src/components/layout/sports-nav/sports-tree.tsx",
         "src/components/ui/sidebar-sport-icon.tsx",
         "src/data/en/sports-menu.json",
         "src/data/en/sports-menu-live-meta.json",
@@ -137,7 +137,7 @@
         "src/styles/tokens.css"
       ],
       "compareTarget": {
-        "dataSb": "left-sidebar",
+        "dataSb": "nav-sidebar",
         "regressionCeiling": 0.65
       },
       "status": "IN_PROGRESS",
@@ -147,12 +147,12 @@
       "id": "P8.7",
       "received": "2026-12-12",
       "viewport": "1920x1080",
-      "region": "left-sidebar-live-stream-tooltip",
+      "region": "nav-sidebar-live-stream-tooltip",
       "file": "p8-07-live-stream-header-tooltip.png",
       "componentTargets": [
-        "src/components/layout/left-sidebar-live-menu-header.tsx",
+        "src/components/layout/sports-nav/live-menu-header.tsx",
         "src/data/en/sports-menu-live-meta.json",
-        "src/components/a11y/sb-tooltip.tsx",
+        "src/components/ui/sb-tooltip.tsx",
         "src/app/globals.css",
         "src/styles/tokens.css"
       ],
@@ -378,15 +378,15 @@
       "id": "P8.21",
       "received": "2026-12-14",
       "viewport": "1920x1080",
-      "region": "left-sidebar-collapsed",
+      "region": "nav-sidebar-collapsed",
       "file": "p8-21-left-sidebar-collapsed.png",
       "componentTargets": [
-        "src/components/layout/left-sidebar-shell.tsx",
-        "src/components/layout/left-sidebar-collapse-button.tsx",
-        "src/components/layout/left-sidebar-deck.tsx",
-        "src/components/layout/left-sidebar-sports-menu-tabs.tsx",
-        "src/components/layout/left-sidebar-live-menu-header.tsx",
-        "src/components/layout/left-sidebar-sports-tree.tsx"
+        "src/components/layout/shell/nav-sidebar-shell.tsx",
+        "src/components/layout/shell/nav-sidebar-collapse-button.tsx",
+        "src/components/layout/sports-nav/sports-nav-deck.tsx",
+        "src/components/layout/sports-nav/sports-menu-tabs.tsx",
+        "src/components/layout/sports-nav/live-menu-header.tsx",
+        "src/components/layout/sports-nav/sports-tree.tsx"
       ],
       "status": "IN_PROGRESS",
       "evidenceNotes": "Collapsed 32px desktop left rail: >> collapse toggle (#205583 rounded-lg), 3 stacked/gapped rounded-lg blue deck icon buttons (#276aa5: star, thumbs-up, medal/award), Live signal icon (#205583 rounded-t-lg, green #7eac2f icon), active count pill 874 (#d4dee8 bg, #276aa5 bold text), vertical list of sport icons on white (#ffffff) with #e9eef2 dividers SCREENSHOT_DERIVED."
@@ -437,11 +437,11 @@
       "id": "P8.25",
       "received": "2026-12-16",
       "viewport": "1920x1080",
-      "region": "left-sidebar-sport-expanded",
+      "region": "nav-sidebar-sport-expanded",
       "file": "p8-25-left-sidebar-sport-expanded.png",
       "componentTargets": [
-        "src/components/layout/left-sidebar-live-menu-header.tsx",
-        "src/components/layout/left-sidebar-sports-tree.tsx",
+        "src/components/layout/sports-nav/live-menu-header.tsx",
+        "src/components/layout/sports-nav/sports-tree.tsx",
         "src/data/en/sports-menu.json",
         "src/types/sportbook.ts"
       ],
@@ -452,10 +452,10 @@
       "id": "P8.26",
       "received": "2026-12-16",
       "viewport": "1920x1080",
-      "region": "left-sidebar-champ-match-card",
+      "region": "nav-sidebar-champ-match-card",
       "file": "p8-26-left-sidebar-champ-match-card.png",
       "componentTargets": [
-        "src/components/layout/left-sidebar-sports-tree.tsx",
+        "src/components/layout/sports-nav/sports-tree.tsx",
         "src/data/en/sports-menu.json",
         "src/types/sportbook.ts",
         "src/messages/en.json"
@@ -467,10 +467,10 @@
       "id": "P8.27",
       "received": "2026-12-16",
       "viewport": "1920x1080",
-      "region": "left-sidebar-subgames",
+      "region": "nav-sidebar-subgames",
       "file": "p8-27-left-sidebar-subgames-open.png",
       "componentTargets": [
-        "src/components/layout/left-sidebar-sports-tree.tsx",
+        "src/components/layout/sports-nav/sports-tree.tsx",
         "src/messages/en.json"
       ],
       "status": "IN_PROGRESS",
@@ -480,11 +480,11 @@
       "id": "P8.28",
       "received": "2026-12-16",
       "viewport": "1920x1080",
-      "region": "left-sidebar-sports-tab",
+      "region": "nav-sidebar-sports-tab",
       "file": "p8-28-left-sidebar-sports-tab.png",
       "componentTargets": [
-        "src/components/layout/sports-sidebar.tsx",
-        "src/components/layout/left-sidebar-sports-menu-header.tsx",
+        "src/components/layout/sports-nav/sports-sidebar.tsx",
+        "src/components/layout/sports-nav/sports-menu-header.tsx",
         "src/messages/en.json"
       ],
       "status": "IN_PROGRESS",
@@ -497,7 +497,7 @@
       "region": "sports-time-dropdown",
       "file": "p8-29-sports-time-submenu.png",
       "componentTargets": [
-        "src/components/layout/left-sidebar-sports-menu-header.tsx",
+        "src/components/layout/sports-nav/sports-menu-header.tsx",
         "src/messages/en.json"
       ],
       "status": "IN_PROGRESS",
@@ -511,7 +511,7 @@
       "file": "p8-30-clear-bet-slip-tooltip-hover.png",
       "componentTargets": [
         "src/components/bet-slip/bet-slip-panel.tsx",
-        "src/components/a11y/sb-tooltip.tsx",
+        "src/components/ui/sb-tooltip.tsx",
         "src/messages/en.json",
         "src/styles/tokens.css",
         "src/app/globals.css"
@@ -639,7 +639,7 @@
         "src/components/ui/toolbar-dropdown.tsx",
         "src/components/dashboard/match-dashboard-toolbar.tsx",
         "src/components/dashboard/match-dashboard-shell.tsx",
-        "src/components/layout/sportbook-shell.tsx"
+        "src/components/layout/shell/sportbook-shell.tsx"
       ],
       "status": "IN_PROGRESS",
       "evidenceNotes": "Reusable dropdown panel (218px / 13.625rem wide, rounded-md, viewport + main-section clamped, custom rounded-full #d4dee8 scrollbar track) reused for the toolbar right-side list-menu button: Search input + IconSearch, Top section band (#f3f8fc, #224f7c), sport icon + name (#276aa5) + count, Categories from A to Z band, bottom/top caret arrow, active trigger chevron rotation. SCREENSHOT_DERIVED."
@@ -698,8 +698,8 @@
       "file": "p8-42-main-scrollbar-reference.png",
       "componentTargets": [
         "src/app/layout.tsx",
-        "src/components/layout/sportbook-shell.tsx",
-        "src/components/layout/betting-layout-grid.tsx",
+        "src/components/layout/shell/sportbook-shell.tsx",
+        "src/components/layout/shell/betting-layout-grid.tsx",
         "src/lib/betting-layout-classes.ts"
       ],
       "status": "IN_PROGRESS",
@@ -722,8 +722,8 @@
       "componentTargets": [
         "src/styles/tokens.css",
         "src/lib/betting-layout-classes.ts",
-        "src/components/layout/betting-layout-grid.tsx",
-        "src/components/layout/sportbook-shell.tsx"
+        "src/components/layout/shell/betting-layout-grid.tsx",
+        "src/components/layout/shell/sportbook-shell.tsx"
       ],
       "status": "IN_PROGRESS",
       "evidenceNotes": "User green overlays on left/right navy gutters between side rails and main; compare own vs 1xBet reference. SCREENSHOT_DERIVED gap ~12px left, ~8–12px right between column panels (not white-card inset)."
@@ -733,7 +733,7 @@
     "id": "P8.n monotonic string",
     "received": "ISO date",
     "viewport": "1920x1080 | 390x844 when user overrides",
-    "region": "e.g. site-header, left-sidebar-top, match-dashboard",
+    "region": "e.g. site-header, nav-sidebar-top, match-dashboard",
     "file": "p8-NN-region.png under this folder",
     "componentTargets": [
       "src/components/... relative paths"

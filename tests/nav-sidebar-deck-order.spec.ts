@@ -14,10 +14,10 @@ test("deck sections appear in reference order (favorites → recommended → top
 
   const order = await page.evaluate(() => {
     const regions = [
-      "left-sidebar-favorites",
-      "left-sidebar-recommended",
-      "left-sidebar-top-competitions",
-      "left-sidebar-top-games",
+      "nav-sidebar-favorites",
+      "nav-sidebar-recommended",
+      "nav-sidebar-top-competitions",
+      "nav-sidebar-top-games",
     ];
     return regions.map((id) => {
       const el = document.querySelector(`[data-region="${id}"]`);

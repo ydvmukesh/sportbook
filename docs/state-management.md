@@ -30,7 +30,7 @@ Bulletproof-style **client state** rules for this repo. No Zustand/Redux. UI res
 | Bet slip **saved coupon** snapshot | `BetSlipProvider` via `useSyncExternalStore` → `bet-slip-storage.ts` | `localStorage` key `sportbook:coupon:v1` | **Yes** (storage), not auto-loaded into selections |
 | Sports filter (`selectedSportId`, LIVE/SPORTS, stream-only) | `SportsNavProvider` *(current Context exception — review only if these filters need to be shareable via URL)* | In-memory | **No** — remount with shell |
 | Tree expand/collapse sets | `SportsNavProvider` | In-memory | **No** |
-| Left sidebar collapsed | `LeftSidebarProvider` | In-memory | **No** |
+| Left sidebar collapsed | `NavSidebarProvider` | In-memory | **No** |
 | Right rail collapsed | `BettingPanelProvider` | In-memory | **No** |
 | Active stream widgets | `BettingPanelProvider` (`activeStreams`) | In-memory | **No** |
 | Mobile app promo dismissed | `BettingPanelMobileAppWidget` + `betting-panel-app-promo-storage.ts` | `localStorage` + external store | **Yes** (dismiss persists) |
@@ -45,7 +45,7 @@ Bulletproof-style **client state** rules for this repo. No Zustand/Redux. UI res
 ```text
 BetSlipProvider
   └ SportsNavProvider
-      └ LeftSidebarProvider
+      └ NavSidebarProvider
           └ BettingPanelProvider
               └ … layout + mainContent + rails
 ```

@@ -91,7 +91,7 @@ Recorded at Step 07 execution start (user tree preserved; audit did not modify `
 | `visual-home.spec.ts` | Full-page screenshot regression | `chromium`, `mobile-chrome`, `tablet-chrome` |
 | `cross-browser.spec.ts` | Smoke across browser projects | Multi-project |
 | `theme-tokens.spec.ts`, `token-computed-baseline.spec.ts` | Token / computed style anchors | Document root |
-| `left-sidebar-*.spec.ts` (10 files) | Container, collapse, deck sections, tabs, tree | Heavy `data-ui` / `data-region` |
+| `nav-sidebar-*.spec.ts` (10 files) | Container, collapse, deck sections, tabs, tree | Heavy `data-ui` / `data-region` |
 | `betting-panel-*.spec.ts` (4 files) | Rail container, collapse, favorite bet, mobile app | `data-region` bet slip |
 | `registration-*.spec.ts` (3 files) | Reg chrome + phone mega field / scroll select | `getByRole`, `data-ui` |
 | `bet-slip-*.spec.ts` (3 files) | Panel chrome, save/load, P8.11 measure | Clear-slip **dialog** clicked in save/load flows |
@@ -157,7 +157,7 @@ Status: **Executed** = covered by Step 07 Playwright runs; **Static-only** = spe
 | UI region | Strongest existing specs | Likely gaps | Step 07 status |
 |-----------|---------------------------|-------------|----------------|
 | Global / shell | `foundation.spec.ts`, `betting-layout-grid.spec.ts`, `p7-integration` landmarks | Site header deep chrome; routes beyond `/` | Partial — P7 landmark test passed |
-| Left sidebar | `left-sidebar-*.spec.ts`, collapse, deck order | Hover-peek pixel contract; live time-filter Escape staging | Static-only |
+| Left sidebar | `nav-sidebar-*.spec.ts`, collapse, deck order | Hover-peek pixel contract; live time-filter Escape staging | Static-only |
 | Main / dashboard | `match-listing-*.spec.ts`, reference-compare match crops | **Toolbar dropdown/flyout**, markets drawer expand | Static-only; toolbar **visible** in chrome spec only |
 | Right rail | `betting-panel-*`, `registration-*`, `bet-slip-*` | Collapsed-edge hover; clear-slip focus trap | Partial — save/load flow **failed** on express copy |
 | Responsive | `mobile-*`, `tablet-layout`, `responsive-viewports` | 360px narrow; 1024 collapse (**04B**) | Executed — `responsive-viewports` @ desktop-reference |

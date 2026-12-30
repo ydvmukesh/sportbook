@@ -5,12 +5,12 @@ import path from "node:path";
 const ANCHORS: { id: string; selector: string }[] = [
   { id: "body", selector: "body" },
   { id: "main-column", selector: "[data-layout-column='main']" },
-  { id: "left-sidebar", selector: "[data-ui='left-sidebar']" },
+  { id: "nav-sidebar", selector: "[data-ui='nav-sidebar']" },
   { id: "main-surface", selector: "[data-layout-column='main']" },
   { id: "betting-panel", selector: "[data-ui='betting-panel']" },
   { id: "registration-submit", selector: '[data-region="registration-widget"] button[type="submit"]' },
   { id: "registration-legal", selector: '[data-region="registration-legal"]' },
-  { id: "nav-mid-utility", selector: "[data-ui='left-sidebar'] button" },
+  { id: "nav-mid-utility", selector: "[data-ui='nav-sidebar'] button" },
 ];
 
 test.beforeEach(({}, testInfo) => {

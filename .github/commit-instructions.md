@@ -22,7 +22,7 @@ Generate commit messages strictly from the actual git diff (`git diff --cached`,
 ## Project Scopes
 
 Use the most specific matching scope from `src/` or repo areas:
-- `hero` (`src/components/promo/hero-carousel.tsx`, `home-hero-block.tsx`, `game-cards-strip.tsx`)
+- `hero` (`src/components/home/hero-carousel.tsx`, `home-hero-block.tsx`, `game-cards-strip.tsx`)
 - `dashboard` (`src/components/dashboard/*`)
 - `sports-nav` (`src/components/layout/sports-nav/*`)
 - `betting-panel` (`src/components/layout/betting-panel/*`, `betting-panel*`)

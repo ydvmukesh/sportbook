@@ -122,7 +122,7 @@ flowchart TD
 | `src/proxy.ts` | Edge guard for live match ids — **only** non-repository `@/data` import (documented exception) |
 | `src/components/bet-slip/` | Slip state and panel |
 | `src/components/registration/` | Mock registration UI |
-| `src/components/promo/` | Hero, games, events |
+| `src/components/home/` | Hero, games, events |
 | `src/components/ui/`, `src/components/a11y/` | Shared controls, tooltip, status |
 | `src/styles/` | `primitives.css`, `tokens.css`; mapped in `app/globals.css` |
 | `references/` | Screenshots, intake, USER-CORRECTIONS (read-only assets tree) |

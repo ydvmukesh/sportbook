@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
 
-type LeftSidebarSportsMenuTabsProps = {
+type SportsMenuTabsProps = {
   locale: Locale;
 };
 
@@ -27,12 +27,12 @@ function LiveSignalIcon({ active }: { active: boolean }) {
 
 export function SportsMenuTabs({
   locale,
-}: LeftSidebarSportsMenuTabsProps) {
+}: SportsMenuTabsProps) {
   const { menuMode, setMenuMode } = useSportsNav();
 
   return (
     <SbSegmentedTabs
-      data-region="left-sidebar-sports-menu-tabs"
+      data-region="nav-sidebar-sports-menu-tabs"
       layout="flush"
       ariaLabel={t(locale, "sidebar.normal.sportsMenuTabs")}
       className="shrink-0"

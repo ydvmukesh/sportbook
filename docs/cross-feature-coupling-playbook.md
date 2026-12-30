@@ -16,7 +16,7 @@ We use **folder-as-feature** (not `src/features/*`):
 | `components/dashboard/` | Match feed, toolbar, live detail, express, odds | No |
 | `components/bet-slip/` | Slip state + panel + dialogs | No |
 | `components/registration/` | Mock registration UI | No |
-| `components/promo/` | Hero, games, events strip | No |
+| `components/home/` | Hero, games, events strip | No |
 | `components/sports/` | `SportsNavProvider` (filter / LIVE|SPORTS) | Provider only |
 | `components/ui/`, `components/a11y/` | Shared primitives | **Shared layer** |
 
@@ -29,7 +29,7 @@ flowchart BT
   dashboard["dashboard"]
   betslip["bet-slip"]
   reg["registration"]
-  promo["promo"]
+  home["home"]
   layoutInner["layout non-shell widgets"]
   shell["layout shell\nSportbookShell BettingPanel mobile-*"]
 
@@ -37,7 +37,7 @@ flowchart BT
   shared --> dashboard
   shared --> betslip
   shared --> reg
-  shared --> promo
+  shared --> home
   shared --> layoutInner
   sports --> dashboard
   sports --> layoutInner
@@ -51,7 +51,7 @@ flowchart BT
   shell --> dashboard
   shell --> betslip
   shell --> reg
-  shell --> promo
+  shell --> home
   shell --> layoutInner
 ```
 
@@ -78,7 +78,7 @@ flowchart BT
 
 | Consumer | Imports | Status |
 |----------|---------|--------|
-| `sportbook-shell.tsx` | `bet-slip`, `dashboard`, `promo`, `sports` | Keep |
+| `sportbook-shell.tsx` | `bet-slip`, `dashboard`, `home`, `sports` | Keep |
 | `betting-panel.tsx`, `betting-panel-collapsed-edge.tsx` | `bet-slip`, `registration` | Keep |
 | `mobile-header-actions.tsx`, `mobile-bottom-bar.tsx`, `mobile-edge-rail.tsx` | `bet-slip`, `registration` | Keep |
 
@@ -110,7 +110,7 @@ flowchart BT
 
 | Consumer | Imports | Tier |
 |----------|---------|------|
-| `left-sidebar-sports-tree.tsx` | `sport-championship-*` from layout | S4 within layout — OK |
+| `sports-tree.tsx` | `sport-championship-*` from layout | S4 within layout — OK |
 | `sportbook-shell.tsx` | Home composition only in routes | **Done (2026-12-22):** `mainContent` required; no in-shell home fallback (ARCH-004) |
 
 ---
@@ -215,7 +215,7 @@ Import from another feature folder?
 |-------|------|---------|---------------|--------------|
 | 1 | Empty-slip rail chrome | P1 + slots | `bet-slip-band.tsx`, `bet-slip-panel.tsx` | `bet-slip-save-load`, P7 integration |
 | 2 | Stream open from match row | P2 | `dashboard/betting-dashboard-with-rail.tsx`, `event-row.tsx` | `match-listing-*`, integration |
-| 3 | Sport icon home | P3 | `ui/sidebar-sport-icon.tsx` | `left-sidebar-*`, reference compare if P8 sidebar |
+| 3 | Sport icon home | P3 | `ui/sidebar-sport-icon.tsx` | `nav-sidebar-*`, reference compare if P8 sidebar |
 | 4 | `TeamFlagIcon` in `ui/`; `compact-match-card` stays shared UI | P3 | `ui/team-flag-icon.tsx` | `match-listing-*`, toolbar specs |
 | 5 | Shell default main vs route-only main | required `mainContent` | `sportbook-shell.tsx`, `(betting)/layout.tsx` | integration |
 

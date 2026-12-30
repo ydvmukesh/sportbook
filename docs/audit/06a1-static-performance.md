@@ -81,7 +81,7 @@ Reuse: Step 02 §6 client-boundary inventory, ARCH-002, ARCH-003, ARCH-020. Fact
 |---|---|---|---|
 | `components/bet-slip/bet-slip-panel.tsx` | 838 | 42,486 | Largest client module; many states, timers, tooltips (11 `SbTooltip` sites). |
 | `components/dashboard/event-markets-drawer.tsx` | 721 | 24,365 | Conditionally mounted but statically imported (PERF-012). |
-| `components/layout/left-sidebar-sports-menu-header.tsx` | 545 | 20,399 | Statically imports `SbCalendar` → `react-day-picker`. |
+| `components/layout/sports-menu-header.tsx` | 545 | 20,399 | Statically imports `SbCalendar` → `react-day-picker`. |
 | `components/dashboard/championship-group.tsx` | 384 | 14,005 | Per-group scroll listener (PERF-008). |
 | `components/dashboard/event-row.tsx` | 306 | 13,291 | Imports the markets drawer. |
 | `components/ui/sb-scroll-select.tsx` | 470 | 13,193 | Listeners only while open (suitable). |
@@ -92,7 +92,7 @@ Source bytes only; no bundle sizes are claimed (no build evidence — see §11).
 
 | Data | Source bytes | Path to client | Note |
 |---|---|---|---|
-| `sports-menu.json` | 52,582 pretty / 30,503 compact; 88 nodes with `id`+`labelKey`; sections `railShortcuts`(9) `top`(5) `categoriesAz`(5) `play1x`(5) `additionalSections`(4) | `getHomePageData` → `SportbookShell` → `menu={sportsMenu}` to `"use client"` `SportsSidebar` / `LeftSidebarSportsTree` / `LeftSidebarCollapsedRail`; `railShortcuts` to `MobileIconRail` | Props to Client Components are serialized into the RSC payload. Pretty-print whitespace is irrelevant to the bundled/serialized form. Wire size **UNVERIFIED**. |
+| `sports-menu.json` | 52,582 pretty / 30,503 compact; 88 nodes with `id`+`labelKey`; sections `railShortcuts`(9) `top`(5) `categoriesAz`(5) `play1x`(5) `additionalSections`(4) | `getHomePageData` → `SportbookShell` → `menu={sportsMenu}` to `"use client"` `SportsSidebar` / `SportsTree` / `NavSidebarCollapsedRail`; `railShortcuts` to `MobileIconRail` | Props to Client Components are serialized into the RSC payload. Pretty-print whitespace is irrelevant to the bundled/serialized form. Wire size **UNVERIFIED**. |
 | `src/messages/en.json` | 26,597 | `src/lib/i18n.ts` imports it and builds a flattened catalog at module load; `t()` is imported by Client Components (e.g. `odds-cell.tsx`, `hero-carousel.tsx`) | Whole catalog is reachable from client chunks, once per bundle. |
 | `sports-menu-live-meta.json` / `registration-currencies.json` / `registration-countries.json` | 44 / 188 / 1,124 | Direct imports in four client modules (ARCH-002) | Negligible size; performance impact **none material**. |
 | `dashboard-feed.json` | 15,737 | Server repository → props (9 championships, 12 events, 69 nodes with `odds`) | Small at mock scale. |
@@ -105,7 +105,7 @@ Duplicate data: the home feed set is also loaded by `/en/live/[matchId]` (ARCH-0
 | Candidate | Evidence | Status |
 |---|---|---|
 | `EventMarketsDrawer` | Statically imported by `event-row.tsx:21`; mounted only when `showAllMarkets` (`:235–237`) or sub-game expanded (`:298`). Contains `CORE_MARKETS`/`QUICK_EVENTS_MARKETS`/`STATS_MARKETS` constants (DATA-004). | OPTIONAL IMPROVEMENT, needs build evidence (PERF-012) |
-| `SbCalendar` / `react-day-picker` | Static import `left-sidebar-sports-menu-header.tsx:15`; rendered only inside a portal when `activeField` is set (`:447–460`). | OPTIONAL IMPROVEMENT (PERF-012) |
+| `SbCalendar` / `react-day-picker` | Static import `sports-menu-header.tsx:15`; rendered only inside a portal when `activeField` is set (`:447–460`). | OPTIONAL IMPROVEMENT (PERF-012) |
 | `BaselineOddsPanel`, `ClearBetSlipDialog` | Conditional panels in the bet slip. | Small; no recommendation without chunk evidence |
 | `next/dynamic` / `React.lazy` | **None** in `src/` | Fact |
 
@@ -122,7 +122,7 @@ Reuse: ARCH-008 (collapse sync), ARCH-009, ARCH-012, ARCH-013. Static risks are 
 | `BetSlipPanel` | 15 `useState` (12 committed + 3 P8.34 baseline states — committed count inferred from the +3 diff); render-phase derived-state pattern (`:120–134`) is the documented React pattern; 320 ms timeout with cleanup (`:137–143`); `toFixed` math in render (`:149`). | SUITABLE; scale concern only |
 | Dashboard lists | `BettingDashboard` sorts championships (`betting-dashboard.tsx:25`) and `ChampionshipGroup` sorts events (`championship-group.tsx:206`) only when pins exist; N = 9 / 12 at mock scale. `FilteredBettingDashboard` uses `useMemo`. | SUITABLE; no `memo`/virtualization justified |
 | Keys | Mapped lists use stable ids (`championship`/`event`/`sub.id`/hero `id`). | SUITABLE |
-| Sports menu tree | 88 nodes, client component; per-row `SbTooltip` (`left-sidebar-sports-tree.tsx:140`). | MEASUREMENT REQUIRED for DOM/Fiber count |
+| Sports menu tree | 88 nodes, client component; per-row `SbTooltip` (`sports-tree.tsx:140`). | MEASUREMENT REQUIRED for DOM/Fiber count |
 | Markets drawer | `filterGroups` copies/filters/sorts per render (`:414–431`); drawer state seeded via **four** `readPersistedDrawerState()` calls (`:362–372`, each reads `localStorage`) and a mount-time `localStorage.setItem` effect (`:375–386`). Drawer is conditional. | POTENTIAL, low (PERF-012) |
 | Carousels | `HeroCarousel` 8 s `setInterval` (skipped under reduced motion), re-renders only the carousel. Top-games carousel stepper is local state. | SUITABLE |
 | Sidebar collapse | State → DOM-attribute sync via effects (ARCH-008); `useLgAutoCollapse` matchMedia (1024–1279). | MEASUREMENT REQUIRED (sync cost, layout) |
@@ -135,7 +135,7 @@ Reuse: ARCH-008 (collapse sync), ARCH-009, ARCH-012, ARCH-013. Static risks are 
 | `championship-group.tsx:136–145` | `window` `scroll` (passive) + `resize` | **Always, once per group** | `getComputedStyle` + `getBoundingClientRect` per event, `setIsStuck` (bails out if unchanged) | yes | PERF-008 |
 | `championship-group.tsx:147–176` | `mousedown`/`keydown`/`scroll`(capture)/`resize` | only while a market dropdown is open | no | yes | SUITABLE |
 | `betting-panel-collapsed-edge.tsx:50–57` | `resize` + `scroll` (**capture**) | while the collapsed edge is rendered (`betting-panel.tsx:102`) | `getBoundingClientRect` + `setSlipTopPx` | yes | PERF-009 |
-| `left-sidebar-sports-menu-header.tsx:154–212,214–242` | `resize`/`scroll`(capture), `pointerdown`/`keydown` | only while `open` | `getBoundingClientRect` | yes | SUITABLE |
+| `sports-menu-header.tsx:154–212,214–242` | `resize`/`scroll`(capture), `pointerdown`/`keydown` | only while `open` | `getBoundingClientRect` | yes | SUITABLE |
 | `sb-scroll-select.tsx:229–265` | `resize`/`scroll`, scroll parents, `mousedown` | only while open | via `measureListPanel` | yes | SUITABLE |
 | `site-chrome.tsx:26–27` | `ResizeObserver` → `--site-header-actual-height` | always | observer-driven | yes | SUITABLE (var feeds sticky sidebar `max-height`, `tokens.css:160`) |
 | `use-lg-auto-collapse.ts:12–19` | `matchMedia` change | always | no | yes | SUITABLE |
@@ -295,10 +295,10 @@ Reuse: Step 03 (tokens) is **not** repeated. Only meaningful performance items b
 | `SmoothCollapse` | `components/ui/smooth-collapse.tsx:26` | `transition-[grid-template-rows,opacity]` 300 ms | PERF-013 |
 | Popover keyframes (working tree only) | `sb-popover-enter/exit`, `globals.css:189–212` | `opacity` + `transform` | SUITABLE |
 | Loading dots | `sb-loading-dot-wave` | `transform` + `opacity` | SUITABLE |
-| Skeletons | `animate-pulse motion-reduce:animate-none` (`betting-panel-skeleton.tsx:7`, `left-sidebar-skeleton.tsx:7`) | opacity | SUITABLE |
+| Skeletons | `animate-pulse motion-reduce:animate-none` (`betting-panel-skeleton.tsx:7`, `sports-nav-skeleton.tsx:7`) | opacity | SUITABLE |
 | Reduced motion | `globals.css` global `@media (prefers-reduced-motion: reduce)` forcing `animation-duration/transition-duration: 0.01ms !important` (`globals.css:308–315`) | disables all motion | SUITABLE (blunt but effective) |
 | `backdrop-filter` / `blur-*` | **none** found in `src/` | — | SUITABLE |
-| Box-shadows | static on cards/tooltips (`left-sidebar-deck.tsx:68`, `sports-sidebar.tsx:109`, `betting-panel-collapsed-edge.tsx:139,183`); sticky champ header shadow toggled by `isStuck` (`championship-group.tsx:225`) | paint cost only; static | SUITABLE, MEASUREMENT REQUIRED only if paint profiling flags it |
+| Box-shadows | static on cards/tooltips (`sports-nav-deck.tsx:68`, `sports-sidebar.tsx:109`, `betting-panel-collapsed-edge.tsx:139,183`); sticky champ header shadow toggled by `isStuck` (`championship-group.tsx:225`) | paint cost only; static | SUITABLE, MEASUREMENT REQUIRED only if paint profiling flags it |
 | Gradients | hero slide gradients + `after:` brand sheen (`hero-banner.tsx`), `game-cards-strip.tsx` | single large painted surface (248 px band) | SUITABLE |
 | CSS size | `globals.css` 10,901 B / 318 lines; `tokens.css` 8,913 B; `primitives.css` 3,366 B. `reference-palette.css` (53,701 B) is **not imported** (`globals.css:2` is commented out) | Tailwind v4 generates utilities on demand; compiled CSS size **UNVERIFIED** | SUITABLE; measure in §11 |
 | Runtime style recalculation | `SiteChrome` ResizeObserver writes `--site-header-actual-height`; `--sidebar-max-height` and `--sticky-sidebar-top` depend on it | recalcs only when header height changes | SUITABLE |
@@ -374,7 +374,7 @@ Format: **Class** · locations · current implementation · evidence · impact �
 
 ### PERF-001 — `priority` hero image is not in the initial render — **CONFIRMED INEFFICIENCY**
 
-- **Location:** `src/components/promo/hero-banner.tsx:31–38`; `src/components/promo/hero-carousel.tsx:22,38`; `src/data/en/home-hero.json` (`heroes[0]` has no `imageSrc`, `heroes[1].imageSrc` = Serie A WebP).
+- **Location:** `src/components/home/hero-banner.tsx:31–38`; `src/components/home/hero-carousel.tsx:22,38`; `src/data/en/home-hero.json` (`heroes[0]` has no `imageSrc`, `heroes[1].imageSrc` = Serie A WebP).
 - **Current implementation:** `HeroCarousel` starts at `index = 0` and renders only `heroes[index]`. `priority` is set on the WebP slide, which is `heroes[1]`.
 - **Evidence:** static (data + component). `next/image` `priority` emits a preload only when the component renders; slide 1 mounts only after the 8 s interval (`hero-carousel.tsx:27–34`, skipped under reduced motion) or a nav/dot click.
 - **Impact:** no preload for the 73,832 B WebP; first display of slide 1 requires a fetch at slide-change time (possible blank/late paint) — **unmeasured**. `priority` currently has no initial-render effect, and the initial LCP element is probably the slide-0 text/gradient (UNVERIFIED).
@@ -408,7 +408,7 @@ Format: **Class** · locations · current implementation · evidence · impact �
 
 ### PERF-006 — Sports-menu data serialized into a Client Component prop — **MEASUREMENT REQUIRED**
 
-- `sports-menu.json` (30,503 B compact, 88 labelled nodes) → `sportbook-shell.tsx:72–75` → client `SportsSidebar`/`LeftSidebarSportsTree`/`LeftSidebarCollapsedRail`; also built for the live route (ARCH-003).
+- `sports-menu.json` (30,503 B compact, 88 labelled nodes) → `sportbook-shell.tsx:72–75` → client `SportsSidebar`/`SportsTree`/`NavSidebarCollapsedRail`; also built for the live route (ARCH-003).
 - **Evidence:** static boundary; wire/gzip size, HTML vs RSC duplication UNVERIFIED.
 - **Impact:** RSC payload growth proportional to menu size on both routes.
 - **Action:** measure M2/M3; only then consider server-rendering static tree parts or splitting data (ties to ARCH-002/DATA items). **Specialist:** Next RSC. **Risk:** medium (collapse/expand client state tied to tree).
@@ -449,7 +449,7 @@ Format: **Class** · locations · current implementation · evidence · impact �
 ### PERF-012 — Eagerly imported, conditionally rendered features — **OPTIONAL IMPROVEMENT**
 
 - (a) `EventMarketsDrawer` (721 lines): static import `event-row.tsx:21`; conditional mount `:235–237`, `:298`. On mount: four `readPersistedDrawerState()` calls (`event-markets-drawer.tsx:362–372`, each reads/parses `localStorage`) and a write effect (`:375–386`).
-- (b) `SbCalendar` / `react-day-picker`: static import `left-sidebar-sports-menu-header.tsx:15`; rendered in a portal only when a date field is active (`:447–460`).
+- (b) `SbCalendar` / `react-day-picker`: static import `sports-menu-header.tsx:15`; rendered in a portal only when a date field is active (`:447–460`).
 - **Evidence:** static; no chunk-size data. Conditional mount is SUITABLE; eager import is the open question.
 - **Action:** after M1/M2 show meaningful chunk weight, consider `next/dynamic`/`React.lazy` for (a) and (b), and a single lazy-initialized state read for (a). **Specialist:** Next bundling. **Risk:** low–medium (late-loaded drawer could flash; keep reserved height).
 
@@ -530,7 +530,7 @@ Format: **Class** · locations · current implementation · evidence · impact �
 | Data-file sizes, feed counts, sports-menu node count | Node over `src/data/en/*.json` | §3.2 |
 | `next/image` SVG handling | `node_modules/next/dist/shared/lib/get-img-props.js:247` | §6.1 |
 | Tabler in `optimizePackageImports` | `node_modules/next/dist/server/config.js:1085` | §9 |
-| Source reads | `hero-banner`, `hero-carousel`, `home-hero.json`, `odds-cell`, `bet-slip-provider`, `bet-slip-panel`, `championship-group`, `betting-panel-collapsed-edge`, `sb-scroll-select`, `left-sidebar-sports-menu-header`, `sb-tooltip`, `event-markets-drawer`, `sidebar-sport-icon`, `team-flag-icon`, `globals.css`, `layout.tsx`, `next.config.ts`, `package.json` | §3–§10 |
+| Source reads | `hero-banner`, `hero-carousel`, `home-hero.json`, `odds-cell`, `bet-slip-provider`, `bet-slip-panel`, `championship-group`, `betting-panel-collapsed-edge`, `sb-scroll-select`, `nav-sidebar-sports-menu-header`, `sb-tooltip`, `event-markets-drawer`, `sidebar-sport-icon`, `team-flag-icon`, `globals.css`, `layout.tsx`, `next.config.ts`, `package.json` | §3–§10 |
 | Prior audits | `docs/audit/01`–`05` (ARCH-002/003/008/009/012/013/020, DATA-004/005) | referenced, not repeated |
 
 ### Limitations

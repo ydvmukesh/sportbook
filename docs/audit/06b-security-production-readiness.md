@@ -59,9 +59,9 @@ Recorded at execution start. User working-tree edits were preserved and not modi
 | Latest commit subject | `add comprehensive project audit and architecture reports (Steps 01-06)` |
 | Step 06A.2 snapshot | `54a1ae5c29f297732640e9c3afb5eefd082329d8` plus an uncommitted tree |
 | Difference since 06A.2 | HEAD moved from `54a1ae5` to `c63a85d`. Audit reports from Steps 01–06A.2 are now tracked under `docs/audit/`. |
-| Working tree at execution start | Modified: `src/components/layout/left-sidebar-shell.tsx`, `left-sidebar-sports-tree.tsx`, `sidebar-sport-icon.tsx` |
+| Working tree at execution start | Modified: `src/components/layout/shell/nav-sidebar-shell.tsx`, `sports-tree.tsx`, `sidebar-sport-icon.tsx` |
 | Diff stat vs `c63a85d` at start | 3 files, 18 insertions, 47 deletions |
-| Working tree at report close | Same three files, plus `src/components/layout/left-sidebar-live-menu-header.tsx`. Diff stat: 4 files, 20 insertions, 49 deletions. Concurrent user edit; not made by this audit. |
+| Working tree at report close | Same three files, plus `src/components/layout/sports-nav/live-menu-header.tsx`. Diff stat: 4 files, 20 insertions, 49 deletions. Concurrent user edit; not made by this audit. |
 | `.env*` files present | none |
 | `.env*` tracked | none (`git ls-files` returned only `package-lock.json` for the env/lock query) |
 
@@ -71,10 +71,10 @@ These edits are concurrent user work. They are recorded so this audit is not mis
 
 | Path | Observed change |
 |---|---|
-| `left-sidebar-shell.tsx` | Adds `text-text-primary` on `data-region="left-sidebar-body"` |
+| `nav-sidebar-shell.tsx` | Adds `text-text-primary` on `data-region="nav-sidebar-body"` |
 | `sidebar-sport-icon.tsx` | Removes `text-nav-mid` from the player icon |
-| `left-sidebar-sports-tree.tsx` | Section-header class split; sport-row label/icon tone simplified. `href={link.href}` on sub-links is unchanged. |
-| `left-sidebar-live-menu-header.tsx` | Appeared after execution start. Collapse-all icon class `h-4 w-4` → `size-4.5` and stroke `1.75` → `2`; header action gap `gap-1.5` → `gap-1`. Visual only. |
+| `sports-tree.tsx` | Section-header class split; sport-row label/icon tone simplified. `href={link.href}` on sub-links is unchanged. |
+| `live-menu-header.tsx` | Appeared after execution start. Collapse-all icon class `h-4 w-4` → `size-4.5` and stroke `1.75` → `2`; header action gap `gap-1.5` → `gap-1`. Visual only. |
 
 ### In scope
 
@@ -203,11 +203,11 @@ Current JSON under `src/data/en/` contains no `http://`, `https://`, or `javascr
 
 | Surface | Source of URL | Current behavior | Future untrusted-data note |
 |---|---|---|---|
-| Hero image | `home-hero.json` `imageSrc` → [`hero-banner.tsx`](../../src/components/promo/hero-banner.tsx) line 32 `next/image` | Local `/assets/...` path | Remote `src` would need `images` config and an allowlist. `next.config.ts` has no `images.remotePatterns`. |
+| Hero image | `home-hero.json` `imageSrc` → [`hero-banner.tsx`](../../src/components/home/hero-banner.tsx) line 32 `next/image` | Local `/assets/...` path | Remote `src` would need `images` config and an allowlist. `next.config.ts` has no `images.remotePatterns`. |
 | Mobile-app download | [`betting-panel-mobile-app.json`](../../src/data/en/betting-panel-mobile-app.json) `downloadHref` `/download/apk` and `/download/ios` | Anchors set `href` and `onClick` `preventDefault` ([`mobile-app-widget.tsx`](../../src/components/layout/betting-panel/mobile-app-widget.tsx) lines 116–136) | Mock only. A later real download URL must be allowlisted. |
 | Stream title link | `stream.href` from event row, built as `eventHref` | [`stream-widget.tsx`](../../src/components/layout/betting-panel/stream-widget.tsx) lines 38–39 set `href` and `preventDefault` | `eventHref` is composed from locale, championship id, and slug ([`event-row.tsx`](../../src/components/dashboard/event-row.tsx) lines 73–77). |
-| Sports sub-links | `link.href` from `SportMenuSubLink` | [`left-sidebar-sports-tree.tsx`](../../src/components/layout/left-sidebar-sports-tree.tsx) line 180 `<a href={link.href}>`. Current `sports-menu.json` has no `subLinks` / `href` fields. | If menu JSON later carries hrefs from an API, those hrefs need a same-origin or allowlist check. |
-| Top competitions | `item.href ?? `#champ-${item.id}`` | [`left-sidebar-deck.tsx`](../../src/components/layout/left-sidebar-deck.tsx) line 153. Current `top-competitions.json` has no `href`. | Same future href concern. |
+| Sports sub-links | `link.href` from `SportMenuSubLink` | [`sports-tree.tsx`](../../src/components/layout/sports-nav/sports-tree.tsx) line 180 `<a href={link.href}>`. Current `sports-menu.json` has no `subLinks` / `href` fields. | If menu JSON later carries hrefs from an API, those hrefs need a same-origin or allowlist check. |
+| Top competitions | `item.href ?? `#champ-${item.id}`` | [`sports-nav-deck.tsx`](../../src/components/layout/sports-nav/sports-nav-deck.tsx) line 153. Current `top-competitions.json` has no `href`. | Same future href concern. |
 | Hardcoded in-app hrefs | Toolbar, bottom actions, live cards | Paths such as `/`, `/en/live/${match.id}`, `/en/statistic` | Current values are application-owned. |
 | Registration legal links | Hardcoded `href="#"` | [`registration-widget.tsx`](../../src/components/registration/registration-widget.tsx) lines 114–119 | Placeholder mock links. |
 | `SbButton` href | Caller-supplied | Passes `href` through; adds `noopener noreferrer` only for `_blank` | No current `_blank` call sites found. |
@@ -402,7 +402,7 @@ Live page wraps content in `<Suspense fallback={null}>` ([`page.tsx`](../../src/
 
 ### 9.2 Existing empty and error UI
 
-[`SportsSidebar`](../../src/components/layout/sports-sidebar.tsx) and [`BettingPanel`](../../src/components/layout/betting-panel/betting-panel.tsx) accept `state` of `loaded | loading | empty | error` and can show `common.error.loadFailed`. Current routes call `getHomePageData("en")` and do not pass `sidebarState` or rail `state`. Step 04B marked sidebar loading/error skeletons **BLOCKED** because current routes never expose `sidebarState`. Step 05 recorded the same unreachable UI. Reused, not remeasured.
+[`SportsSidebar`](../../src/components/layout/sports-nav/sports-sidebar.tsx) and [`BettingPanel`](../../src/components/layout/betting-panel/betting-panel.tsx) accept `state` of `loaded | loading | empty | error` and can show `common.error.loadFailed`. Current routes call `getHomePageData("en")` and do not pass `sidebarState` or rail `state`. Step 04B marked sidebar loading/error skeletons **BLOCKED** because current routes never expose `sidebarState`. Step 05 recorded the same unreachable UI. Reused, not remeasured.
 
 Bet-slip empty copy exists for an empty selection list. That is a product empty state, not a load-failure boundary.
 
@@ -433,7 +433,7 @@ No `console.*` calls were found in `src/`. There is no application error reporte
 |---|---|
 | Step 06A.2 production build | `npm run build` exit 0; `next start` served `/` and `/en/live/ind-sl-odi-2` as HTTP 200. Build id `uqlh9eStGA7qP92hLCtsk`. |
 | Source drift after that build | Step 06A.2 section 11: working tree changed after the build. Measurements apply only to that build’s source hash. |
-| Current HEAD | `c63a85d`, newer than the 06A.2 commit `54a1ae5`. Current working tree also has the sidebar diffs in section 2, including the later `left-sidebar-live-menu-header.tsx` edit. |
+| Current HEAD | `c63a85d`, newer than the 06A.2 commit `54a1ae5`. Current working tree also has the sidebar diffs in section 2, including the later `live-menu-header.tsx` edit. |
 | Current-tree production build | **Not run in this step.** Historical 06A.2 success does not prove the current tree builds. |
 | CI | Builds and runs Playwright e2e on push/PR to `main`/`master`. |
 | Local quality scripts | `lint`, `typecheck`, `check:css-vars`, `check`, `verify` exist and are not in the workflow. |
@@ -644,7 +644,7 @@ Finding IDs start at `SEC-001`. No unsupported severity ratings are assigned. Pr
 ### SEC-012 — Feed URLs and image sources are not allowlisted
 
 - **Classification:** POTENTIAL RISK
-- **File/line:** [`hero-banner.tsx`](../../src/components/promo/hero-banner.tsx) line 32; [`left-sidebar-sports-tree.tsx`](../../src/components/layout/left-sidebar-sports-tree.tsx) line 180; [`left-sidebar-deck.tsx`](../../src/components/layout/left-sidebar-deck.tsx) line 153; [`mobile-app-widget.tsx`](../../src/components/layout/betting-panel/mobile-app-widget.tsx) lines 116–132
+- **File/line:** [`hero-banner.tsx`](../../src/components/home/hero-banner.tsx) line 32; [`sports-tree.tsx`](../../src/components/layout/sports-nav/sports-tree.tsx) line 180; [`sports-nav-deck.tsx`](../../src/components/layout/sports-nav/sports-nav-deck.tsx) line 153; [`mobile-app-widget.tsx`](../../src/components/layout/betting-panel/mobile-app-widget.tsx) lines 116–132
 - **Observed implementation:** Components bind `href` / `src` from data. Current `src/data/en/` JSON has no absolute URLs. Download and stream clicks `preventDefault`. `sports-menu.json` currently has no `href` fields.
 - **Intended control:** Untrusted URLs should be limited to expected schemes and hosts before they reach `href` or `next/image`.
 - **Current impact:** Low while feeds remain local project JSON.
@@ -742,7 +742,7 @@ Finding IDs start at `SEC-001`. No unsupported severity ratings are assigned. Pr
 ### SEC-019 — Sidebar and rail error UI is unreachable on current routes
 
 - **Classification:** MAINTAINABILITY CONCERN
-- **File/line:** [`sports-sidebar.tsx`](../../src/components/layout/sports-sidebar.tsx) lines 36–38 and 60–78; [`betting-panel.tsx`](../../src/components/layout/betting-panel/betting-panel.tsx) lines 31–44 and 85–99; [`page.tsx`](../../src/app/page.tsx) lines 4–6
+- **File/line:** [`sports-sidebar.tsx`](../../src/components/layout/sports-nav/sports-sidebar.tsx) lines 36–38 and 60–78; [`betting-panel.tsx`](../../src/components/layout/betting-panel/betting-panel.tsx) lines 31–44 and 85–99; [`page.tsx`](../../src/app/page.tsx) lines 4–6
 - **Observed implementation:** Empty/error UI exists. Current pages do not pass `state`. Step 04B B04-10 **BLOCKED**. Step 05 recorded the same.
 - **Intended control:** Load failure should be able to reach the existing error UI, or the unused path should stay documented as mock-only.
 - **Current impact:** Users never see those error branches on current mock routes.
@@ -980,7 +980,7 @@ Do not restore older intake chrome, add a persistence framework, or choose an au
 5. Advisory status of locked dependencies is **UNVERIFIED**.
 6. Runtime storage throws, malformed coupon restore, and CI workflow execution were not reproduced in this step.
 7. Secret values were not present to review; none were printed.
-8. User sidebar edits were preserved and not treated as security-control changes. A fourth file, `left-sidebar-live-menu-header.tsx`, appeared after execution start and is recorded in section 2.
+8. User sidebar edits were preserved and not treated as security-control changes. A fourth file, `live-menu-header.tsx`, appeared after execution start and is recorded in section 2.
 9. This report does not claim visual acceptance or production acceptance.
 
 This step wrote only [`docs/audit/06b-security-production-readiness.md`](06b-security-production-readiness.md).

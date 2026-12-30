@@ -1,4 +1,4 @@
-import { HomeHeroSkeleton } from "@/components/promo/home-hero-skeleton";
+import { HomeHeroSkeleton } from "@/components/home/home-hero-skeleton";
 import { t } from "@/lib/i18n";
 import { DEFAULT_LOCALE } from "@/lib/locale";
 import type { Locale } from "@/types/sportbook";

@@ -175,7 +175,7 @@ test.describe("FOUNDATION-01 representative UI", () => {
   }) => {
     await page.goto("/");
 
-    const favorites = page.locator('[data-region="left-sidebar-favorites"]');
+    const favorites = page.locator('[data-region="nav-sidebar-favorites"]');
     await favorites.getByRole("button", { name: "Maximize" }).click();
     await expect(
       favorites.getByText(/to add the game to Favorites/i),

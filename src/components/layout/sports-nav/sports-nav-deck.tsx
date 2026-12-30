@@ -19,7 +19,7 @@ import type {
   TopGamesFeed,
 } from "@/types/sportbook";
 
-type LeftSidebarDeckProps = {
+type SportsNavDeckProps = {
   locale: Locale;
   favoriteMatchesResource: ResourceState<FavoriteMatchesFeed>;
   recommendedResource: ResourceState<RecommendedFeed>;
@@ -37,14 +37,14 @@ const COMPETITION_FLAG: Record<string, string> = {
   us: "🇺🇸",
 };
 
-/** Consolidated left-sidebar accordion deck (Favorites, Recommended, Top competitions, Top Games). */
+/** Consolidated nav-sidebar accordion deck (Favorites, Recommended, Top competitions, Top Games). */
 export function SportsNavDeck({
   locale,
   favoriteMatchesResource,
   recommendedResource,
   topCompetitions,
   topGames,
-}: LeftSidebarDeckProps) {
+}: SportsNavDeckProps) {
   const slideCount = topGames.slides.length;
   const [slideIndex, setSlideIndex] = useState(0);
   const safeIndex = slideCount === 0 ? 0 : Math.min(slideIndex, slideCount - 1);
@@ -63,11 +63,11 @@ export function SportsNavDeck({
   return (
     <div
       className="flex flex-col gap-0.25"
-      data-region="left-sidebar-deck-stack"
+      data-region="nav-sidebar-deck-stack"
     >
       <SportsNavDeckSection
         locale={locale}
-        region="left-sidebar-favorites"
+        region="nav-sidebar-favorites"
         titleMessageKey="sidebar.normal.favoriteMatches"
         icon={<IconStar className="size-4.5 shrink-0" stroke={1.75} aria-hidden />}
       >
@@ -79,7 +79,7 @@ export function SportsNavDeck({
 
       <SportsNavDeckSection
         locale={locale}
-        region="left-sidebar-recommended"
+        region="nav-sidebar-recommended"
         titleMessageKey="sidebar.normal.recommended"
         icon={<IconThumbUp className="size-4.5 shrink-0" stroke={1.75} aria-hidden />}
       >
@@ -91,7 +91,7 @@ export function SportsNavDeck({
 
       <SportsNavDeckSection
         locale={locale}
-        region="left-sidebar-top-competitions"
+        region="nav-sidebar-top-competitions"
         titleMessageKey="sidebar.normal.topCompetitions"
         icon={<IconTrophy className="size-4.5 shrink-0" stroke={1.75} aria-hidden />}
       >
@@ -133,7 +133,7 @@ export function SportsNavDeck({
 
       <SportsNavDeckSection
         locale={locale}
-        region="left-sidebar-top-games"
+        region="nav-sidebar-top-games"
         titleMessageKey="sidebar.normal.topGames"
         icon={<IconAward className="size-4.5 shrink-0" stroke={1.75} aria-hidden />}
         trailing={
@@ -146,7 +146,7 @@ export function SportsNavDeck({
             variant="onNav"
             prevTooltipAlign="end"
             className="px-1"
-            data-region="left-sidebar-top-games-stepper"
+            data-region="nav-sidebar-top-games-stepper"
           />
         }
         defaultExpanded

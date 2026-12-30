@@ -678,9 +678,9 @@ No direct component references to palette names; semantics and Tailwind utilitie
 | `test:token-baseline` | **1/1 pass** |
 | `theme-001-component-coverage` desktop | **pass** |
 | `theme-001-probe` | **pass** |
-| `reference-compare` left-sidebar crop | **pass** |
+| `reference-compare` nav-sidebar crop | **pass** |
 | `reference-compare` P5.7 champ band | **fail** ceiling (pre-existing) |
-| `left-sidebar-container` | **fail** gap 8px (layout, not Batch A) |
+| `nav-sidebar-container` | **fail** gap 8px (layout, not Batch A) |
 
 **Result:** THEME-002 **IN_PROGRESS** (Batch **A** complete; B/C/D pending). Canonical completed count unchanged (**13**). Stopped.
 
@@ -822,7 +822,7 @@ No direct component references to palette names; semantics and Tailwind utilitie
 
 ### S-027 — 2026-12-21 — NEXT-003 remove unnecessary `"use client"`
 
-**Gate:** Re-verified ARCH-017 (`left-sidebar-skeleton`, `sb-loading-dots`, `smooth-collapse`) + heuristic scan; skipped NEXT-002 concurrent files.
+**Gate:** Re-verified ARCH-017 (`nav-sidebar-skeleton`, `sb-loading-dots`, `smooth-collapse`) + heuristic scan; skipped NEXT-002 concurrent files.
 
 **Change:** Removed redundant directive from `floating-support-button.tsx` only (Server Component composes `SbTooltip`; boundary stays on tooltip). **73 → 72** directives under `src/`.
 
@@ -844,7 +844,7 @@ No direct component references to palette names; semantics and Tailwind utilitie
 
 **Lint:** **3 → 0** warnings (baseline pre-edit).
 
-**Types:** `LiveMenuCoverage` + `SidebarSportsMenuMode` → `src/types/sportbook.ts`; `filter-dashboard.ts`, `sports-nav-provider.tsx`, `left-sidebar-sports-menu-tabs.tsx` use `import type` from types (ARCH-007).
+**Types:** `LiveMenuCoverage` + `SidebarSportsMenuMode` → `src/types/sportbook.ts`; `filter-dashboard.ts`, `sports-nav-provider.tsx`, `sports-menu-tabs.tsx` use `import type` from types (ARCH-007).
 
 **Dead code:** Removed `ExpressDayBundle` alias; removed unused `IconPlayerPlayFilled` import (`event-row.tsx`).
 
@@ -870,7 +870,7 @@ No direct component references to palette names; semantics and Tailwind utilitie
 
 **Removed client imports:** live-meta (2), registration countries/currencies (3). **New repos:** `sports-menu-live-meta`, `registration-reference`. **DATA-002:** `sportsEventsCount: 8424` in live-meta JSON.
 
-**Regression:** lint/typecheck/check:css-vars pass; `test:integration` pass; `test:layout` includes documented **3** betting-layout-grid baseline failures + parallel timeouts; `left-sidebar-sports-tabs` / one registration chrome spec failures **pre-existing** (strict Cricket / phone promo). Evidence: [evidence/fdata-001.json](evidence/fdata-001.json). Canonical completed **19**. Stopped.
+**Regression:** lint/typecheck/check:css-vars pass; `test:integration` pass; `test:layout` includes documented **3** betting-layout-grid baseline failures + parallel timeouts; `nav-sidebar-sports-tabs` / one registration chrome spec failures **pre-existing** (strict Cricket / phone promo). Evidence: [evidence/fdata-001.json](evidence/fdata-001.json). Canonical completed **19**. Stopped.
 
 ### S-031R — 2026-12-21 — FDATA-001 acceptance reconciliation
 

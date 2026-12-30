@@ -6,7 +6,7 @@ import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
 import { useId, useState, type ReactNode } from "react";
 
-type LeftSidebarDeckSectionProps = {
+type SportsNavDeckSectionProps = {
   locale: Locale;
   /** `data-region` value for e2e / debugging */
   region: string;
@@ -40,7 +40,7 @@ export function SportsNavDeckSection({
   defaultExpanded = false,
   collapsible = true,
   stacked = false,
-}: LeftSidebarDeckSectionProps) {
+}: SportsNavDeckSectionProps) {
   const panelId = useId();
   const [expanded, setExpanded] = useState(defaultExpanded);
   const isExpanded = collapsible ? expanded : true;

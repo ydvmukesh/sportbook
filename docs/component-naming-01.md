@@ -17,14 +17,14 @@ Assessment: Cursor plan `COMPONENT-NAMING-01 Assessment` (2026-12-22). **This fi
 |----|----------|
 | NAME-004 / coupon | **Keep** `data-ui="coupon-save-load"` and `sportbook:coupon:v1`; UI copy remains **bet slip**. Documented in §15 glossary. |
 | Match vs Event | **Keep** dual vocabulary; document only — no `SportEvent` / `EventRow` renames in mock phase. |
-| NAME-001 | **Keep** `SportsSidebar` (optional rename to `LeftSidebar` deferred). |
-| Domain folders & symbols (2026-12-30) | **Completed** domain-based rename across `src/components/layout/{shell,sports-nav,betting-panel,mobile}/` (`LeftSidebar*` → `NavSidebar*` / `SportsNav*`, `BettingPanel*` → `BettingPanel*` / domain widgets), preserving `data-ui` / `data-region` DOM attributes for Playwright stability. |
+| NAME-001 | **Keep** `SportsSidebar` (optional rename to `NavSidebar` deferred). |
+| Domain folders & symbols (2026-12-30) | **Completed** domain-based rename across `src/components/layout/{shell,sports-nav,betting-panel,mobile}/` (`NavSidebar*` → `NavSidebar*` / `SportsNav*`, `BettingPanel*` → `BettingPanel*` / domain widgets), preserving `data-ui` / `data-region` DOM attributes for Playwright stability. |
 
 ## FINDINGS backlog (not implemented)
 
 | ID | Note |
 |----|------|
-| NAME-001 | `SportsSidebar` → optional `LeftSidebar` |
+| NAME-001 | `SportsSidebar` → optional `NavSidebar` |
 | NAME-004 | Selector migration to `bet-slip-save-load` only with SP-13 + intake manifest |
 | NAME-007 | `SectionStatus` — intentional shared primitive |
 | NAME-010 | `ExpressDayPanel` type + component homonym — **INTENTIONAL_EXCEPTION** |

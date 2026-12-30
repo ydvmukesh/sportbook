@@ -79,9 +79,9 @@ Legend: **SUITABLE** | **PARTIAL** | **RISK** | **BLOCKED** (mock) | **N/A**
 | **ClearBetSlipDialog** | `role="dialog"` `aria-modal` labeled/described | Escape closes; focus → confirm | Buttons use SbButton outline | Overlay buttons dismiss | **PARTIAL** — no trap | `clear-bet-slip-dialog.tsx` 37–132 |
 | **Mobile Sheet** | `role="dialog"` `aria-modal` | Tab wrap + Escape | Close button focused on open | Focus restore on unmount | **SUITABLE** | `mobile-sheet.tsx` 16–100 |
 | **HeroCarousel** | `section` + `aria-label`; prev/next; dots as `tab` | Buttons operable | Nav outline | Autoplay 8s; reduced motion skips timer | **PARTIAL** — no pause, tiny dots | `hero-carousel.tsx` 26–89 |
-| **LeftSidebarCollapse** | `button`; `aria-expanded`; `aria-label` | Click | `outline-text-on-nav` | **blur() on click** | **PARTIAL** | `left-sidebar-collapse-button.tsx` 52–65 |
+| **NavSidebarCollapse** | `button`; `aria-expanded`; `aria-label` | Click | `outline-text-on-nav` | **blur() on click** | **PARTIAL** | `nav-sidebar-collapse-button.tsx` 52–65 |
 | **OddsCell** | `button`; `aria-pressed`; `aria-label` | Click | `outline-accent-cta` | Trend via **color + triangle** (triangle `aria-hidden`) | **PARTIAL** | `odds-cell.tsx` 41–88 |
-| **Skeletons** | `role="status"` `aria-busy` | N/A | N/A | `motion-reduce:animate-none` | **SUITABLE** (routes rarely show — LAY-013) | `left-sidebar-skeleton.tsx` 15–21 |
+| **Skeletons** | `role="status"` `aria-busy` | N/A | N/A | `motion-reduce:animate-none` | **SUITABLE** (routes rarely show — LAY-013) | `sports-nav-skeleton.tsx` 15–21 |
 
 ---
 
@@ -133,7 +133,7 @@ Observed tab sequence start: Skip link → Collapse block → deck/sidebar tree 
 
 ### Widget-specific notes
 
-- **Time filter** (`left-sidebar-sports-menu-header.tsx` 228–236): Escape closes **calendar field first**, then menu — aligned with 04B narrative.
+- **Time filter** (`sports-menu-header.tsx` 228–236): Escape closes **calendar field first**, then menu — aligned with 04B narrative.
 - **SbScrollSelect**: no Escape handler in source (`sb-scroll-select.tsx` 252–266 listeners only `mousedown`).
 - **Championship dropdown** (`championship-group.tsx` 157–160): Escape clears `openDropdown`.
 
@@ -167,15 +167,15 @@ Observed tab sequence start: Skip link → Collapse block → deck/sidebar tree 
 
 ## 7. Sidebar and navigation UX
 
-Reuses **LAY-006** (lg auto-collapse `use-lg-auto-collapse.ts`), **P3.2** hover-peek + **focus-within** (`left-sidebar-shell.tsx` 23–57), **LAY-012** nested bet-slip scroll.
+Reuses **LAY-006** (lg auto-collapse `use-lg-auto-collapse.ts`), **P3.2** hover-peek + **focus-within** (`nav-sidebar-shell.tsx` 23–57), **LAY-012** nested bet-slip scroll.
 
 | Topic | Behaviour | A11y / UX note |
 |-------|-----------|----------------|
 | **Expanded sidebar** | `aside` `aria-label`; collapse `aria-expanded={!collapsed}` | **SUITABLE** |
 | **Collapsed @ lg** | 32px rail + hover/focus 254px overlay | Keyboard: **focus-within** exposes panel — **SUITABLE**; mouse-only peek without focus — expected |
-| **Deck accordions** | Title row `aria-expanded` + separate Maximize toggle (`LeftSidebarDeckSection`) | Two controls per row — **UX-001** clarity |
+| **Deck accordions** | Title row `aria-expanded` + separate Maximize toggle (`SportsNavDeckSection`) | Two controls per row — **UX-001** clarity |
 | **LIVE / SPORTS** | `SbSegmentedTabs` | **UX-002** — selected state not exposed beyond `aria-selected` on tabs |
-| **LIVE sub-filters** | All vs stream buttons; **no `aria-pressed`** (`left-sidebar-live-menu-header.tsx` 48–80) | **A11Y-021** |
+| **LIVE sub-filters** | All vs stream buttons; **no `aria-pressed`** (`live-menu-header.tsx` 48–80) | **A11Y-021** |
 | **Sports time filter** | Submenus open on **mouseEnter** (`onMouseEnter` → `setActiveGroupId`) | **UX-005** keyboard/touch gap |
 | **Sports tree** | Expand chevron `aria-expanded`/`aria-controls`; row select separate button | **SUITABLE** |
 | **Right rail collapsed** | Vertical strips; slip/my bets secondary strip **hover/focus-within only** (`betting-panel-collapsed-edge.tsx` 118–136) | **UX-004** touch alternative = expand rail |
@@ -447,7 +447,7 @@ Tablet registration: `MobileHeaderActions` uses `BottomSheet` @ `md` — structu
 
 ## 14. Existing implementations to preserve
 
-- **Skip link + focusable main** — [`skip-link.tsx`](../../src/components/a11y/skip-link.tsx), [`sportbook-shell.tsx`](../../src/components/layout/sportbook-shell.tsx) 82–86  
+- **Skip link + focusable main** — [`skip-link.tsx`](../../src/components/a11y/skip-link.tsx), [`sportbook-shell.tsx`](../../src/components/layout/shell/sportbook-shell.tsx) 82–86  
 - **SbButton** semantics, `noopener` on `_blank`, loading `aria-busy`  
 - **Odds cells** — descriptive `aria-label`, `aria-pressed`, tooltip with outcome name  
 - **Mobile `BottomSheet`** — focus on open, Tab wrap, focus restore  

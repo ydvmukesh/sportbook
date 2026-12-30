@@ -18,7 +18,7 @@ export function SportsNavSlotSkeleton({
   return (
     <aside
       data-layout-column="left"
-      data-ui="left-sidebar-slot-skeleton"
+      data-ui="nav-sidebar-slot-skeleton"
       className={cn(
         layoutColumnLeft,
         "min-h-0 shrink-0 self-stretch overflow-hidden md:w-44 md:max-w-44 lg:fixed lg:left-[var(--layout-page-gutter-desktop)] lg:top-[var(--sticky-sidebar-top)] lg:z-30 lg:max-h-[var(--sidebar-max-height)] lg:w-sidebar lg:max-w-none",
@@ -41,13 +41,13 @@ export function SportsNavSlotSkeleton({
 }
 
 /**
- * Expanded left-sidebar skeleton matching `SportsNavDeck` + `SportsMenuTabs`
+ * Expanded nav-sidebar skeleton matching `SportsNavDeck` + `SportsMenuTabs`
  * + `SportsTree` + `SportsMenuBottomActions` at 254px width.
  */
 export function SportsNavExpandedSkeleton({ locale }: { locale: Locale }) {
   return (
     <div
-      data-ui="left-sidebar-skeleton"
+      data-ui="nav-sidebar-skeleton"
       data-state="loading"
       role="status"
       aria-busy="true"
@@ -139,7 +139,7 @@ export function SportsNavExpandedSkeleton({ locale }: { locale: Locale }) {
 export function SportsNavCollapsedSkeleton({ locale }: { locale: Locale }) {
   return (
     <div
-      data-ui="left-sidebar-collapsed-skeleton"
+      data-ui="nav-sidebar-collapsed-skeleton"
       data-state="loading"
       role="status"
       aria-busy="true"
@@ -204,7 +204,7 @@ export function SportsNavStatusCard({
 
   return (
     <div
-      data-ui="left-sidebar-status"
+      data-ui="nav-sidebar-status"
       data-state={variant}
       role={variant === "error" ? "alert" : "status"}
       className="flex flex-col items-center gap-2 rounded-lg bg-sidebar-surface p-3 text-center text-sm text-text-primary"

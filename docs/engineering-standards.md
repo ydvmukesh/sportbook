@@ -42,7 +42,7 @@ Prefer explicit types on public props and service DTOs (`src/types/sportbook.ts`
 ## 3. React and Next.js
 
 - **Server Components by default** in `app/` and static section trees; place `"use client"` only in small leaf components for new and refactored code.
-- **Known Tech Debt (Grandfathered):** Existing oversized client components (`>= 250` lines, e.g. `bet-slip-panel.tsx` 997L, `match-dashboard-toolbar.tsx` 858L, `event-markets-drawer.tsx` 819L, `live-match-detail-view.tsx` 710L, `left-sidebar-sports-menu-header.tsx` 562L, `championship-group.tsx` 533L) are grandfathered; do not refactor them solely to meet the leaf rule unless a task requires touching them.
+- **Known Tech Debt (Grandfathered):** Existing oversized client components (`>= 250` lines, e.g. `bet-slip-panel.tsx` 997L, `match-dashboard-toolbar.tsx` 858L, `event-markets-drawer.tsx` 819L, `live-match-detail-view.tsx` 710L, `sports-menu-header.tsx` 562L, `championship-group.tsx` 533L) are grandfathered; do not refactor them solely to meet the leaf rule unless a task requires touching them.
 - **Data on the server:** `app` → `services` → `repositories` → `data/en/*.json`. No HTTP client in the mock phase.
 - **Client data retry / submit:** `src/actions/*` (`"use server"`) → `services` — not `@/services` from client components.
 - **Compose features at the shell** (`SportbookShell`, `BetSlipBand`, route `page.tsx`). See [`cross-feature-coupling-playbook.md`](cross-feature-coupling-playbook.md).
@@ -206,7 +206,7 @@ Aligned with [React — components](https://react.dev/learn/your-first-component
 
 - Path: `src/components/{feature}/kebab-case.tsx` using **domain-based folders** (`layout/shell`, `layout/sports-nav`, `layout/betting-panel`, `layout/mobile`, `dashboard`, `bet-slip`, `registration`, `promo`, `results`, `statistic`, `sections`, `ui`, `a11y`). New code must use domain-based folder and component names.
 - **One primary component per file** when possible. Unexported helpers may stay in-file; shared non-UI logic → `src/lib/`.
-- **Documented multi-export exceptions:** skeleton/status modules (`left-sidebar-skeleton.tsx`, `betting-panel-skeleton.tsx`); `mobile-sheet.tsx` (`SheetOverlay`, `BottomSheet`).
+- **Documented multi-export exceptions:** skeleton/status modules (`sports-nav-skeleton.tsx`, `betting-panel-skeleton.tsx`); `mobile-sheet.tsx` (`SheetOverlay`, `BottomSheet`).
 
 ### Export names
 
@@ -237,7 +237,7 @@ Aligned with [React — components](https://react.dev/learn/your-first-component
 | **Nav Sidebar** | Primary navigation column (`NavSidebarShell`, `SportsSidebar`, `ResultsSidebar`) |
 | **Betting Panel** | Auxiliary betting rail (`BettingPanel`, `BetSlipBand`, `StreamWidget`, `FavoriteBetWidget`) |
 
-**Owner decisions (2026-12-22):** Keep dual **Match/Event** vocabulary; keep **coupon** selectors for save/load; **SportsSidebar** name unchanged (siblings use `LeftSidebar*` prefix — see backlog in [`component-naming-01.md`](component-naming-01.md)).
+**Owner decisions (2026-12-22):** Keep dual **Match/Event** vocabulary; keep **coupon** selectors for save/load; **SportsSidebar** name unchanged (siblings use `NavSidebar*` prefix — see backlog in [`component-naming-01.md`](component-naming-01.md)).
 
 ### Suffix cheat sheet
 

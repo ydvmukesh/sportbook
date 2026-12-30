@@ -76,7 +76,7 @@
 | **1xPlay + tail sections** | `sports-menu.json`: `play1x[]` + `additionalSections[]` (Alternative sports, Esports streams, Marble-Live, eSports Live, etc.). Icons from `public/assets/sidebar/play/` + tree icons. |
 | **Sport row hover** | Main row + chevron: **`hover:bg-sidebar-row-active` (`#d4dee8`)** — not `sidebar-row-hover` alone for the main list feel user wanted. |
 | **Expand chevrons** | Reference expand/collapse styling; mock children only when JSON provides them. |
-| **Statistics / Results** | **Only** bottom bar [`sports-menu-bottom-actions.tsx`](../src/components/layout/sports-menu-bottom-actions.tsx) → `/en/statistic`, `/en/results`. **Do not** attach default Statistics/Results to every sport row chevron (`subLinks` only if set on node). |
+| **Statistics / Results** | **Only** bottom bar [`sports-menu-bottom-actions.tsx`](../src/components/layout/sports-nav/sports-menu-bottom-actions.tsx) → `/en/statistic`, `/en/results`. **Do not** attach default Statistics/Results to every sport row chevron (`subLinks` only if set on node). |
 | **Sublink styling** (when used) | Text `#276aa5`, bg `#d4dee8`, hover `#dee6ed`. |
 
 ---

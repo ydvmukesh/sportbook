@@ -18,7 +18,7 @@ import { t } from "@/lib/i18n";
 import { buildLocalePath } from "@/lib/locale";
 import type { Locale, SportsMenuFeed, SportsMenuLiveMeta } from "@/types/sportbook";
 
-type LeftSidebarCollapsedRailProps = {
+type NavSidebarCollapsedRailProps = {
   locale: Locale;
   menu: SportsMenuFeed;
   liveMeta: SportsMenuLiveMeta;
@@ -30,12 +30,12 @@ const deckIconButtonClass = cn(
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-nav",
 );
 
-/** P8.21 — 32px collapsed left-sidebar icon rail (deck shortcuts + live + sports + statistics/results). */
+/** P8.21 — 32px collapsed nav-sidebar icon rail (deck shortcuts + live + sports + statistics/results). */
 export function NavSidebarCollapsedRail({
   locale,
   menu,
   liveMeta,
-}: LeftSidebarCollapsedRailProps) {
+}: NavSidebarCollapsedRailProps) {
   const { toggleCollapsed } = useNavSidebar();
   const { menuMode, setMenuMode, selectedSportId, setSelectedSportId } =
     useSportsNav();
@@ -88,7 +88,7 @@ export function NavSidebarCollapsedRail({
 
   return (
     <div
-      data-region="left-sidebar-collapsed-rail"
+      data-region="nav-sidebar-collapsed-rail"
       className="flex min-h-0 flex-1 flex-col gap-1.5"
     >
       <div className="flex shrink-0 flex-col gap-0.5">

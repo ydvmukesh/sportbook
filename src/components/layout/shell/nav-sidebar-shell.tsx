@@ -9,7 +9,7 @@ import type { Locale } from "@/types/sportbook";
 import type { ReactNode } from "react";
 import { useState } from "react";
 
-type LeftSidebarShellProps = {
+type NavSidebarShellProps = {
   locale: Locale;
   collapsed: boolean;
   /** Upper deck (favorites, promos, etc.) — populated in P3.3–P3.7 */
@@ -69,13 +69,13 @@ export function NavSidebarShell({
   collapsedRail,
   hideToolbar = false,
   children,
-}: LeftSidebarShellProps) {
+}: NavSidebarShellProps) {
   const [hoverPeek, setHoverPeek] = useState(false);
 
   return (
     <aside
       data-layout-column="left"
-      data-ui="left-sidebar"
+      data-ui="nav-sidebar"
       data-collapsed={collapsed ? "true" : "false"}
       data-hover-peek={collapsed && hoverPeek ? "true" : "false"}
       aria-label={t(locale, "nav.normal.sidePanel")}
@@ -96,7 +96,7 @@ export function NavSidebarShell({
           "flex min-h-0 flex-1 flex-col gap-2",
           "lg:group-data-[collapsed=true]/ls:relative lg:group-data-[collapsed=true]/ls:overflow-visible",
         )}
-        data-region="left-sidebar-inner"
+        data-region="nav-sidebar-inner"
       >
         <div
           className={cn(
@@ -104,7 +104,7 @@ export function NavSidebarShell({
             ...collapsedPeekPanelHoverLg,
             ...collapsedPeekPanelFocusLg,
           )}
-          data-region="left-sidebar-panel"
+          data-region="nav-sidebar-panel"
         >
           <SbScrollArea
             orientation="vertical"
@@ -124,7 +124,7 @@ export function NavSidebarShell({
             {!hideToolbar ? (
               <div
                 className="mb-2 flex min-h-8 shrink-0 items-center"
-                data-region="left-sidebar-toolbar"
+                data-region="nav-sidebar-toolbar"
               >
                 <NavSidebarCollapseButton
                   locale={locale}
@@ -143,19 +143,19 @@ export function NavSidebarShell({
                 "flex flex-col gap-2",
                 ...collapsedHiddenUnlessExpanded,
               )}
-              data-region="left-sidebar-flyout"
+              data-region="nav-sidebar-flyout"
             >
               {deck != null ? (
                 <div
                   className="flex shrink-0 flex-col gap-2"
-                  data-region="left-sidebar-deck"
+                  data-region="nav-sidebar-deck"
                 >
                   {deck}
                 </div>
               ) : null}
               <div
                 className="flex flex-col text-text-primary"
-                data-region="left-sidebar-body"
+                data-region="nav-sidebar-body"
               >
                 {children}
               </div>

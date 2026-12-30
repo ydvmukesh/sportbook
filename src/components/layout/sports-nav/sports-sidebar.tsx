@@ -69,7 +69,7 @@ export function SportsSidebar({
       <SportsNavCollapsedSkeleton locale={locale} />
     ) : effectiveState === "empty" || effectiveState === "error" ? (
       <div
-        data-ui="left-sidebar-collapsed-status"
+        data-ui="nav-sidebar-collapsed-status"
         data-state={effectiveState}
         role={effectiveState === "error" ? "alert" : "status"}
         aria-label={
@@ -115,7 +115,7 @@ export function SportsSidebar({
         <SportsMenuTabs locale={locale} />
         <div
           className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-b-xl rounded-t-none bg-sidebar-surface shadow-[var(--shadow-surface-hairline)]"
-          data-region="left-sidebar-sports-panel"
+          data-region="nav-sidebar-sports-panel"
         >
           {menuMode === "live" ? (
             <LiveMenuHeader locale={locale} liveMeta={liveMeta} />

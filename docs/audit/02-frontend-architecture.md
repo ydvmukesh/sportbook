@@ -83,7 +83,7 @@ flowchart TD
   jsonData["src/data/en JSON"]
   types["src/types/sportbook.ts"]
   shell["SportbookShell server"]
-  providers["BetSlip / SportsNav / LeftSidebar / BettingPanel providers"]
+  providers["BetSlip / SportsNav / NavSidebar / BettingPanel providers"]
   left["SportsSidebar"]
   right["BettingPanel"]
   homeMain["HomeHero / FilteredDashboard / ExpressDay"]
@@ -269,7 +269,7 @@ export default async function Home() {
 
 **Home-main feeds are not rendered on the live route** when `mainContent` is provided:
 
-```91:97:src/components/layout/sportbook-shell.tsx
+```91:97:src/components/layout/shell/sportbook-shell.tsx
                   {mainContent ?? (
                     <>
                       <HomeHeroBlock locale={locale} feed={homeHero} />
@@ -312,13 +312,13 @@ Root layout does not wrap `SportbookShell`. Each page mounts its own shell and p
 |------|------------|----------------------|----------------|------------|---------------|
 | `bet-slip-provider.tsx` | Context + storage | `useState`, `localStorage` via helper | children only | Yes | No |
 | `sports-nav-provider.tsx` | Filter/expand state | `usePathname`, `useState` | children only | Yes | No |
-| `left-sidebar-provider.tsx` / `betting-panel-provider.tsx` | Collapse/stream state | `useState`, `matchMedia` via hook | children only | Yes | No |
+| `nav-sidebar-provider.tsx` / `betting-panel-provider.tsx` | Collapse/stream state | `useState`, `matchMedia` via hook | children only | Yes | No |
 | `sports-sidebar.tsx` / `betting-panel.tsx` | Consume collapse context | context hooks | feeds from shell | Yes | Unlikely without moving providers |
 | `odds-cell.tsx` | Add selection | `useBetSlip` | outcome props | Yes | No |
 | `hero-carousel.tsx` | Timer/index | `useState`, `setInterval`, `matchMedia` | heroes | Yes | No |
 | `registration-widget.tsx` | Tab/submit mock | `useState` | locale | Yes | No |
 | `site-chrome.tsx` | Header height | `ResizeObserver` | children | Yes | No |
-| `left-sidebar-grid-sync.tsx` / `betting-panel-grid-sync.tsx` | DOM attrs | `useEffect`, `document.querySelector` | none | Yes for current grid CSS | Could later lift attrs to React props |
+| `nav-sidebar-grid-sync.tsx` / `betting-panel-grid-sync.tsx` | DOM attrs | `useEffect`, `document.querySelector` | none | Yes for current grid CSS | Could later lift attrs to React props |
 | `event-markets-drawer.tsx` | Drawer UI + storage | `useState`, `localStorage` | event | Yes | No |
 | `sb-scroll-area.tsx` / `sb-tooltip.tsx` | Radix primitives | library client APIs | children | Yes | No |
 
@@ -326,7 +326,7 @@ Root layout does not wrap `SportbookShell`. Each page mounts its own shell and p
 
 These are client entry points, but the inspected source shows no hooks or browser APIs:
 
-- `left-sidebar-skeleton.tsx`
+- `sports-nav-skeleton.tsx`
 - `betting-panel-skeleton.tsx`
 - `sb-loading-dots.tsx`
 - `smooth-collapse.tsx` (CSS-only collapse)
@@ -373,7 +373,7 @@ Line count was not used as a defect criterion.
 
 ### 7.2 Left sidebar
 
-`SportsSidebar` chooses collapsed rail, deck, loading/empty/error, and LIVE vs SPORTS header. Responsibility is orchestration, not row rendering. Child modules (`LeftSidebarDeck`, `LeftSidebarSportsTree`, headers) keep that split. Coupling to `useLeftSidebar` and `useSportsNav` is required for current behavior.
+`SportsSidebar` chooses collapsed rail, deck, loading/empty/error, and LIVE vs SPORTS header. Responsibility is orchestration, not row rendering. Child modules (`SportsNavDeck`, `SportsTree`, headers) keep that split. Coupling to `useNavSidebar` and `useSportsNav` is required for current behavior.
 
 ### 7.3 Right rail
 
@@ -429,11 +429,11 @@ No split is recommended solely to reduce file length.
 - Chooses home main vs injected `mainContent`
 - Passes feed slices to sidebar and right rail
 
-```53:58:src/components/layout/sportbook-shell.tsx
+```53:58:src/components/layout/shell/sportbook-shell.tsx
   return (
     <BetSlipProvider>
       <SportsNavProvider initialSportId="">
-        <LeftSidebarProvider>
+        <NavSidebarProvider>
           <BettingPanelProvider>
           <SbTooltipProvider>
 ```
@@ -468,7 +468,7 @@ Shared layout is reusable across the two existing routes. Root layout is not the
 | Bet selections | `BetSlipProvider` | odds, slip, express, favorite widget, rails | context callbacks | optional `localStorage` coupon `sportbook:coupon:v1` | page shell mount | `totalOdds` derived | none across routes |
 | Saved coupon snapshot | `BetSlipProvider` | `BetSlipSaveLoad` | save/load/refresh | same key | page shell mount | mirrors storage | read on init |
 | Sports filter / LIVE-SPORTS / expand | `SportsNavProvider` | sidebar, dashboard filter, mobile rail | context setters | none | page shell mount | `hasExpandedRows` derived from expand set + live path | pathname used for collapse-all |
-| Left collapse | `LeftSidebarProvider` | sidebar, collapse button, grid sync | toggle + auto-collapse | none | page shell mount | grid `data-left-collapsed` mirrors React state | DOM attribute after effect |
+| Left collapse | `NavSidebarProvider` | sidebar, collapse button, grid sync | toggle + auto-collapse | none | page shell mount | grid `data-left-collapsed` mirrors React state | DOM attribute after effect |
 | Right collapse + streams | `BettingPanelProvider` | right rail, event rows, grid sync | toggle/expand/open/close | none | page shell mount | grid `data-right-collapsed` mirrors React state | DOM attribute after effect |
 | Pin events | `BettingDashboard` local state | championship order | local toggle | none | dashboard mount | sorted feed derived | none |
 | Registration tab/submit | `RegistrationWidget` local | form UI | local | none | widget mount | none | none |
@@ -487,7 +487,7 @@ Context values are memoized in all four providers.
 
 Collapse is React state, then copied to `[data-layout=betting-grid]` attributes so CSS grid tracks can change. That is an intentional bridge, not a second owner. Risk: first paint uses expanded tracks until the effect runs.
 
-```10:16:src/components/layout/left-sidebar-grid-sync.tsx
+```10:16:src/components/layout/shell/nav-sidebar-grid-sync.tsx
   useEffect(() => {
     const grid = document.querySelector('[data-layout="betting-grid"]');
     if (!grid) return;
@@ -571,8 +571,8 @@ Inspected remaining modules: favorite-matches, recommended, top-competitions, to
 
 | File | Import | Classification of data |
 |------|--------|------------------------|
-| `left-sidebar-live-menu-header.tsx` line 9 | `sports-menu-live-meta.json` | Product-like mock counts (`allCount`, `streamCount`) |
-| `left-sidebar-collapsed-rail.tsx` line 16 | same live-meta JSON | Same counts on collapsed rail |
+| `live-menu-header.tsx` line 9 | `sports-menu-live-meta.json` | Product-like mock counts (`allCount`, `streamCount`) |
+| `nav-sidebar-collapsed-rail.tsx` line 16 | same live-meta JSON | Same counts on collapsed rail |
 | `registration-one-click-fields.tsx` lines 8–9 | countries + currencies | Closer to static reference lists |
 | `registration-phone-mega-field.tsx` line 11 | currencies | Closer to static reference lists |
 
@@ -620,7 +620,7 @@ KISS/YAGNI: do not introduce a new state library, API client, or package split n
 ### ARCH-002 — Direct JSON imports in client modules
 
 - **Category:** Data-source coupling
-- **Evidence:** `left-sidebar-live-menu-header.tsx` line 9; `left-sidebar-collapsed-rail.tsx` line 16; `registration-one-click-fields.tsx` lines 8–9; `registration-phone-mega-field.tsx` line 11; `AGENTS.md` line 261
+- **Evidence:** `live-menu-header.tsx` line 9; `nav-sidebar-collapsed-rail.tsx` line 16; `registration-one-click-fields.tsx` lines 8–9; `registration-phone-mega-field.tsx` line 11; `AGENTS.md` line 261
 - **Observed:** Four client modules import `@/data/en/*.json`
 - **Excerpt:**
 
@@ -719,7 +719,7 @@ import registrationCurrencies from "@/data/en/registration-currencies.json";
 ### ARCH-008 — Collapse state mirrored through DOM attributes
 
 - **Category:** State ownership
-- **Evidence:** `left-sidebar-grid-sync.tsx` lines 10–16; `betting-panel-grid-sync.tsx` lines 10–16; `betting-layout-classes.ts` lines 11–13
+- **Evidence:** `nav-sidebar-grid-sync.tsx` lines 10–16; `betting-panel-grid-sync.tsx` lines 10–16; `betting-layout-classes.ts` lines 11–13
 - **Observed:** React collapse state is copied to grid data attributes after mount
 - **Principle:** One owner, explicit sync
 - **Impact:** Works with current CSS. First paint may use expanded tracks until effects run. Auto-collapse also runs after mount.
@@ -861,7 +861,7 @@ import registrationCurrencies from "@/data/en/registration-currencies.json";
 ### ARCH-017 — Presentational modules marked client without client APIs
 
 - **Category:** Client boundaries
-- **Evidence:** `left-sidebar-skeleton.tsx` lines 1–5; `sb-loading-dots.tsx` lines 1–3; `smooth-collapse.tsx` line 1
+- **Evidence:** `sports-nav-skeleton.tsx` lines 1–5; `sb-loading-dots.tsx` lines 1–3; `smooth-collapse.tsx` line 1
 - **Observed:** Some UI files declare `"use client"` but use no hooks or browser APIs
 - **Principle:** Client directives should mark actual client need
 - **Impact:** Harmless while parents are already client modules. No bundle measurement.
@@ -1012,7 +1012,7 @@ Do not add RTK Query, TanStack Query, Axios, Redux, or similar in this step.
 - `src/app/layout.tsx`
 - `src/app/page.tsx`
 - `src/app/en/live/[matchId]/page.tsx`
-- `src/components/layout/sportbook-shell.tsx`
+- `src/components/layout/shell/sportbook-shell.tsx`
 - `src/services/home-page.service.ts`
 - `next.config.ts`
 
@@ -1020,9 +1020,9 @@ Do not add RTK Query, TanStack Query, Axios, Redux, or similar in this step.
 
 - `src/components/bet-slip/bet-slip-provider.tsx`
 - `src/components/sports/sports-nav-provider.tsx`
-- `src/components/layout/left-sidebar-provider.tsx`
+- `src/components/layout/shell/nav-sidebar-provider.tsx`
 - `src/components/layout/shell/betting-panel-provider.tsx`
-- `src/components/layout/left-sidebar-grid-sync.tsx`
+- `src/components/layout/shell/nav-sidebar-grid-sync.tsx`
 - `src/components/layout/shell/betting-panel-grid-sync.tsx`
 - `src/hooks/use-lg-auto-collapse.ts`
 - `src/lib/bet-slip-storage.ts`
@@ -1036,8 +1036,8 @@ Do not add RTK Query, TanStack Query, Axios, Redux, or similar in this step.
 - `src/components/bet-slip/bet-slip-panel.tsx`
 - `src/components/dashboard/event-row.tsx`
 - `src/lib/filter-dashboard.ts`
-- `src/components/layout/left-sidebar-live-menu-header.tsx`
-- `src/components/layout/left-sidebar-collapsed-rail.tsx`
+- `src/components/layout/sports-nav/live-menu-header.tsx`
+- `src/components/layout/shell/nav-sidebar-collapsed-rail.tsx`
 - `src/components/registration/registration-one-click-fields.tsx`
 - `src/components/registration/registration-phone-mega-field.tsx`
 - `src/repositories/*.repository.ts`

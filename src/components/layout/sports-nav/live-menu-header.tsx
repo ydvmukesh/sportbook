@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale, SportsMenuLiveMeta } from "@/types/sportbook";
 
-type LeftSidebarLiveMenuHeaderProps = {
+type LiveMenuHeaderProps = {
   locale: Locale;
   liveMeta: SportsMenuLiveMeta;
 };
@@ -33,7 +33,7 @@ const liveSubtabClass = cn(
 export function LiveMenuHeader({
   locale,
   liveMeta,
-}: LeftSidebarLiveMenuHeaderProps) {
+}: LiveMenuHeaderProps) {
   const { liveCoverage, setLiveCoverage, hasExpandedRows, triggerCollapseAll } =
     useSportsNav();
   const { allCount, streamCount } = liveMeta;
@@ -42,7 +42,7 @@ export function LiveMenuHeader({
   return (
     <div
       className="flex shrink-0 items-center justify-between border-b border-border-list bg-champ-head px-3 py-1.5"
-      data-region="left-sidebar-live-menu-header"
+      data-region="nav-sidebar-live-menu-header"
     >
       <ul className="m-0 flex list-none items-center gap-3 p-0">
         <li>

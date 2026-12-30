@@ -16,7 +16,7 @@ function NavAngleIcon({ expanded }: { expanded: boolean }) {
   );
 }
 
-type LeftSidebarSectionToggleProps = {
+type SportsNavSectionToggleProps = {
   locale: Locale;
   expanded: boolean;
   controlsId: string;
@@ -29,7 +29,7 @@ export function SportsNavSectionToggle({
   expanded,
   controlsId,
   onToggle,
-}: LeftSidebarSectionToggleProps) {
+}: SportsNavSectionToggleProps) {
   const actionLabel = expanded
     ? t(locale, "sidebar.normal.collapseSection")
     : t(locale, "sidebar.normal.expandSection");

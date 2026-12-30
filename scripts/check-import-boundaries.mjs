@@ -68,8 +68,8 @@ const rules = [
       "registration/ must not import layout/, bet-slip/, or dashboard/",
   },
   {
-    id: "promo-no-shell-imports",
-    files: walk(path.join(src, "components", "promo")),
+    id: "home-no-shell-imports",
+    files: walk(path.join(src, "components", "home")),
     test: (content) =>
       forbiddenFeatureImport(content, [
         "layout",
@@ -78,7 +78,7 @@ const rules = [
         "dashboard",
       ]),
     message:
-      "promo/ must not import layout/, bet-slip/, registration/, or dashboard/",
+      "home/ must not import layout/, bet-slip/, registration/, or dashboard/",
   },
   {
     id: "bet-slip-no-layout-imports",

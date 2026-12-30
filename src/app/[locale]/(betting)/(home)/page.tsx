@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { HomeHeroSkeleton } from "@/components/promo/home-hero-skeleton";
+import { HomeHeroSkeleton } from "@/components/home/home-hero-skeleton";
 import {
   ExpressDaySkeleton,
   MatchFeedSkeleton,

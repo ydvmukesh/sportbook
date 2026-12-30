@@ -106,9 +106,9 @@ flowchart TD
   shell["SportbookShell"]
   i18n["src/lib/i18n.ts + src/messages/en.json"]
   liveMeta["sports-menu-live-meta.json"]
-  liveHeader["left-sidebar-live-menu-header.tsx"]
-  collapsedRail["left-sidebar-collapsed-rail.tsx"]
-  sportsCount["left-sidebar-sports-menu-header.tsx hardcoded 8424"]
+  liveHeader["live-menu-header.tsx"]
+  collapsedRail["nav-sidebar-collapsed-rail.tsx"]
+  sportsCount["sports-menu-header.tsx hardcoded 8424"]
   countries["registration-countries.json"]
   currencies["registration-currencies.json"]
   oneClick["registration-one-click-fields.tsx"]
@@ -161,7 +161,7 @@ flowchart TD
 |---------|--------|------------|-----------------------------|
 | Sports navigation | `sports-menu.json` | `sports-menu.repository` → service → shell → `SportsSidebar` / tree / mobile rail | `SportsNavProvider` holds selected sport, LIVE/SPORTS, expand sets |
 | Live sports counts | `sports-menu-live-meta.json` | Direct client import in live header and collapsed rail | Counts displayed; `liveCoverage` filters tree/dashboard separately |
-| Sports events count | Hardcoded `8424` in `left-sidebar-sports-menu-header.tsx` line 507 | No repository | Display only |
+| Sports events count | Hardcoded `8424` in `sports-menu-header.tsx` line 507 | No repository | Display only |
 | Dashboard events | `dashboard-feed.json` | `dashboard.repository` → `FilteredBettingDashboard` | Sport / live / stream filters; pin sort |
 | Match details | Sports-menu match nodes | Live page `findMenuMatchById` | Missing match falls back to raw `matchId` and em-dash scores |
 | Odds | `Outcome.odds` on dashboard; deck `outcomes`; favorite-bet `odds` / `oddsText`; express `odds` | Props into odds cells / cards | Click copies odds into slip; `null` odds render `MatchOddsEmpty` |
@@ -328,8 +328,8 @@ ARCH-002 already classified the four client imports as a confirmed rule violatio
 **Evidence**
 
 - `src/data/en/sports-menu-live-meta.json`: `{ "allCount": 1489, "streamCount": 498 }`
-- `left-sidebar-live-menu-header.tsx` lines 9 and 38–79
-- `left-sidebar-collapsed-rail.tsx` lines 16 and 141
+- `live-menu-header.tsx` lines 9 and 38–79
+- `nav-sidebar-collapsed-rail.tsx` lines 16 and 141
 - Counts are not computed from `sports-menu.json`. The menu file contains 44 `"matches"` arrays and 15 `"hasStream": true` flags. Rail shortcut `live.eventCount` is `12`.
 
 **Responsibility:** product-like mock counts for LIVE chrome. Duplicated into two client modules.
@@ -435,11 +435,11 @@ No repository or service currently maps payloads. Transformations live in UI, on
 | Operation | Where | Kind | Notes |
 |-----------|-------|------|-------|
 | Dashboard sport / live / stream filter | `src/lib/filter-dashboard.ts` | Domain filter | `cricket-*` ids collapse to `cricket` |
-| Sports-tree stream filter | `left-sidebar-sports-tree.tsx` lines 286–308 | Domain filter | Uses `hasStream` on matches |
+| Sports-tree stream filter | `sports-tree.tsx` lines 286–308 | Domain filter | Uses `hasStream` on matches |
 | Pin championship / event sort | `betting-dashboard.tsx` lines 23–31; `championship-group.tsx` lines 204–212 | Presentation order | Local pin ids |
 | Drawer group filter / pin sort / search | `event-markets-drawer.tsx` lines 415–430 | Presentation | Searches hardcoded English titles |
 | Live match tree walk | live `page.tsx` lines 7–19 and 30–36 | Lookup | Sports-menu only |
-| Collapsed-rail flatten | `left-sidebar-collapsed-rail.tsx` lines 59–64 | Mapping | Concatenates menu bands |
+| Collapsed-rail flatten | `nav-sidebar-collapsed-rail.tsx` lines 59–64 | Mapping | Concatenates menu bands |
 | i18n key → string | `t()` | Presentation | Fallback to key |
 | Kickoff time | `event-row.tsx` `formatKickoff` lines 35–41 | Presentation | `toLocaleTimeString`; invalid ISO not guarded |
 | Odds display | odds cell / slip `toFixed(3)`; favorite-bet `toFixed(2)` or `oddsText`; deck card trims trailing zeros; express `toFixed(3)` | Presentation | Inconsistent formatters |
@@ -663,7 +663,7 @@ Existing ARCH / LAY findings are referenced, not restated as new defects.
 ### DATA-001 — Live counts are a separate static pair, duplicated in client UI
 
 - **Classification:** DATA COUPLING
-- **Evidence:** `sports-menu-live-meta.json`; `left-sidebar-live-menu-header.tsx` lines 9, 38, 59, 79; `left-sidebar-collapsed-rail.tsx` lines 16, 141. Menu `live.eventCount` is `12`; live-meta is `1489` / `498`.
+- **Evidence:** `sports-menu-live-meta.json`; `live-menu-header.tsx` lines 9, 38, 59, 79; `nav-sidebar-collapsed-rail.tsx` lines 16, 141. Menu `live.eventCount` is `12`; live-meta is `1489` / `498`.
 - **Current implementation:** Two client modules import the same JSON. Counts are display-only.
 - **Current impact:** Violates the client JSON rule (`ARCH-002`). Counts can drift from the tree without any code noticing.
 - **Future integration impact:** A later menu API would miss these counts unless they join `HomePageData`.
@@ -676,7 +676,7 @@ Existing ARCH / LAY findings are referenced, not restated as new defects.
 ### DATA-002 — SPORTS header event count is hardcoded in JSX
 
 - **Classification:** DATA COUPLING
-- **Evidence:** `left-sidebar-sports-menu-header.tsx` lines 506–509, literal `8424`
+- **Evidence:** `sports-menu-header.tsx` lines 506–509, literal `8424`
 - **Current implementation:** Count is not in JSON, messages, or a repository.
 - **Current impact:** Mock chrome cannot be updated with other feeds. Not an ARCH-002 file, but the same ownership problem.
 - **Future integration impact:** Easy to miss when replacing sports-menu data.
@@ -897,7 +897,7 @@ Existing ARCH / LAY findings are referenced, not restated as new defects.
 ### DATA-019 — Sports time filter does not filter data
 
 - **Classification:** SUITABLE IMPLEMENTATION
-- **Evidence:** `left-sidebar-sports-menu-header.tsx` local `selectedLabelKey`; sports tree has no time-filter input
+- **Evidence:** `sports-menu-header.tsx` local `selectedLabelKey`; sports tree has no time-filter input
 - **Current implementation:** Mock chrome for P8.
 - **Current impact:** Matches visual-clone mock scope.
 - **Future integration impact:** A real time filter would need feed timestamps and a confirmed filter contract.
@@ -1040,7 +1040,7 @@ Optional mock-correctness fixes, not API blockers: DATA-004 slip label, DATA-011
 | `src/lib/i18n.ts`, `src/messages/en.json` | Localization |
 | `src/lib/filter-dashboard.ts` | Dashboard transforms |
 | `src/lib/bet-slip-storage.ts`, `src/lib/betting-panel-app-promo-storage.ts` | Persistence |
-| `src/components/layout/sportbook-shell.tsx` | Prop distribution and default `sidebarState` |
+| `src/components/layout/shell/sportbook-shell.tsx` | Prop distribution and default `sidebarState` |
 | ARCH-002 client modules | Direct JSON |
 | `event-markets-drawer.tsx` | Hardcoded markets and storage |
 | `registration-widget.tsx` and field modules | Mock form |

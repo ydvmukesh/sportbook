@@ -20,7 +20,7 @@ import { t } from "@/lib/i18n";
 import { getViewportSafeTop } from "@/lib/viewport-bounds";
 import type { Locale } from "@/types/sportbook";
 
-type LeftSidebarSportsMenuHeaderProps = {
+type SportsMenuHeaderProps = {
   locale: Locale;
   sportsEventsCount: number;
 };
@@ -508,12 +508,12 @@ function SportsTimeFilterDropdown({ locale }: { locale: Locale }) {
 export function SportsMenuHeader({
   locale,
   sportsEventsCount,
-}: LeftSidebarSportsMenuHeaderProps) {
+}: SportsMenuHeaderProps) {
   const { hasExpandedRows, triggerCollapseAll } = useSportsNav();
 
   return (
     <div
-      data-region="left-sidebar-sports-menu-header"
+      data-region="nav-sidebar-sports-menu-header"
       className="flex shrink-0 flex-col"
     >
       <div className="bg-sidebar-surface p-2">

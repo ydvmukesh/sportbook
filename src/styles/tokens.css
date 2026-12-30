@@ -320,7 +320,7 @@
     transparent 100%
   );
 
-  /* INTENTIONAL_RESERVED — P3.2 hover-peek shadow; wire in left-sidebar when peek polish adopts token (DS-013) */
+  /* INTENTIONAL_RESERVED — P3.2 hover-peek shadow; wire in nav-sidebar when peek polish adopts token (DS-013) */
   --shadow-sidebar-hover-peek: rgb(from var(--palette-navy-text) r g b / 1) -0.9375rem 0 0 0.625rem,
     rgb(from var(--palette-navy-text) r g b / 0.7) -0.625rem 0 0 0.625rem,
     rgba(0, 0, 0, 0.23) 0.3125rem 0 1.125rem 0.3125rem;

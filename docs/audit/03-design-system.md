@@ -25,7 +25,7 @@ The architecture is **not** multi-theme ready. `html[data-theme="default"]` is a
 
 Confirmed items from this audit:
 
-- **CONFIRMED RULE VIOLATION:** raw hex gradients remain in [`game-cards-strip.tsx`](../../src/components/promo/game-cards-strip.tsx) and [`hero-banner.tsx`](../../src/components/promo/hero-banner.tsx), contrary to the documented “no raw hex in TSX” lock.
+- **CONFIRMED RULE VIOLATION:** raw hex gradients remain in [`game-cards-strip.tsx`](../../src/components/home/game-cards-strip.tsx) and [`hero-banner.tsx`](../../src/components/home/hero-banner.tsx), contrary to the documented “no raw hex in TSX” lock.
 - **THEME SCALABILITY RISK:** `data-theme="default"` does not isolate a theme, because primitives also apply on `:root`.
 - **THEME SCALABILITY RISK:** Tailwind default `bg-white` / `text-white` will not follow a tokenized white/on-nav change.
 - **POTENTIAL RISK:** `text-lg` is not remapped in `@theme`; Tailwind’s default `--text-lg` is `1.125rem` (18px), while the user lock maps `text-lg` to 16px.
@@ -266,7 +266,7 @@ Consumed examples:
 
 - Grid tracks in [`betting-layout-classes.ts`](../../src/lib/betting-layout-classes.ts) use `--layout-sidebar-width`, `--layout-column-gap`, `--layout-collapsed-rail-width`.
 - `w-collapsed-rail` is used by left and right collapsed shells.
-- `h-hero` is used by [`hero-carousel.tsx`](../../src/components/promo/hero-carousel.tsx).
+- `h-hero` is used by [`hero-carousel.tsx`](../../src/components/home/hero-carousel.tsx).
 
 ### Border radius
 
@@ -498,7 +498,7 @@ Representative hardcoded shadows:
 
 - `betting-panel-collapsed-edge.tsx` `shadow-[0_4px_16px_rgb(0_0_0_/_25%)]`
 - `championship-group.tsx` `shadow-[0_0.25rem_0.75rem_rgb(29_66_104_/_0.25)]` — page-navy RGB, theme-dependent
-- `left-sidebar-deck.tsx` / skeleton `shadow-[0_2px_6px_rgb(0_0_0_/_12%)]`
+- `sports-nav-deck.tsx` / skeleton `shadow-[0_2px_6px_rgb(0_0_0_/_12%)]`
 - `hero-banner.tsx` after-gradient `rgb(43_196_245/35%)` and `rgb(26_79_168/55%)`
 
 Black translucent shadows are closer to functional elevation than brand paint. The championship sticky shadow embeds page navy and would not follow `--palette-navy-page`.
@@ -540,7 +540,7 @@ These currently equal `#ffffff`, same as `--palette-white`. They are **theme-byp
 | `hero-banner.tsx` | hex gradient | Yes / illustration |
 | `sb-scroll-select.tsx` | portal coordinates | No |
 | `championship-group.tsx` | portal coordinates | Surface uses `bg-white` |
-| `left-sidebar-sports-menu-header.tsx` | portal coordinates | Surface tokenized |
+| `sports-menu-header.tsx` | portal coordinates | Surface tokenized |
 | `favorite-bet-widget.tsx` | carousel transform | No |
 | `betting-panel-collapsed-edge.tsx` | maxHeight calc | No |
 
@@ -657,7 +657,7 @@ Static dependency tracing only. No values were changed.
 | UI Area | Current Token | Primitive Source | Theme Controlled | Hardcoded Dependency | Affected Files | Verification Status |
 |---------|---------------|------------------|------------------|----------------------|----------------|---------------------|
 | Header | `--color-page-bg`, `--layout-site-header-height` | `--palette-navy-page` | Yes for color; height is layout | `SiteChrome` comment still says ~146px; runtime `--site-header-actual-height` | `site-chrome.tsx`, `tokens.css` | Static; rendered height unverified |
-| Left sidebar | `--color-primary`, `--color-sidebar-column`, `--layout-sidebar-width`, `--layout-collapsed-rail-width` | primary / `--palette-navy-sidebar` | Mostly yes | hover-peek shadow token unused; `divide-white/15` | `left-sidebar-shell.tsx`, deck, tree | Static |
+| Left sidebar | `--color-primary`, `--color-sidebar-column`, `--layout-sidebar-width`, `--layout-collapsed-rail-width` | primary / `--palette-navy-sidebar` | Mostly yes | hover-peek shadow token unused; `divide-white/15` | `nav-sidebar-shell.tsx`, deck, tree | Static |
 | Right sidebar | `--layout-betting-panel-width`, surface/nav tokens | white / primary | Mostly yes | flyout `shadow-[rgb(0_0_0)]`; some `bg-white` | `betting-panel.tsx`, collapsed edge | Static |
 | Main content | `--color-surface-main`, `--color-page-bg` | white / page navy | Yes for shell | hero/game hardcoded gradients | `sportbook-shell.tsx`, promo | Static |
 | Dashboard | `--color-champ-head`, odds tokens, `--color-text-primary` | row-active / navy text | Mostly yes | sticky shadow RGB; some `text-white` | championship, event-row, odds-cell | Static |
@@ -1278,14 +1278,14 @@ Visual-lock items DS-009 and DS-011 need measurement before any code change.
 - `src/components/ui/smooth-collapse.tsx`
 - `src/components/ui/sb-carousel-stepper.tsx`
 - `src/components/a11y/sb-tooltip.tsx`
-- `src/components/layout/site-chrome.tsx`
-- `src/components/layout/left-sidebar-shell.tsx`
+- `src/components/layout/shell/site-chrome.tsx`
+- `src/components/layout/shell/nav-sidebar-shell.tsx`
 - `src/components/layout/betting-panel/betting-panel.tsx`
-- `src/components/layout/left-sidebar-skeleton.tsx`
+- `src/components/layout/sports-nav/sports-nav-skeleton.tsx`
 - `src/components/layout/betting-panel/betting-panel-skeleton.tsx`
 - `src/components/bet-slip/clear-bet-slip-dialog.tsx`
-- `src/components/promo/game-cards-strip.tsx`
-- `src/components/promo/hero-banner.tsx`
+- `src/components/home/game-cards-strip.tsx`
+- `src/components/home/hero-banner.tsx`
 
 ### Rules and docs
 

@@ -49,7 +49,7 @@ test("THEME-001 html-level palette override and portal inheritance", async ({
       pick("body"),
       pick('[data-ui="betting-panel"]'),
       pick('[data-region="bet-slip-panel"]'),
-      pick('[data-ui="left-sidebar"]'),
+      pick('[data-ui="nav-sidebar"]'),
     ].filter(Boolean) as ColorSample[];
   });
 

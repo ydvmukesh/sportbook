@@ -59,7 +59,7 @@ Recorded at execution start. User working-tree edits were preserved and not modi
 | Commit | `c63a85de803924c6d031427099c19e3f9dbbd708` |
 | Branch | `main` |
 | Latest commit subject | `add comprehensive project audit and architecture reports (Steps 01-06)` |
-| Working tree | Modified: `left-sidebar-live-menu-header.tsx`, `left-sidebar-shell.tsx`, `left-sidebar-sports-tree.tsx`, `sidebar-sport-icon.tsx` |
+| Working tree | Modified: `live-menu-header.tsx`, `nav-sidebar-shell.tsx`, `sports-tree.tsx`, `sidebar-sport-icon.tsx` |
 | Diff stat vs `c63a85d` | 4 files, 20 insertions, 49 deletions |
 | Untracked | `docs/audit/06b-security-production-readiness.md` |
 
@@ -69,10 +69,10 @@ These edits are concurrent user work. They are visual/class changes, not SEO or 
 
 | Path | Observed change |
 |---|---|
-| `left-sidebar-live-menu-header.tsx` | Collapse-all icon class/stroke; header action gap |
-| `left-sidebar-shell.tsx` | Adds `text-text-primary` on `left-sidebar-body` |
+| `live-menu-header.tsx` | Collapse-all icon class/stroke; header action gap |
+| `nav-sidebar-shell.tsx` | Adds `text-text-primary` on `nav-sidebar-body` |
 | `sidebar-sport-icon.tsx` | Removes `text-nav-mid` from the player icon |
-| `left-sidebar-sports-tree.tsx` | Section-header and sport-row tone classes |
+| `sports-tree.tsx` | Section-header and sport-row tone classes |
 
 ### In scope
 
@@ -152,7 +152,7 @@ These paths appear in UI hrefs and have no `page.tsx`:
 |---|---|---|
 | `/en/recommended`, `/en/upcoming`, `/en/period-1`, `/en/period-2` | [`match-dashboard-toolbar.tsx`](../../src/components/dashboard/match-dashboard-toolbar.tsx) lines 23–27 | No route. Default Next 404. No `not-found.tsx` (06B). |
 | `/en/live/cricket` and other sport chips | same file lines 31–37 | Matches `[matchId]`, unknown-id fallback, not a sport listing |
-| `/en/statistic`, `/en/results` | [`sports-menu-bottom-actions.tsx`](../../src/components/layout/sports-menu-bottom-actions.tsx) lines 8–9 | No route |
+| `/en/statistic`, `/en/results` | [`sports-menu-bottom-actions.tsx`](../../src/components/layout/sports-nav/sports-menu-bottom-actions.tsx) lines 8–9 | No route |
 | `/download/apk`, `/download/ios` | mobile-app JSON | Click `preventDefault`; mock download |
 | `#champ-*`, `#event-*` | favorite-bet widget, top competitions fallback | In-page hashes |
 
@@ -230,7 +230,7 @@ Absence of robots/sitemap is not a current clone defect. It is a PRODUCTION READ
 | Item | Observed |
 |---|---|
 | Skip link | [`skip-link.tsx`](../../src/components/a11y/skip-link.tsx) → `#main-content`, translated |
-| Main landmark | [`sportbook-shell.tsx`](../../src/components/layout/sportbook-shell.tsx) lines 82–85 `main#main-content` |
+| Main landmark | [`sportbook-shell.tsx`](../../src/components/layout/shell/sportbook-shell.tsx) lines 82–85 `main#main-content` |
 | Home `h1` | none found in `src/` except live detail |
 | Live `h1` | match title or raw `matchId` |
 | Other headings | registration `h2`, hero `h2`, championship `h3`, express `h2`, dialogs/sheets `h2` |
@@ -239,7 +239,7 @@ Home heading hierarchy starts at `h2`/`h3` without a page `h1`. That is a CONFIR
 
 ### 5.3 Images
 
-All inspected `next/image` / `<img>` `alt` values in `src/` are `alt=""`. Count of those `alt=""` occurrences: 10. Decorative treatment is plausible for flags, crests, QR, and sport icons. Hero image `alt=""` is paired with visually hidden title/subtitle text in [`hero-banner.tsx`](../../src/components/promo/hero-banner.tsx) lines 31–42. Whether that is sufficient for public image SEO is INSUFFICIENT EVIDENCE without a rendered accessibility/SEO review. This step did not run one.
+All inspected `next/image` / `<img>` `alt` values in `src/` are `alt=""`. Count of those `alt=""` occurrences: 10. Decorative treatment is plausible for flags, crests, QR, and sport icons. Hero image `alt=""` is paired with visually hidden title/subtitle text in [`hero-banner.tsx`](../../src/components/home/hero-banner.tsx) lines 31–42. Whether that is sufficient for public image SEO is INSUFFICIENT EVIDENCE without a rendered accessibility/SEO review. This step did not run one.
 
 ### 5.4 Links, mock navigation, and crawlability
 
@@ -452,7 +452,7 @@ This is a CONFIRMED DEFECT.
 | `signup.validation.phoneRequired` | Present in catalog; unused in `src/` | Unused candidate. Step 05 already noted it is unused. |
 | `1X2: {t(...)}` | [`bet-slip-panel.tsx`](../../src/components/bet-slip/bet-slip-panel.tsx) line 434 | Concatenated market code + translated outcome. `1X2` may be a functional identifier. |
 | `{count}` tooltip | Catalog `matchDashboard.normal.marketMoreTooltip`; replaced in [`championship-group.tsx`](../../src/components/dashboard/championship-group.tsx) lines 289–292 | Ad hoc interpolation, not `t()` support |
-| Time filter label | [`left-sidebar-sports-menu-header.tsx`](../../src/components/layout/left-sidebar-sports-menu-header.tsx) lines 427–431 concatenates from/to labels and dates | Concatenated translated strings |
+| Time filter label | [`sports-menu-header.tsx`](../../src/components/layout/sports-nav/sports-menu-header.tsx) lines 427–431 concatenates from/to labels and dates | Concatenated translated strings |
 | Favorite-bet Previous/Next keys | Catalog duplicates; widget uses `SbCarouselStepper` / `common.normal.*` | Duplicate unused keys; UI follows USER-CORRECTIONS |
 
 No unexpected non-English UI copy was found in the targeted searches. Catalog values are English. Proper nouns remain English names.
@@ -505,7 +505,7 @@ Do not add an i18n framework for this.
 |---|---|---|
 | Kickoff time | [`event-row.tsx`](../../src/components/dashboard/event-row.tsx) lines 35–41 `toLocaleTimeString(locale === "en" ? "en-GB" : locale, { hour12: false })` | Partial. English maps to `en-GB`. |
 | Calendar caption/weekdays | [`sb-calendar.tsx`](../../src/components/ui/sb-calendar.tsx) lines 44–48 hardcoded `"en-US"` | No |
-| Sports time filter display | [`left-sidebar-sports-menu-header.tsx`](../../src/components/layout/left-sidebar-sports-menu-header.tsx) `formatDisplayDate` = `DD/MM/YYYY`; `formatTriggerDate` = `MM/DD/YYYY` | No. Two English numeric orders in one control. |
+| Sports time filter display | [`sports-menu-header.tsx`](../../src/components/layout/sports-nav/sports-menu-header.tsx) `formatDisplayDate` = `DD/MM/YYYY`; `formatTriggerDate` = `MM/DD/YYYY` | No. Two English numeric orders in one control. |
 | Express dates | JSON `dateLine1` / `dateLine2` such as `14/12`, `14:00` | Fixed mock strings |
 | Odds | `toFixed(2)` / `toFixed(3)` then `Number(...).toString()` | Decimal point, not locale grouping |
 | Stake / winnings | `toFixed(2)` plus hardcoded ` INR` in bet-slip panel lines 495 and 842 | Currency code hardcoded in TSX. Catalog has `stakeAmount: "Stake amount (INR)"`. |
@@ -572,7 +572,7 @@ IDs: `SEO-00N` and `I18N-00N`. No SEO scores.
 ### SEO-003 — Home route has no h1
 
 - **Classification:** CONFIRMED DEFECT
-- **File/line:** [`sportbook-shell.tsx`](../../src/components/layout/sportbook-shell.tsx) lines 82–95; [`hero-banner.tsx`](../../src/components/promo/hero-banner.tsx) line 56; live `h1` at [`live-match-detail-view.tsx`](../../src/components/dashboard/live-match-detail-view.tsx) line 40
+- **File/line:** [`sportbook-shell.tsx`](../../src/components/layout/shell/sportbook-shell.tsx) lines 82–95; [`hero-banner.tsx`](../../src/components/home/hero-banner.tsx) line 56; live `h1` at [`live-match-detail-view.tsx`](../../src/components/dashboard/live-match-detail-view.tsx) line 40
 - **Current implementation:** Home main content starts with hero `h2` or image-only hero. Live route has `h1`.
 - **Evidence:** `<h1` search found only the live detail view.
 - **Technical impact:** Home document outline has no top-level heading.
@@ -586,7 +586,7 @@ IDs: `SEO-00N` and `I18N-00N`. No SEO scores.
 ### SEO-004 — Crawlable links target missing or mis-captured routes
 
 - **Classification:** CONFIRMED DEFECT
-- **File/line:** [`match-dashboard-toolbar.tsx`](../../src/components/dashboard/match-dashboard-toolbar.tsx) lines 23–37 and 71–72, 132–133; [`sports-menu-bottom-actions.tsx`](../../src/components/layout/sports-menu-bottom-actions.tsx) lines 8–9; live `[matchId]` page lines 36–46
+- **File/line:** [`match-dashboard-toolbar.tsx`](../../src/components/dashboard/match-dashboard-toolbar.tsx) lines 23–37 and 71–72, 132–133; [`sports-menu-bottom-actions.tsx`](../../src/components/layout/sports-nav/sports-menu-bottom-actions.tsx) lines 8–9; live `[matchId]` page lines 36–46
 - **Current implementation:** Real `Link`s to `/en/recommended`, `/en/upcoming`, `/en/period-*`, `/en/statistic`, `/en/results`, and `/en/live/{sport}`. Only `/` and `/en/live/[matchId]` exist. Sport slugs are treated as match ids.
 - **Evidence:** Route glob vs href inventory.
 - **Technical impact:** Users and crawlers can hit 404s or thin unknown-match fallbacks.
@@ -614,7 +614,7 @@ IDs: `SEO-00N` and `I18N-00N`. No SEO scores.
 ### SEO-006 — Brand and metadata are not centrally configurable
 
 - **Classification:** MULTI-BRAND READINESS RISK
-- **File/line:** [`layout.tsx`](../../src/app/layout.tsx) lines 12–14; `en.json` `app.normal.brand`; [`sportbook-shell.tsx`](../../src/components/layout/sportbook-shell.tsx) line 64
+- **File/line:** [`layout.tsx`](../../src/app/layout.tsx) lines 12–14; `en.json` `app.normal.brand`; [`sportbook-shell.tsx`](../../src/components/layout/shell/sportbook-shell.tsx) line 64
 - **Current implementation:** Brand appears in metadata and catalog. No branding module. Step 05 already recorded this.
 - **Evidence:** `Sportbook` in layout and catalog; no `src/config/branding.ts`.
 - **Technical impact:** Brand/domain/favicon/OG cannot switch per site.
@@ -656,7 +656,7 @@ IDs: `SEO-00N` and `I18N-00N`. No SEO scores.
 ### SEO-009 — Decorative empty image alt text
 
 - **Classification:** CONDITIONAL IMPROVEMENT
-- **File/line:** 10 `alt=""` occurrences, including [`hero-banner.tsx`](../../src/components/promo/hero-banner.tsx) line 33
+- **File/line:** 10 `alt=""` occurrences, including [`hero-banner.tsx`](../../src/components/home/hero-banner.tsx) line 33
 - **Current implementation:** Images use empty alt. Hero also has sr-only title/subtitle.
 - **Evidence:** `alt=` grep.
 - **Technical impact:** Decorative empty alt is often correct; hero/public image SEO is unverified.
@@ -726,7 +726,7 @@ IDs: `SEO-00N` and `I18N-00N`. No SEO scores.
 ### I18N-004 — Formatters are not locale-aware
 
 - **Classification:** INTERNATIONALIZATION READINESS RISK
-- **File/line:** [`event-row.tsx`](../../src/components/dashboard/event-row.tsx) lines 35–41; [`sb-calendar.tsx`](../../src/components/ui/sb-calendar.tsx) lines 44–48; [`left-sidebar-sports-menu-header.tsx`](../../src/components/layout/left-sidebar-sports-menu-header.tsx) lines 62–73; [`bet-slip-panel.tsx`](../../src/components/bet-slip/bet-slip-panel.tsx) lines 495 and 842
+- **File/line:** [`event-row.tsx`](../../src/components/dashboard/event-row.tsx) lines 35–41; [`sb-calendar.tsx`](../../src/components/ui/sb-calendar.tsx) lines 44–48; [`sports-menu-header.tsx`](../../src/components/layout/sports-nav/sports-menu-header.tsx) lines 62–73; [`bet-slip-panel.tsx`](../../src/components/bet-slip/bet-slip-panel.tsx) lines 495 and 842
 - **Current implementation:** Mixed `en-GB` / `en-US`, `DD/MM/YYYY` vs `MM/DD/YYYY`, `toFixed` odds, hardcoded `INR`.
 - **Evidence:** Formatting grep.
 - **Technical impact:** English clone is internally inconsistent on date order.
@@ -754,7 +754,7 @@ IDs: `SEO-00N` and `I18N-00N`. No SEO scores.
 ### I18N-006 — Ad hoc interpolation and concatenated labels
 
 - **Classification:** MAINTAINABILITY CONCERN
-- **File/line:** [`championship-group.tsx`](../../src/components/dashboard/championship-group.tsx) lines 289–292; [`left-sidebar-sports-menu-header.tsx`](../../src/components/layout/left-sidebar-sports-menu-header.tsx) lines 427–431; [`bet-slip-panel.tsx`](../../src/components/bet-slip/bet-slip-panel.tsx) line 434
+- **File/line:** [`championship-group.tsx`](../../src/components/dashboard/championship-group.tsx) lines 289–292; [`sports-menu-header.tsx`](../../src/components/layout/sports-nav/sports-menu-header.tsx) lines 427–431; [`bet-slip-panel.tsx`](../../src/components/bet-slip/bet-slip-panel.tsx) line 434
 - **Current implementation:** `{count}` replaced after `t()`. Time filter concatenates translated from/to. Slip prefixes `1X2:`.
 - **Evidence:** Source reads.
 - **Technical impact:** Word order is English-specific.
@@ -922,7 +922,7 @@ Intentionally deferred backend work is not a current SEO defect.
 | Status render | [`sport-championship-match-card.tsx`](../../src/components/layout/sport-championship-match-card.tsx) lines 182–187 |
 | Toolbar hrefs | [`match-dashboard-toolbar.tsx`](../../src/components/dashboard/match-dashboard-toolbar.tsx) |
 | Live match links | [`sport-championship-match-card.tsx`](../../src/components/layout/sport-championship-match-card.tsx) line 51 |
-| Main / skip link | [`sportbook-shell.tsx`](../../src/components/layout/sportbook-shell.tsx), [`skip-link.tsx`](../../src/components/a11y/skip-link.tsx) |
+| Main / skip link | [`sportbook-shell.tsx`](../../src/components/layout/shell/sportbook-shell.tsx), [`skip-link.tsx`](../../src/components/a11y/skip-link.tsx) |
 | ARCH-019 | [`docs/audit/02-frontend-architecture.md`](02-frontend-architecture.md) |
 | Branding note | [`docs/audit/05-data-api-readiness.md`](05-data-api-readiness.md) |
 | PERF-007 | [`docs/audit/06a1-static-performance.md`](06a1-static-performance.md) |

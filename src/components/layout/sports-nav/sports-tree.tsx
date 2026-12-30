@@ -16,7 +16,7 @@ import type {
   SportsMenuNamedSection,
 } from "@/types/sportbook";
 
-type LeftSidebarSportsTreeProps = {
+type SportsTreeProps = {
   locale: Locale;
   menu: SportsMenuFeed;
 };
@@ -264,7 +264,7 @@ function filterMenuByStream(items: SportMenuNode[]): SportMenuNode[] {
 export function SportsTree({
   locale,
   menu,
-}: LeftSidebarSportsTreeProps) {
+}: SportsTreeProps) {
   const { selectedSportId, setSelectedSportId, liveCoverage } = useSportsNav();
   const topItems = liveCoverage === "stream" ? filterMenuByStream(menu.top) : menu.top;
   const azItems =
@@ -282,7 +282,7 @@ export function SportsTree({
 
   return (
     <nav
-      data-region="left-sidebar-sports-tree"
+      data-region="nav-sidebar-sports-tree"
       aria-label={t(locale, "nav.normal.sports")}
       className="flex-1 bg-sidebar-surface"
     >
