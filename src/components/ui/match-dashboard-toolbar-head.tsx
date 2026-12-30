@@ -37,7 +37,7 @@ export function MatchDashboardToolbarHead({
   const activeTabId = tabs.find((tab) => tab.isActive)?.id ?? tabs[0]?.id ?? "";
 
   return (
-    <div className="flex min-h-8 items-center gap-3 bg-primary px-3 text-text-on-nav rounded-t-md">
+    <div className="flex min-h-10 items-center gap-3 rounded-t-md bg-primary pl-3 pr-2 text-text-on-nav lg:h-10">
       <nav
         className="flex shrink-0 items-center gap-1.5 border-r border-white/15 pr-3"
         aria-label={breadcrumbsAriaLabel}
