@@ -17,7 +17,9 @@ export type DemoScreenState =
 export type RightRailStreamTarget = {
   id: string;
   href: string;
-  status?: "login" | "loading" | "complete";
+  status?: "login" | "loading" | "complete" | "playing";
+  videoSrc?: string;
+  posterSrc?: string;
 };
 
 export type SidebarFavoriteMatch = {

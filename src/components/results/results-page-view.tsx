@@ -169,10 +169,11 @@ export function ResultsPageView({ locale }: ResultsPageViewProps) {
           subtitle={t(locale, "match.normal.tryAdjustingFilter")}
         />
       ) : (
-        <div className="flex flex-col gap-1 rounded-b-lg bg-surface-main p-0.5">
+        <div className="flex flex-col gap-1.5 rounded-b-lg bg-surface-main p-1">
           {filteredSports.map((sport) => (
             <ResultsSportGroup
               key={sport.id}
+              locale={locale}
               sport={sport}
               sportCollapsed={Boolean(collapsedSports[sport.id])}
               onToggleSport={() => toggleSportCollapsed(sport.id)}

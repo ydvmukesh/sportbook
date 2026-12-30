@@ -70,16 +70,24 @@ export function RightRail({
           "lg:fixed lg:right-[var(--layout-right-rail-right)] lg:top-[var(--sticky-sidebar-top)] lg:z-30 lg:max-h-[var(--sidebar-max-height)] lg:w-right-rail",
         )}
       >
-        <div className="flex min-h-0 flex-1 flex-col gap-2">
-          {activeStreams.map((stream) => (
-            <RightRailStreamWidget
-              key={stream.id}
-              locale={locale}
-              stream={stream}
-              onClose={closeStream}
-            />
-          ))}
-        </div>
+        <SbScrollArea
+          orientation="vertical"
+          type="auto"
+          className="min-h-0 max-h-[var(--sidebar-max-height)] flex-1 mr-[calc(var(--scrollbar-size)*-1)]"
+        >
+          <div className="flex flex-col gap-2">
+            {activeStreams.map((stream) => (
+              <RightRailStreamWidget
+                key={stream.id}
+                locale={locale}
+                stream={stream}
+                onClose={closeStream}
+                titleSize="sm"
+                swapTitleOnHover={false}
+              />
+            ))}
+          </div>
+        </SbScrollArea>
       </aside>
     );
   }

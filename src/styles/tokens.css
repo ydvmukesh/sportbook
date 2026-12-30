@@ -324,4 +324,10 @@
   --shadow-sidebar-hover-peek: rgb(from var(--palette-navy-text) r g b / 1) -0.9375rem 0 0 0.625rem,
     rgb(from var(--palette-navy-text) r g b / 0.7) -0.625rem 0 0 0.625rem,
     rgba(0, 0, 0, 0.23) 0.3125rem 0 1.125rem 0.3125rem;
+
+  /* Video player controls (--vpc-*) */
+  --color-vpc-control-bg: var(--palette-vpc-control-bg);
+  --vpc-control-bg-filter: blur(8px);
+  --vpc-control-icon-bg-filter: drop-shadow(0 0 2px var(--palette-black));
+  --vpc-control-text-shadow: 0 0 2px var(--palette-black);
 }

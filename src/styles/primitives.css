@@ -186,4 +186,11 @@
   --palette-modal-title: #5694c7; /* TEXT — Clear-slip title; SCREENSHOT_DERIVED — P8.33 clear-slip title */
   --palette-modal-body: #3a4758; /* TEXT — Clear-slip dialog body; SCREENSHOT_DERIVED — P8.33 clear-slip body copy */
   --palette-modal-cancel-text: #466079; /* TEXT — Clear-slip CANCEL label; SCREENSHOT_DERIVED — P8.33 CANCEL label */
+
+  /* =====================================================
+     18. VIDEO PLAYER CONTROLS (--vpc-*)
+     ===================================================== */
+
+  --palette-vpc-control-bg: #15151580; /* OVERLAY — Video player control pill bg; INSPECTED */
+  --palette-black: #000000; /* SHARED — Pure black for drop-shadow / text-shadow */
 }
