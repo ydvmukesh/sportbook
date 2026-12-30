@@ -19,6 +19,8 @@ type RightRailContextValue = {
   toggleCollapsed: () => void;
   expand: () => void;
   activeStreams: BettingPanelStreamItem[];
+  resultsDefaultDismissed: boolean;
+  dismissResultsDefault: () => void;
   openStream: (item: BettingPanelStreamItem) => void;
   closeStream: (id: string) => void;
 };
@@ -30,6 +32,7 @@ export function BettingPanelProvider({ children }: { children: ReactNode }) {
   const [activeStreams, setActiveStreams] = useState<BettingPanelStreamItem[]>(
     [],
   );
+  const [resultsDefaultDismissed, setResultsDefaultDismissed] = useState(false);
   useLgAutoCollapse(setCollapsed);
   const toggleCollapsed = useCallback(() => {
     setCollapsed((prev) => !prev);
@@ -37,6 +40,10 @@ export function BettingPanelProvider({ children }: { children: ReactNode }) {
 
   const expand = useCallback(() => {
     setCollapsed(false);
+  }, []);
+
+  const dismissResultsDefault = useCallback(() => {
+    setResultsDefaultDismissed(true);
   }, []);
 
   const openStream = useCallback((item: BettingPanelStreamItem) => {
@@ -56,10 +63,21 @@ export function BettingPanelProvider({ children }: { children: ReactNode }) {
       toggleCollapsed,
       expand,
       activeStreams,
+      resultsDefaultDismissed,
+      dismissResultsDefault,
       openStream,
       closeStream,
     }),
-    [collapsed, toggleCollapsed, expand, activeStreams, openStream, closeStream],
+    [
+      collapsed,
+      toggleCollapsed,
+      expand,
+      activeStreams,
+      resultsDefaultDismissed,
+      dismissResultsDefault,
+      openStream,
+      closeStream,
+    ],
   );
 
   return (

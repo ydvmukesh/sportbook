@@ -23,6 +23,7 @@ import type {
   RegistrationReferenceFeed,
   RightRailFavoriteBetsFeed,
   RightRailMobileAppPromoFeed,
+  RightRailStreamTarget,
   SidebarLoadState,
 } from "@/types/sportbook";
 
@@ -31,6 +32,7 @@ type RightRailProps = {
   rightRailFavoriteBets: RightRailFavoriteBetsFeed;
   rightRailMobileAppPromo: RightRailMobileAppPromoFeed;
   registrationReference: RegistrationReferenceFeed;
+  resultsDefaultStream?: RightRailStreamTarget | null;
   state?: SidebarLoadState;
   errorMessage?: string;
   onRetry?: () => void;
@@ -44,18 +46,33 @@ export function BettingPanel({
   rightRailFavoriteBets,
   rightRailMobileAppPromo,
   registrationReference,
+  resultsDefaultStream,
   state = "loaded",
   errorMessage,
   onRetry,
 }: RightRailProps) {
-  const { collapsed, activeStreams, closeStream } = useBettingPanel();
+  const {
+    collapsed,
+    activeStreams,
+    resultsDefaultDismissed,
+    dismissResultsDefault,
+    closeStream,
+  } = useBettingPanel();
   const { selections } = useBetSlip();
   const pathname = usePathname() ?? "";
   const isResultsRoute = /^\/[a-z]{2}\/results(?:\/|$)/.test(pathname);
   const slipHasSelections = selections.length > 0;
 
   if (isResultsRoute) {
-    if (activeStreams.length === 0) {
+    const defaultResultsId = resultsDefaultStream?.id;
+    const resultsStreams =
+      resultsDefaultStream && !resultsDefaultDismissed
+        ? [
+            resultsDefaultStream,
+            ...activeStreams.filter((s) => s.id !== defaultResultsId),
+          ]
+        : activeStreams;
+    if (resultsStreams.length === 0) {
       return null;
     }
     return (
@@ -76,12 +93,17 @@ export function BettingPanel({
           className="min-h-0 w-full max-h-[var(--sidebar-max-height)] flex-1"
         >
           <div className="flex w-full min-w-0 flex-col gap-2">
-            {activeStreams.map((stream) => (
+            {resultsStreams.map((stream) => (
               <StreamWidget
                 key={stream.id}
                 locale={locale}
                 stream={stream}
-                onClose={closeStream}
+                onClose={(id) => {
+                  if (id === defaultResultsId) {
+                    dismissResultsDefault();
+                  }
+                  closeStream(id);
+                }}
                 titleSize="sm"
                 swapTitleOnHover={false}
               />

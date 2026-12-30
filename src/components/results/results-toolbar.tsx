@@ -130,12 +130,14 @@ export function ResultsToolbar({
 
   return (
     <div className="rounded-t-lg bg-nav-mid text-text-on-nav">
-      <div className="flex min-h-9 flex-wrap items-center justify-between gap-2 rounded-t-lg border-b border-black/25 px-3 sm:h-9">
+      <div className="flex min-h-9 flex-wrap items-center justify-between gap-3 rounded-t-lg border-b border-black/25 pl-3 pr-1.5 sm:h-9">
         <SbUnderlineTabs
           items={tabs}
           value={activeTab}
           onValueChange={(id) => onTabChange(id as ResultsModeTab)}
           ariaLabel={t(locale, "results.normal.tabSports")}
+          size="sm"
+          className="flex-1"
         />
         <div className="flex items-center">
           <SbSearchInput

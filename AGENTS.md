@@ -163,6 +163,16 @@ Authoritative crop list: [`references/crops/manifest.json`](references/crops/man
 
 ### Responsive layout specification (P1.6)
 
+#### Responsive priority policy (owner decision)
+
+A dedicated native mobile app is being built separately, so web engineering effort follows this priority order:
+
+| Breakpoint | Priority | Requirement |
+|---|---|---|
+| **Desktop (`>= 1024px` / `lg+`)** | **100% Primary** | Exact reference layout, visual polish, spacing, animations, and P8 visual locks. |
+| **Tablet (`768px–1023px` / `md` to `< lg`)** | **High Priority** | Clean responsive layout with no overlapping controls or horizontal overflow. |
+| **Mobile (`< 768px` / `< md`)** | **Functional Baseline Only** | Preserve existing mobile shell/sheets so nothing breaks (no horizontal overflow, readable text, clickable odds/bet-slip). Do **not** spend extra cycles on deep pixel-matching polish for `< 768px` unless explicitly requested. |
+
 #### Tailwind breakpoints (locked)
 
 | Token | Value | Status |

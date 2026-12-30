@@ -43,6 +43,7 @@ export function SportbookShell({
     rightRailFavoriteBets,
     rightRailMobileAppPromo,
     registrationReference,
+    resultsDefaultStream,
   } = data;
 
   return (
@@ -71,7 +72,7 @@ export function SportbookShell({
                         <NavSidebarGridSync />
                       </Suspense>
                       <Suspense fallback={<BettingPanelSlotSkeleton locale={locale} />}>
-                        <BettingPanelGridSync />
+                        <BettingPanelGridSync resultsDefaultStream={resultsDefaultStream} />
                       </Suspense>
                       <MobileIconRail locale={locale} items={sportsMenu.railShortcuts} />
                       {sidebar}
@@ -105,6 +106,7 @@ export function SportbookShell({
                           rightRailFavoriteBets={rightRailFavoriteBets}
                           rightRailMobileAppPromo={rightRailMobileAppPromo}
                           registrationReference={registrationReference}
+                          resultsDefaultStream={resultsDefaultStream}
                           state={sidebarState}
                         />
                       </Suspense>

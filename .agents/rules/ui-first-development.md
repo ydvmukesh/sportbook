@@ -16,6 +16,12 @@ trigger: always_on
 - One approved scope at a time. No unrelated refactors. No full-project re-audits or duplicate architecture docs.
 - P8 / [`references/USER-CORRECTIONS.md`](../../references/USER-CORRECTIONS.md) still win on visual locks.
 
+## Responsive Priority (Native App Companion Policy)
+
+- **Desktop (`>= 1024px`):** 100% priority — exact layout, visual polish, spacing, and P8 visual locks.
+- **Tablet (`768px–1023px`):** High priority — clean responsive layout, no overlap or horizontal overflow.
+- **Mobile (`< 768px`):** Functional baseline only (native app is primary for mobile). Keep existing mobile UI unbroken (no overflow, clickable odds/bet-slip), and skip deep pixel-matching polish on `< 768px` unless explicitly requested.
+
 ## Regression
 
 Follow [`SPORTBOOK-REGRESSION-PROTECTION.md`](../../SPORTBOOK-REGRESSION-PROTECTION.md) (alias of the FIX-001–FIX-008 registry). Preserve scroll, sticky, hydration, sidebar, a11y, token, and data-flow fixes.

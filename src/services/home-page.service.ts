@@ -83,6 +83,11 @@ export async function loadBettingShellData(
     topGames,
     rightRailFavoriteBets,
     rightRailMobileAppPromo,
+    resultsDefaultStream: {
+      id: "default-stream",
+      href: `/${locale}/live`,
+      status: "complete",
+    },
     eventMarkets,
     eventFinishedStats,
   };

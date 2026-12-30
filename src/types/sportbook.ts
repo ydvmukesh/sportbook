@@ -459,6 +459,7 @@ export type BettingShellData = {
   topGames: TopGamesFeed;
   rightRailFavoriteBets: RightRailFavoriteBetsFeed;
   rightRailMobileAppPromo: RightRailMobileAppPromoFeed;
+  resultsDefaultStream?: RightRailStreamTarget | null;
   eventMarkets: EventMarketsFeed;
   eventFinishedStats: EventFinishedStatsFeed;
 };

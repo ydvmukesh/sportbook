@@ -2,14 +2,23 @@
 
 import { usePathname } from "next/navigation";
 import { useBettingPanel } from "@/components/layout/shell/betting-panel-provider";
+import type { RightRailStreamTarget } from "@/types/sportbook";
 import { useEffect } from "react";
 
 /** Mirrors collapse state on `.betting-layout-app` for P4.2 grid track width @ lg. */
-export function BettingPanelGridSync() {
-  const { collapsed, activeStreams } = useBettingPanel();
+export function BettingPanelGridSync({
+  resultsDefaultStream,
+}: {
+  resultsDefaultStream?: RightRailStreamTarget | null;
+}) {
+  const { collapsed, activeStreams, resultsDefaultDismissed } =
+    useBettingPanel();
   const pathname = usePathname() ?? "";
   const isResultsRoute = /^\/[a-z]{2}\/results(?:\/|$)/.test(pathname);
-  const rightEmpty = isResultsRoute && activeStreams.length === 0;
+  const hasResultsDefaultStream =
+    Boolean(resultsDefaultStream) && !resultsDefaultDismissed;
+  const rightEmpty =
+    isResultsRoute && !hasResultsDefaultStream && activeStreams.length === 0;
 
   useEffect(() => {
     const grid = document.querySelector('[data-layout="betting-grid"]');

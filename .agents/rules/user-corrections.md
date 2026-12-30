@@ -57,4 +57,7 @@ trigger: always_on
   - `FIX-008` (L105–119): `next.config.ts`, `safe-storage.ts`, `embed-bridge.ts`, `embed-bridge-sync.tsx`, `primitives.css`
 - **Live-file priority:** If a live file on disk differs from `10-existing-fixes-and-regression-protection.md`, the live file wins — never revert manual user edits.
 - **Skip ceremony:** Do not run `git log`, before/after captures, or doc updates for routine edits; only update `10-existing-fixes-and-regression-protection.md` when a new scroll/layout/regression bug is solved.
-- **Post-edit verification:** Run `npm run check:css-vars`, `npm run check:import-boundaries`, `npm run lint`, and `npm run typecheck` after code edits.
+- **Post-edit verification (Tiered — avoid wasted time/tokens):**
+  - *Tier 1 (every code edit):* Run `npm run check:css-vars`, `npm run check:import-boundaries`, and targeted `npx eslint <changed-files>`. Skip full-repo `eslint .` and `tsc --noEmit` for small CSS/Tailwind/JSX-only edits.
+  - *Tier 2 (type/API/logic/multi-file edits):* Also run `npm run typecheck` when TypeScript types, props, interfaces, hooks, services, repositories, or imports change.
+  - *Tier 3 (milestones / routing / layout / explicit user request):* Run full `npm run check` (`lint` + `typecheck` + `build`) and relevant Playwright tests.
