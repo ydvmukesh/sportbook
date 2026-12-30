@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import { EventMarketsDataProvider } from "@/components/dashboard/event-markets-data-provider";
-import { SportbookShell } from "@/components/layout/sportbook-shell";
+import { BettingRouteLayout } from "@/components/layout/betting-route-layout";
 import { DEFAULT_LOCALE, isSupportedLocale } from "@/lib/locale";
 import { getBettingShellData } from "@/services/home-page.service";
 
@@ -15,17 +14,5 @@ export default async function LocalizedBettingLayout({
   const locale = isSupportedLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
   const data = await getBettingShellData(locale);
 
-  return (
-    <SportbookShell
-      data={data}
-      mainContent={
-        <EventMarketsDataProvider
-          data={data.eventMarkets}
-          finishedStats={data.eventFinishedStats}
-        >
-          {children}
-        </EventMarketsDataProvider>
-      }
-    />
-  );
+  return <BettingRouteLayout data={data}>{children}</BettingRouteLayout>;
 }

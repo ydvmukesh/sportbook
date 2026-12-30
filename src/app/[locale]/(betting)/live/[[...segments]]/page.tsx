@@ -5,11 +5,11 @@ import { LiveMatchDetailView } from "@/components/dashboard/live-match-detail-vi
 import {
   ExpressDaySkeleton,
   MatchFeedSkeleton,
-} from "@/components/promo/home-skeletons";
+} from "@/components/dashboard/home-skeletons";
 import {
   LiveLeagueTilesStripSkeleton,
   LiveMatchCardsStripSkeleton,
-} from "@/components/promo/live-home-skeleton";
+} from "@/components/dashboard/live-home-skeleton";
 import {
   DashboardFeedSection,
   ExpressSection,

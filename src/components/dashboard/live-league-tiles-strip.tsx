@@ -9,7 +9,7 @@ import Image from "next/image";
 import { A11y, FreeMode, Mousewheel, Scrollbar } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
-import { LiveLeagueTilesStripSkeleton } from "@/components/promo/live-home-skeleton";
+import { LiveLeagueTilesStripSkeleton } from "@/components/dashboard/live-home-skeleton";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { SwiperEdgeFades, useSwiperEdgeFade } from "@/components/ui/swiper-edge-fades";

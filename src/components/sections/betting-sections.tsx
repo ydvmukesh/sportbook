@@ -1,8 +1,8 @@
 import { ExpressDaySection } from "@/components/dashboard/express-day-section";
 import { FilteredBettingDashboard } from "@/components/dashboard/filtered-betting-dashboard";
 import { HomeHeroBlock } from "@/components/promo/home-hero-block";
-import { LiveLeagueTilesStrip } from "@/components/promo/live-league-tiles-strip";
-import { LiveMatchCardsStrip } from "@/components/promo/live-match-cards-strip";
+import { LiveLeagueTilesStrip } from "@/components/dashboard/live-league-tiles-strip";
+import { LiveMatchCardsStrip } from "@/components/dashboard/live-match-cards-strip";
 import { dashboardRepository } from "@/repositories/dashboard.repository";
 import { expressDayRepository } from "@/repositories/express-day.repository";
 import { homeHeroRepository } from "@/repositories/home-hero.repository";

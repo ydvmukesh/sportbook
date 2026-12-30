@@ -7,7 +7,7 @@ import {
   FIRST_PERIOD_EVENTS_FEED,
   SECOND_PERIOD_EVENTS_FEED,
 } from "@/lib/period-dashboard";
-import { MatchFeedSkeleton } from "@/components/promo/home-skeletons";
+import { MatchFeedSkeleton } from "@/components/dashboard/home-skeletons";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import type { DashboardFeed, Locale, SportsMenuFeed } from "@/types/sportbook";
 import { MatchDashboardShell } from "./match-dashboard-shell";

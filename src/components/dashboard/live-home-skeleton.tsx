@@ -1,4 +1,4 @@
-import { MatchFeedSkeleton } from "@/components/promo/home-skeletons";
+import { MatchFeedSkeleton } from "@/components/dashboard/home-skeletons";
 import { t } from "@/lib/i18n";
 import { DEFAULT_LOCALE } from "@/lib/locale";
 import type { Locale } from "@/types/sportbook";

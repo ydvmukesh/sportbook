@@ -12,7 +12,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
 import { CompactMatchCard } from "@/components/ui/compact-match-card";
-import { LiveMatchCardsStripSkeleton } from "@/components/promo/live-home-skeleton";
+import { LiveMatchCardsStripSkeleton } from "@/components/dashboard/live-home-skeleton";
 import { SwiperEdgeFades, useSwiperEdgeFade } from "@/components/ui/swiper-edge-fades";
 import { cn } from "@/lib/cn";
 import { formatDisplayOdds } from "@/lib/format-display-odds";

@@ -3,17 +3,22 @@ import {
   ExpressDaySkeleton,
   HomeHeroSkeleton,
   MatchFeedSkeleton,
-} from "@/components/promo/home-skeletons";
+} from "@/components/dashboard/home-skeletons";
 import {
   DashboardFeedSection,
   ExpressSection,
   HomeHeroSection,
 } from "@/components/sections/betting-sections";
 import { SectionErrorBoundary } from "@/components/ui/section-error-boundary";
-import { DEFAULT_LOCALE } from "@/lib/locale";
+import { DEFAULT_LOCALE, isSupportedLocale } from "@/lib/locale";
 
-export default function Home() {
-  const locale = DEFAULT_LOCALE;
+export default async function Home({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale: rawLocale } = await params;
+  const locale = isSupportedLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
 
   return (
     <>

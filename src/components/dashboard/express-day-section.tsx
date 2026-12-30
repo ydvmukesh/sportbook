@@ -1,4 +1,4 @@
-import { ExpressDaySkeleton } from "@/components/promo/home-skeletons";
+import { ExpressDaySkeleton } from "@/components/dashboard/home-skeletons";
 import type { ExpressDayFeed, Locale } from "@/types/sportbook";
 import { ExpressDayPanel } from "./express-day-panel";
 

@@ -1,4 +1,4 @@
-import { LiveHomeSkeleton } from "@/components/promo/live-home-skeleton";
+import { LiveHomeSkeleton } from "@/components/dashboard/live-home-skeleton";
 import { DEFAULT_LOCALE } from "@/lib/locale";
 
 export default function LiveRouteLoading() {
