@@ -1,10 +1,38 @@
 "use client";
 
+import { layoutColumnRight } from "@/lib/betting-layout-classes";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
 
 const pulse = "animate-pulse motion-reduce:animate-none";
+
+/** Route-level Suspense fallback matching `BettingPanel` column geometry (`w-right-rail` fixed @ lg). */
+export function BettingPanelSlotSkeleton({ locale }: { locale: Locale }) {
+  return (
+    <aside
+      data-layout-column="right"
+      data-ui="right-rail-slot-skeleton"
+      className={cn(
+        layoutColumnRight,
+        "min-h-0 shrink-0 self-stretch overflow-hidden",
+        "w-full max-w-right-rail",
+        "lg:fixed lg:right-[var(--layout-right-rail-right)] lg:top-[var(--sticky-sidebar-top)] lg:z-30 lg:max-h-[var(--sidebar-max-height)] lg:w-right-rail",
+      )}
+    >
+      <div
+        className={cn(
+          "mb-2 flex min-h-8 w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-nav-toggle-bg px-2.5",
+          pulse,
+        )}
+      >
+        <span className="h-3 w-20 rounded bg-rail-chrome-fg/25" />
+        <span className="size-3.5 rounded bg-rail-chrome-fg/20" />
+      </div>
+      <BettingPanelExpandedSkeleton locale={locale} />
+    </aside>
+  );
+}
 
 /**
  * Expanded right-rail skeleton matching `RegistrationWidget` + `BetSlipPanel`

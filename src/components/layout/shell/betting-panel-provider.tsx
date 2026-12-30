@@ -27,9 +27,9 @@ const RightRailContext = createContext<RightRailContextValue | null>(null);
 
 export function BettingPanelProvider({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
-  const [activeStreams, setActiveStreams] = useState<BettingPanelStreamItem[]>([
-    { id: "default-stream", href: "/en/live", status: "complete" },
-  ]);
+  const [activeStreams, setActiveStreams] = useState<BettingPanelStreamItem[]>(
+    [],
+  );
   useLgAutoCollapse(setCollapsed);
   const toggleCollapsed = useCallback(() => {
     setCollapsed((prev) => !prev);

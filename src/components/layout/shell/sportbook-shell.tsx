@@ -19,6 +19,7 @@ import { MobileIconRail } from "@/components/layout/mobile/mobile-icon-rail";
 import { BettingPanelGridSync } from "./betting-panel-grid-sync";
 import { BettingPanelProvider } from "./betting-panel-provider";
 import { BettingPanel } from "@/components/layout/betting-panel/betting-panel";
+import { BettingPanelSlotSkeleton } from "@/components/layout/betting-panel/betting-panel-skeleton";
 
 type SportbookShellProps = {
   data: BettingShellData;
@@ -69,7 +70,7 @@ export function SportbookShell({
                       <Suspense fallback={null}>
                         <NavSidebarGridSync />
                       </Suspense>
-                      <Suspense fallback={null}>
+                      <Suspense fallback={<BettingPanelSlotSkeleton locale={locale} />}>
                         <BettingPanelGridSync />
                       </Suspense>
                       <MobileIconRail locale={locale} items={sportsMenu.railShortcuts} />
@@ -98,7 +99,7 @@ export function SportbookShell({
                         locale={locale}
                         registrationReference={registrationReference}
                       />
-                      <Suspense fallback={null}>
+                      <Suspense fallback={<BettingPanelSlotSkeleton locale={locale} />}>
                         <BettingPanel
                           locale={locale}
                           rightRailFavoriteBets={rightRailFavoriteBets}
