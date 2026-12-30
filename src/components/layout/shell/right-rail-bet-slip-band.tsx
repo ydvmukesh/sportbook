@@ -2,8 +2,8 @@
 
 import type { CSSProperties } from "react";
 import { BetSlipPanel } from "@/components/bet-slip/bet-slip-panel";
-import { RightRailFavoriteBetWidget } from "@/components/layout/right-rail/right-rail-favorite-bet-widget";
-import { RightRailRegistrationFooter } from "@/components/layout/right-rail/right-rail-registration-footer";
+import { RightRailFavoriteBetWidget } from "@/components/layout/betting-panel/right-rail-favorite-bet-widget";
+import { RightRailRegistrationFooter } from "@/components/layout/betting-panel/right-rail-registration-footer";
 import type { Locale, RightRailFavoriteBetsFeed } from "@/types/sportbook";
 
 type CouponTab = "slip" | "myBets";

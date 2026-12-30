@@ -1,18 +1,18 @@
 "use client";
 
 import { LeftSidebarCollapsedRail } from "@/components/layout/shell/left-sidebar-collapsed-rail";
-import { LeftSidebarDeck } from "@/components/layout/left-sidebar/left-sidebar-deck";
-import { LeftSidebarLiveMenuHeader } from "@/components/layout/left-sidebar/left-sidebar-live-menu-header";
+import { LeftSidebarDeck } from "@/components/layout/sports-nav/left-sidebar-deck";
+import { LeftSidebarLiveMenuHeader } from "@/components/layout/sports-nav/left-sidebar-live-menu-header";
 import { LeftSidebarShell } from "@/components/layout/shell/left-sidebar-shell";
 import {
   LeftSidebarCollapsedSkeleton,
   LeftSidebarExpandedSkeleton,
   LeftSidebarStatusCard,
-} from "@/components/layout/left-sidebar/left-sidebar-skeleton";
-import { LeftSidebarSportsMenuHeader } from "@/components/layout/left-sidebar/left-sidebar-sports-menu-header";
-import { LeftSidebarSportsMenuTabs } from "@/components/layout/left-sidebar/left-sidebar-sports-menu-tabs";
-import { SportsMenuBottomActions } from "@/components/layout/left-sidebar/sports-menu-bottom-actions";
-import { LeftSidebarSportsTree } from "@/components/layout/left-sidebar/left-sidebar-sports-tree";
+} from "@/components/layout/sports-nav/left-sidebar-skeleton";
+import { LeftSidebarSportsMenuHeader } from "@/components/layout/sports-nav/left-sidebar-sports-menu-header";
+import { LeftSidebarSportsMenuTabs } from "@/components/layout/sports-nav/left-sidebar-sports-menu-tabs";
+import { SportsMenuBottomActions } from "@/components/layout/sports-nav/sports-menu-bottom-actions";
+import { LeftSidebarSportsTree } from "@/components/layout/sports-nav/left-sidebar-sports-tree";
 import { useLeftSidebar } from "@/components/layout/shell/left-sidebar-provider";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import { t } from "@/lib/i18n";

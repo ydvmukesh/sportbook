@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { SportsSidebar } from "@/components/layout/left-sidebar/sports-sidebar";
+import { SportsSidebar } from "@/components/layout/sports-nav/sports-sidebar";
 import { ResultsSidebar } from "@/components/results/results-sidebar";
 import type { ResourceState } from "@/lib/ui-state";
 import type {

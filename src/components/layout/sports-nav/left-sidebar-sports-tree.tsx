@@ -5,7 +5,7 @@ import { useId } from "react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { sportNodeHasActiveMatch } from "@/lib/sports-menu-tree";
-import { SportChampionshipRow } from "@/components/layout/left-sidebar/sport-championship-row";
+import { SportChampionshipRow } from "@/components/layout/sports-nav/sport-championship-row";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";

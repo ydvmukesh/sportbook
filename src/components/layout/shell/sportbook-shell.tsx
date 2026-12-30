@@ -18,8 +18,8 @@ import { MobileEdgeRail } from "@/components/layout/mobile/mobile-edge-rail";
 import { MobileIconRail } from "@/components/layout/mobile/mobile-icon-rail";
 import { RightRailGridSync } from "./right-rail-grid-sync";
 import { RightRailProvider } from "./right-rail-provider";
-import { RightRail } from "@/components/layout/right-rail/right-rail";
-import { LeftSidebarSlot } from "@/components/layout/left-sidebar/left-sidebar-slot";
+import { RightRail } from "@/components/layout/betting-panel/right-rail";
+import { LeftSidebarSlot } from "@/components/layout/sports-nav/left-sidebar-slot";
 
 type SportbookShellProps = {
   data: BettingShellData;
