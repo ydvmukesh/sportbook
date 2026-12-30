@@ -19,3 +19,11 @@
 - **Styling:** Use Tailwind v4 `@theme` tokens and `cn()`; use inline `style={{ ... }}` **only** for runtime-computed values.
 - **Naming:** Use domain-based feature folders (`sports-nav`, `betting-panel`, `statistic`, `results`, etc.).
 - **Reuse & Scope Gate:** Reuse existing primitives (`src/components/ui/`, `src/components/a11y/`). **Ask the owner before adding any new dependency or new UI/architecture pattern.**
+
+## Next.js App Router Workflow & Precedence
+
+- **Before coding:** Read `.agents/rules/` and task-relevant docs (`docs/engineering-standards.md`, `docs/architecture-blueprint.md`, `docs/state-management.md`). For App Router behavior, layouts/pages, routing, Server/Client boundaries, data fetching, Server Actions, caching/revalidation, `loading.tsx`/`Suspense`, error handling, metadata, images, or fonts, read the matching guide in `node_modules/next/dist/docs/app/`.
+- **Pre-edit plan:** For new routes, new components, structural changes, or multi-file tasks, show a short plan first: *docs read, rules applied, files to change, existing components to reuse*.
+- **Precedence:** Bundled `node_modules/next/dist/docs/` governs Next.js behavior and APIs; project standards govern open choices (state, UI primitives, naming, folders, styling). Ask the owner if they conflict or neither covers a case.
+- **Verification:** Always run `check:css-vars`, `check:import-boundaries`, `lint`, and `typecheck` after code edits; run `build` and relevant Playwright tests for route, layout, Server/Client, or UI behavior changes, and report `PASS` / `FAIL` / `BLOCKED` honestly.
+- **Audit Sync (`PROJECT_AUDIT.md`):** Whenever a task adds, moves, renames, or deletes a folder, App Router route/layout/loading/error file, or component/module, update the affected sections of `PROJECT_AUDIT.md` (Section 2 Folder Tree, Section 3 Routing, Section 4 Components) via targeted edits before finishing. Skip for edits inside existing files that do not change file/folder structure.

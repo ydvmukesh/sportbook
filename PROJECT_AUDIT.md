@@ -31,7 +31,11 @@ Audit against bundled official Next.js `16.5.1` documentation (`node_modules/nex
 ```text
 sportbook/
 ├── .agents/                    # Workspace rules & P8 visual refinement skill
+├── .cursor/                    # IDE / editor configuration
+├── .github/                    # CI workflows
+├── cache/                      # Local cache artifacts
 ├── docs/                       # Architecture blueprint, audits, regression registry
+├── public/                     # Static public assets
 ├── references/                 # Design reference screenshots, HTML, palette, crops
 ├── scripts/                    # check-css-vars.mjs, check-import-boundaries.mjs, audit scripts
 ├── src/
@@ -40,13 +44,13 @@ sportbook/
 │   ├── app/                    # App Router routes, layouts, loading/error boundaries, globals.css
 │   │   ├── [locale]/
 │   │   │   ├── (betting)/
+│   │   │   │   ├── @sidebar/   # Parallel sidebar slot ((home), live/[[...segments]], results, default)
 │   │   │   │   ├── (home)/
 │   │   │   │   ├── live/[[...segments]]/
 │   │   │   │   └── results/
 │   │   │   └── (statistic)/
 │   │   │       └── statistic/[[...segments]]/
 │   ├── components/
-│   │   ├── a11y/               # SbTooltip
 │   │   ├── app/                # AppStatusScreen
 │   │   ├── bet-slip/           # BetSlipProvider, BetSlipPanel, save/load, dialogs
 │   │   ├── dashboard/          # Match feed, toolbar, event rows, markets drawer, live match detail
@@ -55,13 +59,13 @@ sportbook/
 │   │   │   ├── mobile/         # Mobile bottom bar, icon rail, edge rail, header actions, sheets
 │   │   │   ├── shell/          # SportbookShell, BettingLayoutGrid, sidebar/rail providers & sync
 │   │   │   └── sports-nav/     # SportsSidebar, competitions deck, sports tree
-│   │   ├── promo/              # HomeHeroBlock, HeroCarousel, HeroBanner, GameCardsStrip
+│   │   │   ├── promo/              # HomeHeroBlock, HomeHeroSkeleton, HeroCarousel, HeroBanner, GameCardsStrip
 │   │   ├── registration/       # RegistrationWidget, one-click & phone fields
 │   │   ├── results/            # ResultsPageView, ResultsProvider, ResultsSidebar, toolbar, tables
 │   │   ├── sections/           # BettingSections (Server async section wrappers)
 │   │   ├── sports/             # SportsNavProvider
 │   │   ├── statistic/          # StatisticShell, StatisticSidebar, sports strip, matches/tournament/rating views
-│   │   └── ui/                 # Reusable primitives (SbButton, SbCalendar, SbModal, SbScrollSelect, etc.)
+│   │   └── ui/                 # Reusable primitives (SbButton, SbCalendar, SbModal, SbScrollSelect, SbTooltip, etc.)
 │   ├── data/en/                # Static JSON mock fixtures
 │   ├── hooks/                  # Client hooks (if any — not individually audited)
 │   ├── lib/                    # i18n, locale, cn, route parsers, filtering, safe-storage, embed-bridge
@@ -69,7 +73,7 @@ sportbook/
 │   ├── repositories/           # Typed async data loaders over src/data/en/*.json
 │   ├── services/               # Domain orchestration (home-page, results, statistic, live, etc.)
 │   ├── styles/                 # primitives.css, tokens.css, reference-palette.css
-│   └── types/                  # sportbook.ts, statistic.ts, etc.
+│   └── types/                  # sportbook.ts, statistic.ts, results.ts, lineups.ts, etc.
 ├── tests/                      # Playwright e2e & visual comparison specs
 ├── next.config.ts
 ├── playwright.config.ts
@@ -84,9 +88,9 @@ sportbook/
 | URL Pattern | `layout.tsx` Chain | `page.tsx` | `loading.tsx` | `error.tsx` / `not-found.tsx` |
 |---|---|---|---|---|
 | `/` | `src/app/layout.tsx` | `src/app/page.tsx` (redirects to `/en`) | — | `src/app/error.tsx`, `src/app/global-error.tsx`, `src/app/not-found.tsx` |
-| `/[locale]` (`/en`) | `app/layout.tsx` → `[locale]/layout.tsx` → `[locale]/(betting)/layout.tsx` | `src/app/[locale]/(betting)/(home)/page.tsx` | `src/app/[locale]/(betting)/(home)/loading.tsx` | Inherits root `error.tsx` / `global-error.tsx` / `not-found.tsx` |
-| `/[locale]/live/[[...segments]]` | Same `(betting)` chain | `src/app/[locale]/(betting)/live/[[...segments]]/page.tsx` | `src/app/[locale]/(betting)/live/[[...segments]]/loading.tsx` | Inherits root; uses `EventNotFoundState` / `notFound()` in page |
-| `/[locale]/results` | Same `(betting)` chain | `src/app/[locale]/(betting)/results/page.tsx` | `src/app/[locale]/(betting)/results/loading.tsx` | Inherits root |
+| `/[locale]` (`/en`) | `app/layout.tsx` → `[locale]/layout.tsx` → `[locale]/(betting)/layout.tsx` (with `@sidebar`) | `src/app/[locale]/(betting)/(home)/page.tsx` (+ `@sidebar/(home)/page.tsx`) | `(home)/loading.tsx`, `@sidebar/(home)/loading.tsx` | Inherits root `error.tsx` / `global-error.tsx` / `not-found.tsx` |
+| `/[locale]/live/[[...segments]]` | Same `(betting)` chain | `src/app/[locale]/(betting)/live/[[...segments]]/page.tsx` (+ `@sidebar/live/[[...segments]]/page.tsx`) | `live/.../loading.tsx`, `@sidebar/live/.../loading.tsx` | Inherits root; uses `EventNotFoundState` / `notFound()` in page |
+| `/[locale]/results` | Same `(betting)` chain | `src/app/[locale]/(betting)/results/page.tsx` (+ `@sidebar/results/page.tsx`) | `results/loading.tsx`, `@sidebar/results/loading.tsx` | Inherits root |
 | `/[locale]/statistic/[[...segments]]` | `app/layout.tsx` → `[locale]/layout.tsx` → `[locale]/(statistic)/statistic/layout.tsx` | `src/app/[locale]/(statistic)/statistic/[[...segments]]/page.tsx` | `src/app/[locale]/(statistic)/statistic/loading.tsx` | Inherits root `error.tsx` / `not-found.tsx` (`parseStatisticRoute` triggers `notFound()`) |
 
 - **API routes (`route.ts`):** None (`0` files).
@@ -96,27 +100,26 @@ sportbook/
 
 ## 4. Components
 
-**Totals (`src/components/`):** `144` component files — **`32` Server Components**, **`112` Client Components (`"use client"`)**.
+**Totals (`src/components/`):** `145` component files — **`33` Server Components**, **`112` Client Components (`"use client"`)**.
 
 ### Summary by Folder
 
 | Folder | Total | Server | Client | Key Consumers | Primary `"use client"` Reasons |
 |---|---:|---:|---:|---|---|
-| `a11y/` | 1 | 0 | 1 | 44 files (`SbTooltip`) | `useState`, `useRef`, DOM positioning |
 | `app/` | 1 | 1 | 0 | `error.tsx`, `not-found.tsx` | — |
 | `bet-slip/` | 6 | 0 | 6 | `RightRailBetSlipBand`, 12+ consumers of `BetSlipProvider` | `createContext`, `useState`, `useEffect`, `useRef`, DOM/events |
-| `dashboard/` | 47 | 12 | 35 | `(home)/page.tsx`, `live/page.tsx`, `BettingSections` | `useState`, `useEffect`, `useRef`, `createContext`, `next/navigation`, click/filter/drawer state |
+| `dashboard/` | 48 | 12 | 36 | `(home)/page.tsx`, `live/page.tsx`, `BettingSections` | `useState`, `useEffect`, `useRef`, `createContext`, `next/navigation`, click/filter/drawer state |
 | `layout/betting-panel/` | 8 | 1 | 7 | `RightRail`, `RightRailBetSlipBand` | `useState`, `useRef`, `next/navigation`, DOM/events |
 | `layout/mobile/` | 5 | 0 | 5 | `SportbookShell` | `useState`, `useEffect`, `useRef`, dialog/sheet DOM |
 | `layout/shell/` | 12 | 3 | 9 | `(betting)/layout.tsx`, `ResultsSidebar`, `SportsSidebar`, `EventRow` | `createContext`, `useState`, `useEffect`, `next/navigation`, DOM sync |
-| `layout/sports-nav/` | 16 | 1 | 15 | `LeftSidebarSlot`, `SportsSidebar` | `useState`, `useEffect`, `useRef`, `next/navigation`, accordion/tree events |
-| `promo/` | 4 | 2 | 2 | `BettingSections` → `HomeHeroBlock` | `useState`, `useEffect`, `useRef`, carousel/DOM |
+| `layout/sports-nav/` | 15 | 1 | 14 | `@sidebar/*/page.tsx`, `SportsSidebar` | `useState`, `useEffect`, `useRef`, `next/navigation`, accordion/tree events |
+| `promo/` | 5 | 3 | 2 | `BettingSections` → `HomeHeroBlock`, `(home)/page.tsx` | `useState`, `useEffect`, `useRef`, carousel/DOM |
 | `registration/` | 3 | 0 | 3 | `RightRail`, `MobileEdgeRail`, `MobileHeaderActions` | `useState`, `useRef`, form events |
-| `results/` | 9 | 3 | 6 | `results/page.tsx`, `LeftSidebarSlot` | `createContext`, `useState`, `useEffect`, `useRef`, events |
+| `results/` | 9 | 3 | 6 | `results/page.tsx`, `@sidebar/results/page.tsx` | `createContext`, `useState`, `useEffect`, `useRef`, events |
 | `sections/` | 1 | 1 | 0 | `(home)/page.tsx` | — |
 | `sports/` | 1 | 0 | 1 | 13 files (`SportsNavProvider`) | `createContext`, `useState`, `useEffect`, `next/navigation` |
 | `statistic/` | 7 | 4 | 3 | `statistic/layout.tsx`, `statistic/page.tsx` | `useState`, `useRef`, `usePathname`, `useRouter`, events |
-| `ui/` | 23 | 4 | 19 | Shared primitives across all features | `useState`, `useEffect`, `useRef`, Radix/DOM/events |
+| `ui/` | 24 | 4 | 20 | Shared primitives across all features (incl. `SbTooltip`) | `useState`, `useEffect`, `useRef`, Radix/DOM/events |
 
 ### Flagged Components
 
@@ -162,7 +165,7 @@ sportbook/
   - `2` Server Actions (`"use server"`): `src/actions/favorite-matches.actions.ts` and `src/actions/recommended.actions.ts` (client retry wrappers).
 - **Caching & Revalidation:**
   - `cacheComponents: true` is enabled in `next.config.ts`, **but `"use cache"` directive is used in `0` files**, and `cacheLife` / `cacheTag` / `revalidatePath` / `revalidateTag` are used in `0` files.
-  - Request-level deduplication uses React's `cache()` in `src/services/home-page.service.ts` only.
+  - Request-level deduplication uses React's `cache()` in `src/services/home-page.service.ts`, `src/services/results.service.ts`, and `src/services/scoreboard-lineups.service.ts`.
 - **Client State Management:**
   - React Context providers (`BetSlipProvider`, `SportsNavProvider`, `LeftSidebarProvider`, `RightRailProvider`, `ResultsProvider`, `EventMarketsDataProvider`) + local `useState` + `safe-storage` (`localStorage` wrapper). No Redux/Zustand/TanStack Query.
 
