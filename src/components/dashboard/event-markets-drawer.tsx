@@ -5,7 +5,7 @@ import {
   IconChevronsDown,
   IconChevronsUp,
 } from "@tabler/icons-react";
-import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { SbTooltip } from "@/components/ui/sb-tooltip";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
 import { BettingOnPlayersView } from "@/components/dashboard/betting-on-players-view";
 import { useEventMarketsData } from "@/components/dashboard/event-markets-data-provider";
@@ -633,8 +633,8 @@ export function EventMarketsDrawer({
                 </button>
               ))}
               {isDetail &&
-              effectivePrematch &&
-              (hasHiddenPrematchTabs || prematchPeriodLabel === "Regular time") ? (
+                effectivePrematch &&
+                (hasHiddenPrematchTabs || prematchPeriodLabel === "Regular time") ? (
                 <EventMarketsFilterMenu
                   locale={locale}
                   open={filterMenuOpen}

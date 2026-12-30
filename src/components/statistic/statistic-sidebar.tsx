@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   IconChevronDown,
   IconChevronUp,
@@ -13,6 +14,7 @@ import { t } from "@/lib/i18n";
 import {
   buildStatisticRatingPath,
   buildStatisticTournamentPath,
+  parseStatisticRoute,
 } from "@/lib/statistic-route";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import type { Locale } from "@/types/sportbook";
@@ -20,12 +22,10 @@ import type {
   StatisticCompetitionLink,
   StatisticCountryNode,
   StatisticRankingLink,
-  StatisticRouteState,
 } from "@/types/statistic";
 
 interface StatisticSidebarProps {
   locale: Locale;
-  route: StatisticRouteState;
   topCompetitions: StatisticCompetitionLink[];
   rankings: StatisticRankingLink[];
   countries: StatisticCountryNode[];
@@ -33,19 +33,29 @@ interface StatisticSidebarProps {
 
 export function StatisticSidebar({
   locale,
-  route,
   topCompetitions,
   rankings,
   countries,
 }: StatisticSidebarProps) {
+  const pathname = usePathname() ?? "";
   const [countryQuery, setCountryQuery] = useState("");
   const [expandedCountries, setExpandedCountries] = useState<
     Record<string, boolean>
   >({});
 
+  const route = useMemo(() => {
+    const idx = pathname.indexOf("/statistic");
+    if (idx === -1) return null;
+    const rest = pathname
+      .slice(idx + "/statistic".length)
+      .split("/")
+      .filter(Boolean);
+    return parseStatisticRoute(rest);
+  }, [pathname]);
+
   const activeTournamentId =
-    route.mode === "tournament" ? route.tournamentId : null;
-  const activeRatingId = route.mode === "rating" ? route.ratingId : null;
+    route?.mode === "tournament" ? route.tournamentId : null;
+  const activeRatingId = route?.mode === "rating" ? route.ratingId : null;
 
   const filteredCountries = useMemo(() => {
     const q = countryQuery.trim().toLowerCase();

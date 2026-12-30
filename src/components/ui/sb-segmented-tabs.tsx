@@ -3,7 +3,7 @@
 import {
   SbTooltip,
   type SbTooltipSideProp,
-} from "@/components/a11y/sb-tooltip";
+} from "@/components/ui/sb-tooltip";
 import { cn } from "@/lib/cn";
 import type { ReactNode } from "react";
 

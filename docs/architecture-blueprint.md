@@ -86,10 +86,11 @@ flowchart TD
 ### Request / navigation flow
 
 1. **Root layout** — `Roboto`, `data-theme="default"`, global CSS.
-2. **Betting layout** — loads `BettingShellData` via `getBettingShellData()`, wraps routes in `SportbookShell` with required `mainContent` (`children`).
-3. **Home route** — `(betting)/page.tsx` composes hero, dashboard, express; betting layout passes it as required `mainContent` (`getHomePageData` is `cache()`-deduped when the page also loads data).
+2. **Betting layout** — `[locale]/(betting)/layout.tsx` loads `BettingShellData` via `getBettingShellData(locale)`, wraps routes in `SportbookShell` with required `mainContent` (`children`).
+3. **Home route** — `[locale]/(betting)/(home)/page.tsx` composes `BettingSections` (hero, dashboard, express); `/` (`src/app/page.tsx`) redirects to `/en`.
 4. **Live route** — catch-all `[[...segments]]`: legacy `/{locale}/live/{matchId}` → detail view; nested sport/champ/event paths → infrastructure stubs until listing UI ships.
-5. **Locale segment** — `[locale]/layout.tsx` validates supported locales; homepage `/` uses `DEFAULT_LOCALE` in layout when no segment is present.
+5. **Statistic route** — `[locale]/(statistic)/statistic/layout.tsx` renders `StatisticShell`; `[[...segments]]/page.tsx` handles overview, date, sport-date, tournament, and rating URL routes.
+6. **Locale segment** — `src/app/[locale]/layout.tsx` validates supported locales once for both `(betting)` and `(statistic)`.
 
 ### Proxy
 
@@ -109,7 +110,8 @@ flowchart TD
 | `src/types/sportbook.ts` | Shared domain/UI types |
 | `src/messages/`, `src/lib/i18n.ts` | User-facing strings |
 | `src/lib/` | Pure helpers (`cn`, filters, layout classes, `ui-state`, storage wrappers) |
-| `src/components/layout/` | Shell, sidebars, rails, mobile chrome; composer `right-rail-bet-slip-band` |
+| `src/components/layout/` | Domain subfolders: `shell/`, `sports-nav/`, `betting-panel/`, `mobile/` |
+| `src/components/statistic/`, `results/` | Dedicated feature views (`StatisticShell`, `ResultsPageView`) |
 | `src/components/dashboard/` | Match feed, toolbar, express, live detail; ARCH-006 bridge `betting-dashboard-with-rail` |
 | `src/proxy.ts` | Edge guard for live match ids — **only** non-repository `@/data` import (documented exception) |
 | `src/components/bet-slip/` | Slip state and panel |
@@ -133,7 +135,7 @@ flowchart TD
 | `src/lib/` | Pure helpers | `types` | None |
 | `src/components/ui`, `a11y` | Shared UI | `types`, `lib`, other `ui`/`a11y` | None |
 | `src/components/bet-slip` | Slip feature | `ui`, `a11y`, `lib`, `types`, slots from shell | None (post P1 bridge) |
-| `src/components/dashboard` | Main column | `ui`, `sports` providers, `lib`, `types`; **one** `layout/right-rail-provider` via `betting-dashboard-with-rail.tsx` only | **Fixed:** `match-dashboard-shell` no longer imports `layout/` |
+| `src/components/dashboard` | Main column | `ui`, `sports` providers, `lib`, `types`; **one** `layout/shell/right-rail-provider` via `betting-dashboard-with-rail.tsx` only | **Fixed:** `match-dashboard-shell` no longer imports `layout/` |
 | `src/components/layout` | Shell | May compose all features (S1) | `right-rail-favorite-bet-widget` → `useBetSlip` (S2, accepted) |
 | `src/proxy.ts` | Edge | `data` JSON for menu ids | Exception — not a UI layer |
 

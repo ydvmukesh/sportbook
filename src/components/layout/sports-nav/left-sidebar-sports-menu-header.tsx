@@ -11,7 +11,7 @@ import {
 } from "@tabler/icons-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { SbTooltip } from "@/components/ui/sb-tooltip";
 import { SbCalendar } from "@/components/ui/sb-calendar";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import { addVerticalScrollListener } from "@/lib/desktop-scroll-parent";
@@ -267,153 +267,153 @@ function SportsTimeFilterDropdown({ locale }: { locale: Locale }) {
   const menuPortal =
     open && coords && typeof document !== "undefined"
       ? createPortal(
-          <div
-            ref={menuRef}
-            role="menu"
-            data-ui="sports-time-dropdown"
-            style={{
-              top: `${coords.top}px`,
-              left: `${coords.left}px`,
-              width: `${coords.width}px`,
-            }}
-            className="fixed z-20 rounded-lg border border-dropdown-row-border bg-surface-main shadow-md"
-          >
-            <ul className="m-0 list-none divide-y divide-dropdown-row-border rounded-lg p-0">
-              {TIME_FILTER_TREE.map((item, idx) => {
-                const isFirst = idx === 0;
-                const isLast = idx === TIME_FILTER_TREE.length - 1;
-                const hasChildren = Boolean(
-                  item.children?.length || item.hasCustomPanel,
-                );
-                const isGroupOpen = activeGroupId === item.id;
-                return (
-                  <li
-                    key={item.id}
-                    className="relative"
-                    onMouseEnter={() =>
-                      setActiveGroupId(hasChildren ? item.id : null)
-                    }
+        <div
+          ref={menuRef}
+          role="menu"
+          data-ui="sports-time-dropdown"
+          style={{
+            top: `${coords.top}px`,
+            left: `${coords.left}px`,
+            width: `${coords.width}px`,
+          }}
+          className="fixed z-20 rounded-lg border border-dropdown-row-border bg-surface-main shadow-md"
+        >
+          <ul className="m-0 list-none divide-y divide-dropdown-row-border rounded-lg p-0">
+            {TIME_FILTER_TREE.map((item, idx) => {
+              const isFirst = idx === 0;
+              const isLast = idx === TIME_FILTER_TREE.length - 1;
+              const hasChildren = Boolean(
+                item.children?.length || item.hasCustomPanel,
+              );
+              const isGroupOpen = activeGroupId === item.id;
+              return (
+                <li
+                  key={item.id}
+                  className="relative"
+                  onMouseEnter={() =>
+                    setActiveGroupId(hasChildren ? item.id : null)
+                  }
+                >
+                  <button
+                    type="button"
+                    role="menuitem"
+                    aria-haspopup={hasChildren ? "menu" : undefined}
+                    aria-expanded={hasChildren ? isGroupOpen : undefined}
+                    className={cn(
+                      "flex w-full cursor-pointer items-center justify-between gap-2 border-0 px-3 py-2 text-left text-md text-nav-mid",
+                      isGroupOpen
+                        ? "bg-sidebar-row-active"
+                        : "bg-surface-main hover:bg-sidebar-row-active",
+                      isFirst && "rounded-t-lg",
+                      isLast && "rounded-b-lg",
+                    )}
+                    onClick={() => {
+                      if (hasChildren) {
+                        setActiveGroupId(item.id);
+                      } else {
+                        setSelectedLabelKey(item.labelKey);
+                        setOpen(false);
+                        setActiveGroupId(null);
+                      }
+                    }}
                   >
-                    <button
-                      type="button"
-                      role="menuitem"
-                      aria-haspopup={hasChildren ? "menu" : undefined}
-                      aria-expanded={hasChildren ? isGroupOpen : undefined}
-                      className={cn(
-                        "flex w-full cursor-pointer items-center justify-between gap-2 border-0 px-3 py-2 text-left text-md text-nav-mid",
-                        isGroupOpen
-                          ? "bg-sidebar-row-active"
-                          : "bg-surface-main hover:bg-sidebar-row-active",
-                        isFirst && "rounded-t-lg",
-                        isLast && "rounded-b-lg",
-                      )}
-                      onClick={() => {
-                        if (hasChildren) {
-                          setActiveGroupId(item.id);
-                        } else {
-                          setSelectedLabelKey(item.labelKey);
-                          setOpen(false);
-                          setActiveGroupId(null);
-                        }
-                      }}
-                    >
-                      <span className="truncate">{t(locale, item.labelKey)}</span>
-                      {hasChildren ? (
-                        isGroupOpen ? (
-                          <IconChevronLeft
-                            className="size-4 shrink-0"
-                            stroke={2}
-                            aria-hidden
-                          />
-                        ) : (
-                          <IconChevronRight
-                            className="size-4 shrink-0"
-                            stroke={2}
-                            aria-hidden
-                          />
-                        )
-                      ) : null}
-                    </button>
-                    {hasChildren && isGroupOpen && item.hasCustomPanel ? (
-                      <div
-                        ref={periodPanelRef}
-                        data-ui="sports-time-period-panel"
-                        onClick={(e) => e.stopPropagation()}
-                        className="absolute top-0 left-full z-[60] w-68 rounded-lg border border-dropdown-row-border bg-surface-main p-2.5 shadow-md"
-                      >
-                        <p className="m-0 mb-2 text-md font-normal text-nav-mid">
-                          {t(locale, "sidebar.normal.sportsTimeSelectPeriod")}
-                        </p>
-                        <div className="grid grid-cols-2 gap-2">
-                          <PeriodDateInput
-                            inputRef={fromInputRef}
-                            placeholder={t(locale, "sidebar.normal.sportsTimeFrom")}
-                            value={fromText}
-                            active={activeField === "from"}
-                            onFocusOpen={() => setActiveField("from")}
-                            onChange={(val) => {
-                              setFromText(val);
-                              if (parseDisplayDate(val) && toDateObj) {
-                                setSelectedLabelKey("sidebar.normal.sportsTimePeriod");
-                                setOpen(false);
-                                setActiveGroupId(null);
-                                setActiveField(null);
-                              }
-                            }}
-                            ariaLabel={t(locale, "sidebar.normal.sportsTimeFrom")}
-                          />
-                          <PeriodDateInput
-                            inputRef={toInputRef}
-                            placeholder={t(locale, "sidebar.normal.sportsTimeTo")}
-                            value={toText}
-                            active={activeField === "to"}
-                            onFocusOpen={() => setActiveField("to")}
-                            onChange={(val) => {
-                              setToText(val);
-                              if (fromDateObj && parseDisplayDate(val)) {
-                                setSelectedLabelKey("sidebar.normal.sportsTimePeriod");
-                                setOpen(false);
-                                setActiveGroupId(null);
-                                setActiveField(null);
-                              }
-                            }}
-                            ariaLabel={t(locale, "sidebar.normal.sportsTimeTo")}
-                          />
-                        </div>
-                      </div>
-                    ) : hasChildren && isGroupOpen && activeGroup?.children ? (
-                      <ul
-                        role="menu"
-                        data-ui="sports-time-submenu"
-                        className="absolute top-0 left-full z-[60] m-0 w-52 list-none divide-y divide-dropdown-row-border overflow-hidden rounded-lg border border-dropdown-row-border bg-surface-main p-0 shadow-md"
-                      >
-                        {activeGroup.children.map((sub) => (
-                          <li key={sub.id}>
-                            <button
-                              type="button"
-                              role="menuitem"
-                              className="flex w-full cursor-pointer items-center border-0 bg-surface-main px-3 py-2 text-left text-md text-nav-mid hover:bg-sidebar-row-active"
-                              onClick={() => {
-                                setSelectedLabelKey(sub.labelKey);
-                                setOpen(false);
-                                setActiveGroupId(null);
-                              }}
-                            >
-                              <span className="truncate">
-                                {t(locale, sub.labelKey)}
-                              </span>
-                            </button>
-                          </li>
-                        ))}
-                      </ul>
+                    <span className="truncate">{t(locale, item.labelKey)}</span>
+                    {hasChildren ? (
+                      isGroupOpen ? (
+                        <IconChevronLeft
+                          className="size-4 shrink-0"
+                          stroke={2}
+                          aria-hidden
+                        />
+                      ) : (
+                        <IconChevronRight
+                          className="size-4 shrink-0"
+                          stroke={2}
+                          aria-hidden
+                        />
+                      )
                     ) : null}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>,
-          document.body,
-        )
+                  </button>
+                  {hasChildren && isGroupOpen && item.hasCustomPanel ? (
+                    <div
+                      ref={periodPanelRef}
+                      data-ui="sports-time-period-panel"
+                      onClick={(e) => e.stopPropagation()}
+                      className="absolute top-0 left-full z-[60] w-68 rounded-lg border border-dropdown-row-border bg-surface-main p-2.5 shadow-md"
+                    >
+                      <p className="m-0 mb-2 text-md font-normal text-nav-mid">
+                        {t(locale, "sidebar.normal.sportsTimeSelectPeriod")}
+                      </p>
+                      <div className="grid grid-cols-2 gap-2">
+                        <PeriodDateInput
+                          inputRef={fromInputRef}
+                          placeholder={t(locale, "sidebar.normal.sportsTimeFrom")}
+                          value={fromText}
+                          active={activeField === "from"}
+                          onFocusOpen={() => setActiveField("from")}
+                          onChange={(val) => {
+                            setFromText(val);
+                            if (parseDisplayDate(val) && toDateObj) {
+                              setSelectedLabelKey("sidebar.normal.sportsTimePeriod");
+                              setOpen(false);
+                              setActiveGroupId(null);
+                              setActiveField(null);
+                            }
+                          }}
+                          ariaLabel={t(locale, "sidebar.normal.sportsTimeFrom")}
+                        />
+                        <PeriodDateInput
+                          inputRef={toInputRef}
+                          placeholder={t(locale, "sidebar.normal.sportsTimeTo")}
+                          value={toText}
+                          active={activeField === "to"}
+                          onFocusOpen={() => setActiveField("to")}
+                          onChange={(val) => {
+                            setToText(val);
+                            if (fromDateObj && parseDisplayDate(val)) {
+                              setSelectedLabelKey("sidebar.normal.sportsTimePeriod");
+                              setOpen(false);
+                              setActiveGroupId(null);
+                              setActiveField(null);
+                            }
+                          }}
+                          ariaLabel={t(locale, "sidebar.normal.sportsTimeTo")}
+                        />
+                      </div>
+                    </div>
+                  ) : hasChildren && isGroupOpen && activeGroup?.children ? (
+                    <ul
+                      role="menu"
+                      data-ui="sports-time-submenu"
+                      className="absolute top-0 left-full z-[60] m-0 w-52 list-none divide-y divide-dropdown-row-border overflow-hidden rounded-lg border border-dropdown-row-border bg-surface-main p-0 shadow-md"
+                    >
+                      {activeGroup.children.map((sub) => (
+                        <li key={sub.id}>
+                          <button
+                            type="button"
+                            role="menuitem"
+                            className="flex w-full cursor-pointer items-center border-0 bg-surface-main px-3 py-2 text-left text-md text-nav-mid hover:bg-sidebar-row-active"
+                            onClick={() => {
+                              setSelectedLabelKey(sub.labelKey);
+                              setOpen(false);
+                              setActiveGroupId(null);
+                            }}
+                          >
+                            <span className="truncate">
+                              {t(locale, sub.labelKey)}
+                            </span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
+        </div>,
+        document.body,
+      )
       : null;
 
   return (
@@ -440,8 +440,8 @@ function SportsTimeFilterDropdown({ locale }: { locale: Locale }) {
         />
         <span className="min-w-0 flex-1 leading-tight">
           {selectedLabelKey === "sidebar.normal.sportsTimePeriod" &&
-          fromDateObj &&
-          toDateObj
+            fromDateObj &&
+            toDateObj
             ? `${t(locale, "sidebar.normal.sportsTimeFrom")} ${formatTriggerDate(fromDateObj)} ${t(locale, "sidebar.normal.sportsTimeTo")} ${formatTriggerDate(toDateObj)}`
             : t(locale, selectedLabelKey)}
         </span>
@@ -456,49 +456,49 @@ function SportsTimeFilterDropdown({ locale }: { locale: Locale }) {
       </button>
       {menuPortal}
       {open &&
-      activeGroupId === "period" &&
-      activeField &&
-      typeof document !== "undefined"
+        activeGroupId === "period" &&
+        activeField &&
+        typeof document !== "undefined"
         ? createPortal(
-            <div
-              ref={calendarRef}
-              style={
-                calendarCoords
-                  ? {
-                      top: `${calendarCoords.top}px`,
-                      left: `${calendarCoords.left}px`,
-                    }
-                  : { top: "-9999px", left: "-9999px" }
-              }
-              className="fixed z-[25] w-[15.75rem]"
-            >
-              <SbCalendar
-                selected={activeField === "from" ? fromDateObj : toDateObj}
-                disablePast
-                minDate={activeField === "to" ? fromDateObj : undefined}
-                onSelect={(date) => {
-                  if (!date) return;
-                  if (activeField === "from") {
-                    setFromText(formatDisplayDate(date));
-                    if (toDateObj && date > toDateObj) {
-                      setToText("");
-                    }
-                    setActiveField("to");
-                    toInputRef.current?.focus();
-                  } else {
-                    setToText(formatDisplayDate(date));
-                    setSelectedLabelKey("sidebar.normal.sportsTimePeriod");
-                    setActiveField(null);
-                    if (fromDateObj) {
-                      setOpen(false);
-                      setActiveGroupId(null);
-                    }
+          <div
+            ref={calendarRef}
+            style={
+              calendarCoords
+                ? {
+                  top: `${calendarCoords.top}px`,
+                  left: `${calendarCoords.left}px`,
+                }
+                : { top: "-9999px", left: "-9999px" }
+            }
+            className="fixed z-[25] w-[15.75rem]"
+          >
+            <SbCalendar
+              selected={activeField === "from" ? fromDateObj : toDateObj}
+              disablePast
+              minDate={activeField === "to" ? fromDateObj : undefined}
+              onSelect={(date) => {
+                if (!date) return;
+                if (activeField === "from") {
+                  setFromText(formatDisplayDate(date));
+                  if (toDateObj && date > toDateObj) {
+                    setToText("");
                   }
-                }}
-              />
-            </div>,
-            document.body,
-          )
+                  setActiveField("to");
+                  toInputRef.current?.focus();
+                } else {
+                  setToText(formatDisplayDate(date));
+                  setSelectedLabelKey("sidebar.normal.sportsTimePeriod");
+                  setActiveField(null);
+                  if (fromDateObj) {
+                    setOpen(false);
+                    setActiveGroupId(null);
+                  }
+                }
+              }}
+            />
+          </div>,
+          document.body,
+        )
         : null}
     </div>
   );

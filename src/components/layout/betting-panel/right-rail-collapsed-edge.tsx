@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { IconDeviceMobile } from "@tabler/icons-react";
-import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { SbTooltip } from "@/components/ui/sb-tooltip";
 import { RightRailBetSlipBand } from "@/components/layout/shell/right-rail-bet-slip-band";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
 import { RightRailMobileAppWidget } from "@/components/layout/betting-panel/right-rail-mobile-app-widget";

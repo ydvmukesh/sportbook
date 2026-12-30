@@ -2,7 +2,7 @@
 
 import { IconTrophy } from "@tabler/icons-react";
 import Link from "next/link";
-import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { SbTooltip } from "@/components/ui/sb-tooltip";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { SbButton } from "@/components/ui/sb-button";

@@ -2,7 +2,7 @@
 
 import { IconInfoCircleFilled } from "@tabler/icons-react";
 import { useEffect, useId, type ReactNode } from "react";
-import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { SbTooltip } from "@/components/ui/sb-tooltip";
 import { cn } from "@/lib/cn";
 
 export type SbPopoverCardProps = {

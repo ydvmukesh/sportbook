@@ -1,6 +1,6 @@
 "use client";
 
-import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { SbTooltip } from "@/components/ui/sb-tooltip";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import { cn } from "@/lib/cn";
@@ -51,7 +51,7 @@ export function MobileIconRail({ locale, items }: MobileIconRailProps) {
                       "flex w-full cursor-pointer items-center justify-center border-0 bg-transparent py-2",
                       "hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-text-on-nav",
                       selected &&
-                        "bg-nav-control shadow-[inset_3px_0_0_0_var(--color-accent-cta)]",
+                      "bg-nav-control shadow-[inset_3px_0_0_0_var(--color-accent-cta)]",
                     )}
                   >
                     <SidebarSportIcon

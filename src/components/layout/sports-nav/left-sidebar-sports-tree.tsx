@@ -2,7 +2,7 @@
 
 import { IconChevronDown } from "@tabler/icons-react";
 import { useId } from "react";
-import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { SbTooltip } from "@/components/ui/sb-tooltip";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { sportNodeHasActiveMatch } from "@/lib/sports-menu-tree";
 import { SportChampionshipRow } from "@/components/layout/sports-nav/sport-championship-row";

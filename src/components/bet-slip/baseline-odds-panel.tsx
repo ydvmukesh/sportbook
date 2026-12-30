@@ -2,7 +2,7 @@
 
 import { IconTrash } from "@tabler/icons-react";
 import { useId } from "react";
-import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { SbTooltip } from "@/components/ui/sb-tooltip";
 import { SbButton } from "@/components/ui/sb-button";
 import { SbCheckbox } from "@/components/ui/sb-checkbox";
 import { SbPopoverCard } from "@/components/ui/sb-popover-card";

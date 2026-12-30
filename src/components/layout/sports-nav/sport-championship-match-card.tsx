@@ -10,7 +10,7 @@ import {
 import Link from "next/link";
 import { useState } from "react";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
-import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { SbTooltip } from "@/components/ui/sb-tooltip";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { TeamFlagIcon } from "@/components/ui/team-flag-icon";
 import { cn } from "@/lib/cn";

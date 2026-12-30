@@ -8,7 +8,7 @@ import {
   IconChevronsUp,
   IconRefresh,
 } from "@tabler/icons-react";
-import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { SbTooltip } from "@/components/ui/sb-tooltip";
 import { SbCalendar } from "@/components/ui/sb-calendar";
 import { SbSearchInput } from "@/components/ui/sb-search-input";
 import { cn } from "@/lib/cn";
@@ -165,37 +165,37 @@ export function ResultsToolbar({
               ref={calendarRef}
               className="relative flex items-center border-r border-black/25 py-1.5 pr-3"
             >
-            <button
-              type="button"
-              aria-expanded={calendarOpen}
-              aria-label="Results date"
-              onClick={() => setCalendarOpen((prev) => !prev)}
-              className={cn(
-                "inline-flex h-7 cursor-pointer items-center gap-2 rounded-md border bg-surface-main px-2.5 text-sm tabular-nums text-nav-mid transition-colors",
-                calendarOpen ? "border-score-live" : "border-transparent",
-              )}
-            >
-              <span>{formattedDate}</span>
-              <IconCalendar className="size-4 shrink-0 text-nav-mid" stroke={1.75} aria-hidden />
-            </button>
-            {calendarOpen ? (
-              <div className="absolute top-full left-0 z-50 mt-1 w-[15.5rem] rounded-lg border border-dropdown-row-border bg-surface-main shadow-lg">
-                <SbCalendar
-                  selected={parsedDate}
-                  minDate={new Date(2020, 0, 1)}
-                  disableFuture
-                  todayLabel={t(locale, "sidebar.normal.sportsTimeToday")}
-                  onSelect={(date) => {
-                    if (date) {
-                      onDateChange(toIsoDate(date));
-                    }
-                    setCalendarOpen(false);
-                  }}
-                  className="border-0 shadow-none"
-                />
-              </div>
-            ) : null}
-          </div>
+              <button
+                type="button"
+                aria-expanded={calendarOpen}
+                aria-label="Results date"
+                onClick={() => setCalendarOpen((prev) => !prev)}
+                className={cn(
+                  "inline-flex h-7 cursor-pointer items-center gap-2 rounded-md border bg-surface-main px-2.5 text-sm tabular-nums text-nav-mid transition-colors",
+                  calendarOpen ? "border-score-live" : "border-transparent",
+                )}
+              >
+                <span>{formattedDate}</span>
+                <IconCalendar className="size-4 shrink-0 text-nav-mid" stroke={1.75} aria-hidden />
+              </button>
+              {calendarOpen ? (
+                <div className="absolute top-full left-0 z-50 mt-1 w-[15.5rem] rounded-lg border border-dropdown-row-border bg-surface-main shadow-lg">
+                  <SbCalendar
+                    selected={parsedDate}
+                    minDate={new Date(2020, 0, 1)}
+                    disableFuture
+                    todayLabel={t(locale, "sidebar.normal.sportsTimeToday")}
+                    onSelect={(date) => {
+                      if (date) {
+                        onDateChange(toIsoDate(date));
+                      }
+                      setCalendarOpen(false);
+                    }}
+                    className="border-0 shadow-none"
+                  />
+                </div>
+              ) : null}
+            </div>
           ) : null}
 
           <div className="flex flex-wrap items-center gap-3 py-1.5">

@@ -1,42 +1,53 @@
 "use client";
 
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import {
   buildStatisticSportDatePath,
   DEFAULT_STATISTIC_DATE,
+  parseStatisticRoute,
 } from "@/lib/statistic-route";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import type { Locale } from "@/types/sportbook";
-import type { StatisticRouteState, StatisticSportTab } from "@/types/statistic";
+import type { StatisticSportTab } from "@/types/statistic";
 
 interface StatisticSportsStripProps {
   locale: Locale;
-  route: StatisticRouteState;
   sports: StatisticSportTab[];
 }
 
 export function StatisticSportsStrip({
   locale,
-  route,
   sports,
 }: StatisticSportsStripProps) {
+  const pathname = usePathname() ?? "";
   const scrollRef = useRef<HTMLDivElement>(null);
 
+  const route = useMemo(() => {
+    const idx = pathname.indexOf("/statistic");
+    if (idx === -1) return null;
+    const rest = pathname
+      .slice(idx + "/statistic".length)
+      .split("/")
+      .filter(Boolean);
+    return parseStatisticRoute(rest);
+  }, [pathname]);
+
   const activeSportSlug =
-    route.mode === "sport-date" ||
-    route.mode === "tournament" ||
-    route.mode === "rating"
+    route?.mode === "sport-date" ||
+    route?.mode === "tournament" ||
+    route?.mode === "rating"
       ? route.sportSlug
       : (sports[0]?.slug ?? "football");
 
   const activeDate =
-    route.mode === "overview" ||
-    route.mode === "date" ||
-    route.mode === "sport-date"
+    route?.mode === "overview" ||
+    route?.mode === "date" ||
+    route?.mode === "sport-date"
       ? route.date
       : DEFAULT_STATISTIC_DATE;
 

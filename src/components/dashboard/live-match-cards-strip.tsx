@@ -9,7 +9,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { A11y, FreeMode, Mousewheel, Scrollbar } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { SbTooltip } from "@/components/ui/sb-tooltip";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
 import { CompactMatchCard } from "@/components/ui/compact-match-card";
 import { LiveMatchCardsStripSkeleton } from "@/components/dashboard/live-home-skeleton";
@@ -93,162 +93,162 @@ export function LiveMatchCardsStrip({
           scrollbar={{ draggable: true }}
           {...swiperEdgeProps}
           className={cn(
-          "w-full !pb-2.5",
-          "[&_.swiper-scrollbar]:!bottom-0 [&_.swiper-scrollbar]:!left-0 [&_.swiper-scrollbar]:!h-1 [&_.swiper-scrollbar]:!w-full [&_.swiper-scrollbar]:rounded-full [&_.swiper-scrollbar]:!bg-transparent",
-          "[&_.swiper-scrollbar-drag]:cursor-pointer [&_.swiper-scrollbar-drag]:rounded-full [&_.swiper-scrollbar-drag]:!bg-scrollbar-thumb",
-        )}
-      >
-        {cards.map(({ champ, event }) => {
-          const isStarred = starredIds.includes(event.id);
-          const primaryOutcomes = event.markets[0]?.outcomes ?? [];
-          const eventHref =
-            buildLiveEventPath(
-              champ.sportId,
-              { id: champ.id, slug: champ.slug },
-              { id: event.id, slug: event.slug },
-              locale,
-            ) ??
-            buildLocalePath(
-              locale,
-              "live",
-              champ.sportId,
-              champ.slug ?? champ.id,
-              event.slug ?? event.id,
-            );
+            "w-full !pb-2.5",
+            "[&_.swiper-scrollbar]:!bottom-0 [&_.swiper-scrollbar]:!left-0 [&_.swiper-scrollbar]:!h-1 [&_.swiper-scrollbar]:!w-full [&_.swiper-scrollbar]:rounded-full [&_.swiper-scrollbar]:!bg-transparent",
+            "[&_.swiper-scrollbar-drag]:cursor-pointer [&_.swiper-scrollbar-drag]:rounded-full [&_.swiper-scrollbar-drag]:!bg-scrollbar-thumb",
+          )}
+        >
+          {cards.map(({ champ, event }) => {
+            const isStarred = starredIds.includes(event.id);
+            const primaryOutcomes = event.markets[0]?.outcomes ?? [];
+            const eventHref =
+              buildLiveEventPath(
+                champ.sportId,
+                { id: champ.id, slug: champ.slug },
+                { id: event.id, slug: event.slug },
+                locale,
+              ) ??
+              buildLocalePath(
+                locale,
+                "live",
+                champ.sportId,
+                champ.slug ?? champ.id,
+                event.slug ?? event.id,
+              );
 
-          return (
-            <SwiperSlide key={event.id} className="!w-[21.5rem]">
-              <CompactMatchCard
-                locale={locale}
-                href={eventHref}
-                sportToken={SPORT_ICON_MAP[champ.sportId] ?? "sports:1"}
-                headerLabel={t(locale, champ.nameKey)}
-                headerBadge="LIVE"
-                streamAvailable={false}
-                isStarred={isStarred}
-                onToggleStar={() =>
-                  setStarredIds((prev) =>
-                    prev.includes(event.id)
-                      ? prev.filter((id) => id !== event.id)
-                      : [...prev, event.id],
-                  )
-                }
-                home={{
-                  name: t(locale, event.home.nameKey),
-                  flagSrc: event.home.flagSrc,
-                  score: event.scoreText
-                    ? event.scoreText.home
-                    : event.score != null
-                      ? String(event.score.home)
-                      : undefined,
-                  isBatting: event.battingTeam === "home",
-                }}
-                away={{
-                  name: t(locale, event.away.nameKey),
-                  flagSrc: event.away.flagSrc,
-                  score: event.scoreText
-                    ? event.scoreText.away
-                    : event.score != null
-                      ? String(event.score.away)
-                      : undefined,
-                  isBatting: event.battingTeam === "away",
-                }}
-                statusText={formatCardDateTime(event.startTime)}
-                statusPosition="bottom"
-                statusClassName="text-sm"
-                showWatermark
-                dataUi="live-match-card"
-                className="h-[9.25rem] w-full rounded-lg bg-surface-main p-0.5"
-              >
-                <div className="relative z-10 flex items-center gap-1 px-2 pt-1.5 pb-2">
-                  {primaryOutcomes.some((o) => o.odds != null) ? (
-                    <>
-                      {primaryOutcomes.slice(0, 3).map((outcome) => {
-                        const selId = `${event.id}-${outcome.id}`;
-                        const isSelected = selections.some((s) => s.id === selId);
-                        const isLocked = Boolean(outcome.locked);
-                        const shortLabel = t(locale, outcome.labelKey);
-                        return (
-                          <button
-                            key={outcome.id}
-                            type="button"
-                            disabled={outcome.odds == null || isLocked}
-                            aria-pressed={isSelected}
-                            onClick={() => {
-                              if (outcome.odds == null || isLocked) return;
-                              addSelection({
-                                id: selId,
-                                eventId: event.id,
-                                homeNameKey: event.home.nameKey,
-                                awayNameKey: event.away.nameKey,
-                                outcomeLabelKey: outcome.labelKey,
-                                odds: outcome.odds,
-                                isLive: event.isLive,
-                              });
-                            }}
-                            className={cn(
-                              "relative flex h-control min-w-0 flex-1 items-center justify-between gap-1",
-                              "rounded-md border border-deck-match-border bg-market-toggle-bg px-2 text-sm text-odds-value tabular-nums",
-                              isLocked
-                                ? "cursor-not-allowed opacity-60"
-                                : "cursor-pointer hover:bg-market-toggle-hover",
-                              "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-nav-mid",
-                              isSelected && !isLocked && "bg-market-toggle-active",
-                            )}
-                          >
-                            <span>{shortLabel}</span>
-                            <span className="font-bold tabular-nums">
-                              {outcome.odds != null ? formatDisplayOdds(outcome.odds) : "–"}
-                            </span>
-                            {isLocked ? (
-                              <IconLock
-                                className="pointer-events-none absolute -top-1.5 right-0.5 size-3 text-nav-mid"
-                                stroke={2.2}
-                                aria-hidden
-                              />
-                            ) : null}
-                          </button>
-                        );
-                      })}
-                      {event.extraMarketsCount ? (
-                        <SbTooltip
-                          content={t(locale, "match.normal.showAllMarkets")}
-                          side="top"
-                          disableTooltip={isScrolling}
-                        >
-                          <Link
-                            href={eventHref}
-                            className="flex h-control shrink-0 items-center justify-center rounded-md border border-deck-match-border bg-market-toggle-bg px-2.5 text-sm font-bold text-nav-mid underline tabular-nums hover:bg-market-toggle-hover"
-                          >
-                            {`+${event.extraMarketsCount}`}
-                          </Link>
-                        </SbTooltip>
-                      ) : null}
-                    </>
-                  ) : (
-                    <SbTooltip
-                      content={t(locale, "match.normal.showAllMarkets")}
-                      side="top"
-                      disableTooltip={isScrolling}
-                    >
-                      <Link
-                        href={eventHref}
-                        className="flex h-control w-full items-center justify-center gap-1 rounded-md border border-deck-match-border bg-market-toggle-bg px-2 text-sm text-odds-value no-underline hover:bg-market-toggle-hover"
-                      >
-                        <span>{t(locale, "match.normal.allAvailableMarkets")}</span>
+            return (
+              <SwiperSlide key={event.id} className="!w-[21.5rem]">
+                <CompactMatchCard
+                  locale={locale}
+                  href={eventHref}
+                  sportToken={SPORT_ICON_MAP[champ.sportId] ?? "sports:1"}
+                  headerLabel={t(locale, champ.nameKey)}
+                  headerBadge="LIVE"
+                  streamAvailable={false}
+                  isStarred={isStarred}
+                  onToggleStar={() =>
+                    setStarredIds((prev) =>
+                      prev.includes(event.id)
+                        ? prev.filter((id) => id !== event.id)
+                        : [...prev, event.id],
+                    )
+                  }
+                  home={{
+                    name: t(locale, event.home.nameKey),
+                    flagSrc: event.home.flagSrc,
+                    score: event.scoreText
+                      ? event.scoreText.home
+                      : event.score != null
+                        ? String(event.score.home)
+                        : undefined,
+                    isBatting: event.battingTeam === "home",
+                  }}
+                  away={{
+                    name: t(locale, event.away.nameKey),
+                    flagSrc: event.away.flagSrc,
+                    score: event.scoreText
+                      ? event.scoreText.away
+                      : event.score != null
+                        ? String(event.score.away)
+                        : undefined,
+                    isBatting: event.battingTeam === "away",
+                  }}
+                  statusText={formatCardDateTime(event.startTime)}
+                  statusPosition="bottom"
+                  statusClassName="text-sm"
+                  showWatermark
+                  dataUi="live-match-card"
+                  className="h-[9.25rem] w-full rounded-lg bg-surface-main p-0.5"
+                >
+                  <div className="relative z-10 flex items-center gap-1 px-2 pt-1.5 pb-2">
+                    {primaryOutcomes.some((o) => o.odds != null) ? (
+                      <>
+                        {primaryOutcomes.slice(0, 3).map((outcome) => {
+                          const selId = `${event.id}-${outcome.id}`;
+                          const isSelected = selections.some((s) => s.id === selId);
+                          const isLocked = Boolean(outcome.locked);
+                          const shortLabel = t(locale, outcome.labelKey);
+                          return (
+                            <button
+                              key={outcome.id}
+                              type="button"
+                              disabled={outcome.odds == null || isLocked}
+                              aria-pressed={isSelected}
+                              onClick={() => {
+                                if (outcome.odds == null || isLocked) return;
+                                addSelection({
+                                  id: selId,
+                                  eventId: event.id,
+                                  homeNameKey: event.home.nameKey,
+                                  awayNameKey: event.away.nameKey,
+                                  outcomeLabelKey: outcome.labelKey,
+                                  odds: outcome.odds,
+                                  isLive: event.isLive,
+                                });
+                              }}
+                              className={cn(
+                                "relative flex h-control min-w-0 flex-1 items-center justify-between gap-1",
+                                "rounded-md border border-deck-match-border bg-market-toggle-bg px-2 text-sm text-odds-value tabular-nums",
+                                isLocked
+                                  ? "cursor-not-allowed opacity-60"
+                                  : "cursor-pointer hover:bg-market-toggle-hover",
+                                "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-nav-mid",
+                                isSelected && !isLocked && "bg-market-toggle-active",
+                              )}
+                            >
+                              <span>{shortLabel}</span>
+                              <span className="font-bold tabular-nums">
+                                {outcome.odds != null ? formatDisplayOdds(outcome.odds) : "–"}
+                              </span>
+                              {isLocked ? (
+                                <IconLock
+                                  className="pointer-events-none absolute -top-1.5 right-0.5 size-3 text-nav-mid"
+                                  stroke={2.2}
+                                  aria-hidden
+                                />
+                              ) : null}
+                            </button>
+                          );
+                        })}
                         {event.extraMarketsCount ? (
-                          <span className="font-bold text-nav-mid underline tabular-nums">
-                            {`+${event.extraMarketsCount}`}
-                          </span>
+                          <SbTooltip
+                            content={t(locale, "match.normal.showAllMarkets")}
+                            side="top"
+                            disableTooltip={isScrolling}
+                          >
+                            <Link
+                              href={eventHref}
+                              className="flex h-control shrink-0 items-center justify-center rounded-md border border-deck-match-border bg-market-toggle-bg px-2.5 text-sm font-bold text-nav-mid underline tabular-nums hover:bg-market-toggle-hover"
+                            >
+                              {`+${event.extraMarketsCount}`}
+                            </Link>
+                          </SbTooltip>
                         ) : null}
-                      </Link>
-                    </SbTooltip>
-                  )}
-                </div>
-              </CompactMatchCard>
-            </SwiperSlide>
-          );
-        })}
+                      </>
+                    ) : (
+                      <SbTooltip
+                        content={t(locale, "match.normal.showAllMarkets")}
+                        side="top"
+                        disableTooltip={isScrolling}
+                      >
+                        <Link
+                          href={eventHref}
+                          className="flex h-control w-full items-center justify-center gap-1 rounded-md border border-deck-match-border bg-market-toggle-bg px-2 text-sm text-odds-value no-underline hover:bg-market-toggle-hover"
+                        >
+                          <span>{t(locale, "match.normal.allAvailableMarkets")}</span>
+                          {event.extraMarketsCount ? (
+                            <span className="font-bold text-nav-mid underline tabular-nums">
+                              {`+${event.extraMarketsCount}`}
+                            </span>
+                          ) : null}
+                        </Link>
+                      </SbTooltip>
+                    )}
+                  </div>
+                </CompactMatchCard>
+              </SwiperSlide>
+            );
+          })}
         </Swiper>
         <SwiperEdgeFades edgeState={edgeState} />
       </div>

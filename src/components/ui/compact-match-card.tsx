@@ -9,7 +9,7 @@ import {
   IconWorld,
 } from "@tabler/icons-react";
 import Link from "next/link";
-import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { SbTooltip } from "@/components/ui/sb-tooltip";
 import { TeamFlagIcon } from "@/components/ui/team-flag-icon";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { cn } from "@/lib/cn";

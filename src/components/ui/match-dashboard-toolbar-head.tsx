@@ -6,7 +6,7 @@ import {
   IconHome,
   IconTrophy,
 } from "@tabler/icons-react";
-import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { SbTooltip } from "@/components/ui/sb-tooltip";
 import { SbSearchInput } from "@/components/ui/sb-search-input";
 import { cn } from "@/lib/cn";
 export type MatchDashboardToolbarHeadTab = {

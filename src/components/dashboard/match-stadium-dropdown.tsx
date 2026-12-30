@@ -17,7 +17,7 @@ import {
   IconUsers,
   IconWorld,
 } from "@tabler/icons-react";
-import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { SbTooltip } from "@/components/ui/sb-tooltip";
 import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { cn } from "@/lib/cn";

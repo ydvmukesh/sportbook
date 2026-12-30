@@ -8,7 +8,7 @@ import {
   IconChevronUp,
   IconShirtFilled,
 } from "@tabler/icons-react";
-import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { SbTooltip } from "@/components/ui/sb-tooltip";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { TeamFlagIcon } from "@/components/ui/team-flag-icon";
 import { ToolbarDropdown } from "@/components/ui/toolbar-dropdown";

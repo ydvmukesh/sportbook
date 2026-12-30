@@ -2,7 +2,7 @@
 
 import { useState, type RefObject } from "react";
 import { IconChevronDown, IconChevronUp, IconInfoSmall } from "@tabler/icons-react";
-import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { SbTooltip } from "@/components/ui/sb-tooltip";
 import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import { ToolbarDropdown } from "@/components/ui/toolbar-dropdown";
 import { cn } from "@/lib/cn";

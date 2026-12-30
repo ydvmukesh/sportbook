@@ -6,7 +6,7 @@ Applies whenever creating or updating a page, route, or data-backed UI section.
 - Left Sidebar and Right Rail manage independent `"loaded" | "loading" | "empty" | "error"` states (`SidebarLoadState`). Never block the shell on main-feed APIs.
 
 ## 2. Route-Level Loading (`loading.tsx`)
-- Every major route (`src/app/(betting)/loading.tsx`, `src/app/(betting)/[locale]/live/[[...segments]]/loading.tsx`, and any new route) must provide a `loading.tsx` matching its exact layout geometry.
+- Every major route (`src/app/[locale]/(betting)/(home)/loading.tsx`, `src/app/[locale]/(betting)/live/[[...segments]]/loading.tsx`, `src/app/[locale]/(betting)/results/loading.tsx`, `src/app/[locale]/(statistic)/statistic/loading.tsx`, and any new route) must provide a `loading.tsx` matching its exact layout geometry.
 
 ## 3. Section-Wise `<Suspense>` + `<SectionErrorBoundary>`
 - Independent API sections must be wrapped in `<SectionErrorBoundary locale={locale}>` + `<Suspense fallback={<SectionSkeleton />}>`.

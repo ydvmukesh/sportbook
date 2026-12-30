@@ -7,7 +7,7 @@ import {
   IconLockFilled,
   IconPinFilled,
 } from "@tabler/icons-react";
-import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { SbTooltip } from "@/components/ui/sb-tooltip";
 import { cn } from "@/lib/cn";
 import { formatDisplayOdds } from "@/lib/format-display-odds";
 import { t } from "@/lib/i18n";

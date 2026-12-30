@@ -271,11 +271,14 @@ Validation: `npm run check:css-vars` (no legacy palette refs in `tokens.css`); o
 
 ```
 src/
-  app/                    # root layout, (betting) routes, globals.css, favicon
+  app/                    # root layout, redirect /, [locale]/(betting) & [locale]/(statistic) routes, globals.css, favicon
   actions/                # server actions (client-callable data boundaries)
   components/
-    layout/               # SportbookShell, SportsSidebar, RightRail, mobile chrome
+    layout/               # shell/, sports-nav/, betting-panel/, mobile/
     dashboard/            # BettingDashboard, FilteredBettingDashboard, rows, odds, express-day
+    results/              # ResultsPageView, ResultsSidebar, ResultsProvider, tables
+    statistic/            # StatisticShell, StatisticSidebar, sports strip, matches/tournament/rating views
+    sections/             # BettingSections (Server async section wrappers)
     sports/               # SportsNavProvider
     bet-slip/             # BetSlipProvider, BetSlipPanel
     registration/         # RegistrationWidget
@@ -301,7 +304,7 @@ tests/
 
 ### Home page data flow
 
-`src/app/(betting)/layout.tsx` → `getHomePageData(locale)` → `SportbookShell` (sidebars + rails); route `page.tsx` files compose `mainContent` (home hero, dashboard, express, or live detail). Client state: in-memory bet slip (clears on refresh).
+`src/app/[locale]/(betting)/layout.tsx` → `getBettingShellData(locale)` → `SportbookShell` (sidebars + rails); route `page.tsx` files compose `mainContent` (`BettingSections`, live detail, or results). Client state: in-memory bet slip (clears on refresh). `/statistic` uses `src/app/[locale]/(statistic)/statistic/layout.tsx` → `StatisticShell`.
 
 ---
 

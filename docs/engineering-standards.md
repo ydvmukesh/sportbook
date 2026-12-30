@@ -2,7 +2,19 @@
 
 Coding conventions for this repo, aligned with [Bulletproof React — project standards](https://github.com/alan2207/bulletproof-react/blob/master/docs/project-standards.md) and existing Sportbook policy. **Orientation:** [`architecture-blueprint.md`](architecture-blueprint.md). **Visual locks:** [`references/USER-CORRECTIONS.md`](../references/USER-CORRECTIONS.md) / P8.
 
-**Last aligned:** 2026-12-22 (Phase 2).
+**Last aligned:** 2026-12-30 (Locked Standards).
+
+---
+
+## Locked Project Standards
+
+- **Data:** `Server Component -> Service -> Repository -> props`. Use Server Actions (`src/actions/*`) for client-triggered actions; client components must not import repositories, services, or `src/data/*`.
+- **State:** URL for shareable filters and navigation; Context only for shared cross-component state; `useState` for local UI.
+- **Components:** Server Components by default; `"use client"` only in small leaf components.
+- **Loading:** `loading.tsx` and `<Suspense>` following [`.agents/rules/skeleton-loading-standard.md`](../.agents/rules/skeleton-loading-standard.md).
+- **Styling:** Tailwind v4 `@theme` tokens and `cn()`; inline `style={{ ... }}` only for runtime-computed values.
+- **Naming:** Domain-based folders (`sports-nav`, `betting-panel`, `statistic`, `results`, etc.).
+- **Reuse & Approvals:** Reuse existing primitives (`src/components/ui/`, `src/components/a11y/`). Ask the owner before adding a dependency or introducing a new pattern.
 
 ---
 
@@ -29,7 +41,8 @@ Prefer explicit types on public props and service DTOs (`src/types/sportbook.ts`
 
 ## 3. React and Next.js
 
-- **Server Components by default** in `app/` and static section trees.
+- **Server Components by default** in `app/` and static section trees; place `"use client"` only in small leaf components for new and refactored code.
+- **Known Tech Debt (Grandfathered):** Existing oversized client components (`>= 250` lines, e.g. `bet-slip-panel.tsx` 997L, `match-dashboard-toolbar.tsx` 858L, `event-markets-drawer.tsx` 819L, `live-match-detail-view.tsx` 710L, `left-sidebar-sports-menu-header.tsx` 562L, `championship-group.tsx` 533L) are grandfathered; do not refactor them solely to meet the leaf rule unless a task requires touching them.
 - **Data on the server:** `app` → `services` → `repositories` → `data/en/*.json`. No HTTP client in the mock phase.
 - **Client data retry / submit:** `src/actions/*` (`"use server"`) → `services` — not `@/services` from client components.
 - **Compose features at the shell** (`SportbookShell`, `RightRailBetSlipBand`, route `page.tsx`). See [`cross-feature-coupling-playbook.md`](cross-feature-coupling-playbook.md).
@@ -66,15 +79,16 @@ Follow [`references/ERROR-AND-UI-STATE-HANDLING.md`](../references/ERROR-AND-UI-
 
 ## 7. Import boundaries
 
-Enforced by `npm run check:import-boundaries` ([`scripts/check-import-boundaries.mjs`](../scripts/check-import-boundaries.mjs)):
+Enforced by `npm run check:import-boundaries` ([`scripts/check-import-boundaries.mjs`](../scripts/check-import-boundaries.mjs)) — *note: script update to distinguish Server vs Client components in `components/` is scheduled for Phase 2*:
 
 | Area | Rule |
 |------|------|
-| All `components/**` | No `@/services`, `@/repositories`, `@/data` |
+| Client Components (`"use client"`) | Must **never** import `@/services`, `@/repositories`, or `@/data` |
+| `components/sections/` (Server Components) | May call `@/services` and pass serializable props down to Client Components |
 | `bet-slip/` | No `@/components/layout` |
 | `ui/` | No `@/components/dashboard` |
 | `lib/` | No `@/components` |
-| `dashboard/` | No `layout/` except bridge `betting-dashboard-with-rail.tsx` → `right-rail-provider` only |
+| `dashboard/` | No `layout/` except bridge `betting-dashboard-with-rail.tsx` → `layout/shell/right-rail-provider` only |
 | `registration/`, `promo/` | No `layout/`, `bet-slip/`, or `dashboard/` |
 | `services/`, `repositories/` | No `@/components` |
 
@@ -190,7 +204,7 @@ Aligned with [React — components](https://react.dev/learn/your-first-component
 
 ### Files
 
-- Path: `src/components/{feature}/kebab-case.tsx` (`layout`, `dashboard`, `bet-slip`, `ui`, `promo`, …).
+- Path: `src/components/{feature}/kebab-case.tsx` using **domain-based folders** (`layout/shell`, `layout/sports-nav`, `layout/betting-panel`, `layout/mobile`, `dashboard`, `bet-slip`, `registration`, `promo`, `results`, `statistic`, `sections`, `ui`, `a11y`). New code must use domain-based folder and component names.
 - **One primary component per file** when possible. Unexported helpers may stay in-file; shared non-UI logic → `src/lib/`.
 - **Documented multi-export exceptions:** skeleton/status modules (`left-sidebar-skeleton.tsx`, `right-rail-skeleton.tsx`); `mobile-sheet.tsx` (`SheetOverlay`, `BottomSheet`).
 
@@ -201,7 +215,7 @@ Aligned with [React — components](https://react.dev/learn/your-first-component
 | UI component | `PascalCase` | `EventRow`, `SportbookShell` |
 | Context | `{Name}Provider` + `use{Name}` | `BetSlipProvider`, `useBetSlip` |
 | Design-system | `Sb{Name}` in `ui/` / `a11y/` | `SbButton`, `SbTooltip` |
-| Shell chrome | `LeftSidebar*`, `RightRail*`, `Mobile*` | `LeftSidebarDeck`, `MobileBottomBar` |
+| Shell chrome (legacy exceptions) | `LeftSidebar*`, `RightRail*`, `Mobile*` | `LeftSidebarDeck`, `MobileBottomBar` |
 | Props | `{ComponentName}Props` | `RegistrationWidgetProps` |
 | Helpers | `camelCase`; prefer `lib/` if shared | `sbButtonLinkRel`, `collectSportsMenuRoots` |
 
@@ -220,8 +234,8 @@ Aligned with [React — components](https://react.dev/learn/your-first-component
 | **Event** | Main feed rows/types (`SportEvent`, `EventRow`, `eventId` on selections) |
 | **Bet slip** | User-facing copy, `bet-slip/` feature, `BetSlipPanel`, `data-region` on slip |
 | **Coupon** | Reference persistence mock: `localStorage` key `sportbook:coupon:v1`, `data-ui="coupon-save-load"` (do not rename without SP-13 + intake sync) |
-| **Sidebar** | Left column (`LeftSidebar*`, `SportsSidebar`) |
-| **Rail** | Right column (`RightRail*`, collapsed edge, bet-slip band) |
+| **Sidebar** *(legacy symbol)* | Left column (`LeftSidebar*`, `SportsSidebar` inside `layout/sports-nav/` & `layout/shell/`) — kept as legacy exception; no renames now |
+| **Rail** *(legacy symbol)* | Right column (`RightRail*`, collapsed edge, bet-slip band inside `layout/betting-panel/` & `layout/shell/`) — kept as legacy exception; no renames now |
 
 **Owner decisions (2026-12-22):** Keep dual **Match/Event** vocabulary; keep **coupon** selectors for save/load; **SportsSidebar** name unchanged (siblings use `LeftSidebar*` prefix — see backlog in [`component-naming-01.md`](component-naming-01.md)).
 

@@ -3,7 +3,7 @@
 import { IconBallFootball, IconCricket, IconX } from "@tabler/icons-react";
 import Image from "next/image";
 import { useState } from "react";
-import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { SbTooltip } from "@/components/ui/sb-tooltip";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
 import { SbButton } from "@/components/ui/sb-button";
 import { SbCarouselStepper } from "@/components/ui/sb-carousel-stepper";

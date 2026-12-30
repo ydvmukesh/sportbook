@@ -1,7 +1,7 @@
 "use client";
 
 import { IconChevronsLeft, IconChevronsRight } from "@tabler/icons-react";
-import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { SbTooltip } from "@/components/ui/sb-tooltip";
 import { useRightRail } from "@/components/layout/shell/right-rail-provider";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";

@@ -18,6 +18,7 @@ Assessment: Cursor plan `COMPONENT-NAMING-01 Assessment` (2026-12-22). **This fi
 | NAME-004 / coupon | **Keep** `data-ui="coupon-save-load"` and `sportbook:coupon:v1`; UI copy remains **bet slip**. Documented in §15 glossary. |
 | Match vs Event | **Keep** dual vocabulary; document only — no `SportEvent` / `EventRow` renames in mock phase. |
 | NAME-001 | **Keep** `SportsSidebar` (optional rename to `LeftSidebar` deferred). |
+| Domain folders (2026-12-30) | **Updated** `src/components/layout/` into domain folders (`shell/`, `sports-nav/`, `betting-panel/`, `mobile/`), alongside `results/` and `statistic/`. Existing `LeftSidebar*` / `RightRail*` exported symbol names remain legacy exceptions (no renames now); all new code uses domain names. |
 
 ## FINDINGS backlog (not implemented)
 

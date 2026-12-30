@@ -8,7 +8,7 @@ import {
 } from "@tabler/icons-react";
 import Image from "next/image";
 import Link from "next/link";
-import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { SbTooltip } from "@/components/ui/sb-tooltip";
 import { useRightRail } from "@/components/layout/shell/right-rail-provider";
 import {
   ResultsMatchStatsTable,
@@ -197,7 +197,7 @@ export function ResultsMatchRow({
         <div className="flex w-28 shrink-0 items-center gap-1.5 border-r border-border-list px-2.5 text-text-primary tabular-nums">
           <span className="text-md font-bold">{match.score}</span>
           {(activeTab === "live" || activeTab === "zone" || detailedScore) &&
-          match.detailedScore ? (
+            match.detailedScore ? (
             <span className="text-sm font-normal">{match.detailedScore}</span>
           ) : null}
         </div>

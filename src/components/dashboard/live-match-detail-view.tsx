@@ -21,7 +21,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { SbTooltip } from "@/components/a11y/sb-tooltip";
+import { SbTooltip } from "@/components/ui/sb-tooltip";
 import { CricketLiveStatsPanel } from "@/components/dashboard/cricket-live-stats-panel";
 import { EventFinishedStatsView } from "@/components/dashboard/event-finished-stats-view";
 import { EventMarketsDrawer } from "@/components/dashboard/event-markets-drawer";

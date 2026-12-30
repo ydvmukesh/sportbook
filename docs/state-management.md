@@ -23,11 +23,12 @@ Bulletproof-style **client state** rules for this repo. No Zustand/Redux. UI res
 
 | State | Owner | Lifetime | Survives home ↔ live navigation? |
 |-------|--------|----------|-----------------------------------|
-| Shell feeds (`sportsMenu`, sidebars, rails props) | RSC: `(betting)/layout` + `getBettingShellData` | Per request / layout render | Re-fetched when layout re-renders |
-| Home main feeds (`dashboard`, `expressDay`, `homeHero`) | RSC: `(betting)/page.tsx` | Per request | N/A (main slot swaps) |
+| Shell feeds (`sportsMenu`, sidebars, rails props) | RSC: `[locale]/(betting)/layout.tsx` + `getBettingShellData` | Per request / layout render | Re-fetched when layout re-renders |
+| Home main feeds (`dashboard`, `expressDay`, `homeHero`) | RSC: `[locale]/(betting)/(home)/page.tsx` via `BettingSections` | Per request | N/A (main slot swaps) |
+| Statistic routes & filters | URL path segments (`[locale]/(statistic)/statistic/[[...segments]]/page.tsx`) | URL-backed | **Yes** (shareable URL) |
 | Bet slip **selections** | `BetSlipProvider` | In-memory while provider mounted | **No** — resets (ARCH-012 / OD-13) |
 | Bet slip **saved coupon** snapshot | `BetSlipProvider` via `useSyncExternalStore` → `bet-slip-storage.ts` | `localStorage` key `sportbook:coupon:v1` | **Yes** (storage), not auto-loaded into selections |
-| Sports filter (`selectedSportId`, LIVE/SPORTS, stream-only) | `SportsNavProvider` | In-memory | **No** — remount with shell |
+| Sports filter (`selectedSportId`, LIVE/SPORTS, stream-only) | `SportsNavProvider` *(current Context exception — review only if these filters need to be shareable via URL)* | In-memory | **No** — remount with shell |
 | Tree expand/collapse sets | `SportsNavProvider` | In-memory | **No** |
 | Left sidebar collapsed | `LeftSidebarProvider` | In-memory | **No** |
 | Right rail collapsed | `RightRailProvider` | In-memory | **No** |
@@ -39,7 +40,7 @@ Bulletproof-style **client state** rules for this repo. No Zustand/Redux. UI res
 
 ### Provider tree (mount point)
 
-[`SportbookShell`](../src/components/layout/sportbook-shell.tsx) wraps:
+[`SportbookShell`](../src/components/layout/shell/sportbook-shell.tsx) wraps:
 
 ```text
 BetSlipProvider
@@ -49,7 +50,7 @@ BetSlipProvider
               └ … layout + mainContent + rails
 ```
 
-Providers live on `(betting)/layout`, so **`children` (home vs live) swap; provider state does not reset** when navigating between routes that share the same layout **unless** the layout remounts. Today home `/` and `/en/live/...` share `(betting)/layout` → providers persist across those navigations **when Next keeps the layout instance**. Full page loads reset everything.
+Providers live on `[locale]/(betting)/layout.tsx`, so **`children` (home vs live vs results) swap; provider state does not reset** when navigating between routes that share the same layout **unless** the layout remounts. Today `/en`, `/en/live/...`, and `/en/results` share `[locale]/(betting)/layout.tsx` → providers persist across those navigations **when Next keeps the layout instance**. Full page loads reset everything.
 
 **ARCH-012 / OD-13:** Product decision whether slip selections and collapse should survive route changes. Current code: **in-memory provider state survives layout-preserved navigations**; hard refresh clears slip selections. **Not** persisted to storage except explicit Save coupon.
 
