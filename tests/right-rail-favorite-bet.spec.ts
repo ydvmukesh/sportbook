@@ -10,7 +10,7 @@ test.beforeEach(({}, testInfo) => {
 test("P4.5 Bet on the favorite widget with carousel and add to slip", async ({ page }) => {
   await page.goto("/");
 
-  const widget = page.locator('[data-region="right-rail-favorite-bet"]');
+  const widget = page.locator('[data-region="betting-panel-favorite-bet"]');
   await expect(widget).toBeVisible();
   await expect(widget.getByRole("heading", { name: "Bet on the favorite!" })).toBeVisible();
   await expect(widget).toContainText("The Blossoms (Women)");

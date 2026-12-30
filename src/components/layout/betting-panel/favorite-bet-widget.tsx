@@ -56,7 +56,7 @@ export function FavoriteBetWidget({
 
   return (
     <section
-      data-region="right-rail-favorite-bet"
+      data-region="betting-panel-favorite-bet"
       aria-labelledby="sb-favorite-bet-heading"
       className={cn(
         "shrink-0 rounded-md bg-surface-main",

@@ -7,7 +7,7 @@ const ANCHORS: { id: string; selector: string }[] = [
   { id: "main-column", selector: "[data-layout-column='main']" },
   { id: "left-sidebar", selector: "[data-ui='left-sidebar']" },
   { id: "main-surface", selector: "[data-layout-column='main']" },
-  { id: "right-rail", selector: "[data-ui='right-rail']" },
+  { id: "right-rail", selector: "[data-ui='betting-panel']" },
   { id: "registration-submit", selector: '[data-region="registration-widget"] button[type="submit"]' },
   { id: "registration-legal", selector: '[data-region="registration-legal"]' },
   { id: "nav-mid-utility", selector: "[data-ui='left-sidebar'] button" },

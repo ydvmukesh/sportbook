@@ -53,7 +53,7 @@ export function HeroCarousel({ locale, heroes }: HeroCarouselProps) {
         slidesPerView={1}
         loop={count > 1}
         autoplay={
-          count > 1 ? { delay: 8000, disableOnInteraction: false } : false
+          count > 1 ? { delay: 4000, disableOnInteraction: false } : false
         }
         onSwiper={(swiper) => {
           swiperRef.current = swiper;

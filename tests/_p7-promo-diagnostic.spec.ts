@@ -35,7 +35,7 @@ test("diagnostic: p7:119 promo state", async ({ page }) => {
       } catch {
         storage = "ERR";
       }
-      const widget = document.querySelector('[data-region="right-rail-mobile-app"]');
+      const widget = document.querySelector('[data-region="betting-panel-mobile-app"]');
       return {
         storage,
         widgetCount: widget ? 1 : 0,
@@ -53,9 +53,9 @@ test("diagnostic: p7:119 promo state", async ({ page }) => {
 
   const afterMedia = await page.evaluate((key) => ({
     storage: localStorage.getItem(key),
-    widget: document.querySelectorAll('[data-region="right-rail-mobile-app"]').length,
+    widget: document.querySelectorAll('[data-region="betting-panel-mobile-app"]').length,
   }), DISMISS_KEY);
 
   console.log(JSON.stringify({ log, afterMedia }, null, 2));
-  await expect(page.locator('[data-region="right-rail-mobile-app"]')).toBeVisible();
+  await expect(page.locator('[data-region="betting-panel-mobile-app"]')).toBeVisible();
 });

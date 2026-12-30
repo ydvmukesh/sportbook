@@ -464,7 +464,7 @@ test.describe("TEST-002 stage 2 — keyboard focus regression (ACCESS-001)", () 
     await addEnglandW1(page);
     await expectEmptyStateUserHidden(panel, emptyMessage);
 
-    await page.locator('[data-region="right-rail-registration-cta"]').focus();
+    await page.locator('[data-region="betting-panel-registration-cta"]').focus();
     for (let step = 0; step < 25; step += 1) {
       const snapshot = await collectFocusStep(page);
       if (!snapshot) break;
@@ -562,7 +562,7 @@ test.describe("FOLLOWUP-001 — remove control pointer hit targets", () => {
     await expect(removeButtons).toHaveCount(1);
 
     if (testInfo.project.name === "desktop-reference") {
-      const favorite = panel.locator('[data-region="right-rail-favorite-bet"]');
+      const favorite = panel.locator('[data-region="betting-panel-favorite-bet"]');
       await expect(favorite).toBeVisible();
       await expectRemovePointerHit(removeButtons.first());
       await expect(removeButtons).toHaveCount(0);

@@ -14,7 +14,7 @@ export function RegistrationFooter({
     <SbButton
       href="#sb-registration-heading"
       variant="secondary"
-      data-region="right-rail-registration-cta"
+      data-region="betting-panel-registration-cta"
       className="w-full rounded-lg text-md  tracking-wide uppercase"
     >
       {t(locale, "shell.normal.registration")}

@@ -88,6 +88,12 @@ flowchart TD
 1. **Root layout** — `Roboto`, `data-theme="default"`, global CSS.
 2. **Betting layout** — `[locale]/(betting)/layout.tsx` loads `BettingShellData` via `getBettingShellData(locale)`, wraps routes in `SportbookShell` with required `mainContent` (`children`).
 3. **Home route** — `[locale]/(betting)/(home)/page.tsx` composes `BettingSections` (hero, dashboard, express); `/` (`src/app/page.tsx`) redirects to `/en`.
+
+### Shared shell & parallel slot scaling (`@sidebar` + future `@aside`)
+
+- **Keep `(betting)/layout.tsx` shared** across Home, Live, and Results so the 3-column grid geometry, scroll/sticky behavior (`FIX-001`–`FIX-008`), and shared client providers (`BetSlipProvider`, `BettingPanelProvider`, `NavSidebarProvider`) survive navigation without duplication.
+- **Left navigation** already uses the `@sidebar` parallel route slot (`@sidebar/(home)`, `@sidebar/live/...`, `@sidebar/results`, plus `default.tsx`).
+- **Contextual right column (`@aside` rule):** While only two variants exist (Home/Live `BettingPanel` vs Results stream-only view), `BettingPanel` + grid sync handle the Results difference. **When a 3rd distinct right-column variant is introduced**, replace `isResultsRoute` checks with a `@aside` parallel route slot (matching `@sidebar`) and pass `aside: ReactNode` into `SportbookShell` (e.g., `BettingPanel` for Home/Live, `ResultsStreamPanel` for Results) — never create a duplicate `(results)` shell layout. Route-specific data must be loaded in that route's `page.tsx` or slot, not added to `getBettingShellData`.
 4. **Live route** — catch-all `[[...segments]]`: legacy `/{locale}/live/{matchId}` → detail view; nested sport/champ/event paths → infrastructure stubs until listing UI ships.
 5. **Statistic route** — `[locale]/(statistic)/statistic/layout.tsx` renders `StatisticShell`; `[[...segments]]/page.tsx` handles overview, date, sport-date, tournament, and rating URL routes.
 6. **Locale segment** — `src/app/[locale]/layout.tsx` validates supported locales once for both `(betting)` and `(statistic)`.

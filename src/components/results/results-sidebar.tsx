@@ -10,7 +10,6 @@ import {
   IconTrophyFilled,
 } from "@tabler/icons-react";
 import { NavSidebarCollapsedRail } from "@/components/layout/shell/nav-sidebar-collapsed-rail";
-import { useNavSidebar } from "@/components/layout/shell/nav-sidebar-provider";
 import { NavSidebarShell } from "@/components/layout/shell/nav-sidebar-shell";
 import { useResultsState } from "@/components/results/results-provider";
 import type { ResultSportGroupItem } from "@/types/results";
@@ -33,7 +32,6 @@ export function ResultsSidebar({
   liveMeta,
   sports,
 }: ResultsSidebarProps) {
-  const { collapsed } = useNavSidebar();
   const {
     activeTab,
     selectedSportIds,
@@ -60,7 +58,7 @@ export function ResultsSidebar({
   return (
     <NavSidebarShell
       locale={locale}
-      collapsed={collapsed}
+      collapsed={false}
       hideToolbar
       collapsedRail={
         <NavSidebarCollapsedRail

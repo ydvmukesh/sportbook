@@ -14,7 +14,7 @@ import type { RightRailStreamTarget } from "@/types/sportbook";
 
 export type BettingPanelStreamItem = RightRailStreamTarget;
 
-type RightRailContextValue = {
+type BettingPanelContextValue = {
   collapsed: boolean;
   toggleCollapsed: () => void;
   expand: () => void;
@@ -25,7 +25,7 @@ type RightRailContextValue = {
   closeStream: (id: string) => void;
 };
 
-const RightRailContext = createContext<RightRailContextValue | null>(null);
+const BettingPanelContext = createContext<BettingPanelContextValue | null>(null);
 
 export function BettingPanelProvider({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
@@ -81,14 +81,14 @@ export function BettingPanelProvider({ children }: { children: ReactNode }) {
   );
 
   return (
-    <RightRailContext.Provider value={value}>
+    <BettingPanelContext.Provider value={value}>
       {children}
-    </RightRailContext.Provider>
+    </BettingPanelContext.Provider>
   );
 }
 
 export function useBettingPanel() {
-  const ctx = useContext(RightRailContext);
+  const ctx = useContext(BettingPanelContext);
   if (!ctx) {
     throw new Error("useBettingPanel must be used within BettingPanelProvider");
   }

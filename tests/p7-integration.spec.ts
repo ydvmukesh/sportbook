@@ -105,7 +105,7 @@ function loadExpressIntegrationFixtures() {
 
 const DESKTOP_LANDMARKS = [
   '[data-ui="left-sidebar"]',
-  '[data-ui="right-rail"]',
+  '[data-ui="betting-panel"]',
   '[data-ui="main-hero"]',
   '[data-ui="match-dashboard"]',
   '[data-ui="express-panels"]',
@@ -127,10 +127,10 @@ test.describe("P7 integration — desktop shell @ desktop-reference", () => {
     await expect(page.locator('[data-ui="express-panel"]')).toHaveCount(2);
     await expect(page.locator('[data-region="bet-slip-panel"]')).toBeVisible();
     await expect(
-      page.locator('[data-region="right-rail-favorite-bet"]'),
+      page.locator('[data-region="betting-panel-favorite-bet"]'),
     ).toBeVisible();
     await expect(
-      page.locator('[data-region="right-rail-mobile-app"]'),
+      page.locator('[data-region="betting-panel-mobile-app"]'),
     ).toBeVisible();
   });
 
@@ -227,7 +227,7 @@ test.describe("P7 integration — mobile shell @ mobile-reference", () => {
       page.getByRole("button", { name: "Open bet slip" }),
     ).toBeVisible();
     await expect(page.locator('[data-ui="left-sidebar"]')).toBeHidden();
-    await expect(page.locator('[data-ui="right-rail"]')).toBeHidden();
+    await expect(page.locator('[data-ui="betting-panel"]')).toBeHidden();
   });
 });
 
@@ -242,7 +242,7 @@ test.describe("P7 integration — tablet shell @ tablet-chrome", () => {
     await expect(page.locator('[data-ui="left-sidebar"]')).toBeVisible();
     await expect(page.locator('[data-ui="match-dashboard"]')).toBeVisible();
     await expect(page.getByRole("navigation", { name: "Sports" })).toBeVisible();
-    await expect(page.locator('[data-ui="right-rail"]')).toBeHidden();
+    await expect(page.locator('[data-ui="betting-panel"]')).toBeHidden();
   });
 });
 

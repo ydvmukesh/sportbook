@@ -19,11 +19,15 @@ export function BettingPanelGridSync({
     Boolean(resultsDefaultStream) && !resultsDefaultDismissed;
   const rightEmpty =
     isResultsRoute && !hasResultsDefaultStream && activeStreams.length === 0;
+  const effectiveCollapsed = isResultsRoute ? false : collapsed;
 
   useEffect(() => {
     const grid = document.querySelector('[data-layout="betting-grid"]');
     if (!grid) return;
-    grid.setAttribute("data-right-collapsed", collapsed ? "true" : "false");
+    grid.setAttribute(
+      "data-right-collapsed",
+      effectiveCollapsed ? "true" : "false",
+    );
     if (rightEmpty) {
       grid.setAttribute("data-right-empty", "true");
     } else {
@@ -33,7 +37,7 @@ export function BettingPanelGridSync({
       grid.removeAttribute("data-right-collapsed");
       grid.removeAttribute("data-right-empty");
     };
-  }, [collapsed, rightEmpty]);
+  }, [effectiveCollapsed, rightEmpty]);
 
   /**
    * `--layout-scrollbar-gutter` defaults to 15px (classic scrollbars). Overlay

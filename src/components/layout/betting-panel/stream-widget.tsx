@@ -21,7 +21,7 @@ import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
 import type { BettingPanelStreamItem } from "@/components/layout/shell/betting-panel-provider";
 
-type RightRailStreamWidgetProps = {
+type StreamWidgetProps = {
   locale: Locale;
   stream: BettingPanelStreamItem;
   onClose: (id: string) => void;
@@ -60,7 +60,7 @@ export function StreamWidget({
   swapTitleOnHover = false,
   hideTitle = false,
   appLinks,
-}: RightRailStreamWidgetProps) {
+}: StreamWidgetProps) {
   const [titleHovered, setTitleHovered] = useState(false);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
@@ -113,7 +113,7 @@ export function StreamWidget({
 
   return (
     <section
-      data-region="right-rail-stream-widget"
+      data-region="betting-panel-stream-widget"
       aria-label={t(locale, "match.normal.stream")}
       onMouseEnter={() => {
         if (swapTitleOnHover) setTitleHovered(true);

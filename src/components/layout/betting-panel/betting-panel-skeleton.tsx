@@ -12,7 +12,7 @@ export function BettingPanelSlotSkeleton({ locale }: { locale: Locale }) {
   return (
     <aside
       data-layout-column="right"
-      data-ui="right-rail-slot-skeleton"
+      data-ui="betting-panel-slot-skeleton"
       className={cn(
         layoutColumnRight,
         "min-h-0 shrink-0 self-stretch overflow-hidden",
@@ -41,7 +41,7 @@ export function BettingPanelSlotSkeleton({ locale }: { locale: Locale }) {
 export function BettingPanelExpandedSkeleton({ locale }: { locale: Locale }) {
   return (
     <div
-      data-ui="right-rail-skeleton"
+      data-ui="betting-panel-skeleton"
       data-state="loading"
       role="status"
       aria-busy="true"
@@ -115,7 +115,7 @@ export function BettingPanelExpandedSkeleton({ locale }: { locale: Locale }) {
 export function BettingPanelCollapsedSkeleton({ locale }: { locale: Locale }) {
   return (
     <div
-      data-ui="right-rail-collapsed-skeleton"
+      data-ui="betting-panel-collapsed-skeleton"
       data-state="loading"
       role="status"
       aria-busy="true"
@@ -149,7 +149,7 @@ export function BettingPanelStatusCard({
 
   return (
     <div
-      data-ui="right-rail-status"
+      data-ui="betting-panel-status"
       data-state={variant}
       role={variant === "error" ? "alert" : "status"}
       className="flex flex-col items-center gap-2 rounded-lg bg-surface-main p-3 text-center text-sm text-text-primary"

@@ -18,6 +18,7 @@
 - **Loading:** Use `loading.tsx` and React `<Suspense>` following `.agents/rules/skeleton-loading-standard.md`.
 - **Styling:** Use Tailwind v4 `@theme` tokens and `cn()`; use inline `style={{ ... }}` **only** for runtime-computed values.
 - **Naming:** Use domain-based feature folders (`sports-nav`, `betting-panel`, `statistic`, `results`, etc.).
+- **Shared Shell & `@aside` Rule:** Keep `(betting)/layout.tsx` shared across Home, Live, and Results. Do not add a 3rd `is*Route` branch for the right column — when a 3rd distinct right-column variant is needed, introduce an `@aside` parallel route slot (paired with `@sidebar`) and load route-specific data in that slot/page, not in `getBettingShellData`.
 - **Reuse & Scope Gate:** Reuse existing primitives (`src/components/ui/`, `src/components/a11y/`). **Ask the owner before adding any new dependency or new UI/architecture pattern.**
 
 ## Next.js App Router Workflow & Precedence

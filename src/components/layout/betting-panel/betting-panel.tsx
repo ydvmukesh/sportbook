@@ -27,7 +27,7 @@ import type {
   SidebarLoadState,
 } from "@/types/sportbook";
 
-type RightRailProps = {
+type BettingPanelProps = {
   locale: Locale;
   rightRailFavoriteBets: RightRailFavoriteBetsFeed;
   rightRailMobileAppPromo: RightRailMobileAppPromoFeed;
@@ -50,7 +50,7 @@ export function BettingPanel({
   state = "loaded",
   errorMessage,
   onRetry,
-}: RightRailProps) {
+}: BettingPanelProps) {
   const {
     collapsed,
     activeStreams,
@@ -77,7 +77,7 @@ export function BettingPanel({
     }
     return (
       <aside
-        data-ui="right-rail"
+        data-ui="betting-panel"
         data-layout-column="right"
         aria-label={t(locale, "nav.normal.rightPanel")}
         className={cn(
@@ -116,7 +116,7 @@ export function BettingPanel({
 
   return (
     <aside
-      data-ui="right-rail"
+      data-ui="betting-panel"
       data-layout-column="right"
       data-collapsed={collapsed ? "true" : "false"}
       aria-label={t(locale, "nav.normal.rightPanel")}
@@ -130,11 +130,11 @@ export function BettingPanel({
       )}
     >
       <div
-        data-region="right-rail-inner"
+        data-region="betting-panel-inner"
         className="flex min-h-0 flex-1 flex-col"
       >
         <div
-          data-region="right-rail-panel"
+          data-region="betting-panel-panel"
           className={cn(
             "flex min-h-0 flex-1 flex-col",
             collapsed ? "gap-1.5" : "gap-2",
@@ -143,7 +143,7 @@ export function BettingPanel({
           {collapsed ? (
             <>
               <div
-                data-region="right-rail-toolbar"
+                data-region="betting-panel-toolbar"
                 className="mb-2 flex min-h-8 w-full shrink-0 items-center"
               >
                 <BettingPanelCollapseButton locale={locale} collapsed={collapsed} />
@@ -152,7 +152,7 @@ export function BettingPanel({
                 <BettingPanelCollapsedSkeleton locale={locale} />
               ) : state === "empty" || state === "error" ? (
                 <div
-                  data-ui="right-rail-collapsed-status"
+                  data-ui="betting-panel-collapsed-status"
                   data-state={state}
                   role={state === "error" ? "alert" : "status"}
                   aria-label={
@@ -181,13 +181,13 @@ export function BettingPanel({
               viewportClassName="flex flex-col gap-2"
             >
               <div
-                data-region="right-rail-toolbar"
+                data-region="betting-panel-toolbar"
                 className="mb-2 flex min-h-8 w-full shrink-0 items-center"
               >
                 <BettingPanelCollapseButton locale={locale} collapsed={collapsed} />
               </div>
               <div
-                data-region="right-rail-flyout"
+                data-region="betting-panel-flyout"
                 className="flex flex-col gap-2"
               >
                 {state === "loading" ? (
@@ -216,7 +216,7 @@ export function BettingPanel({
                       />
                     ) : null}
                     <div
-                      data-region="right-rail-bet-slip-band"
+                      data-region="betting-panel-bet-slip-band"
                       className="flex flex-col gap-1"
                     >
                       <BetSlipBand

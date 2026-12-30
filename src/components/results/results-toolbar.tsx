@@ -163,7 +163,7 @@ export function ResultsToolbar({
                 aria-label="Results date"
                 onClick={() => setCalendarOpen((prev) => !prev)}
                 className={cn(
-                  "inline-flex h-6 cursor-pointer items-center gap-2 rounded-md border bg-surface-main px-2.5 text-sm tabular-nums text-nav-mid transition-colors",
+                  "inline-flex h-6 cursor-pointer items-center gap-2 rounded-md border bg-surface-main pl-2 pr-1 text-sm tabular-nums text-nav-mid transition-colors",
                   calendarOpen ? "border-score-live" : "border-transparent",
                 )}
               >

@@ -15,7 +15,7 @@ test("P4.7 mobile app promo tabs, content, and dismiss", async ({ page }) => {
 
   await page.reload();
 
-  const widget = page.locator('[data-region="right-rail-mobile-app"]');
+  const widget = page.locator('[data-region="betting-panel-mobile-app"]');
   await expect(widget).toBeVisible();
   await expect(widget.getByRole("heading", { name: "Mobile application" })).toBeVisible();
   await expect(widget.getByText("Free download")).toBeVisible();
@@ -52,7 +52,7 @@ test("NEXT-002 no React hydration error after dismiss reload", async ({ page }) 
 
   await page.reload({ waitUntil: "networkidle" });
 
-  const widget = page.locator('[data-region="right-rail-mobile-app"]');
+  const widget = page.locator('[data-region="betting-panel-mobile-app"]');
   await expect(widget).toBeHidden();
 
   await page.reload({ waitUntil: "networkidle" });

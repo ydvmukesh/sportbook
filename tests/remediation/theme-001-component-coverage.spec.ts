@@ -144,7 +144,7 @@ const SHARED_TARGETS: Target[] = [
   {
     id: "right-rail-inner",
     component: "Right rail inner",
-    selector: '[data-region="right-rail-inner"]',
+    selector: '[data-region="betting-panel-inner"]',
     sourceFile: "src/components/layout/right-rail.tsx",
     region: "right-rail",
     expectedPrimitive: "--palette-primary",
@@ -198,7 +198,7 @@ const SHARED_TARGETS: Target[] = [
   {
     id: "favorite-bet-widget",
     component: "Favorite bet widget",
-    selector: '[data-region="right-rail-favorite-bet"]',
+    selector: '[data-region="betting-panel-favorite-bet"]',
     sourceFile: "src/components/layout/right-rail-favorite-bet-widget.tsx",
     region: "right-rail",
     expectedPrimitive: null,

@@ -37,7 +37,7 @@ const PROBE_INIT = () => {
   let visibleSince = null;
 
   const sample = () => {
-    const el = document.querySelector('[data-region="right-rail-mobile-app"]');
+    const el = document.querySelector('[data-region="betting-panel-mobile-app"]');
     const domPresent = Boolean(el);
     const paintedVisible = isPaintedVisible(el);
     const t = performance.now();
@@ -119,7 +119,7 @@ async function measureReload(page, label) {
         0,
       ),
       layoutShiftsWidgetTagged: p.layoutShifts.filter((e) =>
-        e.sources?.some((s) => s.region === "right-rail-mobile-app"),
+        e.sources?.some((s) => s.region === "betting-panel-mobile-app"),
       ),
       tailPaintedVisible: p.samples.at(-1)?.paintedVisible ?? false,
     };
@@ -154,7 +154,7 @@ async function runScenario(browser, scenario) {
   }
   let dismissWorks = null;
   if (scenario === "B_fresh") {
-    const widget = page.locator('[data-region="right-rail-mobile-app"]');
+    const widget = page.locator('[data-region="betting-panel-mobile-app"]');
     await expectVisible(page);
     await widget.getByRole("button", { name: "Close" }).click();
     await page.waitForTimeout(300);
@@ -169,7 +169,7 @@ async function runScenario(browser, scenario) {
 }
 
 async function expectVisible(page) {
-  await page.waitForSelector('[data-region="right-rail-mobile-app"]', {
+  await page.waitForSelector('[data-region="betting-panel-mobile-app"]', {
     timeout: 10000,
   });
 }

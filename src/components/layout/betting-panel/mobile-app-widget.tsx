@@ -58,7 +58,7 @@ export function MobileAppWidget({
 
   return (
     <section
-      data-region="right-rail-mobile-app"
+      data-region="betting-panel-mobile-app"
       aria-labelledby="sb-mobile-app-heading"
       className="flex flex-col overflow-hidden rounded-lg bg-border-list text-text-primary"
     >

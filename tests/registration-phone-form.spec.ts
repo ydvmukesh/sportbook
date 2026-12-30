@@ -70,7 +70,7 @@ test("SbScrollSelect country listbox visible after right-rail scroll", async ({
   await page.goto("/");
   await page.getByRole("tab", { name: "One-click" }).click();
 
-  const flyout = page.locator('[data-region="right-rail-flyout"]');
+  const flyout = page.locator('[data-region="betting-panel-flyout"]');
   await expect(flyout).toBeVisible();
   await flyout.evaluate((el) => {
     el.scrollTop = Math.max(0, el.scrollHeight - el.clientHeight - 40);

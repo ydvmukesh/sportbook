@@ -63,7 +63,7 @@ export function BettingPanelCollapsedEdge({
 
   return (
     <div
-      data-region="right-rail-collapsed-edge"
+      data-region="betting-panel-collapsed-edge"
       className="flex flex-col gap-1.5"
     >
       <button
@@ -130,7 +130,7 @@ export function BettingPanelCollapsedEdge({
         </div>
         <div
           ref={slipPopoverRef}
-          data-region="right-rail-betslip-popover"
+          data-region="betting-panel-betslip-popover"
           className={cn(
             "pointer-events-none invisible absolute top-0 right-full z-50 w-right-rail pr-1.5 opacity-0 transition-opacity",
             "group-hover/slip:pointer-events-auto group-hover/slip:visible group-hover/slip:opacity-100",
@@ -174,7 +174,7 @@ export function BettingPanelCollapsedEdge({
           </button>
         </SbTooltip>
         <div
-          data-region="right-rail-mobile-app-popover"
+          data-region="betting-panel-mobile-app-popover"
           className={cn(
             "pointer-events-none invisible absolute top-0 right-full z-50 w-right-rail pr-1.5 opacity-0 transition-opacity",
             "group-hover/app:pointer-events-auto group-hover/app:visible group-hover/app:opacity-100",

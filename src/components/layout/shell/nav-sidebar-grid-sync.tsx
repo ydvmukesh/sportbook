@@ -11,12 +11,16 @@ export function NavSidebarGridSync() {
   const { activeTab } = useResultsState();
   const pathname = usePathname() ?? "";
   const isResultsRoute = /^\/[a-z]{2}\/results(?:\/|$)/.test(pathname);
+  const effectiveCollapsed = isResultsRoute ? false : collapsed;
   const leftEmpty = isResultsRoute && activeTab === "zone";
 
   useEffect(() => {
     const grid = document.querySelector('[data-layout="betting-grid"]');
     if (!grid) return;
-    grid.setAttribute("data-left-collapsed", collapsed ? "true" : "false");
+    grid.setAttribute(
+      "data-left-collapsed",
+      effectiveCollapsed ? "true" : "false",
+    );
     if (leftEmpty) {
       grid.setAttribute("data-left-empty", "true");
     } else {
@@ -26,7 +30,7 @@ export function NavSidebarGridSync() {
       grid.removeAttribute("data-left-collapsed");
       grid.removeAttribute("data-left-empty");
     };
-  }, [collapsed, leftEmpty]);
+  }, [effectiveCollapsed, leftEmpty]);
 
   return null;
 }

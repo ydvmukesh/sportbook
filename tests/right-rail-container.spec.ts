@@ -15,12 +15,12 @@ test.beforeEach(({}, testInfo) => {
 test("P4.1 right rail container contract", async ({ page }) => {
   await page.goto("/");
 
-  const aside = page.locator('[data-ui="right-rail"]');
+  const aside = page.locator('[data-ui="betting-panel"]');
   await expect(aside).toBeVisible();
 
   const metrics = await page.evaluate(() => {
-    const asideEl = document.querySelector('[data-ui="right-rail"]');
-    const innerEl = document.querySelector('[data-region="right-rail-inner"]');
+    const asideEl = document.querySelector('[data-ui="betting-panel"]');
+    const innerEl = document.querySelector('[data-region="betting-panel-inner"]');
     const mainEl = document.querySelector('[data-layout-column="main"]');
 
     if (!asideEl || !innerEl || !mainEl) return null;

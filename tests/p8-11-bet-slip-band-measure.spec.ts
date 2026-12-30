@@ -13,7 +13,7 @@ test("P8.11 CDP measure right-rail bet slip band", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
 
-  const band = page.locator('[data-region="right-rail-bet-slip-band"]');
+  const band = page.locator('[data-region="betting-panel-bet-slip-band"]');
   await band.scrollIntoViewIfNeeded();
   await expect(band).toBeVisible();
 
@@ -36,16 +36,16 @@ test("P8.11 CDP measure right-rail bet slip band", async ({ page }) => {
     };
     return {
       viewport: { w: innerWidth, h: innerHeight },
-      rightRail: pick('[data-ui="right-rail"]'),
-      band: pick('[data-region="right-rail-bet-slip-band"]'),
+      rightRail: pick('[data-ui="betting-panel"]'),
+      band: pick('[data-region="betting-panel-bet-slip-band"]'),
       betSlip: pick('[data-region="bet-slip-panel"]'),
       activeTab: pick(
         '[data-region="bet-slip-panel"] [role="tab"][aria-selected="true"]',
       ),
-      footer: pick('[data-region="right-rail-registration-cta"]'),
+      footer: pick('[data-region="betting-panel-registration-cta"]'),
       addBtn: (() => {
         const root = document.querySelector(
-          '[data-region="right-rail-favorite-bet"]',
+          '[data-region="betting-panel-favorite-bet"]',
         );
         const btn = root
           ? [...root.querySelectorAll("button")].find((b) =>

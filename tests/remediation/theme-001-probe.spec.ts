@@ -47,7 +47,7 @@ test("THEME-001 html-level palette override and portal inheritance", async ({
     };
     return [
       pick("body"),
-      pick('[data-ui="right-rail"]'),
+      pick('[data-ui="betting-panel"]'),
       pick('[data-region="bet-slip-panel"]'),
       pick('[data-ui="left-sidebar"]'),
     ].filter(Boolean) as ColorSample[];
@@ -79,7 +79,7 @@ test("THEME-001 html-level palette override and portal inheritance", async ({
     };
     return [
       pick("body"),
-      pick('[data-ui="right-rail"]'),
+      pick('[data-ui="betting-panel"]'),
       pick('[data-region="bet-slip-panel"]'),
     ].filter(Boolean) as ColorSample[];
   });
@@ -114,7 +114,7 @@ test("THEME-001 html-level palette override and portal inheritance", async ({
     `;
     document.head.appendChild(style);
     const bodyBg = getComputedStyle(document.body).backgroundColor;
-    const rail = document.querySelector('[data-ui="right-rail"]');
+    const rail = document.querySelector('[data-ui="betting-panel"]');
     const railBg = rail ? getComputedStyle(rail).backgroundColor : null;
     return { bodyBg, railBg };
   });
