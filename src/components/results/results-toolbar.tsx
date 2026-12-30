@@ -197,26 +197,30 @@ export function ResultsToolbar({
           </div>
 
           <div className="flex flex-wrap items-center gap-3 py-1.5">
-            <FilterCheckbox
-              label={t(locale, "results.normal.showTeamLogos")}
-              checked={showTeamLogos}
-              onChange={onToggleTeamLogos}
-            />
-            <FilterCheckbox
-              label={t(locale, "results.normal.detailedScore")}
-              checked={detailedScore}
-              onChange={onToggleDetailedScore}
-            />
-            <FilterCheckbox
-              label={t(locale, "results.normal.showSportsOnly")}
-              checked={showSportsOnly}
-              onChange={onToggleSportsOnly}
-            />
-            <FilterCheckbox
-              label={t(locale, "results.normal.onlyWithVideo")}
-              checked={onlyWithVideo}
-              onChange={onToggleOnlyWithVideo}
-            />
+            {activeTab !== "zone" ? (
+              <>
+                <FilterCheckbox
+                  label={t(locale, "results.normal.showTeamLogos")}
+                  checked={showTeamLogos}
+                  onChange={onToggleTeamLogos}
+                />
+                <FilterCheckbox
+                  label={t(locale, "results.normal.detailedScore")}
+                  checked={detailedScore}
+                  onChange={onToggleDetailedScore}
+                />
+                <FilterCheckbox
+                  label={t(locale, "results.normal.showSportsOnly")}
+                  checked={showSportsOnly}
+                  onChange={onToggleSportsOnly}
+                />
+                <FilterCheckbox
+                  label={t(locale, "results.normal.onlyWithVideo")}
+                  checked={onlyWithVideo}
+                  onChange={onToggleOnlyWithVideo}
+                />
+              </>
+            ) : null}
             <FilterCheckbox
               label={t(locale, "results.normal.showMarkedOnly")}
               checked={showMarkedOnly}

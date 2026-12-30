@@ -73,9 +73,9 @@ export function RightRail({
         <SbScrollArea
           orientation="vertical"
           type="auto"
-          className="min-h-0 max-h-[var(--sidebar-max-height)] flex-1 mr-[calc(var(--scrollbar-size)*-1)]"
+          className="min-h-0 w-full max-h-[var(--sidebar-max-height)] flex-1"
         >
-          <div className="flex flex-col gap-2">
+          <div className="flex w-full min-w-0 flex-col gap-2">
             {activeStreams.map((stream) => (
               <RightRailStreamWidget
                 key={stream.id}

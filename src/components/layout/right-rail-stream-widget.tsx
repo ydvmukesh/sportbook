@@ -73,7 +73,7 @@ export function RightRailStreamWidget({
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const isComplete = stream.status === "complete";
-  const isVideoMode = stream.status === "playing";
+  const hasVideo = Boolean(stream.videoSrc);
   const showLoading = isLoading || stream.status === "loading";
   const currentSeconds = Math.round((progressPct / 100) * durationSec);
   const remainingSeconds = Math.max(0, Math.round(durationSec - currentSeconds));
@@ -121,7 +121,7 @@ export function RightRailStreamWidget({
       onMouseLeave={() => {
         if (swapTitleOnHover) setTitleHovered(false);
       }}
-      className="shrink-0 overflow-hidden rounded-lg bg-nav-mid text-text-on-nav"
+      className="w-full shrink-0 overflow-hidden rounded-lg bg-nav-mid text-text-on-nav"
     >
       <div className="flex items-center justify-between gap-2 px-2 py-1.5">
         {hideTitle ? (
@@ -182,37 +182,35 @@ export function RightRailStreamWidget({
         </div>
       </div>
 
-      {isVideoMode ? (
+      {!showLoading && !isComplete && hasVideo ? (
         <div
           ref={playerContainerRef}
           className="relative mx-0.5 aspect-video overflow-hidden bg-[radial-gradient(50%_50%,var(--color-text-primary)_0,var(--color-stream-outer)_100%)]"
         >
-          {stream.videoSrc ? (
-            <video
-              ref={videoRef}
-              src={stream.videoSrc}
-              poster={stream.posterSrc}
-              autoPlay
-              loop
-              muted={isMuted}
-              playsInline
-              onLoadedMetadata={(e) => {
-                const dur = e.currentTarget.duration;
-                if (Number.isFinite(dur) && dur > 0) {
-                  setDurationSec(dur);
-                }
-              }}
-              onTimeUpdate={(e) => {
-                const dur = e.currentTarget.duration;
-                if (Number.isFinite(dur) && dur > 0) {
-                  setProgressPct(
-                    Math.round((e.currentTarget.currentTime / dur) * 100),
-                  );
-                }
-              }}
-              className="h-full w-full object-cover"
-            />
-          ) : null}
+          <video
+            ref={videoRef}
+            src={stream.videoSrc}
+            poster={stream.posterSrc}
+            autoPlay
+            loop
+            muted={isMuted}
+            playsInline
+            onLoadedMetadata={(e) => {
+              const dur = e.currentTarget.duration;
+              if (Number.isFinite(dur) && dur > 0) {
+                setDurationSec(dur);
+              }
+            }}
+            onTimeUpdate={(e) => {
+              const dur = e.currentTarget.duration;
+              if (Number.isFinite(dur) && dur > 0) {
+                setProgressPct(
+                  Math.round((e.currentTarget.currentTime / dur) * 100),
+                );
+              }
+            }}
+            className="h-full w-full object-cover"
+          />
 
           <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1.5 bg-gradient-to-t from-black/70 via-black/30 to-transparent px-2 pt-4 pb-1.5">
             <div
@@ -248,19 +246,19 @@ export function RightRailStreamWidget({
                   type="button"
                   aria-label={isPlaying ? "Pause stream" : "Play stream"}
                   onClick={togglePlay}
-                  className="inline-flex size-8 cursor-pointer items-center justify-center rounded-xl border-0 bg-vpc-control-bg p-0 text-text-on-nav [backdrop-filter:var(--vpc-control-bg-filter)] transition-colors hover:bg-black/70"
+                  className="inline-flex size-7 cursor-pointer items-center justify-center rounded-xl border-0 bg-vpc-control-bg p-0 text-text-on-nav [backdrop-filter:var(--vpc-control-bg-filter)] transition-colors hover:bg-black/70"
                 >
                   {isPlaying ? (
-                    <IconPlayerPauseFilled className="size-4 [filter:var(--vpc-control-icon-bg-filter)]" aria-hidden />
+                    <IconPlayerPauseFilled className="size-3.5 [filter:var(--vpc-control-icon-bg-filter)]" aria-hidden />
                   ) : (
-                    <IconPlayerPlayFilled className="size-4 [filter:var(--vpc-control-icon-bg-filter)]" aria-hidden />
+                    <IconPlayerPlayFilled className="size-3.5 [filter:var(--vpc-control-icon-bg-filter)]" aria-hidden />
                   )}
                 </button>
 
                 <div
                   onMouseEnter={() => setVolumeExpanded(true)}
                   onMouseLeave={() => setVolumeExpanded(false)}
-                  className="flex h-8 items-center gap-1.5 rounded-xl bg-vpc-control-bg px-2 [backdrop-filter:var(--vpc-control-bg-filter)] transition-all"
+                  className="flex h-7 items-center gap-1.5 rounded-xl bg-vpc-control-bg px-2 [backdrop-filter:var(--vpc-control-bg-filter)] transition-all"
                 >
                   <button
                     type="button"
@@ -303,7 +301,7 @@ export function RightRailStreamWidget({
                   onClick={() =>
                     setTimeDisplayMode((prev) => ((prev + 1) % 4) as 0 | 1 | 2 | 3)
                   }
-                  className="flex h-8 cursor-pointer flex-col items-center justify-center rounded-xl border-0 bg-vpc-control-bg px-2 text-2xs leading-tight text-text-on-nav [backdrop-filter:var(--vpc-control-bg-filter)] [text-shadow:var(--vpc-control-text-shadow)] tabular-nums transition-colors hover:bg-black/70"
+                  className="flex h-7 cursor-pointer flex-col items-center justify-center rounded-xl border-0 bg-vpc-control-bg px-2 text-2xs leading-tight text-text-on-nav [backdrop-filter:var(--vpc-control-bg-filter)] [text-shadow:var(--vpc-control-text-shadow)] tabular-nums transition-colors hover:bg-black/70"
                 >
                   {timeDisplayMode === 0 ? (
                     <>
@@ -331,9 +329,9 @@ export function RightRailStreamWidget({
                     type="button"
                     aria-label="Fullscreen stream"
                     onClick={handleFullscreen}
-                    className="inline-flex size-8 cursor-pointer items-center justify-center rounded-xl border-0 bg-vpc-control-bg p-0 text-text-on-nav [backdrop-filter:var(--vpc-control-bg-filter)] transition-colors hover:bg-black/70"
+                    className="inline-flex size-7 cursor-pointer items-center justify-center rounded-xl border-0 bg-vpc-control-bg p-0 text-text-on-nav [backdrop-filter:var(--vpc-control-bg-filter)] transition-colors hover:bg-black/70"
                   >
-                    <IconMaximize className="size-4 [filter:var(--vpc-control-icon-bg-filter)]" stroke={2} aria-hidden />
+                    <IconMaximize className="size-3.5 [filter:var(--vpc-control-icon-bg-filter)]" stroke={2} aria-hidden />
                   </button>
                 ) : null}
               </div>

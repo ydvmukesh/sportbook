@@ -8,7 +8,6 @@ const desktopMainScrollPort = [
   "[&_[data-layout-column=main]]:lg:z-0",
   "[&_[data-layout-column=main]]:lg:overflow-y-auto",
   "[&_[data-layout-column=main]]:lg:overscroll-y-contain",
-  "[&_[data-layout-column=main]]:lg:[scrollbar-gutter:stable]",
   "[&_[data-layout-column=main]]:lg:px-0",
   "[&_[data-layout-column=main]]:lg:pb-2",
   "[&_[data-layout-column=main]]:lg:left-[var(--layout-main-scrollport-left)]",
@@ -21,7 +20,7 @@ const desktopMainScrollPort = [
 ] as const;
 
 /** Desktop scroll content track — inset white band + right margin before column gutter. */
-export const mainColumnTrackClassName = "min-w-0 lg:min-h-full";
+export const mainColumnTrackClassName = "min-w-0";
 
 /** P2 grid — mobile/tablet grid/flex; @lg fixed side rails + main scrollport. */
 export function bettingLayoutGridClassName() {

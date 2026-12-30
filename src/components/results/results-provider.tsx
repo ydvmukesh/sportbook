@@ -155,11 +155,7 @@ export function ResultsProvider({ children }: { children: ReactNode }) {
       setCollapsedSportsMap: setCollapsedSports,
       expandedChamps,
       toggleChampExpanded: (champId) =>
-        setExpandedChamps((prev) => {
-          const nextExpanded = !prev[champId];
-          setLastToggleAction(nextExpanded ? "expand" : "collapse");
-          return { ...prev, [champId]: nextExpanded };
-        }),
+        setExpandedChamps((prev) => ({ ...prev, [champId]: !prev[champId] })),
       setExpandedChampsMap: setExpandedChamps,
       lastToggleAction,
       markedChamps,

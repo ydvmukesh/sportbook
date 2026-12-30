@@ -225,9 +225,6 @@ export function ResultsSportGroup({
                                         openStream({
                                           id: match.id,
                                           href: `/${locale}/live/${match.id}`,
-                                          status: "playing",
-                                          videoSrc:
-                                            "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
                                         });
                                       }
                                     }}
@@ -239,7 +236,7 @@ export function ResultsSportGroup({
                                     )}
                                   >
                                     <IconBrandYoutube
-                                      className="size-4"
+                                      className="size-3.5"
                                       stroke={1.75}
                                       aria-hidden
                                     />
