@@ -14,7 +14,14 @@
       "showMarkedOnly": "Show marked only",
       "refresh": "Refresh",
       "collapseAll": "Collapse all",
-      "expandAll": "Expand all"
+      "expandAll": "Expand all",
+      "passed": "passed",
+      "win": "WIN",
+      "zoneColNum": "№",
+      "zoneColTime": "Time of match",
+      "zoneColTeam": "Team",
+      "zoneColEvent": "Event",
+      "matchDetails": "Match details"
     }
   },
   "common": {
@@ -374,6 +381,14 @@
       "streamAndroidApp": "Android app",
       "streamIosApp": "iOS app",
       "streamWindowsApp": "Windows app",
+      "streamProgress": "Stream progress",
+      "streamPause": "Pause stream",
+      "streamPlay": "Play stream",
+      "streamMute": "Mute stream",
+      "streamUnmute": "Unmute stream",
+      "streamVolume": "Volume",
+      "streamFullscreen": "Fullscreen stream",
+      "streamTimeToggle": "Toggle time display format",
       "streamClose": "Close",
       "vs": "vs",
       "stats": "Statistics",

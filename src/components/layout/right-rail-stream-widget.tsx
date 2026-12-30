@@ -215,7 +215,7 @@ export function RightRailStreamWidget({
           <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1.5 bg-gradient-to-t from-black/70 via-black/30 to-transparent px-2 pt-4 pb-1.5">
             <div
               role="slider"
-              aria-label="Stream progress"
+              aria-label={t(locale, "match.normal.streamProgress")}
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={progressPct}
@@ -244,7 +244,12 @@ export function RightRailStreamWidget({
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
-                  aria-label={isPlaying ? "Pause stream" : "Play stream"}
+                  aria-label={t(
+                    locale,
+                    isPlaying
+                      ? "match.normal.streamPause"
+                      : "match.normal.streamPlay",
+                  )}
                   onClick={togglePlay}
                   className="inline-flex size-7 cursor-pointer items-center justify-center rounded-xl border-0 bg-vpc-control-bg p-0 text-text-on-nav [backdrop-filter:var(--vpc-control-bg-filter)] transition-colors hover:bg-black/70"
                 >
@@ -262,7 +267,12 @@ export function RightRailStreamWidget({
                 >
                   <button
                     type="button"
-                    aria-label={isMuted ? "Unmute stream" : "Mute stream"}
+                    aria-label={t(
+                      locale,
+                      isMuted
+                        ? "match.normal.streamUnmute"
+                        : "match.normal.streamMute",
+                    )}
                     onClick={toggleMute}
                     className="inline-flex cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-text-on-nav"
                   >
@@ -278,7 +288,7 @@ export function RightRailStreamWidget({
                       min={0}
                       max={100}
                       value={isMuted ? 0 : volume}
-                      aria-label="Volume"
+                      aria-label={t(locale, "match.normal.streamVolume")}
                       onChange={(e) => {
                         const val = Number(e.target.value);
                         setVolume(val);
@@ -297,7 +307,7 @@ export function RightRailStreamWidget({
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
-                  aria-label="Toggle time display format"
+                  aria-label={t(locale, "match.normal.streamTimeToggle")}
                   onClick={() =>
                     setTimeDisplayMode((prev) => ((prev + 1) % 4) as 0 | 1 | 2 | 3)
                   }
@@ -327,7 +337,7 @@ export function RightRailStreamWidget({
                 {!volumeExpanded ? (
                   <button
                     type="button"
-                    aria-label="Fullscreen stream"
+                    aria-label={t(locale, "match.normal.streamFullscreen")}
                     onClick={handleFullscreen}
                     className="inline-flex size-7 cursor-pointer items-center justify-center rounded-xl border-0 bg-vpc-control-bg p-0 text-text-on-nav [backdrop-filter:var(--vpc-control-bg-filter)] transition-colors hover:bg-black/70"
                   >

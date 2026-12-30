@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useTransition } from "react";
 import { NoBetsState } from "@/components/dashboard/no-bets-state";
 import {
   ALL_RESULTS_SPORTS,
   useResultsState,
 } from "@/components/results/results-provider";
+import { ResultsFeedSkeleton } from "@/components/results/results-skeleton";
 import { ResultsSportGroup } from "@/components/results/results-sport-group";
 import { ResultsToolbar } from "@/components/results/results-toolbar";
 import { t } from "@/lib/i18n";
@@ -17,6 +18,7 @@ type ResultsPageViewProps = {
 
 /** Main `/en/results` view synced with `ResultsSidebar` via `ResultsProvider`. */
 export function ResultsPageView({ locale }: ResultsPageViewProps) {
+  const [isPending, startTransition] = useTransition();
   const {
     selectedSportIds,
     selectedChampIds,
@@ -148,11 +150,11 @@ export function ResultsPageView({ locale }: ResultsPageViewProps) {
       <ResultsToolbar
         locale={locale}
         activeTab={activeTab}
-        onTabChange={setActiveTab}
+        onTabChange={(tab) => startTransition(() => setActiveTab(tab))}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         selectedDate={selectedDate}
-        onDateChange={setSelectedDate}
+        onDateChange={(date) => startTransition(() => setSelectedDate(date))}
         showTeamLogos={showTeamLogos}
         onToggleTeamLogos={toggleTeamLogos}
         detailedScore={detailedScore}
@@ -165,10 +167,12 @@ export function ResultsPageView({ locale }: ResultsPageViewProps) {
         onToggleShowMarkedOnly={toggleShowMarkedOnly}
         allCollapsed={shouldExpandOnToggleAll}
         onToggleAll={handleToggleAll}
-        onRefresh={refreshResults}
+        onRefresh={() => startTransition(() => refreshResults())}
       />
 
-      {filteredSports.length === 0 ? (
+      {isPending ? (
+        <ResultsFeedSkeleton locale={locale} />
+      ) : filteredSports.length === 0 ? (
         <NoBetsState
           locale={locale}
           roundedBottom

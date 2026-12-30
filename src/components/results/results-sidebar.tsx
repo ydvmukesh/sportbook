@@ -116,17 +116,22 @@ export function ResultsSidebar({ locale, menu, liveMeta }: ResultsSidebarProps) 
               <li key={sport.id} className="flex flex-col">
                 <div
                   className={cn(
-                    "flex min-h-8 items-stretch transition-colors",
+                    "flex min-h-8 items-stretch",
                     isSelected
                       ? "bg-nav-mid text-text-on-nav"
-                      : "bg-surface-main text-text-primary hover:bg-sidebar-row-active",
+                      : "bg-surface-main text-text-primary",
                   )}
                 >
                   <button
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => toggleSportSelected(sport.id)}
-                    className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 border-0 bg-transparent px-2.5 py-1.5 text-left text-md font-normal text-inherit"
+                    className={cn(
+                      "flex min-w-0 flex-1 cursor-pointer items-center gap-2 border-0 bg-transparent px-2.5 py-1.5 text-left text-md font-normal text-inherit transition-colors",
+                      isSelected
+                        ? "hover:bg-primary-emphasis"
+                        : "hover:bg-sidebar-row-active",
+                    )}
                   >
                     <SidebarSportIcon
                       token={sport.iconToken}
@@ -148,8 +153,10 @@ export function ResultsSidebar({ locale, menu, liveMeta }: ResultsSidebarProps) 
                       }))
                     }
                     className={cn(
-                      "flex w-8 shrink-0 cursor-pointer items-center justify-center border-0 border-l bg-transparent p-0 text-inherit",
-                      isSelected ? "border-white/15" : "border-border-list",
+                      "flex w-8 shrink-0 cursor-pointer items-center justify-center border-0 border-l bg-transparent p-0 text-inherit transition-colors",
+                      isSelected
+                        ? "border-white/15 hover:bg-primary-emphasis"
+                        : "border-border-list hover:bg-sidebar-row-active",
                     )}
                   >
                     {isExpanded ? (

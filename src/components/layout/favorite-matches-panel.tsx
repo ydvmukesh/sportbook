@@ -1,6 +1,6 @@
 "use client";
 
-import { IconStar, IconStarFilled } from "@tabler/icons-react";
+import { IconStar } from "@tabler/icons-react";
 import { useState } from "react";
 import { SectionErrorBoundary } from "@/components/ui/section-error-boundary";
 import { SectionStatus } from "@/components/ui/section-status";

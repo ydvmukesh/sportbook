@@ -2,69 +2,33 @@
 
 import { useState } from "react";
 import {
-  IconBrandYoutube,
   IconCheck,
   IconChevronDown,
   IconChevronsUp,
   IconChevronUp,
-  IconShield,
   IconTrophyFilled,
 } from "@tabler/icons-react";
 import Image from "next/image";
-import Link from "next/link";
-import { SbTooltip } from "@/components/a11y/sb-tooltip";
-import { useRightRail } from "@/components/layout/right-rail-provider";
+import {
+  ResultsMatchRow,
+  type ResultMatchItem,
+} from "@/components/results/results-match-row";
+import type { ResultMatchStatItem } from "@/components/results/results-match-stats-table";
 import type { ResultsModeTab } from "@/components/results/results-toolbar";
+import type {
+  ResultZoneEventItem,
+  ResultZoneHalfGroup,
+} from "@/components/results/results-zone-events-table";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { cn } from "@/lib/cn";
-import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
 
-export type ResultMatchStatItem = {
-  label: string;
-  value: string;
-  detail?: string;
+export type {
+  ResultMatchItem,
+  ResultMatchStatItem,
+  ResultZoneEventItem,
+  ResultZoneHalfGroup,
 };
-
-export type ResultZoneEventItem = {
-  num: number;
-  time: string;
-  team: 1 | 2;
-  event: string;
-};
-
-export type ResultZoneHalfGroup = {
-  halfLabel: string;
-  events: ResultZoneEventItem[];
-};
-
-export type ResultMatchItem = {
-  id: string;
-  date?: string;
-  time: string;
-  home: string;
-  away: string;
-  homeLogoSrc?: string;
-  awayLogoSrc?: string;
-  winner?: "home" | "away";
-  score: string;
-  detailedScore?: string;
-  note?: string;
-  hasVideo?: boolean;
-  stats?: ResultMatchStatItem[];
-  zoneEvents?: ResultZoneHalfGroup[];
-};
-
-function resolveWinner(match: ResultMatchItem): "home" | "away" | null {
-  if (match.winner) return match.winner;
-  const parts = match.score.split(":").map((p) => Number(p.trim()));
-  if (parts.length !== 2 || Number.isNaN(parts[0]) || Number.isNaN(parts[1])) {
-    return null;
-  }
-  if (parts[0] > parts[1]) return "home";
-  if (parts[1] > parts[0]) return "away";
-  return null;
-}
 
 export type ResultChampionshipItem = {
   id: string;
@@ -113,7 +77,6 @@ export function ResultsSportGroup({
   const [expandedMatches, setExpandedMatches] = useState<
     Record<string, boolean>
   >({});
-  const { activeStreams, openStream, closeStream } = useRightRail();
 
   const toggleMatchExpanded = (matchId: string) => {
     setExpandedMatches((prev) => ({ ...prev, [matchId]: !prev[matchId] }));
@@ -161,7 +124,7 @@ export function ResultsSportGroup({
                       type="button"
                       role="checkbox"
                       aria-checked={isMarked}
-                      aria-label={`Mark ${champ.name}`}
+                      aria-label={champ.name}
                       onClick={() => onToggleMarkChamp(champ.id)}
                       className={cn(
                         "inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-sm border transition-colors",
@@ -172,7 +135,10 @@ export function ResultsSportGroup({
                     >
                       <IconCheck className="size-3" stroke={3} aria-hidden />
                     </button>
-                    <span aria-hidden="true" className="h-4 w-px shrink-0 bg-bet-slip-divider" />
+                    <span
+                      aria-hidden="true"
+                      className="h-4 w-px shrink-0 bg-bet-slip-divider"
+                    />
                     {champ.logoSrc ? (
                       <Image
                         src={champ.logoSrc}
@@ -182,7 +148,10 @@ export function ResultsSportGroup({
                         className="size-4 shrink-0 rounded-full object-cover"
                       />
                     ) : (
-                      <IconTrophyFilled className="size-4 shrink-0 text-trophy-gold" aria-hidden />
+                      <IconTrophyFilled
+                        className="size-4 shrink-0 text-trophy-gold"
+                        aria-hidden
+                      />
                     )}
                     {hasMatches ? (
                       <button
@@ -207,9 +176,17 @@ export function ResultsSportGroup({
                       className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded border-0 bg-transparent p-0 text-text-primary"
                     >
                       {isExpanded ? (
-                        <IconChevronUp className="size-4" stroke={2.5} aria-hidden />
+                        <IconChevronUp
+                          className="size-4"
+                          stroke={2.5}
+                          aria-hidden
+                        />
                       ) : (
-                        <IconChevronDown className="size-4" stroke={2.5} aria-hidden />
+                        <IconChevronDown
+                          className="size-4"
+                          stroke={2.5}
+                          aria-hidden
+                        />
                       )}
                     </button>
                   ) : null}
@@ -217,262 +194,18 @@ export function ResultsSportGroup({
 
                 {isExpanded && hasMatches ? (
                   <div className="flex flex-col gap-0.5 p-1 pt-0">
-                    {champ.matches.map((match) => {
-                      const winner = resolveWinner(match);
-                      const hasDetails =
-                        activeTab === "zone"
-                          ? Boolean(match.zoneEvents?.length)
-                          : Boolean(match.stats?.length);
-                      const isMatchExpanded = Boolean(expandedMatches[match.id]);
-                      const isStreamActive = activeStreams.some(
-                        (s) => s.id === match.id,
-                      );
-                      return (
-                        <div
-                          key={match.id}
-                          className="overflow-hidden rounded-md bg-surface-main"
-                        >
-                          <div className="flex min-h-11 items-stretch px-2.5 py-1 text-sm">
-                            <div className="flex w-14 shrink-0 flex-col items-center justify-center gap-0.5 border-r border-border-list pr-2.5 leading-4 text-text-primary tabular-nums">
-                              {activeTab === "live" ? (
-                                <>
-                                  <span>passed</span>
-                                  <span>{match.time}</span>
-                                </>
-                              ) : (
-                                <>
-                                  <span>{match.date ?? "30/12"}</span>
-                                  <span>{match.time}</span>
-                                </>
-                              )}
-                              {activeTab === "sports" && match.hasVideo ? (
-                                <SbTooltip
-                                  content={t(locale, "match.normal.stream")}
-                                  side="top"
-                                  align="start"
-                                  alignOffset={8}
-                                >
-                                  <button
-                                    type="button"
-                                    aria-pressed={isStreamActive}
-                                    aria-label={t(locale, "match.normal.stream")}
-                                    onClick={() => {
-                                      if (isStreamActive) {
-                                        closeStream(match.id);
-                                      } else {
-                                        openStream({
-                                          id: match.id,
-                                          href: `/${locale}/live/${match.id}`,
-                                        });
-                                      }
-                                    }}
-                                    className={cn(
-                                      "mt-0.5 inline-flex h-6 w-9 cursor-pointer items-center justify-center rounded-md border-0 p-0 transition-colors",
-                                      isStreamActive
-                                        ? "bg-nav-mid text-text-on-nav"
-                                        : "bg-champ-head text-sidebar-menu-section-label hover:bg-bet-slip-divider",
-                                    )}
-                                  >
-                                    <IconBrandYoutube
-                                      className="size-3.5"
-                                      stroke={1.75}
-                                      aria-hidden
-                                    />
-                                  </button>
-                                </SbTooltip>
-                              ) : null}
-                            </div>
-
-                            <div className="flex w-56 min-w-0 shrink-0 flex-col justify-center gap-0.5 border-r border-border-list px-2.5 sm:w-64">
-                              <div className="flex min-w-0 items-center gap-1.5 leading-4">
-                                {showTeamLogos ? (
-                                  match.homeLogoSrc ? (
-                                    <Image
-                                      src={match.homeLogoSrc}
-                                      alt=""
-                                      width={14}
-                                      height={14}
-                                      className="size-3.5 shrink-0 rounded-full object-contain"
-                                    />
-                                  ) : (
-                                    <IconShield
-                                      className="size-3.5 shrink-0 text-nav-mid"
-                                      stroke={1.75}
-                                      aria-hidden
-                                    />
-                                  )
-                                ) : null}
-                                <span className="truncate text-md text-text-primary">
-                                  {match.home}
-                                </span>
-                                {activeTab !== "live" && winner === "home" ? (
-                                  <span className="shrink-0 text-2xs font-bold text-accent-cta uppercase">
-                                    WIN
-                                  </span>
-                                ) : null}
-                              </div>
-
-                              <div className="flex min-w-0 items-center gap-1.5 leading-4">
-                                {showTeamLogos ? (
-                                  match.awayLogoSrc ? (
-                                    <Image
-                                      src={match.awayLogoSrc}
-                                      alt=""
-                                      width={14}
-                                      height={14}
-                                      className="size-3.5 shrink-0 rounded-full object-contain"
-                                    />
-                                  ) : (
-                                    <IconShield
-                                      className="size-3.5 shrink-0 text-nav-mid"
-                                      stroke={1.75}
-                                      aria-hidden
-                                    />
-                                  )
-                                ) : null}
-                                <span className="truncate text-md text-text-primary">
-                                  {match.away}
-                                </span>
-                                {activeTab !== "live" && winner === "away" ? (
-                                  <span className="shrink-0 text-2xs font-bold text-accent-cta uppercase">
-                                    WIN
-                                  </span>
-                                ) : null}
-                              </div>
-                            </div>
-
-                            <div className="flex w-28 shrink-0 items-center gap-1.5 border-r border-border-list px-2.5 text-text-primary tabular-nums">
-                              <span className="text-md font-bold">
-                                {match.score}
-                              </span>
-                              {(activeTab === "live" ||
-                                activeTab === "zone" ||
-                                detailedScore) &&
-                                match.detailedScore ? (
-                                <span className="text-sm font-normal">
-                                  {match.detailedScore}
-                                </span>
-                              ) : null}
-                            </div>
-
-                            <div className="flex min-w-0 flex-1 items-center justify-between gap-2 pl-2.5 text-sm text-text-primary">
-                              <span className="truncate">
-                                {match.note ?? ""}
-                              </span>
-                              <span className="flex shrink-0 items-center gap-1.5">
-                                {activeTab === "live" ? (
-                                  <Link
-                                    href={`/${locale}/live/${match.id}`}
-                                    className="text-sm text-link-bright underline hover:no-underline"
-                                  >
-                                    {t(locale, "match.normal.streamGoToMatch")}
-                                  </Link>
-                                ) : hasDetails ? (
-                                  <button
-                                    type="button"
-                                    aria-expanded={isMatchExpanded}
-                                    aria-label={`${match.home} vs ${match.away} details`}
-                                    onClick={() => toggleMatchExpanded(match.id)}
-                                    className="inline-flex cursor-pointer items-center justify-center rounded border-0 bg-transparent p-0 text-text-primary"
-                                  >
-                                    {isMatchExpanded ? (
-                                      <IconChevronUp
-                                        className="size-4"
-                                        stroke={2.5}
-                                        aria-hidden
-                                      />
-                                    ) : (
-                                      <IconChevronDown
-                                        className="size-4"
-                                        stroke={2.5}
-                                        aria-hidden
-                                      />
-                                    )}
-                                  </button>
-                                ) : null}
-                              </span>
-                            </div>
-                          </div>
-
-                          {isMatchExpanded &&
-                          activeTab === "zone" &&
-                          match.zoneEvents?.length ? (
-                            <div className="border-t border-l-2 border-border-list border-l-accent-cta text-sm text-text-primary">
-                              <div className="flex items-stretch border-b border-border-list bg-surface-main px-2.5 py-1.5 font-normal text-text-primary">
-                                <span className="w-10 shrink-0 border-r border-border-list pr-2 text-center">
-                                  №
-                                </span>
-                                <span className="w-28 shrink-0 border-r border-border-list px-2 text-center">
-                                  Time of match
-                                </span>
-                                <span className="w-16 shrink-0 border-r border-border-list px-2 text-center">
-                                  Team
-                                </span>
-                                <span className="min-w-0 flex-1 pl-2.5">
-                                  Event
-                                </span>
-                              </div>
-                              {match.zoneEvents.map((half) => (
-                                <div key={half.halfLabel}>
-                                  <div className="border-b border-border-list bg-sidebar-menu-section-band px-3 py-1.5 text-md text-text-primary">
-                                    {half.halfLabel}
-                                  </div>
-                                  {half.events.map((ev) => (
-                                    <div
-                                      key={ev.num}
-                                      className="flex items-stretch border-b border-border-list bg-surface-main px-2.5 py-1.5 text-md text-text-primary last:border-b-0 tabular-nums"
-                                    >
-                                      <span className="w-10 shrink-0 border-r border-border-list pr-2 text-center">
-                                        {ev.num}
-                                      </span>
-                                      <span className="w-28 shrink-0 border-r border-border-list px-2 text-center">
-                                        {ev.time}
-                                      </span>
-                                      <span className="w-16 shrink-0 border-r border-border-list px-2 text-center">
-                                        {ev.team}
-                                      </span>
-                                      <span className="min-w-0 flex-1 pl-2.5">
-                                        {ev.event}
-                                      </span>
-                                    </div>
-                                  ))}
-                                </div>
-                              ))}
-                            </div>
-                          ) : isMatchExpanded && match.stats?.length ? (
-                            <div className="border-t border-l-3 border-border-list border-l-accent-cta">
-                              {match.stats.map((stat, idx) => (
-                                <div
-                                  key={stat.label}
-                                  className={cn(
-                                    "flex items-start border-b border-border-list px-2.5 py-2 text-md text-text-primary last:border-b-0",
-                                    idx % 2 === 0
-                                      ? "bg-sidebar-menu-section-band"
-                                      : "bg-surface-main",
-                                  )}
-                                >
-                                  <div className="w-[19.375rem] shrink-0 pr-2.5 sm:w-[21.375rem]">
-                                    {stat.label}
-                                  </div>
-                                  <div className="min-w-0 flex-1 pl-2.5 tabular-nums">
-                                    {stat.detail ? (
-                                      <>
-                                        <span className="font-bold">
-                                          {stat.value}
-                                        </span>{" "}
-                                        <span>{stat.detail}</span>
-                                      </>
-                                    ) : (
-                                      <span>{stat.value}</span>
-                                    )}
-                                  </div>
-                                </div>
-                              ))}
-                            </div>
-                          ) : null}
-                        </div>
-                      );
-                    })}
+                    {champ.matches.map((match) => (
+                      <ResultsMatchRow
+                        key={match.id}
+                        locale={locale}
+                        activeTab={activeTab}
+                        match={match}
+                        showTeamLogos={showTeamLogos}
+                        detailedScore={detailedScore}
+                        isExpanded={Boolean(expandedMatches[match.id])}
+                        onToggleExpand={() => toggleMatchExpanded(match.id)}
+                      />
+                    ))}
                   </div>
                 ) : null}
               </li>
