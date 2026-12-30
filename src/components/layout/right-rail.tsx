@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
 import { RightRailBetSlipBand } from "@/components/layout/right-rail-bet-slip-band";
 import { RegistrationWidget } from "@/components/registration/registration-widget";
@@ -49,7 +50,39 @@ export function RightRail({
 }: RightRailProps) {
   const { collapsed, activeStreams, closeStream } = useRightRail();
   const { selections } = useBetSlip();
+  const pathname = usePathname() ?? "";
+  const isResultsRoute = /^\/[a-z]{2}\/results(?:\/|$)/.test(pathname);
   const slipHasSelections = selections.length > 0;
+
+  if (isResultsRoute) {
+    if (activeStreams.length === 0) {
+      return null;
+    }
+    return (
+      <aside
+        data-ui="right-rail"
+        data-layout-column="right"
+        aria-label={t(locale, "nav.normal.rightPanel")}
+        className={cn(
+          layoutColumnRight,
+          "min-h-0 shrink-0 self-stretch",
+          "w-full max-w-right-rail text-text-on-nav",
+          "lg:fixed lg:right-[var(--layout-right-rail-right)] lg:top-[var(--sticky-sidebar-top)] lg:z-30 lg:max-h-[var(--sidebar-max-height)] lg:w-right-rail",
+        )}
+      >
+        <div className="flex min-h-0 flex-1 flex-col gap-2">
+          {activeStreams.map((stream) => (
+            <RightRailStreamWidget
+              key={stream.id}
+              locale={locale}
+              stream={stream}
+              onClose={closeStream}
+            />
+          ))}
+        </div>
+      </aside>
+    );
+  }
 
   return (
     <aside

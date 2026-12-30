@@ -1,0 +1,797 @@
+{
+  "defaultDate": "2026-12-30",
+  "sports": [
+    {
+      "id": "football",
+      "name": "Football",
+      "iconToken": "sports:1",
+      "championships": [
+        {
+          "id": "eng-pl",
+          "name": "England. Premier League",
+          "mode": "sports",
+          "matches": [
+            {
+              "id": "res-eng-1",
+              "time": "20:30",
+              "home": "Arsenal",
+              "away": "Chelsea",
+              "score": "2:1",
+              "detailedScore": "1:0 1:1",
+              "note": "Tour 18. Emirates Stadium (London). London. England",
+              "hasVideo": true,
+              "stats": [
+                { "label": "Corners", "value": "4:4", "detail": "4:1 0:3" },
+                { "label": "Yellow Cards", "value": "0:2", "detail": "0:1 0:1" },
+                { "label": "Shots On Target", "value": "3:1", "detail": "2:0 1:1" },
+                { "label": "Offsides", "value": "3:0", "detail": "2:0 1:0" },
+                { "label": "Fouls", "value": "11:9", "detail": "6:5 5:4" },
+                { "label": "Posts and Crossbars", "value": "1:0", "detail": "1:0 0:0" },
+                { "label": "Ball Possession", "value": "42:58", "detail": "42:58" },
+                { "label": "Substitutions", "value": "3:3", "detail": "0:0 3:3" },
+                {
+                  "label": "Alternative Outcomes",
+                  "value": "Match total: 30 pts. Performance Team 1: 17 pts. Performance Team 2: 17 pts. Cards Team 1: 0 pts. Cards Team 2: 20 pts. Points for the first 5 mins: 0 pts. Match Score: 0 pts. Corners: 0 pts. Cards: 0 pts."
+                },
+                { "label": "Accumulator Outcomes", "value": "Goals: 0 Corners: 8 Cards: 2" },
+                { "label": "Quick events", "value": "0:0", "detail": "0:0 0:0" },
+                { "label": "Players' stats", "value": "0-0" },
+                { "label": "Goal kicks", "value": "10:9", "detail": "3:3 7:6" },
+                { "label": "Throw-ins", "value": "19:14", "detail": "10:6 9:8" },
+                { "label": "Saves", "value": "2:3", "detail": "0:2 2:1" },
+                { "label": "Shots Towards The Goal", "value": "11:9", "detail": "6:2 5:7" },
+                { "label": "Touches by goalkeeper", "value": "53:44", "detail": "53:44" },
+                { "label": "Duel between Players (Goals)", "value": "0:0" },
+                { "label": "Dribbling", "value": "6:3", "detail": "0:1 6:2" },
+                { "label": "Aerial battles", "value": "12:9", "detail": "12:9" },
+                { "label": "Expected goals", "value": "0.81:0.52", "detail": "0.68:0.08 0.13:0.44" },
+                { "label": "Interceptions", "value": "5:9", "detail": "4:6 1:3" },
+                { "label": "VAR Checks", "value": "0:0", "detail": "0:0 0:0" },
+                { "label": "Medical Team", "value": "1:0", "detail": "1:0 0:0" },
+                {
+                  "label": "Passes",
+                  "value": "Team 1: Short , Medium , Long , Total 81 Team 2: Short , Medium , Long , Total 90"
+                }
+              ]
+            },
+            {
+              "id": "res-eng-2",
+              "time": "23:00",
+              "home": "Liverpool",
+              "away": "Manchester City",
+              "score": "1:1",
+              "detailedScore": "0:1 1:0",
+              "note": "Tour 18. Anfield (Liverpool). Liverpool. England",
+              "hasVideo": false,
+              "stats": [
+                { "label": "3 Matches. Corners", "value": "9:15", "detail": "4:12 5:3" },
+                { "label": "3 Matches. Yellow Cards", "value": "7:6", "detail": "3:3 4:3" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "prt-pl",
+          "name": "Portugal. Primeira Liga",
+          "mode": "sports",
+          "matches": [
+            {
+              "id": "res-prt-1",
+              "time": "02:15",
+              "home": "Benfica",
+              "away": "Sporting Clube de Portugal",
+              "score": "3:1",
+              "detailedScore": "2:1 1:0",
+              "note": "Tour 16. Estadio da Luz (Lisbon). Lisbon. Portugal",
+              "hasVideo": true,
+              "stats": [
+                { "label": "Corners", "value": "6:4", "detail": "4:2 2:2" },
+                { "label": "Yellow Cards", "value": "2:3", "detail": "1:1 1:2" },
+                { "label": "Shots On Target", "value": "7:3", "detail": "4:2 3:1" }
+              ]
+            },
+            {
+              "id": "res-prt-2",
+              "time": "00:15",
+              "home": "Home",
+              "away": "Away",
+              "score": "5:3",
+              "detailedScore": "3:2 2:1",
+              "note": "2 Matches. Tour 16. Portugal",
+              "hasVideo": false
+            },
+            {
+              "id": "res-prt-3",
+              "time": "00:15",
+              "home": "Casa Pia",
+              "away": "Famalicao",
+              "score": "2:2",
+              "detailedScore": "1:1 1:1",
+              "note": "Tour 16. Rio Maior Sports Centre (Rio Maior). Rio Maior. Portugal",
+              "hasVideo": false,
+              "stats": [
+                { "label": "Corners", "value": "5:5", "detail": "2:3 3:2" },
+                { "label": "Yellow Cards", "value": "3:2", "detail": "1:1 2:1" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "aus-al",
+          "name": "Australia. A League",
+          "mode": "sports",
+          "matches": [
+            {
+              "id": "res-aus-1",
+              "time": "14:00",
+              "home": "Melbourne Victory",
+              "away": "Sydney FC",
+              "score": "2 : 2",
+              "detailedScore": "(1:1, 1:1)",
+              "hasVideo": false
+            }
+          ]
+        },
+        {
+          "id": "eng-ch",
+          "name": "England. Championship",
+          "mode": "sports",
+          "matches": [
+            {
+              "id": "res-ch-1",
+              "time": "19:45",
+              "home": "Leeds United",
+              "away": "Burnley",
+              "score": "1 : 0",
+              "detailedScore": "(0:0, 1:0)",
+              "hasVideo": true
+            }
+          ]
+        },
+        {
+          "id": "egy-pl",
+          "name": "Egypt. Premier League",
+          "mode": "live",
+          "matches": [
+            {
+              "id": "res-egy-1",
+              "time": "18:00",
+              "home": "Al Ahly Cairo",
+              "away": "Zamalek",
+              "score": "2 : 0",
+              "detailedScore": "(1:0, 1:0)",
+              "hasVideo": true
+            }
+          ]
+        },
+        {
+          "id": "uae-pl",
+          "name": "UAE. Pro League",
+          "mode": "sports",
+          "matches": [
+            {
+              "id": "res-uae-1",
+              "time": "17:30",
+              "home": "Al Ain",
+              "away": "Shabab Al Ahli",
+              "score": "1 : 2",
+              "detailedScore": "(1:1, 0:1)",
+              "hasVideo": false
+            }
+          ]
+        },
+        {
+          "id": "alg-l1",
+          "name": "Algeria. Ligue 1",
+          "mode": "sports",
+          "matches": [
+            {
+              "id": "res-alg-1",
+              "time": "16:30",
+              "home": "MC Alger",
+              "away": "CR Belouizdad",
+              "score": "0 : 0",
+              "detailedScore": "(0:0, 0:0)",
+              "hasVideo": false
+            }
+          ]
+        },
+        {
+          "id": "jor-pl",
+          "name": "Jordan. Premier League",
+          "mode": "sports",
+          "matches": [
+            {
+              "id": "res-jor-1",
+              "time": "15:00",
+              "home": "Al Faisaly",
+              "away": "Al Wehdat",
+              "score": "1 : 1",
+              "detailedScore": "(0:0, 1:1)",
+              "hasVideo": true
+            }
+          ]
+        },
+        {
+          "id": "irq-pdl",
+          "name": "Iraq. Premier Division League",
+          "mode": "sports",
+          "matches": [
+            {
+              "id": "res-irq-1",
+              "time": "14:30",
+              "home": "Al Shorta",
+              "away": "Al Zawraa",
+              "score": "2 : 1",
+              "detailedScore": "(1:0, 1:1)",
+              "hasVideo": false
+            }
+          ]
+        },
+        {
+          "id": "ksa-d1",
+          "name": "Saudi Arabia. Division 1",
+          "mode": "sports",
+          "matches": [
+            {
+              "id": "res-ksa-1",
+              "time": "16:00",
+              "home": "Neom SC",
+              "away": "Abha",
+              "score": "3 : 1",
+              "detailedScore": "(2:0, 1:1)",
+              "hasVideo": true
+            }
+          ]
+        },
+        {
+          "id": "tur-u19",
+          "name": "Turkey. Development League U19",
+          "mode": "zone",
+          "matches": [
+            {
+              "id": "res-tur-1",
+              "time": "12:00",
+              "home": "Fenerbahce U19",
+              "away": "Galatasaray U19",
+              "score": "2 : 2",
+              "detailedScore": "(1:2, 1:0)",
+              "hasVideo": false
+            }
+          ]
+        },
+        {
+          "id": "irq-sl",
+          "name": "Iraq. Stars League",
+          "mode": "sports",
+          "matches": [
+            {
+              "id": "res-irqs-1",
+              "time": "17:00",
+              "home": "Al Quwa Al Jawiya",
+              "away": "Erbil",
+              "score": "1 : 0",
+              "detailedScore": "(0:0, 1:0)",
+              "hasVideo": false
+            }
+          ]
+        },
+        {
+          "id": "isr-pl",
+          "name": "Israel. Premier League",
+          "mode": "sports",
+          "matches": [
+            {
+              "id": "res-isr-1",
+              "time": "19:30",
+              "home": "Maccabi Tel Aviv",
+              "away": "Maccabi Haifa",
+              "score": "2 : 1",
+              "detailedScore": "(1:1, 1:0)",
+              "hasVideo": true
+            }
+          ]
+        },
+        {
+          "id": "tto-pl",
+          "name": "Trinidad & Tobago Pro League. Premier League",
+          "mode": "sports",
+          "matches": [
+            {
+              "id": "res-tto-1",
+              "time": "22:00",
+              "home": "Defence Force",
+              "away": "AC Port of Spain",
+              "score": "3 : 2",
+              "detailedScore": "(1:1, 2:1)",
+              "hasVideo": false
+            }
+          ]
+        },
+        {
+          "id": "ind-dl",
+          "name": "India. Delhi. Premier League",
+          "mode": "live",
+          "matches": [
+            {
+              "id": "res-ind-1",
+              "time": "14:15",
+              "home": "Delhi FC",
+              "away": "Sudeva Delhi",
+              "score": "2 : 0",
+              "detailedScore": "(1:0, 1:0)",
+              "hasVideo": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ice-hockey",
+      "name": "Ice Hockey",
+      "iconToken": "sports:2",
+      "championships": [
+        {
+          "id": "khl",
+          "name": "Kontinental Hockey League",
+          "mode": "sports",
+          "count": 7,
+          "matches": [
+            {
+              "id": "res-khl-1",
+              "time": "19:30",
+              "home": "SKA Saint Petersburg",
+              "away": "CSKA Moscow",
+              "score": "3 : 2",
+              "detailedScore": "(1:0, 1:1, 1:1)",
+              "hasVideo": true
+            }
+          ]
+        },
+        {
+          "id": "iihf-u20",
+          "name": "IIHF World Championship U20",
+          "mode": "sports",
+          "count": 5,
+          "matches": [
+            {
+              "id": "res-iihf-1",
+              "time": "21:00",
+              "home": "Canada U20",
+              "away": "USA U20",
+              "score": "4 : 3",
+              "detailedScore": "(1:1, 2:1, 1:1)",
+              "hasVideo": true
+            }
+          ]
+        },
+        {
+          "id": "nhl",
+          "name": "NHL",
+          "mode": "sports",
+          "count": 14,
+          "matches": [
+            {
+              "id": "res-nhl-1",
+              "time": "05:30",
+              "home": "Toronto Maple Leafs",
+              "away": "Boston Bruins",
+              "score": "4 : 3",
+              "detailedScore": "(1:1, 2:1, 1:1)",
+              "hasVideo": true
+            }
+          ]
+        },
+        { "id": "ncaa-ih", "name": "NCAA", "mode": "sports", "count": 7, "matches": [] },
+        { "id": "mhl", "name": "Minor Hockey League", "mode": "sports", "count": 1, "matches": [] },
+        { "id": "fin-el", "name": "Finland. Elite League", "mode": "sports", "count": 6, "matches": [] },
+        { "id": "rus-mnhl", "name": "Russia. MNHL", "mode": "sports", "count": 79, "matches": [] },
+        { "id": "3hl", "name": "3HL League", "mode": "sports", "count": 52, "matches": [] },
+        { "id": "ahl", "name": "AHL", "mode": "sports", "count": 11, "matches": [] },
+        { "id": "vhl", "name": "VHL", "mode": "sports", "count": 5, "matches": [] },
+        { "id": "esports-battle-ih", "name": "ESportsBattle", "mode": "live", "count": 29, "matches": [] },
+        { "id": "cze-maxa", "name": "Czech Republic. Maxa liga", "mode": "sports", "count": 12, "matches": [] },
+        { "id": "sui-nlb", "name": "Switzerland. National League B", "mode": "sports", "count": 7, "matches": [] },
+        { "id": "esports-battle-nt", "name": "ESportsBattle. National Teams", "mode": "live", "count": 3, "matches": [] },
+        { "id": "swe-he", "name": "Sweden. Hockeyettan", "mode": "sports", "count": 5, "matches": [] }
+      ]
+    },
+    {
+      "id": "basketball",
+      "name": "Basketball",
+      "iconToken": "sports:3",
+      "championships": [
+        {
+          "id": "nba",
+          "name": "NBA",
+          "mode": "sports",
+          "matches": [
+            {
+              "id": "res-nba-1",
+              "time": "06:00",
+              "home": "Boston Celtics",
+              "away": "Los Angeles Lakers",
+              "score": "114 : 108",
+              "detailedScore": "(28:25, 30:27, 29:31, 27:25)",
+              "hasVideo": true
+            }
+          ]
+        },
+        {
+          "id": "euroleague",
+          "name": "EuroLeague",
+          "mode": "zone",
+          "matches": [
+            {
+              "id": "res-el-1",
+              "time": "23:30",
+              "home": "Real Madrid",
+              "away": "Panathinaikos",
+              "score": "88 : 82",
+              "detailedScore": "(22:19, 24:21, 20:23, 22:19)",
+              "hasVideo": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tennis",
+      "name": "Tennis",
+      "iconToken": "sports:4",
+      "championships": [
+        {
+          "id": "wt-bali",
+          "name": "World Tennis. Bali",
+          "mode": "sports",
+          "count": 7,
+          "matches": [
+            {
+              "id": "res-wtb-1",
+              "time": "11:30",
+              "home": "Alexander Zverev",
+              "away": "Taylor Fritz",
+              "score": "2 : 1",
+              "detailedScore": "(6:4, 4:6, 6:3)",
+              "hasVideo": true
+            }
+          ]
+        },
+        { "id": "utr-kawaguchi-w", "name": "UTR Pro Tennis Series. Kawaguchi. Women", "mode": "sports", "count": 4, "matches": [] },
+        { "id": "utr-boca-w", "name": "UTR Pro Tennis Series. Boca Raton. Women", "mode": "sports", "count": 11, "matches": [] },
+        { "id": "wt-pune-w", "name": "World Tennis. Pune. Women", "mode": "sports", "count": 7, "matches": [] },
+        { "id": "wt-monastir2-q", "name": "World Tennis. Monastir 2. Qualification", "mode": "sports", "count": 7, "matches": [] },
+        { "id": "att-moscow", "name": "ATT. Moscow", "mode": "sports", "count": 5, "matches": [] },
+        { "id": "utr-melbourne", "name": "UTR Pro Tennis Series. Melbourne", "mode": "sports", "count": 7, "matches": [] },
+        { "id": "wt-monastir2", "name": "World Tennis. Monastir 2", "mode": "sports", "count": 4, "matches": [] },
+        { "id": "wt-monastir-w", "name": "World Tennis. Monastir. Women", "mode": "sports", "count": 5, "matches": [] },
+        { "id": "wt-marrakech-q", "name": "World Tennis. Marrakech. Qualification", "mode": "sports", "count": 8, "matches": [] },
+        { "id": "utr-kawaguchi", "name": "UTR Pro Tennis Series. Kawaguchi", "mode": "sports", "count": 5, "matches": [] },
+        { "id": "utr-philadelphia", "name": "UTR Pro Tennis Series. Philadelphia", "mode": "sports", "count": 7, "matches": [] }
+      ]
+    },
+    {
+      "id": "baseball",
+      "name": "Baseball",
+      "iconToken": "sports:5",
+      "championships": [
+        {
+          "id": "mlb-spring",
+          "name": "USA. MLB",
+          "mode": "sports",
+          "matches": [
+            {
+              "id": "res-mlb-1",
+              "time": "22:00",
+              "home": "New York Yankees",
+              "away": "Boston Red Sox",
+              "score": "5 : 3",
+              "detailedScore": "(1:0, 2:1, 2:2)",
+              "hasVideo": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "volleyball",
+      "name": "Volleyball",
+      "iconToken": "sports:6",
+      "championships": [
+        {
+          "id": "cev-cl",
+          "name": "CEV Champions League",
+          "mode": "sports",
+          "matches": [
+            {
+              "id": "res-vb-1",
+              "time": "20:00",
+              "home": "Perugia",
+              "away": "Trentino",
+              "score": "3 : 1",
+              "detailedScore": "(25:22, 22:25, 25:19, 25:20)",
+              "hasVideo": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "handball",
+      "name": "Handball",
+      "iconToken": "sports:8",
+      "championships": [
+        { "id": "ehf-cl", "name": "EHF Champions League", "mode": "sports", "count": 6, "matches": [] },
+        { "id": "ger-bl", "name": "Germany. Bundesliga", "mode": "sports", "count": 4, "matches": [] },
+        { "id": "fra-sl", "name": "France. Starligue", "mode": "sports", "count": 3, "matches": [] }
+      ]
+    },
+    {
+      "id": "table-tennis",
+      "name": "Table Tennis",
+      "iconToken": "sports:10",
+      "championships": [
+        { "id": "tt-pro", "name": "TT Elite Series", "mode": "live", "count": 24, "matches": [] },
+        { "id": "tt-cup", "name": "TT Cup", "mode": "live", "count": 18, "matches": [] },
+        { "id": "tt-liga-pro", "name": "Liga Pro", "mode": "live", "count": 32, "matches": [] },
+        { "id": "tt-setka", "name": "Setka Cup", "mode": "live", "count": 15, "matches": [] }
+      ]
+    },
+    {
+      "id": "billiards",
+      "name": "Billiards",
+      "iconToken": "sports:12",
+      "championships": [
+        { "id": "bil-wpa", "name": "WPA World Championship", "mode": "sports", "count": 5, "matches": [] },
+        { "id": "bil-snooker", "name": "Snooker. Masters", "mode": "sports", "count": 4, "matches": [] }
+      ]
+    },
+    {
+      "id": "american-football",
+      "name": "American Football",
+      "iconToken": "sports:13",
+      "championships": [
+        { "id": "nfl-reg", "name": "USA. NFL", "mode": "sports", "count": 12, "matches": [] },
+        { "id": "ncaa-af", "name": "USA. NCAA", "mode": "sports", "count": 8, "matches": [] },
+        { "id": "cfl", "name": "Canada. CFL", "mode": "sports", "count": 3, "matches": [] }
+      ]
+    },
+    {
+      "id": "futsal",
+      "name": "Futsal",
+      "iconToken": "sports:14",
+      "championships": [
+        { "id": "fut-esp", "name": "Spain. Primera Division", "mode": "sports", "count": 6, "matches": [] },
+        { "id": "fut-bra", "name": "Brazil. LNF", "mode": "sports", "count": 4, "matches": [] }
+      ]
+    },
+    {
+      "id": "bandy",
+      "name": "Bandy",
+      "iconToken": "sports:15",
+      "championships": [
+        { "id": "bnd-swe", "name": "Sweden. Elitserien", "mode": "sports", "count": 5, "matches": [] },
+        { "id": "bnd-rus", "name": "Russia. Superleague", "mode": "sports", "count": 6, "matches": [] }
+      ]
+    },
+    {
+      "id": "badminton",
+      "name": "Badminton",
+      "iconToken": "sports:16",
+      "championships": [
+        { "id": "bwf-wt", "name": "BWF World Tour", "mode": "sports", "count": 9, "matches": [] },
+        { "id": "bwf-int", "name": "BWF International Challenge", "mode": "sports", "count": 4, "matches": [] }
+      ]
+    },
+    {
+      "id": "water-polo",
+      "name": "Water Polo",
+      "iconToken": "sports:17",
+      "championships": [
+        { "id": "wp-len", "name": "LEN Champions League", "mode": "sports", "count": 4, "matches": [] },
+        { "id": "wp-ita", "name": "Italy. Serie A1", "mode": "sports", "count": 5, "matches": [] }
+      ]
+    },
+    {
+      "id": "darts",
+      "name": "Darts",
+      "iconToken": "sports:21",
+      "championships": [
+        { "id": "pdc-wc", "name": "PDC World Championship", "mode": "sports", "count": 8, "matches": [] },
+        { "id": "modus-ss", "name": "MODUS Super Series", "mode": "live", "count": 12, "matches": [] },
+        { "id": "pdc-pl", "name": "PDC Premier League", "mode": "sports", "count": 4, "matches": [] }
+      ]
+    },
+    {
+      "id": "alpine-skiing",
+      "name": "Alpine Skiing",
+      "iconToken": "sports:22",
+      "championships": [
+        { "id": "fis-wc-m", "name": "FIS World Cup. Men", "mode": "sports", "count": 3, "matches": [] },
+        { "id": "fis-wc-w", "name": "FIS World Cup. Women", "mode": "sports", "count": 3, "matches": [] }
+      ]
+    },
+    {
+      "id": "ski-jumping",
+      "name": "Ski Jumping",
+      "iconToken": "sports:23",
+      "championships": [
+        { "id": "sj-4h", "name": "Four Hills Tournament", "mode": "sports", "count": 2, "matches": [] },
+        { "id": "sj-wc", "name": "FIS World Cup", "mode": "sports", "count": 4, "matches": [] }
+      ]
+    },
+    {
+      "id": "beach-volleyball",
+      "name": "Beach Volleyball",
+      "iconToken": "sports:29",
+      "championships": [
+        { "id": "bv-pro", "name": "Volleyball World Beach Pro Tour", "mode": "sports", "count": 6, "matches": [] },
+        { "id": "bv-cev", "name": "CEV Beach Volley", "mode": "sports", "count": 4, "matches": [] }
+      ]
+    },
+    {
+      "id": "bicycle-racing",
+      "name": "Bicycle Racing",
+      "iconToken": "sports:36",
+      "championships": [
+        { "id": "uci-wt", "name": "UCI WorldTour", "mode": "sports", "count": 3, "matches": [] },
+        { "id": "uci-cx", "name": "UCI Cyclo-cross World Cup", "mode": "sports", "count": 2, "matches": [] }
+      ]
+    },
+    {
+      "id": "horse-racing",
+      "name": "Horse Racing",
+      "iconToken": "sports:44",
+      "championships": [
+        { "id": "hr-uk", "name": "United Kingdom. Ascot", "mode": "sports", "count": 7, "matches": [] },
+        { "id": "hr-ire", "name": "Ireland. Leopardstown", "mode": "sports", "count": 6, "matches": [] },
+        { "id": "hr-aus", "name": "Australia. Randwick", "mode": "sports", "count": 8, "matches": [] }
+      ]
+    },
+    {
+      "id": "equestrianism",
+      "name": "Equestrianism",
+      "iconToken": "sports:44",
+      "championships": [
+        { "id": "fei-wc", "name": "FEI Jumping World Cup", "mode": "sports", "count": 2, "matches": [] },
+        { "id": "fei-dressage", "name": "FEI Dressage", "mode": "sports", "count": 2, "matches": [] }
+      ]
+    },
+    {
+      "id": "martial-arts",
+      "name": "Martial Arts",
+      "iconToken": "sports:56",
+      "championships": [
+        { "id": "ufc-fn", "name": "UFC Fight Night", "mode": "sports", "count": 11, "matches": [] },
+        { "id": "one-fc", "name": "ONE Championship", "mode": "sports", "count": 6, "matches": [] },
+        { "id": "pfl", "name": "PFL", "mode": "sports", "count": 5, "matches": [] }
+      ]
+    },
+    {
+      "id": "athletics",
+      "name": "Athletics",
+      "iconToken": "sports:9",
+      "championships": [
+        { "id": "dl-wa", "name": "World Athletics Diamond League", "mode": "sports", "count": 4, "matches": [] },
+        { "id": "wa-indoor", "name": "World Athletics Indoor Tour", "mode": "sports", "count": 3, "matches": [] }
+      ]
+    },
+    {
+      "id": "cricket",
+      "name": "Cricket",
+      "iconToken": "sports:66",
+      "championships": [
+        {
+          "id": "bbl-res",
+          "name": "Australia. Big Bash League",
+          "mode": "sports",
+          "count": 3,
+          "matches": [
+            {
+              "id": "res-bbl-1",
+              "time": "13:45",
+              "home": "Perth Scorchers",
+              "away": "Melbourne Stars",
+              "score": "178/6 : 164/8",
+              "detailedScore": "(20.0 ov)",
+              "hasVideo": true
+            }
+          ]
+        },
+        { "id": "ilt20-res", "name": "UAE. International League T20", "mode": "live", "count": 2, "matches": [] },
+        { "id": "sa20-res", "name": "South Africa. SA20", "mode": "sports", "count": 2, "matches": [] },
+        { "id": "bpl-res", "name": "Bangladesh. Premier League", "mode": "sports", "count": 4, "matches": [] }
+      ]
+    },
+    {
+      "id": "floorball",
+      "name": "Floorball",
+      "iconToken": "sports:1",
+      "championships": [
+        { "id": "fb-ssl", "name": "Sweden. Superligan", "mode": "sports", "count": 5, "matches": [] },
+        { "id": "fb-fliiga", "name": "Finland. F-Liiga", "mode": "sports", "count": 4, "matches": [] }
+      ]
+    },
+    {
+      "id": "greyhound-racing",
+      "name": "Greyhound Racing",
+      "iconToken": "sports:44",
+      "championships": [
+        { "id": "gr-uk", "name": "United Kingdom. Romford", "mode": "sports", "count": 10, "matches": [] },
+        { "id": "gr-aus", "name": "Australia. Wentworth Park", "mode": "sports", "count": 8, "matches": [] }
+      ]
+    },
+    {
+      "id": "toto",
+      "name": "Toto",
+      "iconToken": "sports:40",
+      "championships": [
+        { "id": "toto-15", "name": "Toto 15", "mode": "sports", "count": 1, "matches": [] },
+        { "id": "toto-cs", "name": "Correct Score", "mode": "sports", "count": 1, "matches": [] }
+      ]
+    },
+    {
+      "id": "lottery",
+      "name": "Lottery",
+      "iconToken": "sports:40",
+      "championships": [
+        { "id": "lot-eu", "name": "Europe. EuroMillions", "mode": "sports", "count": 2, "matches": [] },
+        { "id": "lot-us", "name": "USA. Powerball", "mode": "sports", "count": 2, "matches": [] }
+      ]
+    },
+    {
+      "id": "trotting",
+      "name": "Trotting",
+      "iconToken": "sports:44",
+      "championships": [
+        { "id": "tr-swe", "name": "Sweden. Solvalla", "mode": "sports", "count": 6, "matches": [] },
+        { "id": "tr-fra", "name": "France. Vincennes", "mode": "sports", "count": 7, "matches": [] }
+      ]
+    },
+    {
+      "id": "mortal-kombat",
+      "name": "Mortal Kombat",
+      "iconToken": "sports:40",
+      "championships": [
+        { "id": "mk-11", "name": "Mortal Kombat 11", "mode": "live", "count": 16, "matches": [] },
+        { "id": "mk-1", "name": "Mortal Kombat 1", "mode": "live", "count": 12, "matches": [] }
+      ]
+    },
+    {
+      "id": "weather",
+      "name": "Weather",
+      "iconToken": "sports:40",
+      "championships": [
+        { "id": "wth-airports", "name": "International Airports. Temperature", "mode": "sports", "count": 5, "matches": [] },
+        { "id": "wth-capitals", "name": "World Capitals. Precipitation", "mode": "sports", "count": 4, "matches": [] }
+      ]
+    },
+    {
+      "id": "tvbet",
+      "name": "TvBet",
+      "iconToken": "sports:40",
+      "championships": [
+        { "id": "tvb-keno", "name": "Keno", "mode": "live", "count": 8, "matches": [] },
+        { "id": "tvb-wheel", "name": "WheelBet", "mode": "live", "count": 6, "matches": [] }
+      ]
+    },
+    {
+      "id": "boat-racing",
+      "name": "Boat Racing",
+      "iconToken": "sports:40",
+      "championships": [
+        { "id": "br-jpn", "name": "Japan. Boat Race", "mode": "sports", "count": 12, "matches": [] },
+        { "id": "br-int", "name": "International Regatta", "mode": "sports", "count": 3, "matches": [] }
+      ]
+    },
+    {
+      "id": "polybet",
+      "name": "Polybet",
+      "iconToken": "sports:40",
+      "championships": [
+        { "id": "pb-world", "name": "World Events", "mode": "sports", "count": 5, "matches": [] },
+        { "id": "pb-tech", "name": "Tech & Markets", "mode": "sports", "count": 3, "matches": [] }
+      ]
+    }
+  ]
+}

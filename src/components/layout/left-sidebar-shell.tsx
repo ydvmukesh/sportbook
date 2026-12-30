@@ -16,6 +16,8 @@ type LeftSidebarShellProps = {
   deck?: ReactNode;
   /** Compact 32px icon rail shown when collapsed and not hover-peeking */
   collapsedRail?: ReactNode;
+  /** Hide the top `Collapse block` toolbar (used on `/[locale]/results`). */
+  hideToolbar?: boolean;
   /** Primary scrollable panel (sports tree in P3.8+) */
   children: ReactNode;
 };
@@ -65,6 +67,7 @@ export function LeftSidebarShell({
   collapsed,
   deck,
   collapsedRail,
+  hideToolbar = false,
   children,
 }: LeftSidebarShellProps) {
   const [hoverPeek, setHoverPeek] = useState(false);
@@ -117,16 +120,18 @@ export function LeftSidebarShell({
               collapsed && !hoverPeek && "!pr-0",
             )}
           >
-            <div
-              className="mb-2 flex min-h-8 shrink-0 items-center"
-              data-region="left-sidebar-toolbar"
-            >
-              <LeftSidebarCollapseButton
-                locale={locale}
-                collapsed={collapsed}
-                hoverPeek={hoverPeek}
-              />
-            </div>
+            {!hideToolbar ? (
+              <div
+                className="mb-2 flex min-h-8 shrink-0 items-center"
+                data-region="left-sidebar-toolbar"
+              >
+                <LeftSidebarCollapseButton
+                  locale={locale}
+                  collapsed={collapsed}
+                  hoverPeek={hoverPeek}
+                />
+              </div>
+            ) : null}
             {collapsedRail ? (
               <div className="hidden min-h-0 flex-1 flex-col gap-1.5 group-data-[collapsed=true]/ls:flex lg:group-data-[collapsed=true]/ls:group-data-[hover-peek=true]/ls:hidden lg:group-data-[collapsed=true]/ls:group-focus-within/ls:hidden">
                 {collapsedRail}
@@ -139,12 +144,14 @@ export function LeftSidebarShell({
               )}
               data-region="left-sidebar-flyout"
             >
-              <div
-                className="flex shrink-0 flex-col gap-2"
-                data-region="left-sidebar-deck"
-              >
-                {deck}
-              </div>
+              {deck != null ? (
+                <div
+                  className="flex shrink-0 flex-col gap-2"
+                  data-region="left-sidebar-deck"
+                >
+                  {deck}
+                </div>
+              ) : null}
               <div
                 className="flex flex-col text-text-primary"
                 data-region="left-sidebar-body"

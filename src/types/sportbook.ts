@@ -17,6 +17,7 @@ export type DemoScreenState =
 export type RightRailStreamTarget = {
   id: string;
   href: string;
+  status?: "login" | "loading" | "complete";
 };
 
 export type SidebarFavoriteMatch = {

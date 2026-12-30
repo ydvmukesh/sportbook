@@ -52,6 +52,7 @@
   --color-live: var(--palette-live-bad);
   --color-sub-in: var(--palette-sub-in);
   --color-sub-out: var(--palette-sub-out);
+  --color-trophy-gold: var(--palette-trophy-gold);
   /* INTENTIONAL_RESERVED — express panels use bg-border-list/bg-primary today; @theme utilities for future theming (DS-021) */
   --color-express-toolbar: var(--palette-express-toolbar);
   --color-express-surface: var(--palette-express-surface);

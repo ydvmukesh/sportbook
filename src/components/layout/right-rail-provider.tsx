@@ -27,7 +27,9 @@ const RightRailContext = createContext<RightRailContextValue | null>(null);
 
 export function RightRailProvider({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
-  const [activeStreams, setActiveStreams] = useState<RightRailStreamItem[]>([]);
+  const [activeStreams, setActiveStreams] = useState<RightRailStreamItem[]>([
+    { id: "default-stream", href: "/en/live", status: "complete" },
+  ]);
   useLgAutoCollapse(setCollapsed);
   const toggleCollapsed = useCallback(() => {
     setCollapsed((prev) => !prev);

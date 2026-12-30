@@ -1,20 +1,30 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useRightRail } from "@/components/layout/right-rail-provider";
 import { useEffect } from "react";
 
 /** Mirrors collapse state on `.betting-layout-app` for P4.2 grid track width @ lg. */
 export function RightRailGridSync() {
-  const { collapsed } = useRightRail();
+  const { collapsed, activeStreams } = useRightRail();
+  const pathname = usePathname() ?? "";
+  const isResultsRoute = /^\/[a-z]{2}\/results(?:\/|$)/.test(pathname);
+  const rightEmpty = isResultsRoute && activeStreams.length === 0;
 
   useEffect(() => {
     const grid = document.querySelector('[data-layout="betting-grid"]');
     if (!grid) return;
     grid.setAttribute("data-right-collapsed", collapsed ? "true" : "false");
+    if (rightEmpty) {
+      grid.setAttribute("data-right-empty", "true");
+    } else {
+      grid.removeAttribute("data-right-empty");
+    }
     return () => {
       grid.removeAttribute("data-right-collapsed");
+      grid.removeAttribute("data-right-empty");
     };
-  }, [collapsed]);
+  }, [collapsed, rightEmpty]);
 
   /**
    * `--layout-scrollbar-gutter` defaults to 15px (classic scrollbars). Overlay

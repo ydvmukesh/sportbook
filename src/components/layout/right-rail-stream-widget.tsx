@@ -29,6 +29,8 @@ export function RightRailStreamWidget({
   isLoading = false,
 }: RightRailStreamWidgetProps) {
   const [titleHovered, setTitleHovered] = useState(false);
+  const isComplete = stream.status === "complete";
+  const showLoading = isLoading || stream.status === "loading";
 
   return (
     <section
@@ -46,12 +48,12 @@ export function RightRailStreamWidget({
           onBlur={() => setTitleHovered(false)}
           className={cn(
             "truncate text-md font-medium text-text-on-nav",
-            titleHovered ? "underline" : "no-underline",
+            titleHovered || isComplete ? "underline" : "no-underline",
           )}
         >
           {t(
             locale,
-            titleHovered
+            titleHovered || isComplete
               ? "match.normal.streamGoToMatch"
               : "match.normal.streamLiveTitle",
           )}
@@ -86,8 +88,12 @@ export function RightRailStreamWidget({
       </div>
 
       <div className="mx-0.5 flex min-h-[9rem] flex-col items-center justify-center gap-2.5 bg-[radial-gradient(50%_50%,var(--color-text-primary)_0,var(--color-stream-outer)_100%)] px-3 py-4 text-center">
-        {isLoading ? (
+        {showLoading ? (
           <StreamLoadingWave />
+        ) : isComplete ? (
+          <p className="m-0 text-base font-normal text-text-on-nav">
+            {t(locale, "match.normal.streamComplete")}
+          </p>
         ) : (
           <>
             <p className="m-0 text-sm font-medium text-text-on-nav">

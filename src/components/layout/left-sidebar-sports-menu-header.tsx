@@ -78,8 +78,21 @@ function formatTriggerDate(date: Date): string {
 function parseDisplayDate(val: string): Date | undefined {
   const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(val.trim());
   if (!m) return undefined;
-  const d = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
-  return Number.isNaN(d.getTime()) ? undefined : d;
+  const day = Number(m[1]);
+  const month = Number(m[2]);
+  const year = Number(m[3]);
+  const d = new Date(year, month - 1, day);
+  if (
+    Number.isNaN(d.getTime()) ||
+    d.getFullYear() !== year ||
+    d.getMonth() !== month - 1 ||
+    d.getDate() !== day
+  ) {
+    return undefined;
+  }
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return d < today ? undefined : d;
 }
 
 function PeriodDateInput({
@@ -461,6 +474,7 @@ function SportsTimeFilterDropdown({ locale }: { locale: Locale }) {
             >
               <SbCalendar
                 selected={activeField === "from" ? fromDateObj : toDateObj}
+                disablePast
                 minDate={activeField === "to" ? fromDateObj : undefined}
                 onSelect={(date) => {
                   if (!date) return;

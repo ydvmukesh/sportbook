@@ -1,4 +1,22 @@
 {
+  "results": {
+    "normal": {
+      "title": "Results",
+      "searchSportPlaceholder": "Search by sport",
+      "tabSports": "Sports",
+      "tabLive": "LIVE",
+      "tabZone": "1xZone",
+      "searchTournamentPlaceholder": "Search by tournament or opponent",
+      "showTeamLogos": "Show team logos",
+      "detailedScore": "Detailed score",
+      "showSportsOnly": "Show sports only",
+      "onlyWithVideo": "Only with video",
+      "showMarkedOnly": "Show marked only",
+      "refresh": "Refresh",
+      "collapseAll": "Collapse all",
+      "expandAll": "Expand all"
+    }
+  },
   "common": {
     "normal": {
       "previous": "Previous",
@@ -352,6 +370,7 @@
       "streamReturnWindow": "Return window",
       "streamLoginPrompt": "Log in to your account to view",
       "streamLoginButton": "LOG IN",
+      "streamComplete": "Stream complete",
       "streamClose": "Close",
       "vs": "vs",
       "stats": "Statistics",

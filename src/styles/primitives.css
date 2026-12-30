@@ -115,6 +115,7 @@
   --palette-score-live: #3da4ff; /* STATUS — Favorite-bet live score accent; INSPECTED — favorite bet live score (P8.12 user) */
   --palette-sub-in: #33c71b; /* STATUS — Lineups substitution in arrow (--color-sub-in) */
   --palette-sub-out: #ff5c60; /* STATUS — Lineups substitution out arrow (--color-sub-out) */
+  --palette-trophy-gold: #f5a623; /* ICON — Results championship trophy gold (--color-trophy-gold) */
 
   /* =====================================================
      13. SCROLLBAR

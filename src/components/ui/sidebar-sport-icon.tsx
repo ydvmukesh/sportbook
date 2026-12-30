@@ -17,6 +17,7 @@ import type { ComponentType } from "react";
 type SidebarSportIconProps = {
   token: string;
   className?: string;
+  stroke?: number;
 };
 
 /** 1xPlay app sports — copied from `references/assets` (sports|236…). */
@@ -37,6 +38,7 @@ const PLAY_SPORT_SRC: Record<string, string> = {
 export function SidebarSportIcon({
   token,
   className = "h-5 w-5 shrink-0",
+  stroke = 1.75,
 }: SidebarSportIconProps) {
   const playSrc = PLAY_SPORT_SRC[token];
   if (playSrc) {
@@ -120,5 +122,5 @@ export function SidebarSportIcon({
 
   const Icon = iconMap[token] ?? IconBallFootball;
 
-  return <Icon className={className} stroke={1.75} aria-hidden />;
+  return <Icon className={className} stroke={stroke} aria-hidden />;
 }

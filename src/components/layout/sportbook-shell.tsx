@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { SbTooltipProvider } from "@/components/a11y/sb-tooltip";
 import { BetSlipProvider } from "@/components/bet-slip/bet-slip-provider";
+import { ResultsProvider } from "@/components/results/results-provider";
 import { SportsNavProvider } from "@/components/sports/sports-nav-provider";
 import type { BettingShellData, SidebarLoadState } from "@/types/sportbook";
 import {
@@ -18,7 +19,7 @@ import { MobileIconRail } from "./mobile-icon-rail";
 import { RightRailGridSync } from "./right-rail-grid-sync";
 import { RightRailProvider } from "./right-rail-provider";
 import { RightRail } from "./right-rail";
-import { SportsSidebar } from "./sports-sidebar";
+import { LeftSidebarSlot } from "./left-sidebar-slot";
 
 type SportbookShellProps = {
   data: BettingShellData;
@@ -51,7 +52,8 @@ export function SportbookShell({
       <SportsNavProvider initialSportId="">
         <LeftSidebarProvider>
           <RightRailProvider>
-            <SbTooltipProvider>
+            <ResultsProvider>
+              <SbTooltipProvider>
               <div
                 data-layout="sportbook-shell"
                 className="relative flex min-h-full w-full flex-col bg-page pb-0 md:pb-14 lg:h-dvh lg:min-h-0 lg:overflow-hidden lg:pb-0"
@@ -70,7 +72,7 @@ export function SportbookShell({
                     <LeftSidebarGridSync />
                     <RightRailGridSync />
                     <MobileIconRail locale={locale} items={sportsMenu.railShortcuts} />
-                    <SportsSidebar
+                    <LeftSidebarSlot
                       locale={locale}
                       menu={sportsMenu}
                       liveMeta={sportsMenuLiveMeta}
@@ -116,6 +118,7 @@ export function SportbookShell({
                 <MobileBottomBar locale={locale} />
               </div>
             </SbTooltipProvider>
+            </ResultsProvider>
           </RightRailProvider>
         </LeftSidebarProvider>
       </SportsNavProvider>
