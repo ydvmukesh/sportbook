@@ -154,7 +154,8 @@ export function BettingPanel({
             <SbScrollArea
               orientation="vertical"
               type="auto"
-              className="min-h-0 max-h-[var(--sidebar-max-height)] flex-1 mr-[calc(var(--scrollbar-size)*-1)]"
+              reserveVerticalGutter
+              className="min-h-0 max-h-[var(--sidebar-max-height)] flex-1 mr-[calc((var(--scrollbar-size)+var(--scrollbar-gap))*-1)]"
               viewportClassName="flex flex-col gap-2"
             >
               <div

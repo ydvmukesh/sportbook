@@ -15,6 +15,8 @@ type SbScrollAreaProps = {
   style?: CSSProperties;
   orientation?: SbScrollAreaOrientation;
   type?: "auto" | "always" | "scroll" | "hover";
+  /** Reserve vertical scrollbar gutter unconditionally from SSR frame 1 to prevent post-mount layout push. */
+  reserveVerticalGutter?: boolean;
   "data-region"?: string;
   "aria-label"?: string;
 };
@@ -38,6 +40,7 @@ export function SbScrollArea({
   style,
   orientation = "vertical",
   type = "auto",
+  reserveVerticalGutter = false,
   "data-region": dataRegion,
   "aria-label": ariaLabel,
 }: SbScrollAreaProps) {
@@ -53,6 +56,7 @@ export function SbScrollArea({
       className={cn(
         "relative flex flex-col overflow-hidden",
         showVertical &&
+          !reserveVerticalGutter &&
           "[&:has(>[data-ui=sb-scrollbar-vertical])>[data-radix-scroll-area-viewport]]:pr-[calc(var(--scrollbar-size)+var(--scrollbar-gap))]",
         showHorizontal &&
           "[&:has(>[data-ui=sb-scrollbar-horizontal])>[data-radix-scroll-area-viewport]]:pb-[calc(var(--scrollbar-size)+var(--scrollbar-gap))]",
@@ -65,6 +69,9 @@ export function SbScrollArea({
           "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
           orientation === "vertical" && "[&>div]:!block [&>div]:w-full [&>div]:!min-w-0",
           orientation === "horizontal" && "[&>div]:!block [&>div]:w-full",
+          showVertical &&
+            reserveVerticalGutter &&
+            "pr-[calc(var(--scrollbar-size)+var(--scrollbar-gap))]",
           viewportClassName,
         )}
       >

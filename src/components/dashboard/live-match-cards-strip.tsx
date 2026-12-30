@@ -96,6 +96,7 @@ export function LiveMatchCardsStrip({
           {...swiperEdgeProps}
           className={cn(
             "w-full !pb-2.5",
+            "[&:not(.swiper-initialized)_.swiper-wrapper]:gap-2",
             "[&_.swiper-scrollbar]:!bottom-0 [&_.swiper-scrollbar]:!left-0 [&_.swiper-scrollbar]:!h-1 [&_.swiper-scrollbar]:!w-full [&_.swiper-scrollbar]:rounded-full [&_.swiper-scrollbar]:!bg-transparent",
             "[&_.swiper-scrollbar-drag]:cursor-pointer [&_.swiper-scrollbar-drag]:rounded-full [&_.swiper-scrollbar-drag]:!bg-scrollbar-thumb",
           )}

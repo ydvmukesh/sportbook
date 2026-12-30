@@ -21,7 +21,7 @@ export function MatchDashboardShell({
 }: MatchDashboardShellProps) {
   return (
     <div
-      className="@container/feed mt-1 flex flex-col gap-0 overflow-x-clip rounded-lg border border-border-subtle bg-surface-main"
+      className="@container/feed mt-1 flex flex-col gap-0 overflow-x-clip rounded-lg bg-surface-main"
       data-ui="match-dashboard"
     >
       <MatchDashboardToolbar

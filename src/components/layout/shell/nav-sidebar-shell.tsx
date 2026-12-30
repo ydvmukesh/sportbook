@@ -109,6 +109,7 @@ export function NavSidebarShell({
           <SbScrollArea
             orientation="vertical"
             type="auto"
+            reserveVerticalGutter={!collapsed || hoverPeek}
             className={cn(
               "min-h-0 max-h-[var(--sidebar-max-height)] flex-1",
               collapsed && !hoverPeek && "[&>[data-ui=sb-scrollbar-vertical]]:hidden",

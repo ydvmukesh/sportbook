@@ -35,7 +35,7 @@ type GameCardsStripProps = {
 export function GameCardsStrip({ locale, games }: GameCardsStripProps) {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [edgeState, setEdgeState] = useState({ atStart: true, atEnd: false });
-  const spaceBetweenPx = useRemPx(0.5, 8);
+  const spaceBetweenPx = useRemPx(0.375, 6);
 
   if (games.length === 0) return null;
 
@@ -69,6 +69,7 @@ export function GameCardsStrip({ locale, games }: GameCardsStripProps) {
           onFromEdge={syncEdges}
           className={cn(
             "w-full !pb-2.5",
+            "[&:not(.swiper-initialized)_.swiper-wrapper]:gap-1.5",
             "[&_.swiper-scrollbar]:!bottom-0 [&_.swiper-scrollbar]:!left-0 [&_.swiper-scrollbar]:!h-1 [&_.swiper-scrollbar]:!w-full [&_.swiper-scrollbar]:rounded-full [&_.swiper-scrollbar]:!bg-transparent",
             "[&_.swiper-scrollbar-drag]:cursor-pointer [&_.swiper-scrollbar-drag]:rounded-full [&_.swiper-scrollbar-drag]:!bg-scrollbar-thumb",
           )}
@@ -79,7 +80,7 @@ export function GameCardsStrip({ locale, games }: GameCardsStripProps) {
             return (
               <SwiperSlide
                 key={game.id}
-                className="!w-[calc((100%-0.5rem)/2)] sm:!w-[11.875rem]"
+                className="!w-[calc((100%-0.375rem)/2)] sm:!w-[11.875rem]"
               >
                 <button
                   type="button"
