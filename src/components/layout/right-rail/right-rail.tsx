@@ -2,18 +2,18 @@
 
 import { usePathname } from "next/navigation";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
-import { RightRailBetSlipBand } from "@/components/layout/right-rail-bet-slip-band";
+import { RightRailBetSlipBand } from "@/components/layout/shell/right-rail-bet-slip-band";
 import { RegistrationWidget } from "@/components/registration/registration-widget";
-import { RightRailCollapsedEdge } from "@/components/layout/right-rail-collapsed-edge";
-import { RightRailCollapseButton } from "@/components/layout/right-rail-collapse-button";
-import { RightRailMobileAppWidget } from "@/components/layout/right-rail-mobile-app-widget";
+import { RightRailCollapsedEdge } from "@/components/layout/right-rail/right-rail-collapsed-edge";
+import { RightRailCollapseButton } from "@/components/layout/right-rail/right-rail-collapse-button";
+import { RightRailMobileAppWidget } from "@/components/layout/right-rail/right-rail-mobile-app-widget";
 import {
   RightRailCollapsedSkeleton,
   RightRailExpandedSkeleton,
   RightRailStatusCard,
-} from "@/components/layout/right-rail-skeleton";
-import { useRightRail } from "@/components/layout/right-rail-provider";
-import { RightRailStreamWidget } from "@/components/layout/right-rail-stream-widget";
+} from "@/components/layout/right-rail/right-rail-skeleton";
+import { useRightRail } from "@/components/layout/shell/right-rail-provider";
+import { RightRailStreamWidget } from "@/components/layout/right-rail/right-rail-stream-widget";
 import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import { layoutColumnRight } from "@/lib/betting-layout-classes";
 import { cn } from "@/lib/cn";

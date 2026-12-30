@@ -1,6 +1,6 @@
 "use client";
 
-import { LeftSidebarSectionToggle } from "@/components/layout/left-sidebar-section-toggle";
+import { LeftSidebarSectionToggle } from "@/components/layout/left-sidebar/left-sidebar-section-toggle";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";

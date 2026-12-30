@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useLeftSidebar } from "@/components/layout/left-sidebar-provider";
+import { useLeftSidebar } from "@/components/layout/shell/left-sidebar-provider";
 import { useResultsState } from "@/components/results/results-provider";
 import { useEffect } from "react";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useRightRail } from "@/components/layout/right-rail-provider";
+import { useRightRail } from "@/components/layout/shell/right-rail-provider";
 import { useEffect } from "react";
 
 /** Mirrors collapse state on `.betting-layout-app` for P4.2 grid track width @ lg. */

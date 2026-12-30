@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { RegistrationWidget } from "@/components/registration/registration-widget";
-import { BottomSheet, SheetOverlay } from "@/components/layout/mobile-sheet";
+import { BottomSheet, SheetOverlay } from "@/components/layout/mobile/mobile-sheet";
 import { t } from "@/lib/i18n";
 import type { Locale, RegistrationReferenceFeed } from "@/types/sportbook";
 

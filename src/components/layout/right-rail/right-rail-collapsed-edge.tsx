@@ -3,10 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { IconDeviceMobile } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
-import { RightRailBetSlipBand } from "@/components/layout/right-rail-bet-slip-band";
+import { RightRailBetSlipBand } from "@/components/layout/shell/right-rail-bet-slip-band";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
-import { RightRailMobileAppWidget } from "@/components/layout/right-rail-mobile-app-widget";
-import { useRightRail } from "@/components/layout/right-rail-provider";
+import { RightRailMobileAppWidget } from "@/components/layout/right-rail/right-rail-mobile-app-widget";
+import { useRightRail } from "@/components/layout/shell/right-rail-provider";
 import { addVerticalScrollListener } from "@/lib/desktop-scroll-parent";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";

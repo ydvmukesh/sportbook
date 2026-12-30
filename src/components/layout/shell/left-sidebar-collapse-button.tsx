@@ -2,7 +2,7 @@
 
 import { IconChevronsLeft, IconChevronsRight } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
-import { useLeftSidebar } from "@/components/layout/left-sidebar-provider";
+import { useLeftSidebar } from "@/components/layout/shell/left-sidebar-provider";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";

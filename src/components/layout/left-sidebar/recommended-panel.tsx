@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { retryRecommendedResource } from "@/actions/recommended.actions";
-import { DeckMatchCard } from "@/components/layout/deck-match-card";
+import { DeckMatchCard } from "@/components/layout/left-sidebar/deck-match-card";
 import { SectionErrorBoundary } from "@/components/ui/section-error-boundary";
 import { SectionStatus } from "@/components/ui/section-status";
 import { cn } from "@/lib/cn";

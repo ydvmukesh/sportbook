@@ -3,7 +3,7 @@
 import { IconChevronDown } from "@tabler/icons-react";
 import Link from "next/link";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
-import { SportChampionshipMatchCard } from "@/components/layout/sport-championship-match-card";
+import { SportChampionshipMatchCard } from "@/components/layout/left-sidebar/sport-championship-match-card";
 import { sportNodeHasActiveMatch } from "@/lib/sports-menu-tree";
 import { buildLiveChampionshipPath } from "@/lib/sports-route";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";

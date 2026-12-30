@@ -2,7 +2,7 @@
 
 import { IconChevronDown } from "@tabler/icons-react";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
-import { useRightRail } from "@/components/layout/right-rail-provider";
+import { useRightRail } from "@/components/layout/shell/right-rail-provider";
 import { CompactMatchCard } from "@/components/ui/compact-match-card";
 import { cn } from "@/lib/cn";
 import { formatDisplayOdds } from "@/lib/format-display-odds";

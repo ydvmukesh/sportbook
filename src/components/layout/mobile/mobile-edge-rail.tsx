@@ -1,10 +1,10 @@
 "use client";
 
 import { useId, useState } from "react";
-import { RightRailBetSlipBand } from "@/components/layout/right-rail-bet-slip-band";
+import { RightRailBetSlipBand } from "@/components/layout/shell/right-rail-bet-slip-band";
 import { RegistrationWidget } from "@/components/registration/registration-widget";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
-import { BottomSheet, SheetOverlay } from "@/components/layout/mobile-sheet";
+import { BottomSheet, SheetOverlay } from "@/components/layout/mobile/mobile-sheet";
 import { layoutColumnMobileRight } from "@/lib/betting-layout-classes";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";

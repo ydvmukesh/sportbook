@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { BettingRouteLayout } from "@/components/layout/betting-route-layout";
+import { BettingRouteLayout } from "@/components/layout/shell/betting-route-layout";
 import { DEFAULT_LOCALE, isSupportedLocale } from "@/lib/locale";
 import { getBettingShellData } from "@/services/home-page.service";
 

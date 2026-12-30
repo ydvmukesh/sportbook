@@ -19,7 +19,7 @@ import { StreamLoadingWave } from "@/components/ui/stream-loading-wave";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
-import type { RightRailStreamItem } from "./right-rail-provider";
+import type { RightRailStreamItem } from "@/components/layout/shell/right-rail-provider";
 
 type RightRailStreamWidgetProps = {
   locale: Locale;

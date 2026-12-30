@@ -9,7 +9,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
-import { useRightRail } from "@/components/layout/right-rail-provider";
+import { useRightRail } from "@/components/layout/shell/right-rail-provider";
 import {
   ResultsMatchStatsTable,
   type ResultMatchStatItem,

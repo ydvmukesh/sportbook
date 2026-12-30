@@ -10,7 +10,7 @@ import {
 } from "@tabler/icons-react";
 import Link from "next/link";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
-import { useLeftSidebar } from "@/components/layout/left-sidebar-provider";
+import { useLeftSidebar } from "@/components/layout/shell/left-sidebar-provider";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import { cn } from "@/lib/cn";

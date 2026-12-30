@@ -14,7 +14,7 @@ import {
   IconUsers,
 } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
-import { useRightRail } from "@/components/layout/right-rail-provider";
+import { useRightRail } from "@/components/layout/shell/right-rail-provider";
 import { cn } from "@/lib/cn";
 import {
   feedDoubleChanceGroupClassName,

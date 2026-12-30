@@ -9,9 +9,9 @@ import {
   IconSearch,
   IconTrophyFilled,
 } from "@tabler/icons-react";
-import { LeftSidebarCollapsedRail } from "@/components/layout/left-sidebar-collapsed-rail";
-import { useLeftSidebar } from "@/components/layout/left-sidebar-provider";
-import { LeftSidebarShell } from "@/components/layout/left-sidebar-shell";
+import { LeftSidebarCollapsedRail } from "@/components/layout/shell/left-sidebar-collapsed-rail";
+import { useLeftSidebar } from "@/components/layout/shell/left-sidebar-provider";
+import { LeftSidebarShell } from "@/components/layout/shell/left-sidebar-shell";
 import {
   ALL_RESULTS_SPORTS,
   useResultsState,

@@ -1,9 +1,9 @@
 "use client";
 
 import { useId, useState } from "react";
-import { RightRailBetSlipBand } from "@/components/layout/right-rail-bet-slip-band";
+import { RightRailBetSlipBand } from "@/components/layout/shell/right-rail-bet-slip-band";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
-import { BottomSheet, SheetOverlay } from "@/components/layout/mobile-sheet";
+import { BottomSheet, SheetOverlay } from "@/components/layout/mobile/mobile-sheet";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
 

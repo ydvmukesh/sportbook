@@ -1,6 +1,6 @@
 "use client";
 
-import { LeftSidebarCollapseButton } from "@/components/layout/left-sidebar-collapse-button";
+import { LeftSidebarCollapseButton } from "@/components/layout/shell/left-sidebar-collapse-button";
 import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import { layoutColumnLeft } from "@/lib/betting-layout-classes";
 import { cn } from "@/lib/cn";

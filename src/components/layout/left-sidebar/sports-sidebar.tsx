@@ -1,19 +1,19 @@
 "use client";
 
-import { LeftSidebarCollapsedRail } from "@/components/layout/left-sidebar-collapsed-rail";
-import { LeftSidebarDeck } from "@/components/layout/left-sidebar-deck";
-import { LeftSidebarLiveMenuHeader } from "@/components/layout/left-sidebar-live-menu-header";
-import { LeftSidebarShell } from "@/components/layout/left-sidebar-shell";
+import { LeftSidebarCollapsedRail } from "@/components/layout/shell/left-sidebar-collapsed-rail";
+import { LeftSidebarDeck } from "@/components/layout/left-sidebar/left-sidebar-deck";
+import { LeftSidebarLiveMenuHeader } from "@/components/layout/left-sidebar/left-sidebar-live-menu-header";
+import { LeftSidebarShell } from "@/components/layout/shell/left-sidebar-shell";
 import {
   LeftSidebarCollapsedSkeleton,
   LeftSidebarExpandedSkeleton,
   LeftSidebarStatusCard,
-} from "@/components/layout/left-sidebar-skeleton";
-import { LeftSidebarSportsMenuHeader } from "@/components/layout/left-sidebar-sports-menu-header";
-import { LeftSidebarSportsMenuTabs } from "@/components/layout/left-sidebar-sports-menu-tabs";
-import { SportsMenuBottomActions } from "@/components/layout/sports-menu-bottom-actions";
-import { LeftSidebarSportsTree } from "@/components/layout/left-sidebar-sports-tree";
-import { useLeftSidebar } from "@/components/layout/left-sidebar-provider";
+} from "@/components/layout/left-sidebar/left-sidebar-skeleton";
+import { LeftSidebarSportsMenuHeader } from "@/components/layout/left-sidebar/left-sidebar-sports-menu-header";
+import { LeftSidebarSportsMenuTabs } from "@/components/layout/left-sidebar/left-sidebar-sports-menu-tabs";
+import { SportsMenuBottomActions } from "@/components/layout/left-sidebar/sports-menu-bottom-actions";
+import { LeftSidebarSportsTree } from "@/components/layout/left-sidebar/left-sidebar-sports-tree";
+import { useLeftSidebar } from "@/components/layout/shell/left-sidebar-provider";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import { t } from "@/lib/i18n";
 import type { ResourceState } from "@/lib/ui-state";

@@ -12,14 +12,14 @@ import { cn } from "@/lib/cn";
 import { BettingLayoutGrid } from "./betting-layout-grid";
 import { LeftSidebarGridSync } from "./left-sidebar-grid-sync";
 import { LeftSidebarProvider } from "./left-sidebar-provider";
-import { MobileBottomBar } from "./mobile-bottom-bar";
-import { MobileHeaderActions } from "./mobile-header-actions";
-import { MobileEdgeRail } from "./mobile-edge-rail";
-import { MobileIconRail } from "./mobile-icon-rail";
+import { MobileBottomBar } from "@/components/layout/mobile/mobile-bottom-bar";
+import { MobileHeaderActions } from "@/components/layout/mobile/mobile-header-actions";
+import { MobileEdgeRail } from "@/components/layout/mobile/mobile-edge-rail";
+import { MobileIconRail } from "@/components/layout/mobile/mobile-icon-rail";
 import { RightRailGridSync } from "./right-rail-grid-sync";
 import { RightRailProvider } from "./right-rail-provider";
-import { RightRail } from "./right-rail";
-import { LeftSidebarSlot } from "./left-sidebar-slot";
+import { RightRail } from "@/components/layout/right-rail/right-rail";
+import { LeftSidebarSlot } from "@/components/layout/left-sidebar/left-sidebar-slot";
 
 type SportbookShellProps = {
   data: BettingShellData;

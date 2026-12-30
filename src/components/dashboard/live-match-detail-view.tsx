@@ -30,7 +30,7 @@ import { IceHockeyLiveStatsPanel } from "@/components/dashboard/ice-hockey-live-
 import { IceHockeyScoreboardBody } from "@/components/dashboard/ice-hockey-scoreboard-body";
 import { InlineStreamPlayer } from "@/components/dashboard/inline-stream-player";
 import { LiveMatchDetailSkeleton } from "@/components/dashboard/live-match-detail-skeleton";
-import { useRightRail } from "@/components/layout/right-rail-provider";
+import { useRightRail } from "@/components/layout/shell/right-rail-provider";
 import { MatchLineupsDropdown } from "@/components/dashboard/match-lineups-dropdown";
 import { MatchStadiumDropdown } from "@/components/dashboard/match-stadium-dropdown";
 import { MatchStandingsDropdown } from "@/components/dashboard/match-standings-dropdown";

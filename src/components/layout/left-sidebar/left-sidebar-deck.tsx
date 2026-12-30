@@ -3,10 +3,10 @@
 import { IconAward, IconStar, IconThumbUp, IconTrophy } from "@tabler/icons-react";
 import Link from "next/link";
 import { useCallback, useState } from "react";
-import { FavoriteMatchesPanel } from "@/components/layout/favorite-matches-panel";
-import { LeftSidebarDeckSection } from "@/components/layout/left-sidebar-deck-section";
-import { RecommendedPanel } from "@/components/layout/recommended-panel";
-import { DeckMatchCard } from "@/components/layout/deck-match-card";
+import { FavoriteMatchesPanel } from "@/components/layout/left-sidebar/favorite-matches-panel";
+import { LeftSidebarDeckSection } from "@/components/layout/left-sidebar/left-sidebar-deck-section";
+import { RecommendedPanel } from "@/components/layout/left-sidebar/recommended-panel";
+import { DeckMatchCard } from "@/components/layout/left-sidebar/deck-match-card";
 import { SbCarouselStepper } from "@/components/ui/sb-carousel-stepper";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
