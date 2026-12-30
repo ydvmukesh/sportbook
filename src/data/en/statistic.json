@@ -1,0 +1,409 @@
+{
+  "defaultDate": "30.12.2026",
+  "topCompetitions": [
+    {
+      "id": "5ab11e1e494765f3ca234b91",
+      "sportSlug": "football",
+      "name": "Italy. Serie A",
+      "flagToken": "flag:it"
+    },
+    {
+      "id": "5ab11e1e494765f3ca234b98",
+      "sportSlug": "football",
+      "name": "England. Premier League",
+      "flagToken": "flag:en"
+    },
+    {
+      "id": "5ab11e1e494765f3ca234b92",
+      "sportSlug": "football",
+      "name": "Belgium. Amateur League. Second Division",
+      "flagToken": "flag:be"
+    },
+    {
+      "id": "5ab11e1e494765f3ca234b93",
+      "sportSlug": "football",
+      "name": "France. Ligue 1",
+      "flagToken": "flag:fr"
+    },
+    {
+      "id": "5ab11e1e494765f3ca234b94",
+      "sportSlug": "football",
+      "name": "Germany. Bundesliga",
+      "flagToken": "flag:de"
+    },
+    {
+      "id": "5ab11e1e494765f3ca234b95",
+      "sportSlug": "football",
+      "name": "Spain. La Liga",
+      "flagToken": "flag:es"
+    }
+  ],
+  "rankings": [
+    {
+      "id": "5af18eac494765f3ca2fb21a",
+      "sportSlug": "football",
+      "name": "UEFA Champions League. All-time stats"
+    },
+    {
+      "id": "5af18eac494765f3ca2fb21c",
+      "sportSlug": "football",
+      "name": "FIFA. World Ranking"
+    },
+    {
+      "id": "5af18eac494765f3ca2fb21d",
+      "sportSlug": "football",
+      "name": "FIFA. World Ranking. Women"
+    },
+    {
+      "id": "5af18eac494765f3ca2fb21e",
+      "sportSlug": "football",
+      "name": "UEFA Europa League. All-time stats"
+    },
+    {
+      "id": "5af18eac494765f3ca2fb21f",
+      "sportSlug": "football",
+      "name": "Ranking UEFA. Coefficient Club"
+    }
+  ],
+  "countries": [
+    {
+      "id": "africa",
+      "name": "Africa",
+      "flagToken": "flag:world",
+      "count": 9,
+      "tournaments": [
+        {
+          "id": "5ab11e1e494765f3ca234b98",
+          "sportSlug": "football",
+          "name": "CAF Champions League"
+        },
+        {
+          "id": "5ab11e1e494765f3ca234b91",
+          "sportSlug": "football",
+          "name": "Africa Cup of Nations"
+        }
+      ]
+    },
+    {
+      "id": "albania",
+      "name": "Albania",
+      "flagToken": "flag:al",
+      "count": 2,
+      "tournaments": [
+        {
+          "id": "5ab11e1e494765f3ca234b92",
+          "sportSlug": "football",
+          "name": "Kategoria Superiore"
+        }
+      ]
+    },
+    {
+      "id": "algeria",
+      "name": "Algeria",
+      "flagToken": "flag:dz",
+      "count": 4,
+      "tournaments": [
+        {
+          "id": "5ab11e1e494765f3ca234b93",
+          "sportSlug": "football",
+          "name": "Ligue 1"
+        }
+      ]
+    },
+    {
+      "id": "andorra",
+      "name": "Andorra",
+      "flagToken": "flag:ad",
+      "count": 4,
+      "tournaments": [
+        {
+          "id": "5ab11e1e494765f3ca234b94",
+          "sportSlug": "football",
+          "name": "Primera Divisio"
+        }
+      ]
+    },
+    {
+      "id": "angola",
+      "name": "Angola",
+      "flagToken": "flag:ao",
+      "count": 2,
+      "tournaments": [
+        {
+          "id": "5ab11e1e494765f3ca234b95",
+          "sportSlug": "football",
+          "name": "Girabola"
+        }
+      ]
+    }
+  ],
+  "sports": [
+    { "slug": "football", "name": "Football", "iconToken": "sports:1" },
+    { "slug": "ice-hockey", "name": "Ice Hockey", "iconToken": "sports:2" },
+    { "slug": "basketball", "name": "Basketball", "iconToken": "sports:3" },
+    { "slug": "tennis", "name": "Tennis", "iconToken": "sports:4" },
+    { "slug": "baseball", "name": "Baseball", "iconToken": "sports:10" },
+    { "slug": "volleyball", "name": "Volleyball", "iconToken": "sports:6" },
+    { "slug": "handball", "name": "Handball", "iconToken": "sports:16" },
+    { "slug": "table-tennis", "name": "Table Tennis", "iconToken": "sports:29" },
+    { "slug": "futsal", "name": "Futsal", "iconToken": "sports:44" }
+  ],
+  "tournamentGroups": [
+    {
+      "id": "stat-eng-pl",
+      "sportSlug": "football",
+      "sportIconToken": "sports:1",
+      "flagToken": "flag:en",
+      "name": "England. Premier League",
+      "date": "30.12.2026",
+      "matches": [
+        {
+          "id": "sm-1",
+          "dateTime": "31/12/2026 01:00",
+          "status": "upcoming",
+          "home": "Manchester United",
+          "away": "Sunderland",
+          "score": "- : -"
+        },
+        {
+          "id": "sm-2",
+          "dateTime": "31/12/2026 01:00",
+          "status": "upcoming",
+          "home": "Coventry City",
+          "away": "Brentford",
+          "score": "- : -"
+        },
+        {
+          "id": "sm-3",
+          "dateTime": "31/12/2026 01:00",
+          "status": "upcoming",
+          "home": "Newcastle United",
+          "away": "Nottingham Forest",
+          "score": "- : -"
+        },
+        {
+          "id": "sm-4",
+          "dateTime": "31/12/2026 01:00",
+          "status": "upcoming",
+          "home": "Crystal Palace",
+          "away": "Bournemouth",
+          "score": "- : -"
+        },
+        {
+          "id": "sm-5",
+          "dateTime": "31/12/2026 01:00",
+          "status": "upcoming",
+          "home": "Fulham",
+          "away": "Arsenal",
+          "score": "- : -"
+        },
+        {
+          "id": "sm-6",
+          "dateTime": "31/12/2026 01:45",
+          "status": "upcoming",
+          "home": "Ipswich Town",
+          "away": "Chelsea",
+          "score": "- : -"
+        },
+        {
+          "id": "sm-7",
+          "dateTime": "31/12/2026 01:45",
+          "status": "upcoming",
+          "home": "Aston Villa",
+          "away": "Liverpool",
+          "score": "- : -"
+        }
+      ]
+    },
+    {
+      "id": "stat-friendlies-u20",
+      "sportSlug": "football",
+      "sportIconToken": "sports:1",
+      "flagToken": "flag:world",
+      "name": "Friendlies U20. National Teams",
+      "date": "30.12.2026",
+      "matches": [
+        {
+          "id": "sm-u20-1",
+          "dateTime": "30/12/2026 14:30",
+          "status": "finished",
+          "home": "Jordan U20",
+          "away": "Lebanon U20",
+          "score": "1 : 1",
+          "hasInfo": true
+        }
+      ]
+    },
+    {
+      "id": "stat-club-friendlies",
+      "sportSlug": "football",
+      "sportIconToken": "sports:1",
+      "flagToken": "flag:world",
+      "name": "Club Friendlies",
+      "date": "30.12.2026",
+      "matches": [
+        {
+          "id": "sm-cf-1",
+          "dateTime": "30/12/2026 18:30",
+          "status": "upcoming",
+          "home": "Associacao Atletica Ponte Preta",
+          "away": "Uniao Agricola Barbarense",
+          "score": "- : -"
+        },
+        {
+          "id": "sm-cf-2",
+          "dateTime": "30/12/2026 18:30",
+          "status": "upcoming",
+          "home": "Esporte Clube Juventude",
+          "away": "Hercilio Luz",
+          "score": "- : -"
+        },
+        {
+          "id": "sm-cf-3",
+          "dateTime": "30/12/2026 23:30",
+          "status": "upcoming",
+          "home": "Tijuana",
+          "away": "Juarez",
+          "score": "- : -"
+        },
+        {
+          "id": "sm-cf-4",
+          "dateTime": "30/12/2026 23:45",
+          "status": "upcoming",
+          "home": "CSA Maceio",
+          "away": "America Propria SE",
+          "score": "- : -"
+        }
+      ]
+    },
+    {
+      "id": "stat-fb-23",
+      "sportSlug": "football",
+      "sportIconToken": "sports:1",
+      "flagToken": "flag:en",
+      "name": "England. Premier League",
+      "date": "23.12.2026",
+      "matches": [
+        {
+          "id": "sm-23-1",
+          "dateTime": "23/12/2026 20:30",
+          "status": "finished",
+          "home": "Arsenal",
+          "away": "Chelsea",
+          "score": "2 : 1",
+          "hasInfo": true
+        },
+        {
+          "id": "sm-23-2",
+          "dateTime": "23/12/2026 23:00",
+          "status": "finished",
+          "home": "Liverpool",
+          "away": "Manchester City",
+          "score": "1 : 1",
+          "hasInfo": true
+        }
+      ]
+    },
+    {
+      "id": "stat-khl",
+      "sportSlug": "ice-hockey",
+      "sportIconToken": "sports:2",
+      "flagToken": "flag:world",
+      "name": "Kontinental Hockey League",
+      "date": "30.12.2026",
+      "matches": [
+        {
+          "id": "sm-ih-1",
+          "dateTime": "30/12/2026 19:00",
+          "status": "upcoming",
+          "home": "CSKA Moscow",
+          "away": "SKA Saint Petersburg",
+          "score": "- : -"
+        },
+        {
+          "id": "sm-ih-2",
+          "dateTime": "30/12/2026 19:30",
+          "status": "finished",
+          "home": "Ak Bars",
+          "away": "Avangard",
+          "score": "3 : 2",
+          "hasInfo": true
+        }
+      ]
+    },
+    {
+      "id": "stat-nba",
+      "sportSlug": "basketball",
+      "sportIconToken": "sports:3",
+      "flagToken": "flag:world",
+      "name": "NBA",
+      "date": "30.12.2026",
+      "matches": [
+        {
+          "id": "sm-bb-1",
+          "dateTime": "31/12/2026 02:30",
+          "status": "upcoming",
+          "home": "Boston Celtics",
+          "away": "Miami Heat",
+          "score": "- : -"
+        },
+        {
+          "id": "sm-bb-2",
+          "dateTime": "31/12/2026 04:00",
+          "status": "upcoming",
+          "home": "Los Angeles Lakers",
+          "away": "Golden State Warriors",
+          "score": "- : -"
+        }
+      ]
+    }
+  ],
+  "tournaments": {
+    "5ab11e1e494765f3ca234b98": {
+      "id": "5ab11e1e494765f3ca234b98",
+      "sportSlug": "football",
+      "name": "England. Premier League",
+      "season": "2026/2027",
+      "standings": [
+        { "pos": 1, "team": "Arsenal", "played": 18, "won": 13, "drawn": 3, "lost": 2, "goals": "38:14", "points": 42 },
+        { "pos": 2, "team": "Liverpool", "played": 18, "won": 12, "drawn": 4, "lost": 2, "goals": "36:16", "points": 40 },
+        { "pos": 3, "team": "Chelsea", "played": 18, "won": 11, "drawn": 4, "lost": 3, "goals": "34:19", "points": 37 },
+        { "pos": 4, "team": "Manchester City", "played": 18, "won": 10, "drawn": 4, "lost": 4, "goals": "32:21", "points": 34 },
+        { "pos": 5, "team": "Newcastle United", "played": 18, "won": 9, "drawn": 4, "lost": 5, "goals": "28:20", "points": 31 }
+      ],
+      "matches": [
+        {
+          "id": "sm-1",
+          "dateTime": "31/12/2026 01:00",
+          "status": "upcoming",
+          "home": "Manchester United",
+          "away": "Sunderland",
+          "score": "- : -"
+        },
+        {
+          "id": "sm-5",
+          "dateTime": "31/12/2026 01:00",
+          "status": "upcoming",
+          "home": "Fulham",
+          "away": "Arsenal",
+          "score": "- : -"
+        }
+      ]
+    }
+  },
+  "ratings": {
+    "5af18eac494765f3ca2fb21c": {
+      "id": "5af18eac494765f3ca2fb21c",
+      "sportSlug": "football",
+      "name": "FIFA. World Ranking",
+      "updatedAt": "30/12/2026",
+      "rows": [
+        { "rank": 1, "prevRank": 1, "team": "Argentina", "points": 1867.25 },
+        { "rank": 2, "prevRank": 2, "team": "France", "points": 1859.78 },
+        { "rank": 3, "prevRank": 3, "team": "Spain", "points": 1853.27 },
+        { "rank": 4, "prevRank": 4, "team": "England", "points": 1813.81 },
+        { "rank": 5, "prevRank": 5, "team": "Brazil", "points": 1775.85 }
+      ]
+    }
+  }
+}

@@ -24,6 +24,32 @@
       "matchDetails": "Match details"
     }
   },
+  "statistic": {
+    "normal": {
+      "topCompetitions": "TOP COMPETITIONS",
+      "rankings": "RANKINGS",
+      "chooseTournament": "CHOOSE TOURNAMENT",
+      "sports": "SPORTS",
+      "topMatchesHeading": "STATISTICS - TOP MATCHES",
+      "searchPlaceholder": "Search",
+      "matchUpcoming": "Match hasn't started yet",
+      "matchFinished": "Match finished",
+      "standingsTitle": "Standings",
+      "fixturesTitle": "Matches",
+      "colPos": "#",
+      "colTeam": "Team",
+      "colPlayed": "P",
+      "colWon": "W",
+      "colDrawn": "D",
+      "colLost": "L",
+      "colGoals": "G",
+      "colPoints": "Pts",
+      "colRank": "Rank",
+      "colPrevRank": "Prev",
+      "updatedLabel": "Updated",
+      "backToOverview": "Back to statistics"
+    }
+  },
   "common": {
     "normal": {
       "previous": "Previous",
