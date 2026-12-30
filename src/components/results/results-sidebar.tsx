@@ -31,6 +31,7 @@ type ResultsSidebarProps = {
 export function ResultsSidebar({ locale, menu, liveMeta }: ResultsSidebarProps) {
   const { collapsed } = useLeftSidebar();
   const {
+    activeTab,
     selectedSportIds,
     toggleSportSelected,
     selectedChampIds,
@@ -47,6 +48,10 @@ export function ResultsSidebar({ locale, menu, liveMeta }: ResultsSidebarProps) 
     if (!q) return ALL_RESULTS_SPORTS;
     return ALL_RESULTS_SPORTS.filter((s) => s.name.toLowerCase().includes(q));
   }, [sportSearchQuery]);
+
+  if (activeTab === "zone") {
+    return null;
+  }
 
   return (
     <LeftSidebarShell

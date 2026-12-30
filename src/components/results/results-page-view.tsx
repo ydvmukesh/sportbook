@@ -63,7 +63,14 @@ export function ResultsPageView({ locale }: ResultsPageViewProps) {
             if (sportHasSelectedChamps && !selectedChampIds.includes(champ.id)) {
               return false;
             }
-            if (activeTab !== "sports" && champ.mode !== activeTab) {
+            if (activeTab === "live" && champ.mode !== "live") {
+              return false;
+            }
+            if (
+              activeTab === "zone" &&
+              champ.mode !== "zone" &&
+              !champ.matches.some((m) => Boolean(m.zoneEvents?.length))
+            ) {
               return false;
             }
             if (showMarkedOnly && !markedChamps[champ.id]) {
@@ -174,6 +181,7 @@ export function ResultsPageView({ locale }: ResultsPageViewProps) {
             <ResultsSportGroup
               key={sport.id}
               locale={locale}
+              activeTab={activeTab}
               sport={sport}
               sportCollapsed={Boolean(collapsedSports[sport.id])}
               onToggleSport={() => toggleSportCollapsed(sport.id)}

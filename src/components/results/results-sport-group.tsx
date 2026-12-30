@@ -11,8 +11,10 @@ import {
   IconTrophyFilled,
 } from "@tabler/icons-react";
 import Image from "next/image";
+import Link from "next/link";
 import { SbTooltip } from "@/components/a11y/sb-tooltip";
 import { useRightRail } from "@/components/layout/right-rail-provider";
+import type { ResultsModeTab } from "@/components/results/results-toolbar";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
@@ -22,6 +24,18 @@ export type ResultMatchStatItem = {
   label: string;
   value: string;
   detail?: string;
+};
+
+export type ResultZoneEventItem = {
+  num: number;
+  time: string;
+  team: 1 | 2;
+  event: string;
+};
+
+export type ResultZoneHalfGroup = {
+  halfLabel: string;
+  events: ResultZoneEventItem[];
 };
 
 export type ResultMatchItem = {
@@ -38,6 +52,7 @@ export type ResultMatchItem = {
   note?: string;
   hasVideo?: boolean;
   stats?: ResultMatchStatItem[];
+  zoneEvents?: ResultZoneHalfGroup[];
 };
 
 function resolveWinner(match: ResultMatchItem): "home" | "away" | null {
@@ -69,6 +84,7 @@ export type ResultSportGroupItem = {
 
 type ResultsSportGroupProps = {
   locale: Locale;
+  activeTab?: ResultsModeTab;
   sport: ResultSportGroupItem;
   sportCollapsed: boolean;
   onToggleSport: () => void;
@@ -83,6 +99,7 @@ type ResultsSportGroupProps = {
 /** Collapsible sport section containing championship accordion rows and match results. */
 export function ResultsSportGroup({
   locale,
+  activeTab = "sports",
   sport,
   sportCollapsed,
   onToggleSport,
@@ -130,7 +147,8 @@ export function ResultsSportGroup({
       {!sportCollapsed ? (
         <ul className="m-0 flex list-none flex-col gap-1 bg-surface-main p-1">
           {sport.championships.map((champ) => {
-            const isExpanded = Boolean(expandedChamps[champ.id]);
+            const hasMatches = champ.matches.length > 0;
+            const isExpanded = hasMatches && Boolean(expandedChamps[champ.id]);
             const isMarked = Boolean(markedChamps[champ.id]);
             return (
               <li
@@ -166,34 +184,45 @@ export function ResultsSportGroup({
                     ) : (
                       <IconTrophyFilled className="size-4 shrink-0 text-trophy-gold" aria-hidden />
                     )}
+                    {hasMatches ? (
+                      <button
+                        type="button"
+                        onClick={() => onToggleChamp(champ.id)}
+                        className="min-w-0 flex-1 cursor-pointer truncate border-0 bg-transparent p-0 text-left text-md font-normal text-text-primary"
+                      >
+                        {champ.name}
+                      </button>
+                    ) : (
+                      <span className="min-w-0 flex-1 truncate text-md font-normal text-text-primary">
+                        {champ.name}
+                      </span>
+                    )}
+                  </div>
+                  {hasMatches ? (
                     <button
                       type="button"
+                      aria-expanded={isExpanded}
+                      aria-label={champ.name}
                       onClick={() => onToggleChamp(champ.id)}
-                      className="min-w-0 flex-1 cursor-pointer truncate border-0 bg-transparent p-0 text-left text-md font-normal text-text-primary"
+                      className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded border-0 bg-transparent p-0 text-text-primary"
                     >
-                      {champ.name}
+                      {isExpanded ? (
+                        <IconChevronUp className="size-4" stroke={2.5} aria-hidden />
+                      ) : (
+                        <IconChevronDown className="size-4" stroke={2.5} aria-hidden />
+                      )}
                     </button>
-                  </div>
-                  <button
-                    type="button"
-                    aria-expanded={isExpanded}
-                    aria-label={champ.name}
-                    onClick={() => onToggleChamp(champ.id)}
-                    className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded border-0 bg-transparent p-0 text-text-primary"
-                  >
-                    {isExpanded ? (
-                      <IconChevronUp className="size-4" stroke={2.5} aria-hidden />
-                    ) : (
-                      <IconChevronDown className="size-4" stroke={2.5} aria-hidden />
-                    )}
-                  </button>
+                  ) : null}
                 </div>
 
-                {isExpanded ? (
+                {isExpanded && hasMatches ? (
                   <div className="flex flex-col gap-0.5 p-1 pt-0">
                     {champ.matches.map((match) => {
                       const winner = resolveWinner(match);
-                      const hasStats = Boolean(match.stats?.length);
+                      const hasDetails =
+                        activeTab === "zone"
+                          ? Boolean(match.zoneEvents?.length)
+                          : Boolean(match.stats?.length);
                       const isMatchExpanded = Boolean(expandedMatches[match.id]);
                       const isStreamActive = activeStreams.some(
                         (s) => s.id === match.id,
@@ -205,9 +234,18 @@ export function ResultsSportGroup({
                         >
                           <div className="flex min-h-11 items-stretch px-2.5 py-1 text-sm">
                             <div className="flex w-14 shrink-0 flex-col items-center justify-center gap-0.5 border-r border-border-list pr-2.5 leading-4 text-text-primary tabular-nums">
-                              <span>{match.date ?? "30/12"}</span>
-                              <span>{match.time}</span>
-                              {match.hasVideo ? (
+                              {activeTab === "live" ? (
+                                <>
+                                  <span>passed</span>
+                                  <span>{match.time}</span>
+                                </>
+                              ) : (
+                                <>
+                                  <span>{match.date ?? "30/12"}</span>
+                                  <span>{match.time}</span>
+                                </>
+                              )}
+                              {activeTab === "sports" && match.hasVideo ? (
                                 <SbTooltip
                                   content={t(locale, "match.normal.stream")}
                                   side="top"
@@ -267,7 +305,7 @@ export function ResultsSportGroup({
                                 <span className="truncate text-md text-text-primary">
                                   {match.home}
                                 </span>
-                                {winner === "home" ? (
+                                {activeTab !== "live" && winner === "home" ? (
                                   <span className="shrink-0 text-2xs font-bold text-accent-cta uppercase">
                                     WIN
                                   </span>
@@ -295,7 +333,7 @@ export function ResultsSportGroup({
                                 <span className="truncate text-md text-text-primary">
                                   {match.away}
                                 </span>
-                                {winner === "away" ? (
+                                {activeTab !== "live" && winner === "away" ? (
                                   <span className="shrink-0 text-2xs font-bold text-accent-cta uppercase">
                                     WIN
                                   </span>
@@ -307,7 +345,10 @@ export function ResultsSportGroup({
                               <span className="text-md font-bold">
                                 {match.score}
                               </span>
-                              {detailedScore && match.detailedScore ? (
+                              {(activeTab === "live" ||
+                                activeTab === "zone" ||
+                                detailedScore) &&
+                                match.detailedScore ? (
                                 <span className="text-sm font-normal">
                                   {match.detailedScore}
                                 </span>
@@ -319,7 +360,14 @@ export function ResultsSportGroup({
                                 {match.note ?? ""}
                               </span>
                               <span className="flex shrink-0 items-center gap-1.5">
-                                {hasStats ? (
+                                {activeTab === "live" ? (
+                                  <Link
+                                    href={`/${locale}/live/${match.id}`}
+                                    className="text-sm text-link-bright underline hover:no-underline"
+                                  >
+                                    {t(locale, "match.normal.streamGoToMatch")}
+                                  </Link>
+                                ) : hasDetails ? (
                                   <button
                                     type="button"
                                     aria-expanded={isMatchExpanded}
@@ -346,7 +394,52 @@ export function ResultsSportGroup({
                             </div>
                           </div>
 
-                          {isMatchExpanded && match.stats?.length ? (
+                          {isMatchExpanded &&
+                          activeTab === "zone" &&
+                          match.zoneEvents?.length ? (
+                            <div className="border-t border-l-2 border-border-list border-l-accent-cta text-sm text-text-primary">
+                              <div className="flex items-stretch border-b border-border-list bg-surface-main px-2.5 py-1.5 font-normal text-text-primary">
+                                <span className="w-10 shrink-0 border-r border-border-list pr-2 text-center">
+                                  №
+                                </span>
+                                <span className="w-28 shrink-0 border-r border-border-list px-2 text-center">
+                                  Time of match
+                                </span>
+                                <span className="w-16 shrink-0 border-r border-border-list px-2 text-center">
+                                  Team
+                                </span>
+                                <span className="min-w-0 flex-1 pl-2.5">
+                                  Event
+                                </span>
+                              </div>
+                              {match.zoneEvents.map((half) => (
+                                <div key={half.halfLabel}>
+                                  <div className="border-b border-border-list bg-sidebar-menu-section-band px-3 py-1.5 text-md text-text-primary">
+                                    {half.halfLabel}
+                                  </div>
+                                  {half.events.map((ev) => (
+                                    <div
+                                      key={ev.num}
+                                      className="flex items-stretch border-b border-border-list bg-surface-main px-2.5 py-1.5 text-md text-text-primary last:border-b-0 tabular-nums"
+                                    >
+                                      <span className="w-10 shrink-0 border-r border-border-list pr-2 text-center">
+                                        {ev.num}
+                                      </span>
+                                      <span className="w-28 shrink-0 border-r border-border-list px-2 text-center">
+                                        {ev.time}
+                                      </span>
+                                      <span className="w-16 shrink-0 border-r border-border-list px-2 text-center">
+                                        {ev.team}
+                                      </span>
+                                      <span className="min-w-0 flex-1 pl-2.5">
+                                        {ev.event}
+                                      </span>
+                                    </div>
+                                  ))}
+                                </div>
+                              ))}
+                            </div>
+                          ) : isMatchExpanded && match.stats?.length ? (
                             <div className="border-t border-l-3 border-border-list border-l-accent-cta">
                               {match.stats.map((stat, idx) => (
                                 <div

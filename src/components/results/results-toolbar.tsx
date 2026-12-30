@@ -158,12 +158,13 @@ export function ResultsToolbar({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-stretch justify-between gap-2 bg-primary-hover pl-3 pr-0">
+      <div className="flex min-h-10 flex-wrap items-stretch justify-between gap-2 bg-primary-hover pl-3 pr-0">
         <div className="flex flex-wrap items-stretch gap-3">
-          <div
-            ref={calendarRef}
-            className="relative flex items-center border-r border-black/25 py-1.5 pr-3"
-          >
+          {activeTab !== "live" ? (
+            <div
+              ref={calendarRef}
+              className="relative flex items-center border-r border-black/25 py-1.5 pr-3"
+            >
             <button
               type="button"
               aria-expanded={calendarOpen}
@@ -195,31 +196,36 @@ export function ResultsToolbar({
               </div>
             ) : null}
           </div>
+          ) : null}
 
           <div className="flex flex-wrap items-center gap-3 py-1.5">
             {activeTab !== "zone" ? (
-              <>
-                <FilterCheckbox
-                  label={t(locale, "results.normal.showTeamLogos")}
-                  checked={showTeamLogos}
-                  onChange={onToggleTeamLogos}
-                />
-                <FilterCheckbox
-                  label={t(locale, "results.normal.detailedScore")}
-                  checked={detailedScore}
-                  onChange={onToggleDetailedScore}
-                />
-                <FilterCheckbox
-                  label={t(locale, "results.normal.showSportsOnly")}
-                  checked={showSportsOnly}
-                  onChange={onToggleSportsOnly}
-                />
-                <FilterCheckbox
-                  label={t(locale, "results.normal.onlyWithVideo")}
-                  checked={onlyWithVideo}
-                  onChange={onToggleOnlyWithVideo}
-                />
-              </>
+              <FilterCheckbox
+                label={t(locale, "results.normal.showTeamLogos")}
+                checked={showTeamLogos}
+                onChange={onToggleTeamLogos}
+              />
+            ) : null}
+            {activeTab === "sports" ? (
+              <FilterCheckbox
+                label={t(locale, "results.normal.detailedScore")}
+                checked={detailedScore}
+                onChange={onToggleDetailedScore}
+              />
+            ) : null}
+            {activeTab !== "zone" ? (
+              <FilterCheckbox
+                label={t(locale, "results.normal.showSportsOnly")}
+                checked={showSportsOnly}
+                onChange={onToggleSportsOnly}
+              />
+            ) : null}
+            {activeTab === "sports" ? (
+              <FilterCheckbox
+                label={t(locale, "results.normal.onlyWithVideo")}
+                checked={onlyWithVideo}
+                onChange={onToggleOnlyWithVideo}
+              />
             ) : null}
             <FilterCheckbox
               label={t(locale, "results.normal.showMarkedOnly")}

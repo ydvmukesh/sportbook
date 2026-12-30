@@ -330,4 +330,5 @@
   --vpc-control-bg-filter: blur(8px);
   --vpc-control-icon-bg-filter: drop-shadow(0 0 2px var(--palette-black));
   --vpc-control-text-shadow: 0 0 2px var(--palette-black);
+  --color-link-bright: var(--palette-link-bright);
 }

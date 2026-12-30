@@ -193,4 +193,5 @@
 
   --palette-vpc-control-bg: #15151580; /* OVERLAY — Video player control pill bg; INSPECTED */
   --palette-black: #000000; /* SHARED — Pure black for drop-shadow / text-shadow */
+  --palette-link-bright: #3da5ff; /* LINK — Bright action link (Go to match); INSPECTED */
 }

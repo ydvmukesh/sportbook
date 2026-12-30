@@ -15,6 +15,7 @@ const desktopMainScrollPort = [
   "[&_[data-layout-column=main]_[data-region=main-column-track]]:lg:pl-[var(--layout-main-content-inset-left)]",
   "[&_[data-layout-column=main]_[data-region=main-column-track]]:lg:pr-[var(--layout-main-content-inner-gutter-right)]",
   "data-[left-collapsed=true]:[&_[data-layout-column=main]]:lg:left-[calc(var(--layout-page-gutter-desktop)+var(--layout-collapsed-rail-width)+var(--layout-column-gap-left))]",
+  "data-[left-empty=true]:[&_[data-layout-column=main]]:lg:left-[var(--layout-page-gutter-desktop)]",
   "data-[right-collapsed=true]:[&_[data-layout-column=main]_[data-region=main-column-track]]:lg:mr-[calc(var(--layout-main-track-margin-right)-var(--layout-right-rail-width)+var(--layout-collapsed-rail-width))]",
   "data-[right-empty=true]:[&_[data-layout-column=main]_[data-region=main-column-track]]:lg:mr-[var(--layout-page-gutter-desktop)]",
 ] as const;

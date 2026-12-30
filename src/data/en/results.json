@@ -52,6 +52,43 @@
                   "label": "Passes",
                   "value": "Team 1: Short , Medium , Long , Total 81 Team 2: Short , Medium , Long , Total 90"
                 }
+              ],
+              "zoneEvents": [
+                {
+                  "halfLabel": "1 Half",
+                  "events": [
+                    { "num": 1, "time": "01:14", "team": 1, "event": "Throw-in" },
+                    { "num": 2, "time": "04:51", "team": 1, "event": "Throw-in" },
+                    { "num": 3, "time": "06:45", "team": 1, "event": "Goal kick" },
+                    { "num": 4, "time": "11:43", "team": 1, "event": "Throw-in" },
+                    { "num": 5, "time": "11:50", "team": 2, "event": "Throw-in" },
+                    { "num": 6, "time": "12:51", "team": 1, "event": "Goal kick" },
+                    { "num": 7, "time": "13:05", "team": 2, "event": "Throw-in" },
+                    { "num": 8, "time": "17:16", "team": 2, "event": "Goal kick" },
+                    { "num": 9, "time": "17:52", "team": 1, "event": "Throw-in" },
+                    { "num": 10, "time": "18:34", "team": 2, "event": "Throw-in" },
+                    { "num": 11, "time": "21:30", "team": 2, "event": "Throw-in" },
+                    { "num": 12, "time": "21:53", "team": 1, "event": "Corner kick" },
+                    { "num": 13, "time": "21:58", "team": 1, "event": "Goal kick" },
+                    { "num": 14, "time": "22:48", "team": 2, "event": "Yellow card" },
+                    { "num": 15, "time": "24:06", "team": 1, "event": "Throw-in" }
+                  ]
+                },
+                {
+                  "halfLabel": "2 Half",
+                  "events": [
+                    { "num": 31, "time": "46:06", "team": 1, "event": "Throw-in" },
+                    { "num": 32, "time": "46:52", "team": 2, "event": "Free kick in own half" },
+                    { "num": 33, "time": "48:15", "team": 1, "event": "Corner kick" },
+                    { "num": 34, "time": "48:56", "team": 1, "event": "Goal kick" },
+                    { "num": 35, "time": "51:58", "team": 1, "event": "Throw-in" },
+                    { "num": 36, "time": "52:51", "team": 2, "event": "Throw-in" },
+                    { "num": 37, "time": "55:49", "team": 1, "event": "Goal kick" },
+                    { "num": 38, "time": "56:54", "team": 2, "event": "Throw-in" },
+                    { "num": 39, "time": "57:53", "team": 1, "event": "Throw-in" },
+                    { "num": 40, "time": "59:43", "team": 2, "event": "Throw-in" }
+                  ]
+                }
               ]
             },
             {
