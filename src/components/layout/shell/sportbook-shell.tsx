@@ -40,8 +40,8 @@ export function SportbookShell({
   const {
     locale,
     sportsMenu,
-    rightRailFavoriteBets,
-    rightRailMobileAppPromo,
+    bettingPanelFavoriteBets,
+    bettingPanelMobileAppPromo,
     registrationReference,
     resultsDefaultStream,
   } = data;
@@ -103,8 +103,8 @@ export function SportbookShell({
                       <Suspense fallback={<BettingPanelSlotSkeleton locale={locale} />}>
                         <BettingPanel
                           locale={locale}
-                          rightRailFavoriteBets={rightRailFavoriteBets}
-                          rightRailMobileAppPromo={rightRailMobileAppPromo}
+                          bettingPanelFavoriteBets={bettingPanelFavoriteBets}
+                          bettingPanelMobileAppPromo={bettingPanelMobileAppPromo}
                           registrationReference={registrationReference}
                           resultsDefaultStream={resultsDefaultStream}
                           state={sidebarState}

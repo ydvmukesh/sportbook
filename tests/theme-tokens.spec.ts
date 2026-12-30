@@ -14,8 +14,8 @@ test("semantic theme tokens are applied on document root", async ({ page }) => {
       navMid: root.getPropertyValue("color-nav-mid").trim(),
       accentCta: root.getPropertyValue("color-accent-cta").trim(),
       sidebarWidth: root.getPropertyValue("layout-sidebar-width").trim(),
-      rightRailWidth: root
-        .getPropertyValue("layout-right-rail-width")
+      bettingPanelWidth: root
+        .getPropertyValue("layout-betting-panel-width")
         .trim(),
       bodyBackground: body.backgroundColor,
       fontSizeBase: root.getPropertyValue("font-size-base").trim(),
@@ -34,7 +34,7 @@ test("semantic theme tokens are applied on document root", async ({ page }) => {
   expect(tokens.navMid).toBe("#276aa5");
   expect(tokens.accentCta).toBe("#7eac2f");
   expect(tokens.sidebarWidth).toBe("254px");
-  expect(tokens.rightRailWidth).toBe("254px");
+  expect(tokens.bettingPanelWidth).toBe("254px");
   expect(tokens.bodyBackground).toBe("rgb(28, 66, 104)");
   expect(tokens.fontSizeBase).toBe("16px");
   expect(tokens.bodyFontSize).toBe("16px");

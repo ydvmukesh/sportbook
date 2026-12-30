@@ -90,7 +90,7 @@
   --color-page: var(--color-page-bg);
   --color-gutter: var(--color-gutter);
   --width-sidebar: var(--layout-sidebar-width);
-  --width-right-rail: var(--layout-right-rail-width);
+  --width-betting-panel: var(--layout-betting-panel-width);
   --width-mobile-icon-rail: var(--layout-mobile-icon-rail-width);
   --width-collapsed-rail: var(--layout-collapsed-rail-width);
   --width-mobile-edge-rail: var(--layout-mobile-edge-rail-width);

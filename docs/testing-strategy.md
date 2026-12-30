@@ -123,13 +123,13 @@ npm run verify
 
 ## 5. Gap test proposal (ARCH-006 — not implemented)
 
-**Goal:** Prove `BettingDashboardWithRail` wires `EventRow` stream control → `RightRailProvider.openStream` without layout importing dashboard internals.
+**Goal:** Prove `BettingDashboardWithRail` wires `EventRow` stream control → `BettingPanelProvider.openStream` without layout importing dashboard internals.
 
 | Field | Value |
 |-------|--------|
 | **File** | `tests/match-dashboard-stream-bridge.spec.ts` (proposed) |
 | **Project** | `desktop-reference` |
-| **Steps** | 1) `goto /` 2) Locate row with stream affordance (`data-ui` / aria from `event-row`) 3) Click open-stream control 4) Expect `[data-region="right-rail-stream"]` or stream widget visible / expanded rail |
+| **Steps** | 1) `goto /` 2) Locate row with stream affordance (`data-ui` / aria from `event-row`) 3) Click open-stream control 4) Expect `[data-region="betting-panel-stream"]` or stream widget visible / expanded rail |
 | **Skips** | If mock feed has no `streamAvailable` on UEFA row, use first row with stream icon in feed |
 | **Regression** | ARCH-006 refactor must keep bridge in `betting-dashboard-with-rail.tsx` only |
 

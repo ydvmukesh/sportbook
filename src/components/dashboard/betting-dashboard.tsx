@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import type { DashboardFeed, Locale, RightRailStreamTarget } from "@/types/sportbook";
+import type { DashboardFeed, Locale, BettingPanelStreamTarget } from "@/types/sportbook";
 import { ChampionshipGroup } from "./championship-group";
 
 type BettingDashboardProps = {
   locale: Locale;
   feed: DashboardFeed;
-  onOpenStream?: (item: RightRailStreamTarget) => void;
+  onOpenStream?: (item: BettingPanelStreamTarget) => void;
 };
 
 export function BettingDashboard({

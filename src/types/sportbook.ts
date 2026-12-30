@@ -13,8 +13,8 @@ export type DemoScreenState =
   | "finished-stats"
   | "not-found";
 
-/** Right-rail stream panel target (dashboard → shell callback; decoupled from provider types). */
-export type RightRailStreamTarget = {
+/** Betting-panel stream panel target (dashboard → shell callback; decoupled from provider types). */
+export type BettingPanelStreamTarget = {
   id: string;
   href: string;
   status?: "login" | "loading" | "complete" | "playing";
@@ -83,7 +83,7 @@ export type TopGamesFeed = {
 };
 
 /** P4.5 — right rail “Bet on the favorite” carousel (mock). */
-export type RightRailFavoriteBetSlide = {
+export type BettingPanelFavoriteBetSlide = {
   id: string;
   eventId: string;
   homeNameKey: string;
@@ -99,21 +99,21 @@ export type RightRailFavoriteBetSlide = {
   isLive: boolean;
 };
 
-export type RightRailFavoriteBetsFeed = {
-  slides: RightRailFavoriteBetSlide[];
+export type BettingPanelFavoriteBetsFeed = {
+  slides: BettingPanelFavoriteBetSlide[];
 };
 
 export type MobileAppPlatformId = "android" | "ios";
 
-export type RightRailMobileAppPlatform = {
+export type BettingPanelMobileAppPlatform = {
   id: MobileAppPlatformId;
   downloadHref: string;
   qrImageSrc: string;
 };
 
-export type RightRailMobileAppPromoFeed = {
+export type BettingPanelMobileAppPromoFeed = {
   phoneIllustrationSrc: string;
-  platforms: RightRailMobileAppPlatform[];
+  platforms: BettingPanelMobileAppPlatform[];
 };
 
 export type SportMenuSubLink = {
@@ -457,9 +457,9 @@ export type BettingShellData = {
   recommendedResource: ResourceState<RecommendedFeed>;
   topCompetitions: TopCompetitionsFeed;
   topGames: TopGamesFeed;
-  rightRailFavoriteBets: RightRailFavoriteBetsFeed;
-  rightRailMobileAppPromo: RightRailMobileAppPromoFeed;
-  resultsDefaultStream?: RightRailStreamTarget | null;
+  bettingPanelFavoriteBets: BettingPanelFavoriteBetsFeed;
+  bettingPanelMobileAppPromo: BettingPanelMobileAppPromoFeed;
+  resultsDefaultStream?: BettingPanelStreamTarget | null;
   eventMarkets: EventMarketsFeed;
   eventFinishedStats: EventFinishedStatsFeed;
 };

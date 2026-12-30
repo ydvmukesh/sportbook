@@ -20,7 +20,7 @@ import type {
   Championship,
   ChampionshipHeaderVariant,
   Locale,
-  RightRailStreamTarget,
+  BettingPanelStreamTarget,
 } from "@/types/sportbook";
 import { EventRow } from "./event-row";
 
@@ -30,7 +30,7 @@ type ChampionshipGroupProps = {
   variant?: ChampionshipHeaderVariant;
   pinnedEventIds?: string[];
   onTogglePin?: (eventId: string) => void;
-  onOpenStream?: (item: RightRailStreamTarget) => void;
+  onOpenStream?: (item: BettingPanelStreamTarget) => void;
 };
 
 const SPORT_ICON_MAP: Record<string, string> = {

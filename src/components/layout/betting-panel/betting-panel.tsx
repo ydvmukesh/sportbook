@@ -21,18 +21,18 @@ import { t } from "@/lib/i18n";
 import type {
   Locale,
   RegistrationReferenceFeed,
-  RightRailFavoriteBetsFeed,
-  RightRailMobileAppPromoFeed,
-  RightRailStreamTarget,
+  BettingPanelFavoriteBetsFeed,
+  BettingPanelMobileAppPromoFeed,
+  BettingPanelStreamTarget,
   SidebarLoadState,
 } from "@/types/sportbook";
 
 type BettingPanelProps = {
   locale: Locale;
-  rightRailFavoriteBets: RightRailFavoriteBetsFeed;
-  rightRailMobileAppPromo: RightRailMobileAppPromoFeed;
+  bettingPanelFavoriteBets: BettingPanelFavoriteBetsFeed;
+  bettingPanelMobileAppPromo: BettingPanelMobileAppPromoFeed;
   registrationReference: RegistrationReferenceFeed;
-  resultsDefaultStream?: RightRailStreamTarget | null;
+  resultsDefaultStream?: BettingPanelStreamTarget | null;
   state?: SidebarLoadState;
   errorMessage?: string;
   onRetry?: () => void;
@@ -43,8 +43,8 @@ type BettingPanelProps = {
  */
 export function BettingPanel({
   locale,
-  rightRailFavoriteBets,
-  rightRailMobileAppPromo,
+  bettingPanelFavoriteBets,
+  bettingPanelMobileAppPromo,
   registrationReference,
   resultsDefaultStream,
   state = "loaded",
@@ -83,8 +83,8 @@ export function BettingPanel({
         className={cn(
           layoutColumnRight,
           "min-h-0 shrink-0 self-stretch",
-          "w-full max-w-right-rail text-text-on-nav",
-          "lg:fixed lg:right-[var(--layout-right-rail-right)] lg:top-[var(--sticky-sidebar-top)] lg:z-30 lg:max-h-[var(--sidebar-max-height)] lg:w-right-rail",
+          "w-full max-w-betting-panel text-text-on-nav",
+          "lg:fixed lg:right-[var(--layout-betting-panel-right)] lg:top-[var(--sticky-sidebar-top)] lg:z-30 lg:max-h-[var(--sidebar-max-height)] lg:w-betting-panel",
         )}
       >
         <SbScrollArea
@@ -123,8 +123,8 @@ export function BettingPanel({
       className={cn(
         layoutColumnRight,
         "min-h-0 shrink-0 self-stretch",
-        "w-full max-w-right-rail text-text-on-nav",
-        "lg:fixed lg:right-[var(--layout-right-rail-right)] lg:top-[var(--sticky-sidebar-top)] lg:z-30 lg:max-h-[var(--sidebar-max-height)] lg:w-right-rail",
+        "w-full max-w-betting-panel text-text-on-nav",
+        "lg:fixed lg:right-[var(--layout-betting-panel-right)] lg:top-[var(--sticky-sidebar-top)] lg:z-30 lg:max-h-[var(--sidebar-max-height)] lg:w-betting-panel",
         "data-[collapsed=true]:w-collapsed-rail data-[collapsed=true]:max-w-collapsed-rail",
         "lg:data-[collapsed=true]:overflow-visible",
       )}
@@ -167,8 +167,8 @@ export function BettingPanel({
               ) : (
                 <BettingPanelCollapsedEdge
                   locale={locale}
-                  favoriteBetsFeed={rightRailFavoriteBets}
-                  mobileAppPromo={rightRailMobileAppPromo}
+                  favoriteBetsFeed={bettingPanelFavoriteBets}
+                  mobileAppPromo={bettingPanelMobileAppPromo}
                 />
               )}
             </>
@@ -221,13 +221,13 @@ export function BettingPanel({
                     >
                       <BetSlipBand
                         locale={locale}
-                        favoriteBetsFeed={rightRailFavoriteBets}
+                        favoriteBetsFeed={bettingPanelFavoriteBets}
                       />
                     </div>
                     <div className="shrink-0">
                       <MobileAppWidget
                         locale={locale}
-                        feed={rightRailMobileAppPromo}
+                        feed={bettingPanelMobileAppPromo}
                       />
                     </div>
                   </>

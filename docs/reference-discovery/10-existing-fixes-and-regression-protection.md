@@ -19,12 +19,12 @@ Dedicated record of verified bug fixes, browser workarounds, layout locks, and r
 ---
 
 ### FIX-002 — Equal 8px Desktop Gutters, Scrollbar Clearance & Valid CSS `calc()`
-- **Original problem:** Left/right outer gutters were `12px`, main column had extra `55px`/`59px` horizontal insets, `RightRail` overlapped the `15px` scrollbar, and `calc()` without spaces was dropped by CSS.
-- **Affected component:** `RightRail`, `LeftSidebarShell`, `BettingLayoutGrid`
-- **Relevant source paths:** `src/styles/tokens.css`, `src/components/layout/right-rail.tsx`, `src/lib/betting-layout-classes.ts`
+- **Original problem:** Left/right outer gutters were `12px`, main column had extra `55px`/`59px` horizontal insets, `BettingPanel` overlapped the `15px` scrollbar, and `calc()` without spaces was dropped by CSS.
+- **Affected component:** `BettingPanel`, `LeftSidebarShell`, `BettingLayoutGrid`
+- **Relevant source paths:** `src/styles/tokens.css`, `src/components/layout/betting-panel/betting-panel.tsx`, `src/lib/betting-layout-classes.ts`
 - **Root cause:** `--layout-main-content-inset-left` (`3.4375rem`) / `--layout-main-content-inner-gutter-right` (`3.6875rem`), `12px` `--layout-page-gutter-desktop`, and unspaced `calc(a+b)` in Tailwind arbitrary `lg:right-[...]`.
-- **Existing solution:** Set `--layout-page-gutter-desktop`, `--layout-column-gap-left`, and `--layout-column-gap-right` to `var(--space-2)` (`8px`); zeroed main horizontal insets; defined `--layout-right-rail-right: calc(var(--layout-page-gutter-desktop) + var(--layout-scrollbar-gutter));` with proper spaces and referenced it in `right-rail.tsx`.
-- **Why the solution must be preserved:** Keeps left/right outer gutters (`8px`) and column gaps (`8px`) balanced while keeping `RightRail` clear of the Windows scrollbar.
+- **Existing solution:** Set `--layout-page-gutter-desktop`, `--layout-column-gap-left`, and `--layout-column-gap-right` to `var(--space-2)` (`8px`); zeroed main horizontal insets; defined `--layout-betting-panel-right: calc(var(--layout-page-gutter-desktop) + var(--layout-scrollbar-gutter));` with proper spaces and referenced it in `betting-panel.tsx`.
+- **Why the solution must be preserved:** Keeps left/right outer gutters (`8px`) and column gaps (`8px`) balanced while keeping `BettingPanel` clear of the Windows scrollbar.
 - **Related implementation dependencies:** `FIX-001`, `FIX-005`.
 - **Regression risk:** High — removing spaces in `calc()` or changing `--layout-main-track-margin-right` breaks right-rail alignment.
 - **Required verification before future changes:** Visual inspection at `1920×1080` + `npm run check:css-vars`.
@@ -60,16 +60,16 @@ Dedicated record of verified bug fixes, browser workarounds, layout locks, and r
 
 ---
 
-### FIX-005 — RightRail & SbScrollSelect Stacking Context (`z-index`) + Fixed 32px Trigger Height
-- **Original problem:** Collapsed `RightRail` flyouts (`z-50`) rendered behind `ChampionshipGroup` sticky headers (`z-20`); `SbScrollSelect` jumped from `32px` to `~38px` when opened and its `z-20` portal rendered behind `RightRail` (`lg:z-30`).
-- **Affected component:** `RightRail`, `SbScrollSelect`
-- **Relevant source paths:** `src/components/layout/right-rail.tsx`, `src/components/ui/sb-scroll-select.tsx`
-- **Root cause:** Sticky/fixed `RightRail` created a stacking context; `SbScrollSelect` open `<input>` had `py-2` without `h-control` and portal used `z-20`.
-- **Existing solution:** `RightRail` uses `lg:z-30`; `SbScrollSelect` locks both `triggerClosed` and `triggerOpen` to `h-control` (`32px`) with `py-0 leading-none` on `<input>`, and portals list at `z-50`.
-- **Why the solution must be preserved:** Prevents flyout overlapping, select layout shift on open, and hidden dropdown menus behind `RightRail`.
+### FIX-005 — BettingPanel & SbScrollSelect Stacking Context (`z-index`) + Fixed 32px Trigger Height
+- **Original problem:** Collapsed `BettingPanel` flyouts (`z-50`) rendered behind `ChampionshipGroup` sticky headers (`z-20`); `SbScrollSelect` jumped from `32px` to `~38px` when opened and its `z-20` portal rendered behind `BettingPanel` (`lg:z-30`).
+- **Affected component:** `BettingPanel`, `SbScrollSelect`
+- **Relevant source paths:** `src/components/layout/betting-panel/betting-panel.tsx`, `src/components/ui/sb-scroll-select.tsx`
+- **Root cause:** Sticky/fixed `BettingPanel` created a stacking context; `SbScrollSelect` open `<input>` had `py-2` without `h-control` and portal used `z-20`.
+- **Existing solution:** `BettingPanel` uses `lg:z-30`; `SbScrollSelect` locks both `triggerClosed` and `triggerOpen` to `h-control` (`32px`) with `py-0 leading-none` on `<input>`, and portals list at `z-50`.
+- **Why the solution must be preserved:** Prevents flyout overlapping, select layout shift on open, and hidden dropdown menus behind `BettingPanel`.
 - **Related implementation dependencies:** `FIX-002`.
-- **Regression risk:** Medium — lowering portal `z-index` below `30` hides the dropdown behind `RightRail`.
-- **Required verification before future changes:** Open `SbScrollSelect` in `RegistrationWidget` and inspect collapsed `RightRail` flyout over scrolled matches.
+- **Regression risk:** Medium — lowering portal `z-index` below `30` hides the dropdown behind `BettingPanel`.
+- **Required verification before future changes:** Open `SbScrollSelect` in `RegistrationWidget` and inspect collapsed `BettingPanel` flyout over scrolled matches.
 - **Existing evidence references:** `references/USER-CORRECTIONS.md`.
 
 ---
@@ -109,7 +109,7 @@ Dedicated record of verified bug fixes, browser workarounds, layout locks, and r
 - **Root cause:** Default framing headers, unguarded `window.localStorage` calls, and missing parent-iframe lifecycle bridge.
 - **Existing solution:** `Content-Security-Policy: frame-ancestors *` (configurable via `EMBED_ALLOWED_ORIGINS`); `safeGetItem`/`safeSetItem`/`safeRemoveItem` with in-memory fallback; `EmbedBridgeSync` (`SPORTBOOK:READY`, `SPORTBOOK:RESIZE`, `SPORTBOOK:SET_MODE`); multi-theme palettes (`default`, `emerald`, `crimson`, `violet`, `amber`, `gold`) controlled solely via `<html data-theme="...">` in `layout.tsx`.
 - **Why the solution must be preserved:** Allows safe cross-origin iframe embedding and zero-flash per-client theming via a single HTML attribute.
-- **Related implementation dependencies:** `src/lib/bet-slip-storage.ts`, `src/lib/right-rail-app-promo-storage.ts`, `src/components/dashboard/event-markets-drawer.tsx`.
+- **Related implementation dependencies:** `src/lib/bet-slip-storage.ts`, `src/lib/betting-panel-app-promo-storage.ts`, `src/components/dashboard/event-markets-drawer.tsx`.
 - **Regression risk:** High — raw `window.localStorage` calls crash in sandboxed iframes; adding `localStorage` theme overrides causes initial color flicker.
 - **Required verification before future changes:** `npm run check:css-vars`, `npm run lint`, `npm run typecheck`.
 - **Existing evidence references:** `references/USER-CORRECTIONS.md`.

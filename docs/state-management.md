@@ -31,9 +31,9 @@ Bulletproof-style **client state** rules for this repo. No Zustand/Redux. UI res
 | Sports filter (`selectedSportId`, LIVE/SPORTS, stream-only) | `SportsNavProvider` *(current Context exception — review only if these filters need to be shareable via URL)* | In-memory | **No** — remount with shell |
 | Tree expand/collapse sets | `SportsNavProvider` | In-memory | **No** |
 | Left sidebar collapsed | `LeftSidebarProvider` | In-memory | **No** |
-| Right rail collapsed | `RightRailProvider` | In-memory | **No** |
-| Active stream widgets | `RightRailProvider` (`activeStreams`) | In-memory | **No** |
-| Mobile app promo dismissed | `RightRailMobileAppWidget` + `right-rail-app-promo-storage.ts` | `localStorage` + external store | **Yes** (dismiss persists) |
+| Right rail collapsed | `BettingPanelProvider` | In-memory | **No** |
+| Active stream widgets | `BettingPanelProvider` (`activeStreams`) | In-memory | **No** |
+| Mobile app promo dismissed | `BettingPanelMobileAppWidget` + `right-rail-app-promo-storage.ts` | `localStorage` + external store | **Yes** (dismiss persists) |
 | Favorites section resource | `FavoriteMatchesPanel` | Client + server action retry | Independent of providers |
 | Registration mock submit | `RegistrationWidget` | Local action state | N/A |
 | Toolbar stars / dropdown UI | `MatchDashboardToolbar` | Local `useState` | **No** (main remount) |
@@ -46,7 +46,7 @@ Bulletproof-style **client state** rules for this repo. No Zustand/Redux. UI res
 BetSlipProvider
   └ SportsNavProvider
       └ LeftSidebarProvider
-          └ RightRailProvider
+          └ BettingPanelProvider
               └ … layout + mainContent + rails
 ```
 
@@ -61,7 +61,7 @@ Providers live on `[locale]/(betting)/layout.tsx`, so **`children` (home vs live
 | Module | Key / API | Hydration pattern |
 |--------|-----------|-------------------|
 | [`bet-slip-storage.ts`](../src/lib/bet-slip-storage.ts) | `sportbook:coupon:v1` | `readSavedCouponStorageRaw` / `getServerSavedCouponStorageRaw("")` |
-| [`right-rail-app-promo-storage.ts`](../src/lib/right-rail-app-promo-storage.ts) | `sportbook:right-rail-app-promo:dismissed` | `getClientPromoDismissSnapshot` / `getServerPromoDismissSnapshot()` → `null` until client |
+| [`right-rail-app-promo-storage.ts`](../src/lib/betting-panel-app-promo-storage.ts) | `sportbook:right-rail-app-promo:dismissed` | `getClientPromoDismissSnapshot` / `getServerPromoDismissSnapshot()` → `null` until client |
 | [`safe-storage.ts`](../src/lib/safe-storage.ts) | — | try/catch for iframe / quota |
 
 ---
@@ -77,10 +77,10 @@ Providers live on `[locale]/(betting)/layout.tsx`, so **`children` (home vs live
 
 | Test | Covers |
 |------|--------|
-| [`tests/right-rail-mobile-app.spec.ts`](../tests/right-rail-mobile-app.spec.ts) — `NEXT-002 no React hydration error after dismiss reload` | ARCH-009 |
+| [`tests/betting-panel-mobile-app.spec.ts`](../tests/betting-panel-mobile-app.spec.ts) — `NEXT-002 no React hydration error after dismiss reload` | ARCH-009 |
 | [`tests/bet-slip-save-load.spec.ts`](../tests/bet-slip-save-load.spec.ts) — `NEXT-002 saved coupon reload without hydration error` | ARCH-010 |
 
-Run: `npx playwright test tests/right-rail-mobile-app.spec.ts tests/bet-slip-save-load.spec.ts --project=desktop-reference` (after `npx playwright install`).
+Run: `npx playwright test tests/betting-panel-mobile-app.spec.ts tests/bet-slip-save-load.spec.ts --project=desktop-reference` (after `npx playwright install`).
 
 ---
 

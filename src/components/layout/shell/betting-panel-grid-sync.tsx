@@ -2,14 +2,14 @@
 
 import { usePathname } from "next/navigation";
 import { useBettingPanel } from "@/components/layout/shell/betting-panel-provider";
-import type { RightRailStreamTarget } from "@/types/sportbook";
+import type { BettingPanelStreamTarget } from "@/types/sportbook";
 import { useEffect } from "react";
 
 /** Mirrors collapse state on `.betting-layout-app` for P4.2 grid track width @ lg. */
 export function BettingPanelGridSync({
   resultsDefaultStream,
 }: {
-  resultsDefaultStream?: RightRailStreamTarget | null;
+  resultsDefaultStream?: BettingPanelStreamTarget | null;
 }) {
   const { collapsed, activeStreams, resultsDefaultDismissed } =
     useBettingPanel();

@@ -1,15 +1,15 @@
 "use client";
 
 import { createContext, useContext, type ReactNode } from "react";
-import type { RightRailStreamTarget } from "@/types/sportbook";
+import type { BettingPanelStreamTarget } from "@/types/sportbook";
 
 type StreamActionContextValue = {
-  activeStreams: RightRailStreamTarget[];
-  openStream: (target: RightRailStreamTarget) => void;
+  activeStreams: BettingPanelStreamTarget[];
+  openStream: (target: BettingPanelStreamTarget) => void;
   closeStream: (id: string) => void;
 };
 
-const EMPTY_STREAMS: RightRailStreamTarget[] = [];
+const EMPTY_STREAMS: BettingPanelStreamTarget[] = [];
 
 const StreamActionContext = createContext<StreamActionContextValue>({
   activeStreams: EMPTY_STREAMS,

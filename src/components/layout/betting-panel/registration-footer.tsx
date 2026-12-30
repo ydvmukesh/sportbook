@@ -2,14 +2,14 @@ import { SbButton } from "@/components/ui/sb-button";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
 
-type RightRailRegistrationFooterProps = {
+type BettingPanelRegistrationFooterProps = {
   locale: Locale;
 };
 
 /** Sticky reference CTA — scrolls to registration block (`#sb-registration-heading`). */
 export function RegistrationFooter({
   locale,
-}: RightRailRegistrationFooterProps) {
+}: BettingPanelRegistrationFooterProps) {
   return (
     <SbButton
       href="#sb-registration-heading"

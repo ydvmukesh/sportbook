@@ -10,9 +10,9 @@ import {
   type ReactNode,
 } from "react";
 
-import type { RightRailStreamTarget } from "@/types/sportbook";
+import type { BettingPanelStreamTarget } from "@/types/sportbook";
 
-export type BettingPanelStreamItem = RightRailStreamTarget;
+export type BettingPanelStreamItem = BettingPanelStreamTarget;
 
 type BettingPanelContextValue = {
   collapsed: boolean;

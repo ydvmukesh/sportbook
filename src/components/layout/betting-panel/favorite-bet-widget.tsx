@@ -10,12 +10,12 @@ import { SbCarouselStepper } from "@/components/ui/sb-carousel-stepper";
 import { cn } from "@/lib/cn";
 import { formatFavoriteBetOdds } from "@/lib/format-display-odds";
 import { t } from "@/lib/i18n";
-import type { Locale, RightRailFavoriteBetsFeed } from "@/types/sportbook";
+import type { Locale, BettingPanelFavoriteBetsFeed } from "@/types/sportbook";
 import { useCallback, useState } from "react";
 
-type RightRailFavoriteBetWidgetProps = {
+type BettingPanelFavoriteBetWidgetProps = {
   locale: Locale;
-  feed: RightRailFavoriteBetsFeed;
+  feed: BettingPanelFavoriteBetsFeed;
   /** Inside bet slip empty state — tighter chrome, no outer card. */
   embedded?: boolean;
 };
@@ -25,7 +25,7 @@ export function FavoriteBetWidget({
   locale,
   feed,
   embedded = false,
-}: RightRailFavoriteBetWidgetProps) {
+}: BettingPanelFavoriteBetWidgetProps) {
   const { addSelection } = useBetSlip();
   const slideCount = feed.slides.length;
   const [slideIndex, setSlideIndex] = useState(0);
@@ -75,7 +75,7 @@ export function FavoriteBetWidget({
             id="sb-favorite-bet-heading"
             className="m-0 text-sm font-semibold text-nav-mid"
           >
-            {t(locale, "rightRail.normal.favoriteBet.title")}
+            {t(locale, "bettingPanel.normal.favoriteBet.title")}
           </h3>
         </div>
         <SbCarouselStepper
@@ -164,7 +164,7 @@ export function FavoriteBetWidget({
                   className="mt-auto h-6 max-h-6 min-h-6 w-full py-0"
                   onClick={handleAddToBetSlip}
                 >
-                  {t(locale, "rightRail.normal.favoriteBet.addToBetSlip")}
+                  {t(locale, "bettingPanel.normal.favoriteBet.addToBetSlip")}
                 </SbButton>
               </article>
             );

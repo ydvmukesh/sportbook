@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
 
-type RightRailCollapseButtonProps = {
+type BettingPanelCollapseButtonProps = {
   locale: Locale;
   collapsed: boolean;
 };
@@ -22,7 +22,7 @@ const toggleBase = cn(
 export function BettingPanelCollapseButton({
   locale,
   collapsed,
-}: RightRailCollapseButtonProps) {
+}: BettingPanelCollapseButtonProps) {
   const { toggleCollapsed, expand } = useBettingPanel();
 
   const collapseExpandLabel = t(locale, "shell.normal.collapseSidebarToggle");

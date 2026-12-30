@@ -9,7 +9,7 @@ test.beforeEach(({}, testInfo) => {
   );
 });
 
-test("P8.11 CDP measure right-rail bet slip band", async ({ page }) => {
+test("P8.11 CDP measure betting-panel bet slip band", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
 
@@ -36,7 +36,7 @@ test("P8.11 CDP measure right-rail bet slip band", async ({ page }) => {
     };
     return {
       viewport: { w: innerWidth, h: innerHeight },
-      rightRail: pick('[data-ui="betting-panel"]'),
+      bettingPanel: pick('[data-ui="betting-panel"]'),
       band: pick('[data-region="betting-panel-bet-slip-band"]'),
       betSlip: pick('[data-region="bet-slip-panel"]'),
       activeTab: pick(
@@ -72,6 +72,6 @@ test("P8.11 CDP measure right-rail bet slip band", async ({ page }) => {
     JSON.stringify(report, null, 2),
   );
 
-  expect(report.rightRail).toHaveProperty("w");
-  expect((report.rightRail as { w?: number }).w).toBe(254);
+  expect(report.bettingPanel).toHaveProperty("w");
+  expect((report.bettingPanel as { w?: number }).w).toBe(254);
 });

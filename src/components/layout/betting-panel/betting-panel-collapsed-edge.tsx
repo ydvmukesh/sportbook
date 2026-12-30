@@ -12,14 +12,14 @@ import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type {
   Locale,
-  RightRailFavoriteBetsFeed,
-  RightRailMobileAppPromoFeed,
+  BettingPanelFavoriteBetsFeed,
+  BettingPanelMobileAppPromoFeed,
 } from "@/types/sportbook";
 
-type RightRailCollapsedEdgeProps = {
+type BettingPanelCollapsedEdgeProps = {
   locale: Locale;
-  favoriteBetsFeed: RightRailFavoriteBetsFeed;
-  mobileAppPromo: RightRailMobileAppPromoFeed;
+  favoriteBetsFeed: BettingPanelFavoriteBetsFeed;
+  mobileAppPromo: BettingPanelMobileAppPromoFeed;
 };
 
 const edgeStripBase = cn(
@@ -34,7 +34,7 @@ export function BettingPanelCollapsedEdge({
   locale,
   favoriteBetsFeed,
   mobileAppPromo,
-}: RightRailCollapsedEdgeProps) {
+}: BettingPanelCollapsedEdgeProps) {
   const { expand } = useBettingPanel();
   const { selections } = useBetSlip();
   const [slipTab, setSlipTab] = useState<"slip" | "myBets">("slip");
@@ -57,7 +57,7 @@ export function BettingPanelCollapsedEdge({
       window.removeEventListener("resize", measureSlipTop);
     };
   }, [measureSlipTop]);
-  const mobileAppLabel = t(locale, "rightRail.normal.mobileApp.title");
+  const mobileAppLabel = t(locale, "bettingPanel.normal.mobileApp.title");
   const betSlipLabel = t(locale, "shell.normal.betSlip");
   const myBetsLabel = t(locale, "shell.normal.myBets");
 
@@ -132,7 +132,7 @@ export function BettingPanelCollapsedEdge({
           ref={slipPopoverRef}
           data-region="betting-panel-betslip-popover"
           className={cn(
-            "pointer-events-none invisible absolute top-0 right-full z-50 w-right-rail pr-1.5 opacity-0 transition-opacity",
+            "pointer-events-none invisible absolute top-0 right-full z-50 w-betting-panel pr-1.5 opacity-0 transition-opacity",
             "group-hover/slip:pointer-events-auto group-hover/slip:visible group-hover/slip:opacity-100",
             "group-focus-within/slip:pointer-events-auto group-focus-within/slip:visible group-focus-within/slip:opacity-100",
           )}
@@ -176,7 +176,7 @@ export function BettingPanelCollapsedEdge({
         <div
           data-region="betting-panel-mobile-app-popover"
           className={cn(
-            "pointer-events-none invisible absolute top-0 right-full z-50 w-right-rail pr-1.5 opacity-0 transition-opacity",
+            "pointer-events-none invisible absolute top-0 right-full z-50 w-betting-panel pr-1.5 opacity-0 transition-opacity",
             "group-hover/app:pointer-events-auto group-hover/app:visible group-hover/app:opacity-100",
             "group-focus-within/app:pointer-events-auto group-focus-within/app:visible group-focus-within/app:opacity-100",
           )}

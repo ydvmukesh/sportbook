@@ -96,7 +96,7 @@
   --color-text-on-nav: var(--color-surface-main);
   /* THEME-002 — left nav chrome (dividers, hairlines, skeleton on deck/sidebar); independent from --color-text-on-nav */
   --color-nav-chrome-fg: var(--palette-white);
-  /* THEME-002 — right-rail chrome on nav-mid (skeleton shimmer, widget hairlines); not --color-nav-chrome-fg */
+  /* THEME-002 — betting-panel chrome on nav-mid (skeleton shimmer, widget hairlines); not --color-nav-chrome-fg */
   --color-rail-chrome-fg: var(--palette-white);
   /* THEME-002 — main-column nav-band hairlines (markets drawer); not nav-chrome-fg / rail-chrome-fg */
   --color-dashboard-chrome-fg: var(--palette-white);
@@ -147,7 +147,7 @@
   --font-size-clear-modal-title: 1.25rem; /* INSPECTED — P8.33 title 20px */
 
   --layout-sidebar-width: 15.875rem;
-  --layout-right-rail-width: 15.875rem;
+  --layout-betting-panel-width: 15.875rem;
   /* Desktop grid: legacy alias; prefer gap-left / gap-right (P1.5 / P1.2) */
   --layout-column-gap: 0.5rem;
   /* MEASURED — desktop crop x=12; P1.5 left–main 12px, main–right 8px */
@@ -163,12 +163,12 @@
   --layout-main-content-inset-left: 0rem;
   --layout-main-content-inner-gutter-right: 0rem;
   --layout-scrollbar-gutter: 0.9375rem;
-  --layout-right-rail-right: calc(
+  --layout-betting-panel-right: calc(
     var(--layout-page-gutter-desktop) + var(--layout-scrollbar-gutter)
   );
   /* Main track ends before page+rail+gap (8px column gutter visible @ lg) */
   --layout-main-track-margin-right: calc(
-    var(--layout-page-gutter-desktop) + var(--layout-right-rail-width) +
+    var(--layout-page-gutter-desktop) + var(--layout-betting-panel-width) +
       var(--layout-column-gap-right)
   );
   --layout-gutter-width: 0.625rem;

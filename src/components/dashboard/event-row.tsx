@@ -24,7 +24,7 @@ import {
 } from "@/lib/match-feed-responsive";
 import { t } from "@/lib/i18n";
 import { buildLocalePath } from "@/lib/locale";
-import type { Locale, RightRailStreamTarget, SportEvent } from "@/types/sportbook";
+import type { Locale, BettingPanelStreamTarget, SportEvent } from "@/types/sportbook";
 import { EventRowControls } from "./event-row-controls";
 import { EventMarketsDrawer } from "./event-markets-drawer";
 import { EventMarketsRow } from "./event-markets-row";
@@ -39,7 +39,7 @@ type EventRowProps = {
   showBetConstructor?: boolean;
   isPinned?: boolean;
   onTogglePin?: (eventId: string) => void;
-  onOpenStream?: (item: RightRailStreamTarget) => void;
+  onOpenStream?: (item: BettingPanelStreamTarget) => void;
 };
 
 function formatKickoff(iso: string, locale: Locale): string {

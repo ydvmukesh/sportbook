@@ -12,28 +12,28 @@ import {
   getServerPromoDismissSnapshot,
   persistMobileAppPromoDismissed,
   subscribeMobileAppPromoDismissed,
-} from "@/lib/right-rail-app-promo-storage";
+} from "@/lib/betting-panel-app-promo-storage";
 import type {
   Locale,
   MobileAppPlatformId,
-  RightRailMobileAppPromoFeed,
+  BettingPanelMobileAppPromoFeed,
 } from "@/types/sportbook";
 
-type RightRailMobileAppWidgetProps = {
+type BettingPanelMobileAppWidgetProps = {
   locale: Locale;
-  feed: RightRailMobileAppPromoFeed;
+  feed: BettingPanelMobileAppPromoFeed;
 };
 
 const PLATFORM_TABS: { id: MobileAppPlatformId; labelKey: string }[] = [
-  { id: "android", labelKey: "rightRail.normal.mobileApp.androidTab" },
-  { id: "ios", labelKey: "rightRail.normal.mobileApp.iosTab" },
+  { id: "android", labelKey: "bettingPanel.normal.mobileApp.androidTab" },
+  { id: "ios", labelKey: "bettingPanel.normal.mobileApp.iosTab" },
 ];
 
 /** P4.7 / P8.15 — reference download-apps-widget (Android / iOS tabs, QR, mock download). */
 export function MobileAppWidget({
   locale,
   feed,
-}: RightRailMobileAppWidgetProps) {
+}: BettingPanelMobileAppWidgetProps) {
   const dismissSnapshot = useSyncExternalStore(
     subscribeMobileAppPromoDismissed,
     getClientPromoDismissSnapshot,
@@ -67,7 +67,7 @@ export function MobileAppWidget({
           layout="flush"
           className="min-w-0 flex-1 px-0 pt-0"
           listClassName="[&_button]:normal-case [&_button]:tracking-normal [&_button]:rounded-none"
-          ariaLabel={t(locale, "rightRail.normal.mobileApp.tabsLabel")}
+          ariaLabel={t(locale, "bettingPanel.normal.mobileApp.tabsLabel")}
           value={platform}
           onValueChange={(id) => setPlatform(id as MobileAppPlatformId)}
           items={PLATFORM_TABS.map((tab) => ({
@@ -92,7 +92,7 @@ export function MobileAppWidget({
             "bg-primary-hover text-nav-toggle-text hover:bg-primary-emphasis hover:text-text-on-nav",
             "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-cta",
           )}
-          aria-label={t(locale, "rightRail.normal.mobileApp.close")}
+          aria-label={t(locale, "bettingPanel.normal.mobileApp.close")}
           onClick={handleClose}
         >
           <IconX className="h-3.5 w-3.5" stroke={2} aria-hidden />
@@ -102,7 +102,7 @@ export function MobileAppWidget({
         <button
           type="button"
           className="relative shrink-0 cursor-pointer border-0 bg-transparent p-0"
-          aria-label={t(locale, "rightRail.normal.mobileApp.qrHint")}
+          aria-label={t(locale, "bettingPanel.normal.mobileApp.qrHint")}
         >
           <Image
             src={feed.phoneIllustrationSrc}
@@ -134,7 +134,7 @@ export function MobileAppWidget({
               id="sb-mobile-app-heading"
               className="m-0 text-sm font-bold leading-tight text-sidebar-menu-section-label uppercase"
             >
-              {t(locale, "rightRail.normal.mobileApp.title")}
+              {t(locale, "bettingPanel.normal.mobileApp.title")}
             </h3>
           </a>
           <SbButton
@@ -147,10 +147,10 @@ export function MobileAppWidget({
             {platform === "android" ? (
               <>
                 <IconBrandAndroid className="h-3.5 w-3.5 shrink-0" stroke={1.75} aria-hidden />
-                <span>{t(locale, "rightRail.normal.mobileApp.freeDownload")}</span>
+                <span>{t(locale, "bettingPanel.normal.mobileApp.freeDownload")}</span>
               </>
             ) : (
-              <span className="uppercase">{t(locale, "rightRail.normal.mobileApp.iosInstructions")}</span>
+              <span className="uppercase">{t(locale, "bettingPanel.normal.mobileApp.iosInstructions")}</span>
             )}
           </SbButton>
         </div>

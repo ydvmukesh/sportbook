@@ -6,9 +6,9 @@ import { eventFinishedStatsRepository } from "@/repositories/event-finished-stat
 import { eventMarketsRepository } from "@/repositories/event-markets.repository";
 import { expressDayRepository } from "@/repositories/express-day.repository";
 import { homeHeroRepository } from "@/repositories/home-hero.repository";
-import { rightRailFavoriteBetsRepository } from "@/repositories/right-rail-favorite-bets.repository";
+import { bettingPanelFavoriteBetsRepository } from "@/repositories/betting-panel-favorite-bets.repository";
 import { registrationReferenceRepository } from "@/repositories/registration-reference.repository";
-import { rightRailMobileAppRepository } from "@/repositories/right-rail-mobile-app.repository";
+import { bettingPanelMobileAppRepository } from "@/repositories/betting-panel-mobile-app.repository";
 import { sportsMenuLiveMetaRepository } from "@/repositories/sports-menu-live-meta.repository";
 import { sportsMenuRepository } from "@/repositories/sports-menu.repository";
 import { loadFavoriteMatchesResource } from "@/services/favorite-matches.service";
@@ -54,8 +54,8 @@ export async function loadBettingShellData(
     registrationReference,
     topCompetitions,
     topGames,
-    rightRailFavoriteBets,
-    rightRailMobileAppPromo,
+    bettingPanelFavoriteBets,
+    bettingPanelMobileAppPromo,
     eventMarkets,
     eventFinishedStats,
   ] = await Promise.all([
@@ -64,8 +64,8 @@ export async function loadBettingShellData(
     registrationReferenceRepository.getRegistrationReference(locale),
     topCompetitionsRepository.getTopCompetitions(locale),
     topGamesRepository.getTopGames(locale),
-    rightRailFavoriteBetsRepository.getRightRailFavoriteBets(locale),
-    rightRailMobileAppRepository.getRightRailMobileAppPromo(locale),
+    bettingPanelFavoriteBetsRepository.getBettingPanelFavoriteBets(locale),
+    bettingPanelMobileAppRepository.getBettingPanelMobileAppPromo(locale),
     eventMarketsRepository.getEventMarkets(locale),
     eventFinishedStatsRepository.getEventFinishedStats(locale),
   ]);
@@ -81,8 +81,8 @@ export async function loadBettingShellData(
     recommendedResource,
     topCompetitions,
     topGames,
-    rightRailFavoriteBets,
-    rightRailMobileAppPromo,
+    bettingPanelFavoriteBets,
+    bettingPanelMobileAppPromo,
     resultsDefaultStream: {
       id: "default-stream",
       href: `/${locale}/live`,

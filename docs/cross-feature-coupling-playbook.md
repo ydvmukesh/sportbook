@@ -20,7 +20,7 @@ We use **folder-as-feature** (not `src/features/*`):
 | `components/sports/` | `SportsNavProvider` (filter / LIVE|SPORTS) | Provider only |
 | `components/ui/`, `components/a11y/` | Shared primitives | **Shared layer** |
 
-**Shell** (`SportbookShell`, `RightRail`, `mobile-header-actions`, `mobile-bottom-bar`, `mobile-edge-rail`) may import every feature — that is **composition**, not a violation.
+**Shell** (`SportbookShell`, `BettingPanel`, `mobile-header-actions`, `mobile-bottom-bar`, `mobile-edge-rail`) may import every feature — that is **composition**, not a violation.
 
 ```mermaid
 flowchart BT
@@ -31,7 +31,7 @@ flowchart BT
   reg["registration"]
   promo["promo"]
   layoutInner["layout non-shell widgets"]
-  shell["layout shell\nSportbookShell RightRail mobile-*"]
+  shell["layout shell\nSportbookShell BettingPanel mobile-*"]
 
   shared --> sports
   shared --> dashboard
@@ -62,8 +62,8 @@ flowchart BT
 | Tier | Rule | Example |
 |------|------|---------|
 | **S0 — Shared** | Any feature may import `ui`, `a11y`, `lib`, `types`, `messages` via `i18n` | `SbButton`, `cn`, `SportEvent` |
-| **S1 — Shell compose** | Shell imports feature entry components | `RightRail` → `BetSlipPanel`, `RegistrationWidget` |
-| **S2 — Provider at shell** | Features use hooks from providers mounted in shell | `useBetSlip`, `useSportsNav`, `useRightRail` **only if** provider wraps both sides |
+| **S1 — Shell compose** | Shell imports feature entry components | `BettingPanel` → `BetSlipPanel`, `RegistrationWidget` |
+| **S2 — Provider at shell** | Features use hooks from providers mounted in shell | `useBetSlip`, `useSportsNav`, `useBettingPanel` **only if** provider wraps both sides |
 | **S3 — Shared presentation** | Cross-feature **visual** reuse of a dumb component | `SidebarSportIcon` used in dashboard rows (today) |
 | **S4 — Feature → feature** | Feature A imports feature B module | **Review** — prefer S1 composition or S0 extract |
 | **S5 — Inverted** | Layout/widget imports feature internals beyond panel entry | **Trim** — e.g. bet-slip → right-rail footer widgets |
@@ -79,7 +79,7 @@ flowchart BT
 | Consumer | Imports | Status |
 |----------|---------|--------|
 | `sportbook-shell.tsx` | `bet-slip`, `dashboard`, `promo`, `sports` | Keep |
-| `right-rail.tsx`, `right-rail-collapsed-edge.tsx` | `bet-slip`, `registration` | Keep |
+| `betting-panel.tsx`, `betting-panel-collapsed-edge.tsx` | `bet-slip`, `registration` | Keep |
 | `mobile-header-actions.tsx`, `mobile-bottom-bar.tsx`, `mobile-edge-rail.tsx` | `bet-slip`, `registration` | Keep |
 
 ### S2 — Provider coupling (acceptable if providers stay in shell)
@@ -88,8 +88,8 @@ flowchart BT
 |----------|-----------------|----------------|
 | `odds-cell.tsx`, `event-markets-drawer.tsx`, `express-day-panel.tsx` | `useBetSlip` | Shell |
 | `filtered-betting-dashboard.tsx`, toolbar, sidebar tree, icon rail | `useSportsNav` | Shell |
-| `event-row.tsx` | `onOpenStream` callback from shell | **Done (2026-12-22):** [`betting-dashboard-with-rail.tsx`](../src/components/dashboard/betting-dashboard-with-rail.tsx) bridges `useRightRail` |
-| `right-rail-favorite-bet-widget.tsx` | `useBetSlip` | layout widget + slip |
+| `event-row.tsx` | `onOpenStream` callback from shell | **Done (2026-12-22):** [`betting-dashboard-with-rail.tsx`](../src/components/dashboard/betting-dashboard-with-rail.tsx) bridges `useBettingPanel` |
+| `favorite-bet-widget.tsx` | `useBetSlip` | layout widget + slip |
 
 ### S3 — Shared icon / card reuse
 
@@ -104,7 +104,7 @@ flowchart BT
 
 | Consumer | Imports | Status |
 |----------|---------|--------|
-| `bet-slip-panel.tsx` | *(was)* layout rail widgets | **Done (2026-12-22):** slot props `emptyChrome` / `registrationFooter`; shell composes via [`right-rail-bet-slip-band.tsx`](../src/components/layout/right-rail-bet-slip-band.tsx) |
+| `bet-slip-panel.tsx` | *(was)* layout rail widgets | **Done (2026-12-22):** slot props `emptyChrome` / `registrationFooter`; shell composes via [`bet-slip-band.tsx`](../src/components/layout/shell/bet-slip-band.tsx) |
 
 ### Other cross-links
 
@@ -124,9 +124,9 @@ flowchart BT
 **Do:**
 
 1. Keep `BetSlipPanel` responsible only for slip body/tabs/stake UI.
-2. In `RightRail` (or mobile sheet wrapper), render:
+2. In `BettingPanel` (or mobile sheet wrapper), render:
 
-   `favoriteBetsFeed && selections.length === 0 ? <RightRailFavoriteBetWidget /> : null`  
+   `favoriteBetsFeed && selections.length === 0 ? <FavoriteBetWidget /> : null`  
    and registration footer **below** the panel, not inside it.
 
 3. Pass `favoriteBetsFeed` only to shell/right-rail, not into slip internals unless slip truly needs it.
@@ -137,13 +137,13 @@ flowchart BT
 
 ### P2 — Callback / slot props (preferred for dashboard → rail)
 
-**When:** `EventRow` must open stream (`useRightRail`) — dashboard should not depend on layout provider.
+**When:** `EventRow` must open stream (`useBettingPanel`) — dashboard should not depend on layout provider.
 
 **Do:**
 
 1. Add optional `onOpenStream?: (eventId: string) => void` on `EventRow` (or `EventRowControls`).
 2. `FilteredBettingDashboard` / `ChampionshipGroup` receive callback from a thin client wrapper **or** from shell-injected context boundary.
-3. **Smallest step:** wrapper `MainDashboardWithRail` in `layout/` that calls `useRightRail` and passes callback down — coupling moves **up** one level without new libraries.
+3. **Smallest step:** wrapper `MainDashboardWithRail` in `layout/` that calls `useBettingPanel` and passes callback down — coupling moves **up** one level without new libraries.
 
 **Avoid:** New global event bus or Zustand for stream state.
 
@@ -165,7 +165,7 @@ flowchart BT
 
 ### P4 — Provider scope check (before new `useX`)
 
-**When:** Adding `useRightRail` / `useBetSlip` in a new component.
+**When:** Adding `useBettingPanel` / `useBetSlip` in a new component.
 
 **Checklist:**
 
@@ -195,7 +195,7 @@ Client features must not import `@/services`, `@/repositories`, or `@/data`. Use
 Import from another feature folder?
 ├─ NO → use ui/lib/types/actions
 └─ YES
-   ├─ Am I SportbookShell / RightRail / mobile shell?
+   ├─ Am I SportbookShell / BettingPanel / mobile shell?
    │  └─ YES → S1 compose (OK)
    ├─ Is it only a React context hook from shell provider?
    │  └─ YES → S2 (OK if provider documents scope); else P4
@@ -213,7 +213,7 @@ Import from another feature folder?
 
 | Order | Item | Pattern | Primary files | Tests to run |
 |-------|------|---------|---------------|--------------|
-| 1 | Empty-slip rail chrome | P1 + slots | `right-rail-bet-slip-band.tsx`, `bet-slip-panel.tsx` | `bet-slip-save-load`, P7 integration |
+| 1 | Empty-slip rail chrome | P1 + slots | `bet-slip-band.tsx`, `bet-slip-panel.tsx` | `bet-slip-save-load`, P7 integration |
 | 2 | Stream open from match row | P2 | `dashboard/betting-dashboard-with-rail.tsx`, `event-row.tsx` | `match-listing-*`, integration |
 | 3 | Sport icon home | P3 | `ui/sidebar-sport-icon.tsx` | `left-sidebar-*`, reference compare if P8 sidebar |
 | 4 | `TeamFlagIcon` in `ui/`; `compact-match-card` stays shared UI | P3 | `ui/team-flag-icon.tsx` | `match-listing-*`, toolbar specs |
@@ -257,6 +257,6 @@ Boundary CI: `npm run check:import-boundaries` (see `scripts/check-import-bounda
 | Audit ID | Issue | Playbook |
 |----------|-------|----------|
 | ARCH-005 | Bet slip → right-rail widgets | P1 |
-| ARCH-006 | Event row → `useRightRail` | P2 |
+| ARCH-006 | Event row → `useBettingPanel` | P2 |
 | ARCH-007 | lib → client provider types | P5 (fixed for filter-dashboard) |
 | ARCH-004 | Shell owns home default main | §3 inventory + remediation order #5 |

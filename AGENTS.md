@@ -324,9 +324,9 @@ tests/
 |------|--------|
 | Theme | `src/styles/reference-palette.css`, `src/styles/tokens.css`, `src/app/globals.css` |
 | Types | `src/types/sportbook.ts` |
-| Data | `sports-menu.json`, `favorite-matches.json`, `recommended.json`, `top-competitions.json`, `top-games.json`, `dashboard-feed.json`, `top-events.json`, `express-day.json`, `home-hero.json`, `right-rail-favorite-bets.json`, `right-rail-mobile-app.json` |
+| Data | `sports-menu.json`, `favorite-matches.json`, `recommended.json`, `top-competitions.json`, `top-games.json`, `dashboard-feed.json`, `top-events.json`, `express-day.json`, `home-hero.json`, `betting-panel-favorite-bets.json`, `betting-panel-mobile-app.json` |
 | i18n | `src/messages/en.json`, `src/lib/i18n.ts` |
-| Repositories | `sports-menu`, `favorite-matches`, `recommended`, `top-competitions`, `top-games`, `dashboard`, `top-events`, `express-day`, `home-hero`, `right-rail-favorite-bets`, `right-rail-mobile-app` |
+| Repositories | `sports-menu`, `favorite-matches`, `recommended`, `top-competitions`, `top-games`, `dashboard`, `top-events`, `express-day`, `home-hero`, `betting-panel-favorite-bets`, `betting-panel-mobile-app` |
 | Services | `src/services/home-page.service.ts` |
 | Layout UI | `sportbook-shell.tsx`, `site-chrome.tsx`, `betting-layout-grid.tsx`, `left-sidebar-shell.tsx`, `left-sidebar-provider.tsx`, `left-sidebar-collapse-button.tsx`, `left-sidebar-grid-sync.tsx`, `left-sidebar-deck-section.tsx`, `favorite-matches-section.tsx`, `recommended-section.tsx`, `top-competitions-section.tsx`, `top-games-section.tsx`, `left-sidebar-sports-menu-tabs.tsx`, `left-sidebar-live-menu-header.tsx`, `left-sidebar-sports-tree.tsx`, `deck-match-card.tsx`, `mobile-icon-rail.tsx`, `mobile-edge-rail.tsx`, `mobile-sheet.tsx`, `mobile-header-actions.tsx`, `mobile-bottom-bar.tsx` (tablet), `sports-sidebar.tsx`, `right-rail.tsx`, `right-rail-provider.tsx`, `right-rail-collapse-button.tsx`, `right-rail-collapsed-edge.tsx`, `right-rail-grid-sync.tsx`, `right-rail-mobile-app-widget.tsx` (**P4** `sb-right-rail`) |
 | Dashboard UI | `betting-dashboard.tsx`, `filtered-betting-dashboard.tsx`, `match-dashboard-toolbar.tsx`, `match-dashboard-shell.tsx`, `championship-group.tsx`, `event-row.tsx`, `event-row-controls.tsx`, `event-action-bar.tsx`, `odds-cell.tsx`, `express-day-section.tsx`, `express-day-panel.tsx` |

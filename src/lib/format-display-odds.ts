@@ -9,7 +9,7 @@ export function formatDisplayOdds(odds: number): string {
 }
 
 /**
- * Right-rail favorite-bet fallback when mock `oddsText` is absent (2 dp).
+ * Betting-panel favorite-bet fallback when mock `oddsText` is absent (2 dp).
  * Surfaces with `oddsText` in JSON keep preformatted copy unchanged.
  */
 export function formatFavoriteBetOdds(odds: number): string {

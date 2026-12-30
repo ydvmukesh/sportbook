@@ -64,7 +64,7 @@ test("SbScrollSelect currency listbox stays within viewport", async ({ page }) =
   expectBoxInsideViewport(await list.boundingBox(), vp!.height);
 });
 
-test("SbScrollSelect country listbox visible after right-rail scroll", async ({
+test("SbScrollSelect country listbox visible after betting-panel scroll", async ({
   page,
 }) => {
   await page.goto("/");

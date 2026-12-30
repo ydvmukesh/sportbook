@@ -1,6 +1,6 @@
 import { safeGetItem, safeSetItem } from "@/lib/safe-storage";
 
-const DISMISS_KEY = "sportbook:right-rail-app-promo:dismissed";
+const DISMISS_KEY = "sportbook:betting-panel-app-promo:dismissed";
 
 const dismissListeners = new Set<() => void>();
 

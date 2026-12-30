@@ -4,13 +4,13 @@ import type { CSSProperties } from "react";
 import { BetSlipPanel } from "@/components/bet-slip/bet-slip-panel";
 import { FavoriteBetWidget } from "@/components/layout/betting-panel/favorite-bet-widget";
 import { RegistrationFooter } from "@/components/layout/betting-panel/registration-footer";
-import type { Locale, RightRailFavoriteBetsFeed } from "@/types/sportbook";
+import type { Locale, BettingPanelFavoriteBetsFeed } from "@/types/sportbook";
 
 type CouponTab = "slip" | "myBets";
 
-type RightRailBetSlipBandProps = {
+type BetSlipBandProps = {
   locale: Locale;
-  favoriteBetsFeed?: RightRailFavoriteBetsFeed;
+  favoriteBetsFeed?: BettingPanelFavoriteBetsFeed;
   hideTabs?: boolean;
   activeTab?: CouponTab;
   style?: CSSProperties;
@@ -26,7 +26,7 @@ export function BetSlipBand({
   activeTab,
   style,
   showRegistrationFooter = true,
-}: RightRailBetSlipBandProps) {
+}: BetSlipBandProps) {
   return (
     <BetSlipPanel
       locale={locale}

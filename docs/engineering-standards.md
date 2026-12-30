@@ -45,7 +45,7 @@ Prefer explicit types on public props and service DTOs (`src/types/sportbook.ts`
 - **Known Tech Debt (Grandfathered):** Existing oversized client components (`>= 250` lines, e.g. `bet-slip-panel.tsx` 997L, `match-dashboard-toolbar.tsx` 858L, `event-markets-drawer.tsx` 819L, `live-match-detail-view.tsx` 710L, `left-sidebar-sports-menu-header.tsx` 562L, `championship-group.tsx` 533L) are grandfathered; do not refactor them solely to meet the leaf rule unless a task requires touching them.
 - **Data on the server:** `app` → `services` → `repositories` → `data/en/*.json`. No HTTP client in the mock phase.
 - **Client data retry / submit:** `src/actions/*` (`"use server"`) → `services` — not `@/services` from client components.
-- **Compose features at the shell** (`SportbookShell`, `RightRailBetSlipBand`, route `page.tsx`). See [`cross-feature-coupling-playbook.md`](cross-feature-coupling-playbook.md).
+- **Compose features at the shell** (`SportbookShell`, `BetSlipBand`, route `page.tsx`). See [`cross-feature-coupling-playbook.md`](cross-feature-coupling-playbook.md).
 - Preserve layout/test hooks: `data-ui`, `data-sb`, `data-layout-column`, `data-region`, collapse grid attrs.
 
 ---
@@ -161,7 +161,7 @@ Do **not** add without API contracts and owner approval: Axios/fetch wrappers, T
 
 **Stay in `src/components/a11y/`:** `SbTooltip`.
 
-**Feature containers (hooks, providers, data mapping):** `dashboard/match-dashboard-toolbar.tsx` (sport stream band + flyouts), `layout/right-rail-bet-slip-band.tsx` (composes bet-slip + rail widgets), route `page.tsx` / shell composers.
+**Feature containers (hooks, providers, data mapping):** `dashboard/match-dashboard-toolbar.tsx` (sport stream band + flyouts), `layout/bet-slip-band.tsx` (composes bet-slip + rail widgets), route `page.tsx` / shell composers.
 
 ### Container vs presentational (implemented band)
 
@@ -172,7 +172,7 @@ Do **not** add without API contracts and owner approval: Axios/fetch wrappers, T
 
 **Pattern:** map feeds and routing in the container; pass serializable tab descriptors (`label`, `href`, `isActive`) into `ui/`. Next candidates (not started): stream toggle row, `toolbar-nested-flyout` props-only surface.
 
-**Right rail:** `RightRailBetSlipBand` + `BetSlipPanel` slot props — already container/presentational split per ARCH-005; no further Phase 3 change.
+**Right rail:** `BetSlipBand` + `BetSlipPanel` slot props — already container/presentational split per ARCH-005; no further Phase 3 change.
 
 ---
 

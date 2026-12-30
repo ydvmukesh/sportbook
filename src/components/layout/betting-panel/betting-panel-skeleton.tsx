@@ -7,7 +7,7 @@ import type { Locale } from "@/types/sportbook";
 
 const pulse = "animate-pulse motion-reduce:animate-none";
 
-/** Route-level Suspense fallback matching `BettingPanel` column geometry (`w-right-rail` fixed @ lg). */
+/** Route-level Suspense fallback matching `BettingPanel` column geometry (`w-betting-panel` fixed @ lg). */
 export function BettingPanelSlotSkeleton({ locale }: { locale: Locale }) {
   return (
     <aside
@@ -16,8 +16,8 @@ export function BettingPanelSlotSkeleton({ locale }: { locale: Locale }) {
       className={cn(
         layoutColumnRight,
         "min-h-0 shrink-0 self-stretch overflow-hidden",
-        "w-full max-w-right-rail",
-        "lg:fixed lg:right-[var(--layout-right-rail-right)] lg:top-[var(--sticky-sidebar-top)] lg:z-30 lg:max-h-[var(--sidebar-max-height)] lg:w-right-rail",
+        "w-full max-w-betting-panel",
+        "lg:fixed lg:right-[var(--layout-betting-panel-right)] lg:top-[var(--sticky-sidebar-top)] lg:z-30 lg:max-h-[var(--sidebar-max-height)] lg:w-betting-panel",
       )}
     >
       <div
@@ -35,7 +35,7 @@ export function BettingPanelSlotSkeleton({ locale }: { locale: Locale }) {
 }
 
 /**
- * Expanded right-rail skeleton matching `RegistrationWidget` + `BetSlipPanel`
+ * Expanded betting-panel skeleton matching `RegistrationWidget` + `BetSlipPanel`
  * + `MobileAppWidget` at 254px width.
  */
 export function BettingPanelExpandedSkeleton({ locale }: { locale: Locale }) {

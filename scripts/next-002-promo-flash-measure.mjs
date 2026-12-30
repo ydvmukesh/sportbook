@@ -5,7 +5,7 @@ import { chromium } from "@playwright/test";
 import fs from "node:fs/promises";
 import path from "node:path";
 
-const DISMISS_KEY = "sportbook:right-rail-app-promo:dismissed";
+const DISMISS_KEY = "sportbook:betting-panel-app-promo:dismissed";
 const pageUrl = process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:3000/";
 const outPath = path.join(
   process.cwd(),
