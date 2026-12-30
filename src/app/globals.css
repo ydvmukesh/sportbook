@@ -313,6 +313,7 @@ body {
 }
 
 @keyframes sb-stream-wave {
+
   0%,
   100% {
     transform: scaleY(0.45);
@@ -355,5 +356,12 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  html {
+    /* Proportional rem scaling calibrated for 1536px (1920px @ 125% OS scale) -> 16px */
+    font-size: clamp(8px, calc(100vw / 96), 32px);
   }
 }

@@ -7,8 +7,9 @@ import { CompactMatchCard } from "@/components/ui/compact-match-card";
 import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import {
   TOOLBAR_DROPDOWN_MIN_HEIGHT_REM,
-  TOOLBAR_DROPDOWN_VIEWPORT_MARGIN_PX,
-  TOOLBAR_MAIN_TOP_INSET_PX,
+  TOOLBAR_DROPDOWN_VIEWPORT_MARGIN_REM,
+  TOOLBAR_MAIN_TOP_INSET_REM,
+  getRootFontSizePx,
 } from "@/components/ui/toolbar-dropdown";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
@@ -70,6 +71,10 @@ export function ToolbarNestedFlyout({
     const parent = flyout?.parentElement;
     if (!flyout || !parent || !anchorRowEl) return;
 
+    const rootPx = getRootFontSizePx();
+    const viewportMarginPx = TOOLBAR_DROPDOWN_VIEWPORT_MARGIN_REM * rootPx;
+    const mainTopInsetPx = TOOLBAR_MAIN_TOP_INSET_REM * rootPx;
+
     const parentRect = parent.getBoundingClientRect();
     const rowRect = anchorRowEl.getBoundingClientRect();
     const mainRect = parent
@@ -77,23 +82,23 @@ export function ToolbarNestedFlyout({
       ?.getBoundingClientRect();
 
     const topBoundPx = Math.max(
-      TOOLBAR_DROPDOWN_VIEWPORT_MARGIN_PX,
-      (mainRect?.top ?? 0) + TOOLBAR_MAIN_TOP_INSET_PX,
+      viewportMarginPx,
+      (mainRect?.top ?? 0) + mainTopInsetPx,
     );
     const bottomBoundPx = Math.min(
-      window.innerHeight - TOOLBAR_DROPDOWN_VIEWPORT_MARGIN_PX,
+      window.innerHeight - viewportMarginPx,
       mainRect?.bottom ?? window.innerHeight,
     );
 
     const availableRem = Math.max(
       TOOLBAR_DROPDOWN_MIN_HEIGHT_REM,
-      Math.min(FLYOUT_MAX_REM, (bottomBoundPx - topBoundPx) / 16),
+      Math.min(FLYOUT_MAX_REM, (bottomBoundPx - topBoundPx) / rootPx),
     );
     setMaxHeightRem(Number(availableRem.toFixed(3)));
 
     const flyoutHeight = Math.min(
-      flyout.offsetHeight || availableRem * 16,
-      availableRem * 16,
+      flyout.offsetHeight || availableRem * rootPx,
+      availableRem * rootPx,
     );
 
     let topPx: number;
@@ -109,7 +114,7 @@ export function ToolbarNestedFlyout({
       topPx = topBoundPx - parentRect.top;
     }
 
-    setTopRem(Number((topPx / 16).toFixed(3)));
+    setTopRem(Number((topPx / rootPx).toFixed(3)));
   }, [anchorRowEl, node.id, children.length, matches.length]);
 
   if (!hasChildren && !hasMatches) {

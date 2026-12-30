@@ -5,39 +5,52 @@ import type { ReactNode, Ref } from "react";
 import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import { cn } from "@/lib/cn";
 
-export const TOOLBAR_DROPDOWN_VIEWPORT_MARGIN_PX = 64;
-export const TOOLBAR_MAIN_TOP_INSET_PX = 12;
+export const TOOLBAR_DROPDOWN_VIEWPORT_MARGIN_REM = 4;
+export const TOOLBAR_MAIN_TOP_INSET_REM = 0.75;
 export const TOOLBAR_DROPDOWN_MIN_HEIGHT_REM = 10;
 
 export type ToolbarDropdownPlacement = "below" | "above";
+
+/** Reads the active root `font-size` in px so JS `rem` math stays accurate under `vw` scaling. */
+export function getRootFontSizePx(): number {
+  if (typeof window === "undefined") return 16;
+  const parsed = Number.parseFloat(
+    window.getComputedStyle(document.documentElement).fontSize,
+  );
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : 16;
+}
 
 export function computeToolbarDropdownLayout(triggerEl: HTMLElement): {
   placement: ToolbarDropdownPlacement;
   maxHeightRem: number;
 } {
+  const rootPx = getRootFontSizePx();
+  const viewportMarginPx = TOOLBAR_DROPDOWN_VIEWPORT_MARGIN_REM * rootPx;
+  const mainTopInsetPx = TOOLBAR_MAIN_TOP_INSET_REM * rootPx;
+
   const rect = triggerEl.getBoundingClientRect();
   const mainRect = triggerEl
     .closest('[data-layout-column="main"]')
     ?.getBoundingClientRect();
 
   const topBoundPx = Math.max(
-    TOOLBAR_DROPDOWN_VIEWPORT_MARGIN_PX,
-    (mainRect?.top ?? 0) + TOOLBAR_MAIN_TOP_INSET_PX,
+    viewportMarginPx,
+    (mainRect?.top ?? 0) + mainTopInsetPx,
   );
   const bottomBoundPx = Math.min(
-    window.innerHeight - TOOLBAR_DROPDOWN_VIEWPORT_MARGIN_PX,
+    window.innerHeight - viewportMarginPx,
     mainRect?.bottom ?? window.innerHeight,
   );
 
   const spaceBelowPx = bottomBoundPx - rect.bottom;
   const spaceAbovePx = rect.top - topBoundPx;
-  const minPx = TOOLBAR_DROPDOWN_MIN_HEIGHT_REM * 16;
+  const minPx = TOOLBAR_DROPDOWN_MIN_HEIGHT_REM * rootPx;
   const openBelow = spaceBelowPx >= spaceAbovePx || spaceBelowPx >= minPx;
 
   const availablePx = Math.max(minPx, openBelow ? spaceBelowPx : spaceAbovePx);
   return {
     placement: openBelow ? "below" : "above",
-    maxHeightRem: Number((availablePx / 16).toFixed(3)),
+    maxHeightRem: Number((availablePx / rootPx).toFixed(3)),
   };
 }
 

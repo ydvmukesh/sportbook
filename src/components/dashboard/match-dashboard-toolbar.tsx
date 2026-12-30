@@ -23,9 +23,10 @@ import { MatchDashboardToolbarHead } from "@/components/ui/match-dashboard-toolb
 import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import { SearchableToolbarDropdown } from "@/components/ui/searchable-toolbar-dropdown";
 import {
-  TOOLBAR_DROPDOWN_VIEWPORT_MARGIN_PX,
+  TOOLBAR_DROPDOWN_VIEWPORT_MARGIN_REM,
   ToolbarDropdown,
   computeToolbarDropdownLayout,
+  getRootFontSizePx,
   type ToolbarDropdownPlacement,
 } from "@/components/ui/toolbar-dropdown";
 import { addVerticalScrollListener } from "@/lib/desktop-scroll-parent";
@@ -151,17 +152,18 @@ export function MatchDashboardToolbar({
     const drop = dropdownRef.current;
     if (!row || !drop) return;
 
+    const rootPx = getRootFontSizePx();
     const dropRect = drop.getBoundingClientRect();
     const rowRect = row.getBoundingClientRect();
-    const flyoutHeight = flyoutRef.current?.offsetHeight ?? CHAMP_FLYOUT_MAX_REM * 16;
-    const maxBottom = window.innerHeight - TOOLBAR_DROPDOWN_VIEWPORT_MARGIN_PX;
+    const flyoutHeight = flyoutRef.current?.offsetHeight ?? CHAMP_FLYOUT_MAX_REM * rootPx;
+    const maxBottom = window.innerHeight - TOOLBAR_DROPDOWN_VIEWPORT_MARGIN_REM * rootPx;
 
     let topPx = Math.max(0, rowRect.top - dropRect.top);
     if (rowRect.top + flyoutHeight > maxBottom) {
       const targetBottom = Math.min(maxBottom, Math.max(rowRect.bottom, dropRect.bottom));
       topPx = Math.max(0, targetBottom - flyoutHeight - dropRect.top);
     }
-    setFlyoutTopRem(Number((topPx / 16).toFixed(3)));
+    setFlyoutTopRem(Number((topPx / rootPx).toFixed(3)));
   };
 
   useLayoutEffect(() => {
