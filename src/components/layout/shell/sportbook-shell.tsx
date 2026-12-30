@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { SbTooltipProvider } from "@/components/ui/sb-tooltip";
 import { BetSlipProvider } from "@/components/bet-slip/bet-slip-provider";
 import { ResultsProvider } from "@/components/results/results-provider";
@@ -66,8 +66,12 @@ export function SportbookShell({
                       />
                     </div>
                     <BettingLayoutGrid>
-                      <NavSidebarGridSync />
-                      <BettingPanelGridSync />
+                      <Suspense fallback={null}>
+                        <NavSidebarGridSync />
+                      </Suspense>
+                      <Suspense fallback={null}>
+                        <BettingPanelGridSync />
+                      </Suspense>
                       <MobileIconRail locale={locale} items={sportsMenu.railShortcuts} />
                       {sidebar}
                       <main
@@ -94,13 +98,15 @@ export function SportbookShell({
                         locale={locale}
                         registrationReference={registrationReference}
                       />
-                      <BettingPanel
-                        locale={locale}
-                        rightRailFavoriteBets={rightRailFavoriteBets}
-                        rightRailMobileAppPromo={rightRailMobileAppPromo}
-                        registrationReference={registrationReference}
-                        state={sidebarState}
-                      />
+                      <Suspense fallback={null}>
+                        <BettingPanel
+                          locale={locale}
+                          rightRailFavoriteBets={rightRailFavoriteBets}
+                          rightRailMobileAppPromo={rightRailMobileAppPromo}
+                          registrationReference={registrationReference}
+                          state={sidebarState}
+                        />
+                      </Suspense>
                     </BettingLayoutGrid>
                   </div>
                   <MobileBottomBar locale={locale} />
