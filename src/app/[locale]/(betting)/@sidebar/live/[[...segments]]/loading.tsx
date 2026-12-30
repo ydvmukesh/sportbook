@@ -1,6 +1,6 @@
-import { SportsNavExpandedSkeleton } from "@/components/layout/sports-nav/sports-nav-skeleton";
+import { SportsNavSlotSkeleton } from "@/components/layout/sports-nav/sports-nav-skeleton";
 import { DEFAULT_LOCALE } from "@/lib/locale";
 
 export default function LiveSidebarLoading() {
-  return <SportsNavExpandedSkeleton locale={DEFAULT_LOCALE} />;
+  return <SportsNavSlotSkeleton locale={DEFAULT_LOCALE} />;
 }

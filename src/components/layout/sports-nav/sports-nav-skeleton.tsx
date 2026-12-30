@@ -1,10 +1,44 @@
 "use client";
 
+import { layoutColumnLeft } from "@/lib/betting-layout-classes";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
 
 const pulse = "animate-pulse motion-reduce:animate-none";
+
+/** Route-level `@sidebar` slot skeleton matching `NavSidebarShell` column geometry (`w-sidebar` fixed @ lg, hidden < md). */
+export function SportsNavSlotSkeleton({
+  locale,
+  hideToolbar = false,
+}: {
+  locale: Locale;
+  hideToolbar?: boolean;
+}) {
+  return (
+    <aside
+      data-layout-column="left"
+      data-ui="left-sidebar-slot-skeleton"
+      className={cn(
+        layoutColumnLeft,
+        "min-h-0 shrink-0 self-stretch overflow-hidden md:w-44 md:max-w-44 lg:fixed lg:left-[var(--layout-page-gutter-desktop)] lg:top-[var(--sticky-sidebar-top)] lg:z-30 lg:max-h-[var(--sidebar-max-height)] lg:w-sidebar lg:max-w-none",
+      )}
+    >
+      {!hideToolbar ? (
+        <div
+          className={cn(
+            "mb-2 flex min-h-8 w-full shrink-0 items-center justify-between rounded-lg bg-nav-toggle-bg px-2.5",
+            pulse,
+          )}
+        >
+          <span className="h-3 w-20 rounded bg-nav-chrome-fg/25" />
+          <span className="size-4 rounded bg-nav-chrome-fg/20" />
+        </div>
+      ) : null}
+      <SportsNavExpandedSkeleton locale={locale} />
+    </aside>
+  );
+}
 
 /**
  * Expanded left-sidebar skeleton matching `SportsNavDeck` + `SportsMenuTabs`
