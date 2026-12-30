@@ -65,7 +65,7 @@ sportbook/
 │   │   ├── sections/           # BettingSections (Server async section wrappers)
 │   │   ├── sports/             # SportsNavProvider
 │   │   ├── statistic/          # StatisticShell, StatisticSidebar, sports strip, matches/tournament/rating views
-│   │   └── ui/                 # Reusable primitives (SbButton, SbCalendar, SbModal, SbScrollSelect, SbTooltip, etc.)
+│   │   └── ui/                 # Reusable primitives (SbButton, SbCalendar, SbModal, SbScrollSelect, SbTooltip, SbUnderlineTabs, etc.)
 │   ├── data/en/                # Static JSON mock fixtures
 │   ├── hooks/                  # Client hooks (if any — not individually audited)
 │   ├── lib/                    # i18n, locale, cn, route parsers, filtering, safe-storage, embed-bridge
@@ -100,7 +100,7 @@ sportbook/
 
 ## 4. Components
 
-**Totals (`src/components/`):** `145` component files — **`33` Server Components**, **`112` Client Components (`"use client"`)**.
+**Totals (`src/components/`):** `146` component files — **`33` Server Components**, **`113` Client Components (`"use client"`)**.
 
 ### Summary by Folder
 
@@ -109,9 +109,9 @@ sportbook/
 | `app/` | 1 | 1 | 0 | `error.tsx`, `not-found.tsx` | — |
 | `bet-slip/` | 6 | 0 | 6 | `RightRailBetSlipBand`, 12+ consumers of `BetSlipProvider` | `createContext`, `useState`, `useEffect`, `useRef`, DOM/events |
 | `dashboard/` | 48 | 12 | 36 | `(home)/page.tsx`, `live/page.tsx`, `BettingSections` | `useState`, `useEffect`, `useRef`, `createContext`, `next/navigation`, click/filter/drawer state |
-| `layout/betting-panel/` | 8 | 1 | 7 | `RightRail`, `RightRailBetSlipBand` | `useState`, `useRef`, `next/navigation`, DOM/events |
+| `layout/betting-panel/` | 8 | 1 | 7 | `SportbookShell`, `BettingPanel`, `BetSlipBand` | `useState`, `useRef`, `next/navigation`, DOM/events |
 | `layout/mobile/` | 5 | 0 | 5 | `SportbookShell` | `useState`, `useEffect`, `useRef`, dialog/sheet DOM |
-| `layout/shell/` | 12 | 3 | 9 | `(betting)/layout.tsx`, `ResultsSidebar`, `SportsSidebar`, `EventRow` | `createContext`, `useState`, `useEffect`, `next/navigation`, DOM sync |
+| `layout/shell/` | 12 | 3 | 9 | `(betting)/layout.tsx`, `ResultsSidebar`, `SportsSidebar`, `BettingDashboardWithRail` | `createContext`, `useState`, `useEffect`, `next/navigation`, DOM sync |
 | `layout/sports-nav/` | 15 | 1 | 14 | `@sidebar/*/page.tsx`, `SportsSidebar` | `useState`, `useEffect`, `useRef`, `next/navigation`, accordion/tree events |
 | `promo/` | 5 | 3 | 2 | `BettingSections` → `HomeHeroBlock`, `(home)/page.tsx` | `useState`, `useEffect`, `useRef`, carousel/DOM |
 | `registration/` | 3 | 0 | 3 | `RightRail`, `MobileEdgeRail`, `MobileHeaderActions` | `useState`, `useRef`, form events |
@@ -119,7 +119,7 @@ sportbook/
 | `sections/` | 1 | 1 | 0 | `(home)/page.tsx` | — |
 | `sports/` | 1 | 0 | 1 | 13 files (`SportsNavProvider`) | `createContext`, `useState`, `useEffect`, `next/navigation` |
 | `statistic/` | 7 | 4 | 3 | `statistic/layout.tsx`, `statistic/page.tsx` | `useState`, `useRef`, `usePathname`, `useRouter`, events |
-| `ui/` | 24 | 4 | 20 | Shared primitives across all features (incl. `SbTooltip`) | `useState`, `useEffect`, `useRef`, Radix/DOM/events |
+| `ui/` | 25 | 4 | 21 | Shared primitives across all features (incl. `SbTooltip`, `SbUnderlineTabs`) | `useState`, `useEffect`, `useRef`, Radix/DOM/events |
 
 ### Flagged Components
 
@@ -133,14 +133,14 @@ sportbook/
   - `src/components/dashboard/match-dashboard-toolbar.tsx` (858L)
   - `src/components/dashboard/event-markets-drawer.tsx` (819L)
   - `src/components/dashboard/live-match-detail-view.tsx` (710L)
-  - `src/components/layout/sports-nav/left-sidebar-sports-menu-header.tsx` (562L)
+  - `src/components/layout/sports-nav/sports-menu-header.tsx` (562L)
   - `src/components/dashboard/championship-group.tsx` (533L)
   - `src/components/ui/sb-scroll-select.tsx` (491L)
   - `src/components/dashboard/betting-on-players-view.tsx` (427L)
   - `src/components/dashboard/prematch-scoreboard-body.tsx` (425L)
-  - `src/components/layout/betting-panel/right-rail-stream-widget.tsx` (410L)
+  - `src/components/layout/betting-panel/stream-widget.tsx` (410L)
   - `src/components/dashboard/event-row.tsx` (368L)
-  - `src/components/layout/sports-nav/left-sidebar-sports-tree.tsx` (336L)
+  - `src/components/layout/sports-nav/sports-tree.tsx` (336L)
   - `src/components/ui/sb-calendar.tsx` (335L)
   - `src/components/statistic/statistic-matches-view.tsx` (313L)
   - `src/components/dashboard/cricket-live-stats-panel.tsx` (281L)
@@ -149,7 +149,7 @@ sportbook/
   - `src/components/dashboard/live-match-cards-strip.tsx` (258L)
   - `src/components/ui/compact-match-card.tsx` (255L)
 - **Potential Duplication / Overlap:**
-  - `left-sidebar-grid-sync.tsx` and `right-rail-grid-sync.tsx` perform parallel route/collapse attribute syncing.
+  - `nav-sidebar-grid-sync.tsx` and `betting-panel-grid-sync.tsx` perform parallel route/collapse attribute syncing.
   - `statistic-sidebar.tsx` and `statistic-sports-strip.tsx` both duplicate the same `pathname.indexOf("/statistic")` parsing block locally.
   - `results-page-view.tsx` / `results-sport-group.tsx` and `statistic-matches-view.tsx` share similar tournament-grouped match table patterns (different domain schemas, not identical).
 
@@ -242,7 +242,7 @@ sportbook/
 | **Modals & Overlays** | 1. **`SbModal`** (`createPortal` + `role="dialog"` + focus trap)<br>2. **`BottomSheet` / `SheetOverlay`** (mobile drawer)<br>3. **`SbPopoverCard` / `ToolbarDropdown`** (custom positioned `role="dialog"` / menus)<br>4. **Radix Tooltip** (`@radix-ui/react-tooltip`) | 1. `sb-modal.tsx` (`clear-bet-slip-dialog.tsx`, `event-markets-modals.tsx`)<br>2. `mobile-sheet.tsx` (`mobile-bottom-bar.tsx`, `mobile-edge-rail.tsx`, `mobile-header-actions.tsx`)<br>3. `sb-popover-card.tsx`, `toolbar-dropdown.tsx`<br>4. `src/components/a11y/sb-tooltip.tsx` | Custom portal primitives + Radix UI (`@radix-ui/react-tooltip` only) | **Standard: `SbModal` for desktop/centered dialogs and `BottomSheet` for mobile drawers**, unified on one shared focus-trap/Escape-handling hook (or Radix Dialog primitive) to avoid duplicated portal/accessibility logic. |
 | **Forms** | 1. **Controlled `<form onSubmit>` with local `useState`**<br>2. **Standalone `<input>` / `<button>` controls without `<form>`** (bet slip stake/save-load, search filters) | 1. `src/components/registration/registration-widget.tsx`<br>2. `bet-slip-panel.tsx`, `bet-slip-save-load.tsx`, `statistic-sidebar.tsx`, `statistic-matches-view.tsx`, `results-toolbar.tsx` | Standard React controlled inputs | **Standard: Controlled `<form onSubmit>` for submission flows** (registration, bet slip placement/save-load) for native Enter-key submit & accessibility; plain controlled `<input type="search">` for instant client filtering. |
 | **Styling** | 1. **Tailwind v4 `@theme` utilities + `cn()`** over `primitives.css` → `tokens.css`<br>2. **Inline `style={{ ... }}`** (19 TSX files for dynamic geometry/transforms)<br>3. **Global `html`/`body` viewport overflow lock** (`FIX-001`) requiring per-shell scroll containers | 1. All components + `src/app/globals.css`, `src/styles/primitives.css`, `src/styles/tokens.css`<br>2. `SmoothCollapse`, `SbModal`, `SbPopoverCard`, `SbScrollSelect`, `SbRollingDigit`, `RightRailStreamWidget`, etc.<br>3. `src/app/layout.tsx` (`lg:h-dvh lg:overflow-hidden`) | W3C DTCG / Carbon-style 2-layer token model (`docs/architecture-blueprint.md`, `USER-CORRECTIONS.md`) | **Standard: #1 (Tailwind v4 `@theme` utilities + `cn()`).** Keep inline `style={{ ... }}` strictly for runtime-computed values (collapse height, modal coordinates, progress widths). |
-| **Folder Naming** | 1. **Domain-based feature folders** (`statistic/`, `results/`, `bet-slip/`, `registration/`, `sports-nav/`, `betting-panel/`)<br>2. **Legacy position-based file & symbol prefixes** (`left-sidebar-*`, `right-rail-*`) inside `layout/`<br>3. **Next.js route groups** `(betting)` / `(statistic)` under `[locale]` | 1. `src/components/statistic/`, `src/components/results/`, `src/components/layout/{shell,sports-nav,betting-panel,mobile}/`<br>2. `left-sidebar-shell.tsx`, `right-rail.tsx`, `useLeftSidebar`, `useRightRail` (preserved for `FIX-001`–`FIX-005` & Playwright selectors)<br>3. `src/app/[locale]/(betting)/`, `src/app/[locale]/(statistic)/` | Bulletproof React + Next.js official project structure (`docs/architecture-blueprint.md`, `FRONTEND-ENGINEERING-STANDARD.md` §1.4) | **Standard: #1 & #3 (Domain-based folders + `[locale]/(group)` routing).** New modules should use domain names only; legacy `left-sidebar-*` / `right-rail-*` symbol renames can happen incrementally when generalizing those primitives. |
+| **Folder Naming** | 1. **Domain-based feature folders & symbols** (`statistic/`, `results/`, `bet-slip/`, `registration/`, `sports-nav/`, `betting-panel/`, `NavSidebar*`, `BettingPanel*`)<br>2. **Next.js route groups** `(betting)` / `(statistic)` under `[locale]` | 1. `src/components/statistic/`, `src/components/results/`, `src/components/layout/{shell,sports-nav,betting-panel,mobile}/`<br>2. `src/app/[locale]/(betting)/`, `src/app/[locale]/(statistic)/` | Bulletproof React + Next.js official project structure (`docs/architecture-blueprint.md`, `FRONTEND-ENGINEERING-STANDARD.md` §1.4) | **Standard: #1 & #2 (Domain-based folders/symbols + `[locale]/(group)` routing).** `data-ui` / `data-region` DOM selectors remain stable for Playwright compatibility. |
 
 ---
 

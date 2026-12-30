@@ -2,7 +2,7 @@
 
 import { IconChevronsLeft, IconChevronsRight } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/ui/sb-tooltip";
-import { useLeftSidebar } from "@/components/layout/shell/left-sidebar-provider";
+import { useNavSidebar } from "@/components/layout/shell/nav-sidebar-provider";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
@@ -21,12 +21,12 @@ function ChevronDoubleRightIcon() {
   return <IconChevronsRight className="size-4 shrink-0" stroke={2} aria-hidden />;
 }
 
-export function LeftSidebarCollapseButton({
+export function NavSidebarCollapseButton({
   locale,
   collapsed,
   hoverPeek,
 }: LeftSidebarCollapseButtonProps) {
-  const { toggleCollapsed } = useLeftSidebar();
+  const { toggleCollapsed } = useNavSidebar();
 
   const showRailOnly = collapsed && !hoverPeek;
   const showPinBlock = collapsed && hoverPeek;

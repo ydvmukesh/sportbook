@@ -6,9 +6,8 @@ import {
   IconHome,
   IconTrophy,
 } from "@tabler/icons-react";
-import { SbTooltip } from "@/components/ui/sb-tooltip";
 import { SbSearchInput } from "@/components/ui/sb-search-input";
-import { cn } from "@/lib/cn";
+import { SbUnderlineTabs } from "@/components/ui/sb-underline-tabs";
 export type MatchDashboardToolbarHeadTab = {
   id: string;
   label: string;
@@ -35,6 +34,8 @@ export function MatchDashboardToolbarHead({
   searchAriaLabel,
   searchPlaceholder,
 }: MatchDashboardToolbarHeadProps) {
+  const activeTabId = tabs.find((tab) => tab.isActive)?.id ?? tabs[0]?.id ?? "";
+
   return (
     <div className="flex min-h-8 items-center gap-3 bg-primary px-3 text-text-on-nav rounded-t-md">
       <nav
@@ -47,30 +48,18 @@ export function MatchDashboardToolbarHead({
         <IconChevronRight className="size-3.5 text-nav-toggle-text" stroke={2} aria-hidden />
         <IconTrophy className="size-4 text-nav-toggle-text" stroke={1.75} aria-hidden />
       </nav>
-      <div
-        className="hidden min-w-0 flex-1 flex-nowrap items-center gap-4 overflow-x-auto overflow-y-hidden [scrollbar-width:none] lg:flex [&::-webkit-scrollbar]:hidden"
-        role="tablist"
-        aria-label={tabsAriaLabel}
-      >
-        {tabs.map((tab) => (
-          <SbTooltip key={tab.id} content={tab.tooltip} side="top">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={tab.isActive}
-              onClick={() => onSelectTab?.(tab.id)}
-              className={cn(
-                "flex h-8 shrink-0 cursor-pointer items-center whitespace-nowrap border-0 border-b-[0.1875rem] border-transparent bg-transparent px-0 text-md font-medium",
-                tab.isActive
-                  ? "border-b-registration-submit-hover text-text-on-nav"
-                  : "text-nav-toggle-text hover:text-text-on-nav",
-              )}
-            >
-              {tab.label}
-            </button>
-          </SbTooltip>
-        ))}
-      </div>
+      <SbUnderlineTabs
+        items={tabs.map((tab) => ({
+          id: tab.id,
+          label: tab.label,
+          tooltip: tab.tooltip,
+        }))}
+        value={activeTabId}
+        onValueChange={(tabId) => onSelectTab?.(tabId)}
+        ariaLabel={tabsAriaLabel}
+        size="sm"
+        className="hidden flex-1 lg:flex"
+      />
       <SbSearchInput
         readOnly
         placeholder={searchPlaceholder}

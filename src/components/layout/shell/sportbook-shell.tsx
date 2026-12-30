@@ -10,15 +10,15 @@ import {
 } from "@/lib/betting-layout-classes";
 import { cn } from "@/lib/cn";
 import { BettingLayoutGrid } from "./betting-layout-grid";
-import { LeftSidebarGridSync } from "./left-sidebar-grid-sync";
-import { LeftSidebarProvider } from "./left-sidebar-provider";
+import { NavSidebarGridSync } from "./nav-sidebar-grid-sync";
+import { NavSidebarProvider } from "./nav-sidebar-provider";
 import { MobileBottomBar } from "@/components/layout/mobile/mobile-bottom-bar";
 import { MobileHeaderActions } from "@/components/layout/mobile/mobile-header-actions";
 import { MobileEdgeRail } from "@/components/layout/mobile/mobile-edge-rail";
 import { MobileIconRail } from "@/components/layout/mobile/mobile-icon-rail";
-import { RightRailGridSync } from "./right-rail-grid-sync";
-import { RightRailProvider } from "./right-rail-provider";
-import { RightRail } from "@/components/layout/betting-panel/right-rail";
+import { BettingPanelGridSync } from "./betting-panel-grid-sync";
+import { BettingPanelProvider } from "./betting-panel-provider";
+import { BettingPanel } from "@/components/layout/betting-panel/betting-panel";
 
 type SportbookShellProps = {
   data: BettingShellData;
@@ -47,8 +47,8 @@ export function SportbookShell({
   return (
     <BetSlipProvider>
       <SportsNavProvider initialSportId="">
-        <LeftSidebarProvider>
-          <RightRailProvider>
+        <NavSidebarProvider>
+          <BettingPanelProvider>
             <ResultsProvider>
               <SbTooltipProvider>
                 <div
@@ -66,8 +66,8 @@ export function SportbookShell({
                       />
                     </div>
                     <BettingLayoutGrid>
-                      <LeftSidebarGridSync />
-                      <RightRailGridSync />
+                      <NavSidebarGridSync />
+                      <BettingPanelGridSync />
                       <MobileIconRail locale={locale} items={sportsMenu.railShortcuts} />
                       {sidebar}
                       <main
@@ -94,7 +94,7 @@ export function SportbookShell({
                         locale={locale}
                         registrationReference={registrationReference}
                       />
-                      <RightRail
+                      <BettingPanel
                         locale={locale}
                         rightRailFavoriteBets={rightRailFavoriteBets}
                         rightRailMobileAppPromo={rightRailMobileAppPromo}
@@ -107,8 +107,8 @@ export function SportbookShell({
                 </div>
               </SbTooltipProvider>
             </ResultsProvider>
-          </RightRailProvider>
-        </LeftSidebarProvider>
+          </BettingPanelProvider>
+        </NavSidebarProvider>
       </SportsNavProvider>
     </BetSlipProvider>
   );

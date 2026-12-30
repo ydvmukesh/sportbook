@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { BettingDashboard } from "@/components/dashboard/betting-dashboard";
 import { StreamActionProvider } from "@/components/dashboard/stream-action-context";
-import { useRightRail } from "@/components/layout/shell/right-rail-provider";
+import { useBettingPanel } from "@/components/layout/shell/betting-panel-provider";
 import type { DashboardFeed, Locale } from "@/types/sportbook";
 
 type BettingDashboardWithRailProps = {
@@ -13,7 +13,7 @@ type BettingDashboardWithRailProps = {
 
 /** ARCH-006 bridge — only dashboard module that may import layout providers. */
 export function DashboardStreamBridge({ children }: { children: ReactNode }) {
-  const { activeStreams, openStream, closeStream } = useRightRail();
+  const { activeStreams, openStream, closeStream } = useBettingPanel();
   return (
     <StreamActionProvider
       activeStreams={activeStreams}
@@ -29,7 +29,7 @@ export function BettingDashboardWithRail({
   locale,
   feed,
 }: BettingDashboardWithRailProps) {
-  const { activeStreams, openStream, closeStream } = useRightRail();
+  const { activeStreams, openStream, closeStream } = useBettingPanel();
   return (
     <StreamActionProvider
       activeStreams={activeStreams}

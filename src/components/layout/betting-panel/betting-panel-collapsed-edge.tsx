@@ -3,10 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { IconDeviceMobile } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/ui/sb-tooltip";
-import { RightRailBetSlipBand } from "@/components/layout/shell/right-rail-bet-slip-band";
+import { BetSlipBand } from "@/components/layout/shell/bet-slip-band";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
-import { RightRailMobileAppWidget } from "@/components/layout/betting-panel/right-rail-mobile-app-widget";
-import { useRightRail } from "@/components/layout/shell/right-rail-provider";
+import { MobileAppWidget } from "@/components/layout/betting-panel/mobile-app-widget";
+import { useBettingPanel } from "@/components/layout/shell/betting-panel-provider";
 import { addVerticalScrollListener } from "@/lib/desktop-scroll-parent";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
@@ -30,12 +30,12 @@ const edgeStripBase = cn(
 );
 
 /** P4.2 / P8.22 / P8.23 / P8.24 — vertical REGISTRATION, Bet slip & mobile app popovers @ collapsed desktop right rail. */
-export function RightRailCollapsedEdge({
+export function BettingPanelCollapsedEdge({
   locale,
   favoriteBetsFeed,
   mobileAppPromo,
 }: RightRailCollapsedEdgeProps) {
-  const { expand } = useRightRail();
+  const { expand } = useBettingPanel();
   const { selections } = useBetSlip();
   const [slipTab, setSlipTab] = useState<"slip" | "myBets">("slip");
   const slipPopoverRef = useRef<HTMLDivElement>(null);
@@ -138,7 +138,7 @@ export function RightRailCollapsedEdge({
           )}
         >
           <div className="overflow-hidden rounded-lg shadow-[var(--shadow-flyout-panel)]">
-            <RightRailBetSlipBand
+            <BetSlipBand
               locale={locale}
               favoriteBetsFeed={favoriteBetsFeed}
               hideTabs
@@ -182,7 +182,7 @@ export function RightRailCollapsedEdge({
           )}
         >
           <div className="overflow-hidden rounded-lg shadow-[var(--shadow-flyout-panel)]">
-            <RightRailMobileAppWidget locale={locale} feed={mobileAppPromo} />
+            <MobileAppWidget locale={locale} feed={mobileAppPromo} />
           </div>
         </div>
       </div>

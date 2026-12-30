@@ -7,10 +7,10 @@ import type { Locale } from "@/types/sportbook";
 const pulse = "animate-pulse motion-reduce:animate-none";
 
 /**
- * Expanded left-sidebar skeleton matching `LeftSidebarDeck` + `LeftSidebarSportsMenuTabs`
- * + `LeftSidebarSportsTree` + `SportsMenuBottomActions` at 254px width.
+ * Expanded left-sidebar skeleton matching `SportsNavDeck` + `SportsMenuTabs`
+ * + `SportsTree` + `SportsMenuBottomActions` at 254px width.
  */
-export function LeftSidebarExpandedSkeleton({ locale }: { locale: Locale }) {
+export function SportsNavExpandedSkeleton({ locale }: { locale: Locale }) {
   return (
     <div
       data-ui="left-sidebar-skeleton"
@@ -99,10 +99,10 @@ export function LeftSidebarExpandedSkeleton({ locale }: { locale: Locale }) {
 }
 
 /**
- * Collapsed 32px icon-rail skeleton matching `LeftSidebarCollapsedRail`
+ * Collapsed 32px icon-rail skeleton matching `NavSidebarCollapsedRail`
  * (no text placeholders, exact icon slot dimensions and vertical spacing).
  */
-export function LeftSidebarCollapsedSkeleton({ locale }: { locale: Locale }) {
+export function SportsNavCollapsedSkeleton({ locale }: { locale: Locale }) {
   return (
     <div
       data-ui="left-sidebar-collapsed-skeleton"
@@ -151,7 +151,7 @@ export function LeftSidebarCollapsedSkeleton({ locale }: { locale: Locale }) {
 }
 
 /** Explicit empty / error state for left sidebar (never shows an indefinite skeleton). */
-export function LeftSidebarStatusCard({
+export function SportsNavStatusCard({
   locale,
   variant,
   message,

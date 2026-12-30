@@ -1,6 +1,6 @@
 "use client";
 
-import { LeftSidebarSectionToggle } from "@/components/layout/sports-nav/left-sidebar-section-toggle";
+import { SportsNavSectionToggle } from "@/components/layout/sports-nav/sports-nav-section-toggle";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
@@ -29,7 +29,7 @@ type LeftSidebarDeckSectionProps = {
  * Shared collapsible deck row (title + icon + maximize/collapse toggle).
  * Expanded body is supplied per section via `children`.
  */
-export function LeftSidebarDeckSection({
+export function SportsNavDeckSection({
   locale,
   region,
   titleMessageKey,
@@ -90,7 +90,7 @@ export function LeftSidebarDeckSection({
         )}
         {trailing}
         {collapsible ? (
-          <LeftSidebarSectionToggle
+          <SportsNavSectionToggle
             locale={locale}
             expanded={isExpanded}
             controlsId={panelId}

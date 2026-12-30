@@ -1,12 +1,12 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useRightRail } from "@/components/layout/shell/right-rail-provider";
+import { useBettingPanel } from "@/components/layout/shell/betting-panel-provider";
 import { useEffect } from "react";
 
 /** Mirrors collapse state on `.betting-layout-app` for P4.2 grid track width @ lg. */
-export function RightRailGridSync() {
-  const { collapsed, activeStreams } = useRightRail();
+export function BettingPanelGridSync() {
+  const { collapsed, activeStreams } = useBettingPanel();
   const pathname = usePathname() ?? "";
   const isResultsRoute = /^\/[a-z]{2}\/results(?:\/|$)/.test(pathname);
   const rightEmpty = isResultsRoute && activeStreams.length === 0;

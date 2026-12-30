@@ -2,18 +2,18 @@
 
 import { usePathname } from "next/navigation";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
-import { RightRailBetSlipBand } from "@/components/layout/shell/right-rail-bet-slip-band";
+import { BetSlipBand } from "@/components/layout/shell/bet-slip-band";
 import { RegistrationWidget } from "@/components/registration/registration-widget";
-import { RightRailCollapsedEdge } from "@/components/layout/betting-panel/right-rail-collapsed-edge";
-import { RightRailCollapseButton } from "@/components/layout/betting-panel/right-rail-collapse-button";
-import { RightRailMobileAppWidget } from "@/components/layout/betting-panel/right-rail-mobile-app-widget";
+import { BettingPanelCollapsedEdge } from "@/components/layout/betting-panel/betting-panel-collapsed-edge";
+import { BettingPanelCollapseButton } from "@/components/layout/betting-panel/betting-panel-collapse-button";
+import { MobileAppWidget } from "@/components/layout/betting-panel/mobile-app-widget";
 import {
-  RightRailCollapsedSkeleton,
-  RightRailExpandedSkeleton,
-  RightRailStatusCard,
-} from "@/components/layout/betting-panel/right-rail-skeleton";
-import { useRightRail } from "@/components/layout/shell/right-rail-provider";
-import { RightRailStreamWidget } from "@/components/layout/betting-panel/right-rail-stream-widget";
+  BettingPanelCollapsedSkeleton,
+  BettingPanelExpandedSkeleton,
+  BettingPanelStatusCard,
+} from "@/components/layout/betting-panel/betting-panel-skeleton";
+import { useBettingPanel } from "@/components/layout/shell/betting-panel-provider";
+import { StreamWidget } from "@/components/layout/betting-panel/stream-widget";
 import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import { layoutColumnRight } from "@/lib/betting-layout-classes";
 import { cn } from "@/lib/cn";
@@ -39,7 +39,7 @@ type RightRailProps = {
 /**
  * P4.1 column shell + P4.2 collapse (click-to-expand; vertical edge when collapsed).
  */
-export function RightRail({
+export function BettingPanel({
   locale,
   rightRailFavoriteBets,
   rightRailMobileAppPromo,
@@ -48,7 +48,7 @@ export function RightRail({
   errorMessage,
   onRetry,
 }: RightRailProps) {
-  const { collapsed, activeStreams, closeStream } = useRightRail();
+  const { collapsed, activeStreams, closeStream } = useBettingPanel();
   const { selections } = useBetSlip();
   const pathname = usePathname() ?? "";
   const isResultsRoute = /^\/[a-z]{2}\/results(?:\/|$)/.test(pathname);
@@ -77,7 +77,7 @@ export function RightRail({
         >
           <div className="flex w-full min-w-0 flex-col gap-2">
             {activeStreams.map((stream) => (
-              <RightRailStreamWidget
+              <StreamWidget
                 key={stream.id}
                 locale={locale}
                 stream={stream}
@@ -124,10 +124,10 @@ export function RightRail({
                 data-region="right-rail-toolbar"
                 className="mb-2 flex min-h-8 w-full shrink-0 items-center"
               >
-                <RightRailCollapseButton locale={locale} collapsed={collapsed} />
+                <BettingPanelCollapseButton locale={locale} collapsed={collapsed} />
               </div>
               {state === "loading" ? (
-                <RightRailCollapsedSkeleton locale={locale} />
+                <BettingPanelCollapsedSkeleton locale={locale} />
               ) : state === "empty" || state === "error" ? (
                 <div
                   data-ui="right-rail-collapsed-status"
@@ -143,7 +143,7 @@ export function RightRail({
                   {state === "error" ? "!" : "—"}
                 </div>
               ) : (
-                <RightRailCollapsedEdge
+                <BettingPanelCollapsedEdge
                   locale={locale}
                   favoriteBetsFeed={rightRailFavoriteBets}
                   mobileAppPromo={rightRailMobileAppPromo}
@@ -161,16 +161,16 @@ export function RightRail({
                 data-region="right-rail-toolbar"
                 className="mb-2 flex min-h-8 w-full shrink-0 items-center"
               >
-                <RightRailCollapseButton locale={locale} collapsed={collapsed} />
+                <BettingPanelCollapseButton locale={locale} collapsed={collapsed} />
               </div>
               <div
                 data-region="right-rail-flyout"
                 className="flex flex-col gap-2"
               >
                 {state === "loading" ? (
-                  <RightRailExpandedSkeleton locale={locale} />
+                  <BettingPanelExpandedSkeleton locale={locale} />
                 ) : state === "empty" || state === "error" ? (
-                  <RightRailStatusCard
+                  <BettingPanelStatusCard
                     locale={locale}
                     variant={state}
                     message={errorMessage}
@@ -179,7 +179,7 @@ export function RightRail({
                 ) : (
                   <>
                     {activeStreams.map((stream) => (
-                      <RightRailStreamWidget
+                      <StreamWidget
                         key={stream.id}
                         locale={locale}
                         stream={stream}
@@ -196,13 +196,13 @@ export function RightRail({
                       data-region="right-rail-bet-slip-band"
                       className="flex flex-col gap-1"
                     >
-                      <RightRailBetSlipBand
+                      <BetSlipBand
                         locale={locale}
                         favoriteBetsFeed={rightRailFavoriteBets}
                       />
                     </div>
                     <div className="shrink-0">
-                      <RightRailMobileAppWidget
+                      <MobileAppWidget
                         locale={locale}
                         feed={rightRailMobileAppPromo}
                       />

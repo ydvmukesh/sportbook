@@ -1,6 +1,6 @@
 "use client";
 
-import { LeftSidebarCollapseButton } from "@/components/layout/shell/left-sidebar-collapse-button";
+import { NavSidebarCollapseButton } from "@/components/layout/shell/nav-sidebar-collapse-button";
 import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import { layoutColumnLeft } from "@/lib/betting-layout-classes";
 import { cn } from "@/lib/cn";
@@ -62,7 +62,7 @@ const collapsedHiddenUnlessExpanded = [
 /**
  * P3.1 column shell + P3.2 collapse + lg hover peek (full expanded chrome, overlaps main).
  */
-export function LeftSidebarShell({
+export function NavSidebarShell({
   locale,
   collapsed,
   deck,
@@ -125,7 +125,7 @@ export function LeftSidebarShell({
                 className="mb-2 flex min-h-8 shrink-0 items-center"
                 data-region="left-sidebar-toolbar"
               >
-                <LeftSidebarCollapseButton
+                <NavSidebarCollapseButton
                   locale={locale}
                   collapsed={collapsed}
                   hoverPeek={hoverPeek}

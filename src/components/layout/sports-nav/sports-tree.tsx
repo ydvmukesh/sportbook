@@ -261,7 +261,7 @@ function filterMenuByStream(items: SportMenuNode[]): SportMenuNode[] {
   );
 }
 
-export function LeftSidebarSportsTree({
+export function SportsTree({
   locale,
   menu,
 }: LeftSidebarSportsTreeProps) {

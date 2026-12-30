@@ -505,7 +505,7 @@ function SportsTimeFilterDropdown({ locale }: { locale: Locale }) {
 }
 
 /** P8.28 / P8.29 — SPORTS tab header (cascading time filter dropdown + events count + collapse/regions). */
-export function LeftSidebarSportsMenuHeader({
+export function SportsMenuHeader({
   locale,
   sportsEventsCount,
 }: LeftSidebarSportsMenuHeaderProps) {

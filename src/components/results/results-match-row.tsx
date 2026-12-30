@@ -9,7 +9,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { SbTooltip } from "@/components/ui/sb-tooltip";
-import { useRightRail } from "@/components/layout/shell/right-rail-provider";
+import { useBettingPanel } from "@/components/layout/shell/betting-panel-provider";
 import {
   ResultsMatchStatsTable,
   type ResultMatchStatItem,
@@ -115,7 +115,7 @@ export function ResultsMatchRow({
   isExpanded,
   onToggleExpand,
 }: ResultsMatchRowProps) {
-  const { activeStreams, openStream, closeStream } = useRightRail();
+  const { activeStreams, openStream, closeStream } = useBettingPanel();
   const winner = resolveWinner(match);
   const hasDetails =
     activeTab === "zone"

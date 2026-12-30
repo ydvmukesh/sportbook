@@ -25,7 +25,7 @@ function LiveSignalIcon({ active }: { active: boolean }) {
   );
 }
 
-export function LeftSidebarSportsMenuTabs({
+export function SportsMenuTabs({
   locale,
 }: LeftSidebarSportsMenuTabsProps) {
   const { menuMode, setMenuMode } = useSportsNav();

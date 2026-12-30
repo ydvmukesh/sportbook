@@ -19,11 +19,11 @@ import { StreamLoadingWave } from "@/components/ui/stream-loading-wave";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
-import type { RightRailStreamItem } from "@/components/layout/shell/right-rail-provider";
+import type { BettingPanelStreamItem } from "@/components/layout/shell/betting-panel-provider";
 
 type RightRailStreamWidgetProps = {
   locale: Locale;
-  stream: RightRailStreamItem;
+  stream: BettingPanelStreamItem;
   onClose: (id: string) => void;
   isLoading?: boolean;
   /** Header title size (`"sm"` = 12px, `"md"` = 14px). Defaults to `"md"`. */
@@ -51,7 +51,7 @@ function formatPlayerTime(seconds: number): string {
   return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
 }
 
-export function RightRailStreamWidget({
+export function StreamWidget({
   locale,
   stream,
   onClose,

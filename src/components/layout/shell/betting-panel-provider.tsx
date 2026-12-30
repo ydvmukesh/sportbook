@@ -12,22 +12,22 @@ import {
 
 import type { RightRailStreamTarget } from "@/types/sportbook";
 
-export type RightRailStreamItem = RightRailStreamTarget;
+export type BettingPanelStreamItem = RightRailStreamTarget;
 
 type RightRailContextValue = {
   collapsed: boolean;
   toggleCollapsed: () => void;
   expand: () => void;
-  activeStreams: RightRailStreamItem[];
-  openStream: (item: RightRailStreamItem) => void;
+  activeStreams: BettingPanelStreamItem[];
+  openStream: (item: BettingPanelStreamItem) => void;
   closeStream: (id: string) => void;
 };
 
 const RightRailContext = createContext<RightRailContextValue | null>(null);
 
-export function RightRailProvider({ children }: { children: ReactNode }) {
+export function BettingPanelProvider({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
-  const [activeStreams, setActiveStreams] = useState<RightRailStreamItem[]>([
+  const [activeStreams, setActiveStreams] = useState<BettingPanelStreamItem[]>([
     { id: "default-stream", href: "/en/live", status: "complete" },
   ]);
   useLgAutoCollapse(setCollapsed);
@@ -39,7 +39,7 @@ export function RightRailProvider({ children }: { children: ReactNode }) {
     setCollapsed(false);
   }, []);
 
-  const openStream = useCallback((item: RightRailStreamItem) => {
+  const openStream = useCallback((item: BettingPanelStreamItem) => {
     setCollapsed(false);
     setActiveStreams((prev) =>
       prev.some((s) => s.id === item.id) ? prev : [...prev, item],
@@ -69,10 +69,10 @@ export function RightRailProvider({ children }: { children: ReactNode }) {
   );
 }
 
-export function useRightRail() {
+export function useBettingPanel() {
   const ctx = useContext(RightRailContext);
   if (!ctx) {
-    throw new Error("useRightRail must be used within RightRailProvider");
+    throw new Error("useBettingPanel must be used within BettingPanelProvider");
   }
   return ctx;
 }

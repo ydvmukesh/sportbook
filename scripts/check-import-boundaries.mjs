@@ -120,10 +120,10 @@ if (statSync(bridgePath).isFile()) {
   const layoutImports = [
     ...bridgeContent.matchAll(/from ["']@\/components\/layout\/([^"']+)["']/g),
   ].map((m) => m[1]);
-  const illegal = layoutImports.filter((name) => name !== "shell/right-rail-provider");
+  const illegal = layoutImports.filter((name) => name !== "shell/betting-panel-provider");
   if (illegal.length > 0) {
     violations.push(
-      `dashboard-bridge-layout-scope: ${path.relative(root, bridgePath)} — bridge may only import layout/shell/right-rail-provider, found: ${illegal.join(", ")}`,
+      `dashboard-bridge-layout-scope: ${path.relative(root, bridgePath)} — bridge may only import layout/shell/betting-panel-provider, found: ${illegal.join(", ")}`,
     );
   }
 }

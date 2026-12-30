@@ -9,9 +9,9 @@ import {
   IconSearch,
   IconTrophyFilled,
 } from "@tabler/icons-react";
-import { LeftSidebarCollapsedRail } from "@/components/layout/shell/left-sidebar-collapsed-rail";
-import { useLeftSidebar } from "@/components/layout/shell/left-sidebar-provider";
-import { LeftSidebarShell } from "@/components/layout/shell/left-sidebar-shell";
+import { NavSidebarCollapsedRail } from "@/components/layout/shell/nav-sidebar-collapsed-rail";
+import { useNavSidebar } from "@/components/layout/shell/nav-sidebar-provider";
+import { NavSidebarShell } from "@/components/layout/shell/nav-sidebar-shell";
 import { useResultsState } from "@/components/results/results-provider";
 import type { ResultSportGroupItem } from "@/types/results";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
@@ -33,7 +33,7 @@ export function ResultsSidebar({
   liveMeta,
   sports,
 }: ResultsSidebarProps) {
-  const { collapsed } = useLeftSidebar();
+  const { collapsed } = useNavSidebar();
   const {
     activeTab,
     selectedSportIds,
@@ -58,12 +58,12 @@ export function ResultsSidebar({
   }
 
   return (
-    <LeftSidebarShell
+    <NavSidebarShell
       locale={locale}
       collapsed={collapsed}
       hideToolbar
       collapsedRail={
-        <LeftSidebarCollapsedRail
+        <NavSidebarCollapsedRail
           locale={locale}
           menu={menu}
           liveMeta={liveMeta}
@@ -221,6 +221,6 @@ export function ResultsSidebar({
           })}
         </ul>
       </div>
-    </LeftSidebarShell>
+    </NavSidebarShell>
   );
 }

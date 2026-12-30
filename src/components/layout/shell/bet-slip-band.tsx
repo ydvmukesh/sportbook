@@ -2,8 +2,8 @@
 
 import type { CSSProperties } from "react";
 import { BetSlipPanel } from "@/components/bet-slip/bet-slip-panel";
-import { RightRailFavoriteBetWidget } from "@/components/layout/betting-panel/right-rail-favorite-bet-widget";
-import { RightRailRegistrationFooter } from "@/components/layout/betting-panel/right-rail-registration-footer";
+import { FavoriteBetWidget } from "@/components/layout/betting-panel/favorite-bet-widget";
+import { RegistrationFooter } from "@/components/layout/betting-panel/registration-footer";
 import type { Locale, RightRailFavoriteBetsFeed } from "@/types/sportbook";
 
 type CouponTab = "slip" | "myBets";
@@ -19,7 +19,7 @@ type RightRailBetSlipBandProps = {
 };
 
 /** P8.8 band composer — shell owns layout chrome; bet-slip stays feature-pure (slot props). */
-export function RightRailBetSlipBand({
+export function BetSlipBand({
   locale,
   favoriteBetsFeed,
   hideTabs,
@@ -35,7 +35,7 @@ export function RightRailBetSlipBand({
       style={style}
       emptyChrome={
         favoriteBetsFeed ? (
-          <RightRailFavoriteBetWidget
+          <FavoriteBetWidget
             locale={locale}
             feed={favoriteBetsFeed}
             embedded
@@ -44,7 +44,7 @@ export function RightRailBetSlipBand({
       }
       registrationFooter={
         showRegistrationFooter ? (
-          <RightRailRegistrationFooter locale={locale} />
+          <RegistrationFooter locale={locale} />
         ) : undefined
       }
     />

@@ -2,7 +2,7 @@
 
 import { IconChevronDown } from "@tabler/icons-react";
 import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
-import { useRightRail } from "@/components/layout/shell/right-rail-provider";
+import { useBettingPanel } from "@/components/layout/shell/betting-panel-provider";
 import { CompactMatchCard } from "@/components/ui/compact-match-card";
 import { cn } from "@/lib/cn";
 import { formatDisplayOdds } from "@/lib/format-display-odds";
@@ -37,7 +37,7 @@ export function DeckMatchCard({
   showFavoriteStar = true,
 }: DeckMatchCardProps) {
   const { addSelection, selections } = useBetSlip();
-  const { activeStreams, openStream, closeStream } = useRightRail();
+  const { activeStreams, openStream, closeStream } = useBettingPanel();
   const [detailedOpen, setDetailedOpen] = useState(false);
   const home = t(locale, match.homeNameKey);
   const away = t(locale, match.awayNameKey);

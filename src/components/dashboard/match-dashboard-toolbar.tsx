@@ -12,6 +12,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SbTooltip } from "@/components/ui/sb-tooltip";
+import { underlineTabTriggerClass } from "@/components/ui/sb-underline-tabs";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import {
   useSportsNav,
@@ -335,12 +336,12 @@ export function MatchDashboardToolbar({
                   href={href}
                   aria-current={isActive ? "page" : undefined}
                   aria-expanded={isDropdownOpen || undefined}
-                  className={cn(
-                    "flex h-10 items-center gap-1 whitespace-nowrap border-b-[0.1875rem] border-transparent px-0.5 text-md font-semibold no-underline transition-colors",
-                    isActive || isDropdownOpen
-                      ? "border-b-registration-submit-hover text-text-on-nav"
-                      : "text-nav-toggle-text hover:border-b-registration-submit-hover hover:text-text-on-nav",
-                  )}
+                  className={underlineTabTriggerClass({
+                    active: isActive || isDropdownOpen,
+                    size: "sm",
+                    underlineHover: true,
+                    className: "h-10 px-0.5 font-semibold",
+                  })}
                 >
                   <SidebarSportIcon
                     token={token}

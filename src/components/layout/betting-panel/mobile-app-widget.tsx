@@ -30,7 +30,7 @@ const PLATFORM_TABS: { id: MobileAppPlatformId; labelKey: string }[] = [
 ];
 
 /** P4.7 / P8.15 — reference download-apps-widget (Android / iOS tabs, QR, mock download). */
-export function RightRailMobileAppWidget({
+export function MobileAppWidget({
   locale,
   feed,
 }: RightRailMobileAppWidgetProps) {

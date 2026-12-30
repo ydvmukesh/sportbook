@@ -21,7 +21,7 @@ type RightRailFavoriteBetWidgetProps = {
 };
 
 /** P4.5 — reference “Bet on the favorite!” coupon carousel (mock). */
-export function RightRailFavoriteBetWidget({
+export function FavoriteBetWidget({
   locale,
   feed,
   embedded = false,

@@ -11,6 +11,7 @@ import {
 import { SbTooltip } from "@/components/ui/sb-tooltip";
 import { SbCalendar } from "@/components/ui/sb-calendar";
 import { SbSearchInput } from "@/components/ui/sb-search-input";
+import { SbUnderlineTabs } from "@/components/ui/sb-underline-tabs";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
@@ -129,25 +130,14 @@ export function ResultsToolbar({
 
   return (
     <div className="rounded-t-lg bg-nav-mid text-text-on-nav">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-t-lg border-b border-black/25 px-3">
-        <div className="flex items-center gap-4">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => onTabChange(tab.id)}
-              className={cn(
-                "cursor-pointer border-0 border-b-2 bg-transparent py-2 text-md font-medium transition-colors",
-                activeTab === tab.id
-                  ? "border-accent-cta text-text-on-nav"
-                  : "border-transparent text-nav-toggle-text hover:text-text-on-nav",
-              )}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-        <div className="py-1.5">
+      <div className="flex min-h-9 flex-wrap items-center justify-between gap-2 rounded-t-lg border-b border-black/25 px-3 sm:h-9">
+        <SbUnderlineTabs
+          items={tabs}
+          value={activeTab}
+          onValueChange={(id) => onTabChange(id as ResultsModeTab)}
+          ariaLabel={t(locale, "results.normal.tabSports")}
+        />
+        <div className="flex items-center">
           <SbSearchInput
             value={searchQuery}
             onChange={onSearchChange}
@@ -171,7 +161,7 @@ export function ResultsToolbar({
                 aria-label="Results date"
                 onClick={() => setCalendarOpen((prev) => !prev)}
                 className={cn(
-                  "inline-flex h-7 cursor-pointer items-center gap-2 rounded-md border bg-surface-main px-2.5 text-sm tabular-nums text-nav-mid transition-colors",
+                  "inline-flex h-6 cursor-pointer items-center gap-2 rounded-md border bg-surface-main px-2.5 text-sm tabular-nums text-nav-mid transition-colors",
                   calendarOpen ? "border-score-live" : "border-transparent",
                 )}
               >

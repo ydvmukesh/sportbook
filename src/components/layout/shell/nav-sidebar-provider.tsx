@@ -17,7 +17,7 @@ type LeftSidebarContextValue = {
 
 const LeftSidebarContext = createContext<LeftSidebarContextValue | null>(null);
 
-export function LeftSidebarProvider({ children }: { children: ReactNode }) {
+export function NavSidebarProvider({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   useLgAutoCollapse(setCollapsed);
   const toggleCollapsed = useCallback(() => {
@@ -36,10 +36,10 @@ export function LeftSidebarProvider({ children }: { children: ReactNode }) {
   );
 }
 
-export function useLeftSidebar() {
+export function useNavSidebar() {
   const ctx = useContext(LeftSidebarContext);
   if (!ctx) {
-    throw new Error("useLeftSidebar must be used within LeftSidebarProvider");
+    throw new Error("useNavSidebar must be used within NavSidebarProvider");
   }
   return ctx;
 }

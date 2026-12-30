@@ -24,7 +24,7 @@ type LeftSidebarSectionToggleProps = {
 };
 
 /** Deck section angle control — Maximize / Collapse with accessible tooltip. */
-export function LeftSidebarSectionToggle({
+export function SportsNavSectionToggle({
   locale,
   expanded,
   controlsId,

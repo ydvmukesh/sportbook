@@ -8,9 +8,9 @@ const pulse = "animate-pulse motion-reduce:animate-none";
 
 /**
  * Expanded right-rail skeleton matching `RegistrationWidget` + `BetSlipPanel`
- * + `RightRailMobileAppWidget` at 254px width.
+ * + `MobileAppWidget` at 254px width.
  */
-export function RightRailExpandedSkeleton({ locale }: { locale: Locale }) {
+export function BettingPanelExpandedSkeleton({ locale }: { locale: Locale }) {
   return (
     <div
       data-ui="right-rail-skeleton"
@@ -81,10 +81,10 @@ export function RightRailExpandedSkeleton({ locale }: { locale: Locale }) {
 }
 
 /**
- * Collapsed 32px vertical edge skeleton matching `RightRailCollapsedEdge`
+ * Collapsed 32px vertical edge skeleton matching `BettingPanelCollapsedEdge`
  * (no text placeholders, exact 32px rail width and vertical strip heights).
  */
-export function RightRailCollapsedSkeleton({ locale }: { locale: Locale }) {
+export function BettingPanelCollapsedSkeleton({ locale }: { locale: Locale }) {
   return (
     <div
       data-ui="right-rail-collapsed-skeleton"
@@ -102,7 +102,7 @@ export function RightRailCollapsedSkeleton({ locale }: { locale: Locale }) {
 }
 
 /** Explicit empty / error state for right rail (never shows an indefinite skeleton). */
-export function RightRailStatusCard({
+export function BettingPanelStatusCard({
   locale,
   variant,
   message,

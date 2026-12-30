@@ -7,7 +7,7 @@ type RightRailRegistrationFooterProps = {
 };
 
 /** Sticky reference CTA — scrolls to registration block (`#sb-registration-heading`). */
-export function RightRailRegistrationFooter({
+export function RegistrationFooter({
   locale,
 }: RightRailRegistrationFooterProps) {
   return (

@@ -30,7 +30,7 @@ const liveSubtabClass = cn(
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nav-mid",
 );
 
-export function LeftSidebarLiveMenuHeader({
+export function LiveMenuHeader({
   locale,
   liveMeta,
 }: LeftSidebarLiveMenuHeaderProps) {

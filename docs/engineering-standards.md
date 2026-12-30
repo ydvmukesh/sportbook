@@ -88,7 +88,7 @@ Enforced by `npm run check:import-boundaries` ([`scripts/check-import-boundaries
 | `bet-slip/` | No `@/components/layout` |
 | `ui/` | No `@/components/dashboard` |
 | `lib/` | No `@/components` |
-| `dashboard/` | No `layout/` except bridge `betting-dashboard-with-rail.tsx` → `layout/shell/right-rail-provider` only |
+| `dashboard/` | No `layout/` except bridge `betting-dashboard-with-rail.tsx` → `layout/shell/betting-panel-provider` only |
 | `registration/`, `promo/` | No `layout/`, `bet-slip/`, or `dashboard/` |
 | `services/`, `repositories/` | No `@/components` |
 
@@ -215,7 +215,7 @@ Aligned with [React — components](https://react.dev/learn/your-first-component
 | UI component | `PascalCase` | `EventRow`, `SportbookShell` |
 | Context | `{Name}Provider` + `use{Name}` | `BetSlipProvider`, `useBetSlip` |
 | Design-system | `Sb{Name}` in `ui/` / `a11y/` | `SbButton`, `SbTooltip` |
-| Shell chrome (legacy exceptions) | `LeftSidebar*`, `RightRail*`, `Mobile*` | `LeftSidebarDeck`, `MobileBottomBar` |
+| Shell chrome (domain-based) | `NavSidebar*`, `SportsNav*`, `BettingPanel*`, `Mobile*` | `SportsNavDeck`, `BettingPanel`, `MobileBottomBar` |
 | Props | `{ComponentName}Props` | `RegistrationWidgetProps` |
 | Helpers | `camelCase`; prefer `lib/` if shared | `sbButtonLinkRel`, `collectSportsMenuRoots` |
 
@@ -234,8 +234,8 @@ Aligned with [React — components](https://react.dev/learn/your-first-component
 | **Event** | Main feed rows/types (`SportEvent`, `EventRow`, `eventId` on selections) |
 | **Bet slip** | User-facing copy, `bet-slip/` feature, `BetSlipPanel`, `data-region` on slip |
 | **Coupon** | Reference persistence mock: `localStorage` key `sportbook:coupon:v1`, `data-ui="coupon-save-load"` (do not rename without SP-13 + intake sync) |
-| **Sidebar** *(legacy symbol)* | Left column (`LeftSidebar*`, `SportsSidebar` inside `layout/sports-nav/` & `layout/shell/`) — kept as legacy exception; no renames now |
-| **Rail** *(legacy symbol)* | Right column (`RightRail*`, collapsed edge, bet-slip band inside `layout/betting-panel/` & `layout/shell/`) — kept as legacy exception; no renames now |
+| **Nav Sidebar** | Primary navigation column (`NavSidebarShell`, `SportsSidebar`, `ResultsSidebar`) |
+| **Betting Panel** | Auxiliary betting rail (`BettingPanel`, `BetSlipBand`, `StreamWidget`, `FavoriteBetWidget`) |
 
 **Owner decisions (2026-12-22):** Keep dual **Match/Event** vocabulary; keep **coupon** selectors for save/load; **SportsSidebar** name unchanged (siblings use `LeftSidebar*` prefix — see backlog in [`component-naming-01.md`](component-naming-01.md)).
 

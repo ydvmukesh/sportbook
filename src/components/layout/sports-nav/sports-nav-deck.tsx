@@ -4,7 +4,7 @@ import { IconAward, IconStar, IconThumbUp, IconTrophy } from "@tabler/icons-reac
 import Link from "next/link";
 import { useCallback, useState } from "react";
 import { FavoriteMatchesPanel } from "@/components/layout/sports-nav/favorite-matches-panel";
-import { LeftSidebarDeckSection } from "@/components/layout/sports-nav/left-sidebar-deck-section";
+import { SportsNavDeckSection } from "@/components/layout/sports-nav/sports-nav-deck-section";
 import { RecommendedPanel } from "@/components/layout/sports-nav/recommended-panel";
 import { DeckMatchCard } from "@/components/layout/sports-nav/deck-match-card";
 import { SbCarouselStepper } from "@/components/ui/sb-carousel-stepper";
@@ -38,7 +38,7 @@ const COMPETITION_FLAG: Record<string, string> = {
 };
 
 /** Consolidated left-sidebar accordion deck (Favorites, Recommended, Top competitions, Top Games). */
-export function LeftSidebarDeck({
+export function SportsNavDeck({
   locale,
   favoriteMatchesResource,
   recommendedResource,
@@ -65,7 +65,7 @@ export function LeftSidebarDeck({
       className="flex flex-col gap-0.25"
       data-region="left-sidebar-deck-stack"
     >
-      <LeftSidebarDeckSection
+      <SportsNavDeckSection
         locale={locale}
         region="left-sidebar-favorites"
         titleMessageKey="sidebar.normal.favoriteMatches"
@@ -75,9 +75,9 @@ export function LeftSidebarDeck({
           locale={locale}
           initialState={favoriteMatchesResource}
         />
-      </LeftSidebarDeckSection>
+      </SportsNavDeckSection>
 
-      <LeftSidebarDeckSection
+      <SportsNavDeckSection
         locale={locale}
         region="left-sidebar-recommended"
         titleMessageKey="sidebar.normal.recommended"
@@ -87,9 +87,9 @@ export function LeftSidebarDeck({
           locale={locale}
           initialState={recommendedResource}
         />
-      </LeftSidebarDeckSection>
+      </SportsNavDeckSection>
 
-      <LeftSidebarDeckSection
+      <SportsNavDeckSection
         locale={locale}
         region="left-sidebar-top-competitions"
         titleMessageKey="sidebar.normal.topCompetitions"
@@ -129,9 +129,9 @@ export function LeftSidebarDeck({
             </ul>
           </div>
         ) : null}
-      </LeftSidebarDeckSection>
+      </SportsNavDeckSection>
 
-      <LeftSidebarDeckSection
+      <SportsNavDeckSection
         locale={locale}
         region="left-sidebar-top-games"
         titleMessageKey="sidebar.normal.topGames"
@@ -163,7 +163,7 @@ export function LeftSidebarDeck({
             <DeckMatchCard locale={locale} match={slide} />
           </div>
         ) : null}
-      </LeftSidebarDeckSection>
+      </SportsNavDeckSection>
     </div>
   );
 }

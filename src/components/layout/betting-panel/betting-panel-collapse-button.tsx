@@ -2,7 +2,7 @@
 
 import { IconChevronsLeft, IconChevronsRight } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/ui/sb-tooltip";
-import { useRightRail } from "@/components/layout/shell/right-rail-provider";
+import { useBettingPanel } from "@/components/layout/shell/betting-panel-provider";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
@@ -12,18 +12,18 @@ type RightRailCollapseButtonProps = {
   collapsed: boolean;
 };
 
-/** Match left `LeftSidebarCollapseButton` — USER-CORRECTIONS collapse lock. */
+/** Match left `NavSidebarCollapseButton` — USER-CORRECTIONS collapse lock. */
 const toggleBase = cn(
   "flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border-0",
   "h-control min-h-control bg-primary-hover p-2 px-3 text-sm font-medium leading-base text-nav-toggle-text",
   "hover:bg-primary-emphasis hover:text-text-on-nav focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-nav",
 );
 
-export function RightRailCollapseButton({
+export function BettingPanelCollapseButton({
   locale,
   collapsed,
 }: RightRailCollapseButtonProps) {
-  const { toggleCollapsed, expand } = useRightRail();
+  const { toggleCollapsed, expand } = useBettingPanel();
 
   const collapseExpandLabel = t(locale, "shell.normal.collapseSidebarToggle");
 

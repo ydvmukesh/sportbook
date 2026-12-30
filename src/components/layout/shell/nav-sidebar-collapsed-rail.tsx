@@ -10,7 +10,7 @@ import {
 } from "@tabler/icons-react";
 import Link from "next/link";
 import { SbTooltip } from "@/components/ui/sb-tooltip";
-import { useLeftSidebar } from "@/components/layout/shell/left-sidebar-provider";
+import { useNavSidebar } from "@/components/layout/shell/nav-sidebar-provider";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import { cn } from "@/lib/cn";
@@ -31,12 +31,12 @@ const deckIconButtonClass = cn(
 );
 
 /** P8.21 — 32px collapsed left-sidebar icon rail (deck shortcuts + live + sports + statistics/results). */
-export function LeftSidebarCollapsedRail({
+export function NavSidebarCollapsedRail({
   locale,
   menu,
   liveMeta,
 }: LeftSidebarCollapsedRailProps) {
-  const { toggleCollapsed } = useLeftSidebar();
+  const { toggleCollapsed } = useNavSidebar();
   const { menuMode, setMenuMode, selectedSportId, setSelectedSportId } =
     useSportsNav();
 

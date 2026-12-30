@@ -1,19 +1,19 @@
 "use client";
 
-import { LeftSidebarCollapsedRail } from "@/components/layout/shell/left-sidebar-collapsed-rail";
-import { LeftSidebarDeck } from "@/components/layout/sports-nav/left-sidebar-deck";
-import { LeftSidebarLiveMenuHeader } from "@/components/layout/sports-nav/left-sidebar-live-menu-header";
-import { LeftSidebarShell } from "@/components/layout/shell/left-sidebar-shell";
+import { NavSidebarCollapsedRail } from "@/components/layout/shell/nav-sidebar-collapsed-rail";
+import { SportsNavDeck } from "@/components/layout/sports-nav/sports-nav-deck";
+import { LiveMenuHeader } from "@/components/layout/sports-nav/live-menu-header";
+import { NavSidebarShell } from "@/components/layout/shell/nav-sidebar-shell";
 import {
-  LeftSidebarCollapsedSkeleton,
-  LeftSidebarExpandedSkeleton,
-  LeftSidebarStatusCard,
-} from "@/components/layout/sports-nav/left-sidebar-skeleton";
-import { LeftSidebarSportsMenuHeader } from "@/components/layout/sports-nav/left-sidebar-sports-menu-header";
-import { LeftSidebarSportsMenuTabs } from "@/components/layout/sports-nav/left-sidebar-sports-menu-tabs";
+  SportsNavCollapsedSkeleton,
+  SportsNavExpandedSkeleton,
+  SportsNavStatusCard,
+} from "@/components/layout/sports-nav/sports-nav-skeleton";
+import { SportsMenuHeader } from "@/components/layout/sports-nav/sports-menu-header";
+import { SportsMenuTabs } from "@/components/layout/sports-nav/sports-menu-tabs";
 import { SportsMenuBottomActions } from "@/components/layout/sports-nav/sports-menu-bottom-actions";
-import { LeftSidebarSportsTree } from "@/components/layout/sports-nav/left-sidebar-sports-tree";
-import { useLeftSidebar } from "@/components/layout/shell/left-sidebar-provider";
+import { SportsTree } from "@/components/layout/sports-nav/sports-tree";
+import { useNavSidebar } from "@/components/layout/shell/nav-sidebar-provider";
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import { t } from "@/lib/i18n";
 import type { ResourceState } from "@/lib/ui-state";
@@ -53,7 +53,7 @@ export function SportsSidebar({
   errorMessage,
   onRetry,
 }: SportsSidebarProps) {
-  const { collapsed } = useLeftSidebar();
+  const { collapsed } = useNavSidebar();
   const { menuMode } = useSportsNav();
 
   const isMenuEmpty =
@@ -66,7 +66,7 @@ export function SportsSidebar({
 
   const collapsedRail =
     effectiveState === "loading" ? (
-      <LeftSidebarCollapsedSkeleton locale={locale} />
+      <SportsNavCollapsedSkeleton locale={locale} />
     ) : effectiveState === "empty" || effectiveState === "error" ? (
       <div
         data-ui="left-sidebar-collapsed-status"
@@ -82,7 +82,7 @@ export function SportsSidebar({
         {effectiveState === "error" ? "!" : "—"}
       </div>
     ) : (
-      <LeftSidebarCollapsedRail
+      <NavSidebarCollapsedRail
         locale={locale}
         menu={menu}
         liveMeta={liveMeta}
@@ -91,7 +91,7 @@ export function SportsSidebar({
 
   const deck =
     effectiveState === "loaded" ? (
-      <LeftSidebarDeck
+      <SportsNavDeck
         locale={locale}
         favoriteMatchesResource={favoriteMatchesResource}
         recommendedResource={recommendedResource}
@@ -102,9 +102,9 @@ export function SportsSidebar({
 
   const body =
     effectiveState === "loading" ? (
-      <LeftSidebarExpandedSkeleton locale={locale} />
+      <SportsNavExpandedSkeleton locale={locale} />
     ) : effectiveState === "empty" || effectiveState === "error" ? (
-      <LeftSidebarStatusCard
+      <SportsNavStatusCard
         locale={locale}
         variant={effectiveState}
         message={errorMessage}
@@ -112,33 +112,33 @@ export function SportsSidebar({
       />
     ) : (
       <>
-        <LeftSidebarSportsMenuTabs locale={locale} />
+        <SportsMenuTabs locale={locale} />
         <div
           className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-b-xl rounded-t-none bg-sidebar-surface shadow-[var(--shadow-surface-hairline)]"
           data-region="left-sidebar-sports-panel"
         >
           {menuMode === "live" ? (
-            <LeftSidebarLiveMenuHeader locale={locale} liveMeta={liveMeta} />
+            <LiveMenuHeader locale={locale} liveMeta={liveMeta} />
           ) : (
-            <LeftSidebarSportsMenuHeader
+            <SportsMenuHeader
               locale={locale}
               sportsEventsCount={liveMeta.sportsEventsCount}
             />
           )}
-          <LeftSidebarSportsTree locale={locale} menu={menu} />
+          <SportsTree locale={locale} menu={menu} />
           <SportsMenuBottomActions locale={locale} />
         </div>
       </>
     );
 
   return (
-    <LeftSidebarShell
+    <NavSidebarShell
       locale={locale}
       collapsed={collapsed}
       collapsedRail={collapsedRail}
       deck={deck}
     >
       {body}
-    </LeftSidebarShell>
+    </NavSidebarShell>
   );
 }

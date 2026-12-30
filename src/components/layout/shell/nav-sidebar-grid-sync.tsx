@@ -1,13 +1,13 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useLeftSidebar } from "@/components/layout/shell/left-sidebar-provider";
+import { useNavSidebar } from "@/components/layout/shell/nav-sidebar-provider";
 import { useResultsState } from "@/components/results/results-provider";
 import { useEffect } from "react";
 
 /** Mirrors collapse state on `.betting-layout-app` for P3.2 grid track width @ lg. */
-export function LeftSidebarGridSync() {
-  const { collapsed } = useLeftSidebar();
+export function NavSidebarGridSync() {
+  const { collapsed } = useNavSidebar();
   const { activeTab } = useResultsState();
   const pathname = usePathname() ?? "";
   const isResultsRoute = /^\/[a-z]{2}\/results(?:\/|$)/.test(pathname);
