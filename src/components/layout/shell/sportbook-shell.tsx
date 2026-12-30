@@ -19,11 +19,12 @@ import { MobileIconRail } from "@/components/layout/mobile/mobile-icon-rail";
 import { RightRailGridSync } from "./right-rail-grid-sync";
 import { RightRailProvider } from "./right-rail-provider";
 import { RightRail } from "@/components/layout/betting-panel/right-rail";
-import { LeftSidebarSlot } from "@/components/layout/sports-nav/left-sidebar-slot";
 
 type SportbookShellProps = {
   data: BettingShellData;
-  /** Route `page.tsx` output for `#main-content` (home, live, future routes). */
+  /** Parallel `@sidebar` slot output (SportsSidebar or ResultsSidebar). */
+  sidebar: ReactNode;
+  /** Route `page.tsx` output for `#main-content` (home, live, results). */
   mainContent: ReactNode;
   /** Loading / empty / error state for left & right sidebars. */
   sidebarState?: SidebarLoadState;
@@ -31,17 +32,13 @@ type SportbookShellProps = {
 
 export function SportbookShell({
   data,
+  sidebar,
   mainContent,
   sidebarState = "loaded",
 }: SportbookShellProps) {
   const {
     locale,
     sportsMenu,
-    sportsMenuLiveMeta,
-    favoriteMatchesResource,
-    recommendedResource,
-    topCompetitions,
-    topGames,
     rightRailFavoriteBets,
     rightRailMobileAppPromo,
     registrationReference,
@@ -72,16 +69,7 @@ export function SportbookShell({
                       <LeftSidebarGridSync />
                       <RightRailGridSync />
                       <MobileIconRail locale={locale} items={sportsMenu.railShortcuts} />
-                      <LeftSidebarSlot
-                        locale={locale}
-                        menu={sportsMenu}
-                        liveMeta={sportsMenuLiveMeta}
-                        favoriteMatchesResource={favoriteMatchesResource}
-                        recommendedResource={recommendedResource}
-                        topCompetitions={topCompetitions}
-                        topGames={topGames}
-                        state={sidebarState}
-                      />
+                      {sidebar}
                       <main
                         id="main-content"
                         data-layout-column="main"

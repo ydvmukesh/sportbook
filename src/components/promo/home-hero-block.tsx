@@ -1,7 +1,7 @@
 import type { HomeHeroFeed, Locale } from "@/types/sportbook";
 import { GameCardsStrip } from "./game-cards-strip";
 import { HeroCarousel } from "./hero-carousel";
-import { HomeHeroSkeleton } from "@/components/dashboard/home-skeletons";
+import { HomeHeroSkeleton } from "./home-hero-skeleton";
 
 type HomeHeroBlockProps = {
   locale: Locale;

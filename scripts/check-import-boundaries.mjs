@@ -24,12 +24,28 @@ const forbiddenFeatureImport = (content, segments) =>
     new RegExp(`@/components/${seg}/`).test(content),
   );
 
+const isClientComponent = (content) =>
+  /^["']use client["'];?/m.test(content.slice(0, 300));
+
+const isSectionsServerComponent = (filePath, content) =>
+  filePath.includes(`${path.sep}components${path.sep}sections${path.sep}`) &&
+  !isClientComponent(content);
+
 const rules = [
   {
     id: "client-no-data-layer",
     files: walk(path.join(src, "components")),
-    test: (content) => /@\/(services|repositories|data)\//.test(content),
-    message: "Client UI must not import services, repositories, or data JSON",
+    test: (content, filePath) => {
+      if (isClientComponent(content)) {
+        return /@\/(services|repositories|data)\//.test(content);
+      }
+      if (isSectionsServerComponent(filePath, content)) {
+        return /@\/(repositories|data)\//.test(content);
+      }
+      return /@\/(services|repositories|data)\//.test(content);
+    },
+    message:
+      "Client UI must not import services, repositories, or data JSON (Server Components in components/sections/ may call services/)",
   },
   {
     id: "services-no-components",
@@ -115,7 +131,7 @@ if (statSync(bridgePath).isFile()) {
 for (const rule of rules) {
   for (const file of rule.files) {
     const content = readFileSync(file, "utf8");
-    if (rule.test(content)) {
+    if (rule.test(content, file)) {
       violations.push(`${rule.id}: ${path.relative(root, file)} — ${rule.message}`);
     }
   }

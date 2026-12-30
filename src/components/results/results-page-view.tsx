@@ -2,22 +2,23 @@
 
 import { useMemo, useTransition } from "react";
 import { NoBetsState } from "@/components/dashboard/no-bets-state";
-import {
-  ALL_RESULTS_SPORTS,
-  useResultsState,
-} from "@/components/results/results-provider";
+import { useResultsState } from "@/components/results/results-provider";
 import { ResultsFeedSkeleton } from "@/components/results/results-skeleton";
-import { ResultsSportGroup } from "@/components/results/results-sport-group";
+import {
+  ResultsSportGroup,
+} from "@/components/results/results-sport-group";
+import type { ResultSportGroupItem } from "@/types/results";
 import { ResultsToolbar } from "@/components/results/results-toolbar";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
 
 type ResultsPageViewProps = {
   locale: Locale;
+  sports: ResultSportGroupItem[];
 };
 
 /** Main `/en/results` view synced with `ResultsSidebar` via `ResultsProvider`. */
-export function ResultsPageView({ locale }: ResultsPageViewProps) {
+export function ResultsPageView({ locale, sports }: ResultsPageViewProps) {
   const [isPending, startTransition] = useTransition();
   const {
     selectedSportIds,
@@ -50,9 +51,14 @@ export function ResultsPageView({ locale }: ResultsPageViewProps) {
     refreshResults,
   } = useResultsState();
 
+  const allChampIds = useMemo(
+    () => sports.flatMap((s) => s.championships.map((c) => c.id)),
+    [sports],
+  );
+
   const filteredSports = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return ALL_RESULTS_SPORTS.filter(
+    return sports.filter(
       (sport) =>
         selectedSportIds.length === 0 || selectedSportIds.includes(sport.id),
     )
@@ -103,6 +109,7 @@ export function ResultsPageView({ locale }: ResultsPageViewProps) {
       })
       .filter((sport) => sport.championships.length > 0);
   }, [
+    sports,
     selectedSportIds,
     selectedChampIds,
     activeTab,
@@ -160,7 +167,7 @@ export function ResultsPageView({ locale }: ResultsPageViewProps) {
         detailedScore={detailedScore}
         onToggleDetailedScore={toggleDetailedScore}
         showSportsOnly={showSportsOnly}
-        onToggleSportsOnly={toggleSportsOnly}
+        onToggleSportsOnly={() => toggleSportsOnly(allChampIds)}
         onlyWithVideo={onlyWithVideo}
         onToggleOnlyWithVideo={toggleOnlyWithVideo}
         showMarkedOnly={showMarkedOnly}

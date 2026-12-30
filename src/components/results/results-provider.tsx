@@ -8,14 +8,10 @@ import {
   type ReactNode,
 } from "react";
 import type { ResultsModeTab } from "@/components/results/results-toolbar";
-import type { ResultSportGroupItem } from "@/components/results/results-sport-group";
-import resultsData from "@/data/en/results.json";
-
-export const ALL_RESULTS_SPORTS = resultsData.sports as ResultSportGroupItem[];
 
 type ResultsContextValue = {
   selectedSportIds: string[];
-  toggleSportSelected: (sportId: string) => void;
+  toggleSportSelected: (sportId: string, champIdsToClear?: string[]) => void;
   selectedChampIds: string[];
   toggleChampSelected: (champId: string, sportId: string) => void;
   sportSearchQuery: string;
@@ -31,7 +27,7 @@ type ResultsContextValue = {
   detailedScore: boolean;
   toggleDetailedScore: () => void;
   showSportsOnly: boolean;
-  toggleSportsOnly: () => void;
+  toggleSportsOnly: (allChampIds?: string[]) => void;
   onlyWithVideo: boolean;
   toggleOnlyWithVideo: () => void;
   showMarkedOnly: boolean;
@@ -61,7 +57,7 @@ export function ResultsProvider({ children }: { children: ReactNode }) {
   const [sportSearchQuery, setSportSearchQuery] = useState("");
   const [activeTab, setActiveTab] = useState<ResultsModeTab>("sports");
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedDate, setSelectedDate] = useState(resultsData.defaultDate);
+  const [selectedDate, setSelectedDate] = useState("2026-12-30");
   const [showTeamLogos, setShowTeamLogos] = useState(true);
   const [detailedScore, setDetailedScore] = useState(false);
   const [showSportsOnly, setShowSportsOnly] = useState(true);
@@ -77,19 +73,14 @@ export function ResultsProvider({ children }: { children: ReactNode }) {
   const value = useMemo<ResultsContextValue>(
     () => ({
       selectedSportIds,
-      toggleSportSelected: (sportId) =>
+      toggleSportSelected: (sportId, champIdsToClear = []) =>
         setSelectedSportIds((prev) => {
           const removing = prev.includes(sportId);
-          if (removing) {
-            const sport = ALL_RESULTS_SPORTS.find((s) => s.id === sportId);
-            const sportChampIds = new Set(
-              sport?.championships.map((c) => c.id) ?? [],
+          if (removing && champIdsToClear.length > 0) {
+            const sportChampIds = new Set(champIdsToClear);
+            setSelectedChampIds((cPrev) =>
+              cPrev.filter((id) => !sportChampIds.has(id)),
             );
-            if (sportChampIds.size > 0) {
-              setSelectedChampIds((cPrev) =>
-                cPrev.filter((id) => !sportChampIds.has(id)),
-              );
-            }
           }
           return removing
             ? prev.filter((id) => id !== sportId)
@@ -124,15 +115,13 @@ export function ResultsProvider({ children }: { children: ReactNode }) {
       detailedScore,
       toggleDetailedScore: () => setDetailedScore((v) => !v),
       showSportsOnly,
-      toggleSportsOnly: () => {
+      toggleSportsOnly: (allChampIds = []) => {
         setShowSportsOnly((prev) => {
           const next = !prev;
           if (!next) {
             const expanded: Record<string, boolean> = {};
-            for (const s of ALL_RESULTS_SPORTS) {
-              for (const c of s.championships) {
-                expanded[c.id] = true;
-              }
+            for (const id of allChampIds) {
+              expanded[id] = true;
             }
             setExpandedChamps(expanded);
           } else {

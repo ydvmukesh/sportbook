@@ -6,9 +6,11 @@ import { getBettingShellData } from "@/services/home-page.service";
 
 export default async function LocalizedBettingLayout({
   children,
+  sidebar,
   params,
 }: {
   children: ReactNode;
+  sidebar: ReactNode;
   params: Promise<{ locale: string }>;
 }) {
   const { locale: rawLocale } = await params;
@@ -18,6 +20,7 @@ export default async function LocalizedBettingLayout({
   return (
     <SportbookShell
       data={data}
+      sidebar={sidebar}
       mainContent={
         <EventMarketsDataProvider
           data={data.eventMarkets}

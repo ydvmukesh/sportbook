@@ -30,8 +30,9 @@ import { IceHockeyLiveStatsPanel } from "@/components/dashboard/ice-hockey-live-
 import { IceHockeyScoreboardBody } from "@/components/dashboard/ice-hockey-scoreboard-body";
 import { InlineStreamPlayer } from "@/components/dashboard/inline-stream-player";
 import { LiveMatchDetailSkeleton } from "@/components/dashboard/live-match-detail-skeleton";
-import { useRightRail } from "@/components/layout/shell/right-rail-provider";
+import { useStreamActions } from "@/components/dashboard/stream-action-context";
 import { MatchLineupsDropdown } from "@/components/dashboard/match-lineups-dropdown";
+import type { LineupSection } from "@/types/lineups";
 import { MatchStadiumDropdown } from "@/components/dashboard/match-stadium-dropdown";
 import { MatchStandingsDropdown } from "@/components/dashboard/match-standings-dropdown";
 import { PrematchScoreboardBody } from "@/components/dashboard/prematch-scoreboard-body";
@@ -78,6 +79,7 @@ type LiveMatchDetailViewProps = {
   match?: SportMenuMatchNode;
   event?: SportEvent;
   championship?: Championship;
+  lineups?: LineupSection[];
   isLoading?: boolean;
   isNotFound?: boolean;
 };
@@ -89,6 +91,7 @@ export function LiveMatchDetailView({
   match,
   event,
   championship,
+  lineups,
   isLoading = false,
   isNotFound = false,
 }: LiveMatchDetailViewProps) {
@@ -99,7 +102,7 @@ export function LiveMatchDetailView({
   const [showFinishedStats, setShowFinishedStats] = useState(
     demoState === "finished-collecting" || demoState === "finished-stats",
   );
-  const { activeStreams, openStream, closeStream } = useRightRail();
+  const { activeStreams, openStream, closeStream } = useStreamActions();
   const [statsMenuOpen, setStatsMenuOpen] = useState(false);
   const [stadiumOpen, setStadiumOpen] = useState(false);
   const [lineupsOpen, setLineupsOpen] = useState(false);
@@ -653,6 +656,7 @@ export function LiveMatchDetailView({
                 <div className="relative z-[2] flex items-center justify-between border-t border-white/10 pt-1.5">
                   <MatchLineupsDropdown
                     locale={locale}
+                    sections={lineups ?? []}
                     homeName={homeName}
                     awayName={awayName}
                     homeFlagSrc={resolvedHomeFlagSrc}

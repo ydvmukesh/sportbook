@@ -12,10 +12,8 @@ import {
 import { LeftSidebarCollapsedRail } from "@/components/layout/shell/left-sidebar-collapsed-rail";
 import { useLeftSidebar } from "@/components/layout/shell/left-sidebar-provider";
 import { LeftSidebarShell } from "@/components/layout/shell/left-sidebar-shell";
-import {
-  ALL_RESULTS_SPORTS,
-  useResultsState,
-} from "@/components/results/results-provider";
+import { useResultsState } from "@/components/results/results-provider";
+import type { ResultSportGroupItem } from "@/types/results";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
@@ -25,10 +23,16 @@ type ResultsSidebarProps = {
   locale: Locale;
   menu: SportsMenuFeed;
   liveMeta: SportsMenuLiveMeta;
+  sports: ResultSportGroupItem[];
 };
 
 /** Dedicated left sidebar for `/[locale]/results` matching `w-sidebar` (254px) and `SportsSidebar` shell geometry. */
-export function ResultsSidebar({ locale, menu, liveMeta }: ResultsSidebarProps) {
+export function ResultsSidebar({
+  locale,
+  menu,
+  liveMeta,
+  sports,
+}: ResultsSidebarProps) {
   const { collapsed } = useLeftSidebar();
   const {
     activeTab,
@@ -45,9 +49,9 @@ export function ResultsSidebar({ locale, menu, liveMeta }: ResultsSidebarProps) 
 
   const visibleSports = useMemo(() => {
     const q = sportSearchQuery.trim().toLowerCase();
-    if (!q) return ALL_RESULTS_SPORTS;
-    return ALL_RESULTS_SPORTS.filter((s) => s.name.toLowerCase().includes(q));
-  }, [sportSearchQuery]);
+    if (!q) return sports;
+    return sports.filter((s) => s.name.toLowerCase().includes(q));
+  }, [sportSearchQuery, sports]);
 
   if (activeTab === "zone") {
     return null;
@@ -125,7 +129,12 @@ export function ResultsSidebar({ locale, menu, liveMeta }: ResultsSidebarProps) 
                   <button
                     type="button"
                     aria-pressed={isSelected}
-                    onClick={() => toggleSportSelected(sport.id)}
+                    onClick={() =>
+                      toggleSportSelected(
+                        sport.id,
+                        sport.championships.map((c) => c.id),
+                      )
+                    }
                     className={cn(
                       "flex min-w-0 flex-1 cursor-pointer items-center gap-2 border-0 bg-transparent px-2.5 py-1.5 text-left text-md font-normal text-inherit transition-colors",
                       isSelected

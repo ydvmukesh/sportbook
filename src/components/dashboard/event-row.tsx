@@ -14,7 +14,7 @@ import {
   IconUsers,
 } from "@tabler/icons-react";
 import { SbTooltip } from "@/components/ui/sb-tooltip";
-import { useRightRail } from "@/components/layout/shell/right-rail-provider";
+import { useStreamActions } from "@/components/dashboard/stream-action-context";
 import { cn } from "@/lib/cn";
 import {
   feedDoubleChanceGroupClassName,
@@ -87,7 +87,7 @@ export function EventRow({
   const [showSubGames, setShowSubGames] = useState(false);
   const [showAllMarkets, setShowAllMarkets] = useState(false);
   const [openSubGameId, setOpenSubGameId] = useState<string | null>(null);
-  const { activeStreams, openStream, closeStream } = useRightRail();
+  const { activeStreams, openStream, closeStream } = useStreamActions();
   const isStreamActive = activeStreams.some((s) => s.id === event.id);
   const eventSlug = event.slug ?? event.id;
   const eventHref = champHref

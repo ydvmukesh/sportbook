@@ -112,6 +112,22 @@ export const getBettingShellData = cache(
     loadBettingShellData(locale),
 );
 
+export const getHomeHeroFeed = cache(async (locale: Locale = DEFAULT_LOCALE) =>
+  homeHeroRepository.getHomeHero(locale),
+);
+
+export const getDashboardFeed = cache(async (locale: Locale = DEFAULT_LOCALE) =>
+  dashboardRepository.getDashboardFeed(locale),
+);
+
+export const getExpressDayFeed = cache(async (locale: Locale = DEFAULT_LOCALE) =>
+  expressDayRepository.getExpressDay(locale),
+);
+
+export const getSportsMenuFeed = cache(async (locale: Locale = DEFAULT_LOCALE) =>
+  sportsMenuRepository.getSportsMenu(locale),
+);
+
 export const getHomePageData = cache(
   async (locale: Locale = DEFAULT_LOCALE): Promise<HomePageData> => {
     const [shell, dashboard, expressDay, homeHero] = await Promise.all([

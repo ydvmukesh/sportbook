@@ -12,34 +12,14 @@ import { SbTooltip } from "@/components/ui/sb-tooltip";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { TeamFlagIcon } from "@/components/ui/team-flag-icon";
 import { ToolbarDropdown } from "@/components/ui/toolbar-dropdown";
-import lineupsData from "@/data/en/scoreboard-lineups.json";
+import type { LineupPlayerEvent, LineupSection } from "@/types/lineups";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Locale } from "@/types/sportbook";
 
-type LineupPlayerEvent =
-  | { type: "sub"; title?: string }
-  | { type: "goal"; count: number };
-
-type LineupRow = {
-  homeNumber: string;
-  homeName: string;
-  homeEvent?: LineupPlayerEvent;
-  awayName: string;
-  awayNumber: string;
-  awayEvent?: LineupPlayerEvent;
-};
-
-type LineupSection = {
-  id: string;
-  title: string;
-  rows: LineupRow[];
-};
-
-const LINEUP_SECTIONS = lineupsData.sections as LineupSection[];
-
 type MatchLineupsDropdownProps = {
   locale: Locale;
+  sections: LineupSection[];
   homeName: string;
   awayName?: string;
   homeFlagSrc?: string;
@@ -81,6 +61,7 @@ function PlayerEventBadge({
 
 export function MatchLineupsDropdown({
   locale,
+  sections,
   homeName,
   awayName,
   homeFlagSrc,
@@ -159,7 +140,7 @@ export function MatchLineupsDropdown({
           </div>
 
           <div className="flex flex-col">
-            {LINEUP_SECTIONS.map((section) => (
+            {sections.map((section) => (
               <table key={section.id} className="w-full table-fixed border-collapse text-left">
                 <thead>
                   <tr>

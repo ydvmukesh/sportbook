@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { DashboardStreamBridge } from "@/components/dashboard/betting-dashboard-with-rail";
 import { LiveMatchDetailSkeleton } from "@/components/dashboard/live-match-detail-skeleton";
 import { LiveMatchDetailView } from "@/components/dashboard/live-match-detail-view";
 import {
@@ -19,8 +20,8 @@ import { SectionErrorBoundary } from "@/components/ui/section-error-boundary";
 import { resolveLiveRoutePage } from "@/lib/live-route-page";
 import { isSupportedLocale } from "@/lib/locale";
 import { findSportMenuMatchById } from "@/lib/sports-menu-tree";
-import { dashboardRepository } from "@/repositories/dashboard.repository";
-import { getBettingShellData } from "@/services/home-page.service";
+import { getBettingShellData, getDashboardFeed } from "@/services/home-page.service";
+import { getMatchLineups } from "@/services/scoreboard-lineups.service";
 
 export default async function LiveCatchAllPage({
   params,
@@ -60,15 +61,19 @@ export default async function LiveCatchAllPage({
     const shell = await getBettingShellData(locale);
     const match = findSportMenuMatchById(shell.sportsMenu, resolution.matchId);
     if (match) {
+      const lineups = await getMatchLineups(shell.locale, resolution.matchId);
       return (
         <>
           <SectionErrorBoundary locale={shell.locale}>
             <Suspense fallback={<LiveMatchDetailSkeleton locale={shell.locale} />}>
-              <LiveMatchDetailView
-                locale={shell.locale}
-                matchId={resolution.matchId}
-                match={match}
-              />
+              <DashboardStreamBridge>
+                <LiveMatchDetailView
+                  locale={shell.locale}
+                  matchId={resolution.matchId}
+                  match={match}
+                  lineups={lineups}
+                />
+              </DashboardStreamBridge>
             </Suspense>
           </SectionErrorBoundary>
 
@@ -106,9 +111,10 @@ export default async function LiveCatchAllPage({
       eventSegment,
     ].filter((k): k is string => Boolean(k));
 
-    const [feed, shell] = await Promise.all([
-      dashboardRepository.getDashboardFeed(locale),
+    const [feed, shell, lineups] = await Promise.all([
+      getDashboardFeed(locale),
       getBettingShellData(locale),
+      getMatchLineups(locale, eventSegment),
     ]);
 
     let matchedChamp = undefined;
@@ -134,14 +140,17 @@ export default async function LiveCatchAllPage({
       <>
         <SectionErrorBoundary locale={locale}>
           <Suspense fallback={<LiveMatchDetailSkeleton locale={locale} />}>
-            <LiveMatchDetailView
-              locale={locale}
-              matchId={eventSegment}
-              match={menuMatch}
-              event={matchedEvent}
-              championship={matchedChamp}
-              isNotFound={isNotFound}
-            />
+            <DashboardStreamBridge>
+              <LiveMatchDetailView
+                locale={locale}
+                matchId={eventSegment}
+                match={menuMatch}
+                event={matchedEvent}
+                championship={matchedChamp}
+                lineups={lineups}
+                isNotFound={isNotFound}
+              />
+            </DashboardStreamBridge>
           </Suspense>
         </SectionErrorBoundary>
 
