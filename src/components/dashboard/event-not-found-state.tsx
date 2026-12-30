@@ -15,7 +15,7 @@ export function EventNotFoundState({ locale }: EventNotFoundStateProps) {
       data-ui="event-not-found-state"
       className="flex flex-col items-center rounded-b-lg bg-white px-4 pb-10 text-center"
     >
-      <div className="relative h-36 w-full max-w-[640px]">
+      <div className="relative h-36 w-full max-w-[40rem]">
         <Image
           src="/assets/event-not-found.svg"
           alt=""
@@ -30,7 +30,7 @@ export function EventNotFoundState({ locale }: EventNotFoundStateProps) {
         {t(locale, "match.normal.nothingFound")}
       </h2>
 
-      <p className="mt-1.5 max-w-[440px] text-md leading-snug text-nav-mid">
+      <p className="mt-1.5 max-w-[27.5rem] text-md leading-snug text-nav-mid">
         {t(locale, "match.normal.nothingFoundDesc")}
       </p>
 

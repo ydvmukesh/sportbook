@@ -21,7 +21,7 @@ export function StatisticShell({
         aria-hidden="true"
         className="fixed inset-0 -z-10 transform-gpu bg-page"
       />
-      <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-2 p-2 lg:flex-row lg:items-start">
+      <div className="mx-auto flex w-full  flex-col gap-2 p-2 lg:flex-row lg:items-start">
         <StatisticSidebar
           locale={locale}
           topCompetitions={feed.topCompetitions}

@@ -14,6 +14,7 @@ import { useBetSlip } from "@/components/bet-slip/bet-slip-provider";
 import { CompactMatchCard } from "@/components/ui/compact-match-card";
 import { LiveMatchCardsStripSkeleton } from "@/components/dashboard/live-home-skeleton";
 import { SwiperEdgeFades, useSwiperEdgeFade } from "@/components/ui/swiper-edge-fades";
+import { useRemPx } from "@/hooks/use-rem-px";
 import { cn } from "@/lib/cn";
 import { formatDisplayOdds } from "@/lib/format-display-odds";
 import { t } from "@/lib/i18n";
@@ -65,6 +66,7 @@ export function LiveMatchCardsStrip({
   const { addSelection, selections } = useBetSlip();
   const [starredIds, setStarredIds] = useState<string[]>([]);
   const { edgeState, isScrolling, swiperEdgeProps } = useSwiperEdgeFade();
+  const spaceBetweenPx = useRemPx(0.5, 8);
 
   if (isLoading) {
     return <LiveMatchCardsStripSkeleton locale={locale} />;
@@ -86,7 +88,7 @@ export function LiveMatchCardsStrip({
         <Swiper
           modules={[FreeMode, Mousewheel, Scrollbar, A11y]}
           slidesPerView="auto"
-          spaceBetween={8}
+          spaceBetween={spaceBetweenPx}
           freeMode={{ enabled: true, sticky: false }}
           mousewheel={{ forceToAxis: true }}
           grabCursor

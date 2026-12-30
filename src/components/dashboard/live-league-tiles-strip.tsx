@@ -13,6 +13,7 @@ import { LiveLeagueTilesStripSkeleton } from "@/components/dashboard/live-home-s
 import { useSportsNav } from "@/components/sports/sports-nav-provider";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
 import { SwiperEdgeFades, useSwiperEdgeFade } from "@/components/ui/swiper-edge-fades";
+import { useRemPx } from "@/hooks/use-rem-px";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import type { Championship, Locale } from "@/types/sportbook";
@@ -43,6 +44,7 @@ export function LiveLeagueTilesStrip({
 }: LiveLeagueTilesStripProps) {
   const { selectedSportId, setSelectedSportId } = useSportsNav();
   const { edgeState, isScrolling, swiperEdgeProps } = useSwiperEdgeFade();
+  const spaceBetweenPx = useRemPx(0.375, 6);
 
   if (isLoading) {
     return <LiveLeagueTilesStripSkeleton locale={locale} />;
@@ -59,7 +61,7 @@ export function LiveLeagueTilesStrip({
         <Swiper
           modules={[FreeMode, Mousewheel, Scrollbar, A11y]}
           slidesPerView="auto"
-          spaceBetween={6}
+          spaceBetween={spaceBetweenPx}
           freeMode={{ enabled: true, sticky: false }}
           mousewheel={{ forceToAxis: true }}
           grabCursor

@@ -79,7 +79,7 @@ export function StatisticPageSkeleton({ locale }: StatisticSkeletonProps) {
       aria-label={t(locale, "common.normal.loading")}
       className="min-h-screen bg-page p-2 lg:h-dvh lg:min-h-0 lg:overflow-y-auto lg:[scrollbar-gutter:stable]"
     >
-      <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-2 lg:flex-row lg:items-start">
+      <div className="mx-auto flex w-full max-w-[120rem] flex-col gap-2 lg:flex-row lg:items-start">
         {/* Left sidebar 254px */}
         <aside className="flex w-full shrink-0 flex-col gap-2 lg:w-sidebar">
           {Array.from({ length: 3 }).map((_, cardIdx) => (

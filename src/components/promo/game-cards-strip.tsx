@@ -5,6 +5,7 @@ import "swiper/css/free-mode";
 import "swiper/css/scrollbar";
 import Image from "next/image";
 import { useState } from "react";
+import { useRemPx } from "@/hooks/use-rem-px";
 import type { Swiper as SwiperInstance } from "swiper";
 import { A11y, FreeMode, Mousewheel, Scrollbar } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -34,6 +35,7 @@ type GameCardsStripProps = {
 export function GameCardsStrip({ locale, games }: GameCardsStripProps) {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [edgeState, setEdgeState] = useState({ atStart: true, atEnd: false });
+  const spaceBetweenPx = useRemPx(0.5, 8);
 
   if (games.length === 0) return null;
 
@@ -54,7 +56,7 @@ export function GameCardsStrip({ locale, games }: GameCardsStripProps) {
         <Swiper
           modules={[FreeMode, Mousewheel, Scrollbar, A11y]}
           slidesPerView="auto"
-          spaceBetween={8}
+          spaceBetween={spaceBetweenPx}
           freeMode={{ enabled: true, sticky: false }}
           mousewheel={{ forceToAxis: true }}
           grabCursor
