@@ -56,7 +56,7 @@ export function StatisticSportsStrip({
   };
 
   return (
-    <section className="overflow-hidden rounded-t-sm border border-b-0 border-border-list bg-surface-main">
+    <section className="overflow-hidden bg-surface-main">
       <header className="bg-primary-hover px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-text-on-nav">
         {t(locale, "statistic.normal.sports")}
       </header>

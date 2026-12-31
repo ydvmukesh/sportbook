@@ -11,7 +11,7 @@ export function StatisticSportsStripSkeleton({ locale }: StatisticSkeletonProps)
       role="status"
       aria-busy="true"
       aria-label={t(locale, "common.normal.loading")}
-      className="overflow-hidden rounded-t-sm border border-b-0 border-border-list bg-surface-main"
+      className="overflow-hidden bg-surface-main"
     >
       <div className="h-9 bg-primary-hover px-3 py-2">
         <div className="h-4 w-20 animate-pulse rounded bg-surface-main/25" />
@@ -34,12 +34,12 @@ export function StatisticSidebarSkeleton({ locale }: StatisticSkeletonProps) {
       role="status"
       aria-busy="true"
       aria-label={t(locale, "common.normal.loading")}
-      className="flex w-full shrink-0 flex-col gap-2 lg:w-sidebar"
+      className="flex w-full shrink-0 flex-col gap-2 lg:fixed lg:left-[var(--layout-page-gutter-desktop)] lg:top-[var(--sticky-sidebar-top)] lg:z-30 lg:max-h-[var(--sidebar-max-height)] lg:w-statistic-sidebar"
     >
       {Array.from({ length: 3 }).map((_, cardIdx) => (
         <div
           key={cardIdx}
-          className="overflow-hidden rounded-sm border border-border-list bg-surface-main"
+          className="overflow-hidden bg-surface-main"
         >
           <div className="h-9 bg-primary-hover px-3 py-2">
             <div className="h-4 w-32 animate-pulse rounded bg-surface-main/25" />
@@ -68,7 +68,7 @@ export function StatisticContentSkeleton({ locale }: StatisticSkeletonProps) {
       className="flex flex-col gap-2"
     >
       {/* SPORTS horizontal strip card */}
-      <div className="overflow-hidden rounded-sm border border-border-list bg-surface-main">
+      <div className="overflow-hidden bg-surface-main">
         <div className="h-9 bg-primary-hover px-3 py-2">
           <div className="h-4 w-20 animate-pulse rounded bg-surface-main/25" />
         </div>
@@ -130,14 +130,20 @@ export function StatisticPageSkeleton({ locale }: StatisticSkeletonProps) {
       role="status"
       aria-busy="true"
       aria-label={t(locale, "common.normal.loading")}
-      className="min-h-screen bg-page p-2 lg:h-dvh lg:min-h-0 lg:overflow-y-auto lg:[scrollbar-gutter:stable]"
+      className="relative min-h-screen bg-statistic-page lg:h-dvh lg:min-h-0 lg:overflow-hidden"
     >
-      <div className="mx-auto flex w-full max-w-[120rem] flex-col gap-2 lg:flex-row lg:items-start">
+      <div className="mx-auto flex w-full flex-col gap-2 p-2 lg:block lg:p-0">
         <StatisticSidebarSkeleton locale={locale} />
 
         {/* Main column */}
-        <main className="min-w-0 flex-1">
-          <StatisticContentSkeleton locale={locale} />
+        <main className="min-w-0 flex-1 lg:fixed lg:inset-y-0 lg:left-[var(--layout-page-gutter-desktop)] lg:right-0 lg:overflow-y-auto lg:[scrollbar-gutter:stable]">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none hidden lg:sticky lg:top-0 lg:z-30 lg:block lg:h-2 lg:w-full lg:bg-statistic-page"
+          />
+          <div className="lg:ml-[calc(var(--layout-statistic-sidebar-width)+var(--layout-statistic-column-gap))] lg:pb-2 lg:pr-2">
+            <StatisticContentSkeleton locale={locale} />
+          </div>
         </main>
       </div>
     </div>

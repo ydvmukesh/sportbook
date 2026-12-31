@@ -29,6 +29,11 @@
   --color-sidebar-subrow-active: var(--color-sidebar-subrow-active);
   --color-sidebar-menu-section-band: var(--color-sidebar-menu-section-band);
   --color-sidebar-menu-section-label: var(--color-sidebar-menu-section-label);
+  --color-statistic-header-bg: var(--color-statistic-header-bg);
+  --color-statistic-header-accent: var(--color-statistic-header-accent);
+  --color-statistic-row-hover: var(--color-statistic-row-hover);
+  --color-statistic-input-focus-bg: var(--color-statistic-input-focus-bg);
+  --color-statistic-counter-bg: var(--color-statistic-counter-bg);
   --color-sidebar-sport-sublink-text: var(--color-sidebar-sport-sublink-text);
   --color-sidebar-sport-sublink-bg: var(--color-sidebar-sport-sublink-bg);
   --color-sidebar-sport-sublink-bg-hover: var(--color-sidebar-sport-sublink-bg-hover);
@@ -88,8 +93,10 @@
   --color-champ-head: var(--color-champ-head);
   --color-odds-value: var(--color-odds-value);
   --color-page: var(--color-page-bg);
+  --color-statistic-page: var(--color-statistic-page-bg);
   --color-gutter: var(--color-gutter);
   --width-sidebar: var(--layout-sidebar-width);
+  --width-statistic-sidebar: var(--layout-statistic-sidebar-width);
   --width-betting-panel: var(--layout-betting-panel-width);
   --width-mobile-icon-rail: var(--layout-mobile-icon-rail-width);
   --width-collapsed-rail: var(--layout-collapsed-rail-width);
@@ -113,9 +120,9 @@
   --text-md: var(--font-size-md);
   --text-base: var(--font-size-base);
   --text-clear-modal-title: var(--font-size-clear-modal-title);
-  --font-weight-regular: var(--font-weight-regular);
-  --font-weight-medium: var(--font-weight-medium);
-  --font-weight-semibold: var(--font-weight-semibold);
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
   --font-weight-bold: 700;
   --leading-base: var(--line-height-base);
   --leading-tooltip: var(--line-height-tooltip);
@@ -145,6 +152,16 @@
   border-radius: var(--border-radius-tooltip);
   box-shadow: var(--shadow-tooltip);
   text-align: center;
+}
+
+[data-ui="sb-tooltip-content"][data-variant="statistic"] {
+  background-color: var(--color-surface-main);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.225rem;
+}
+
+[data-ui="sb-tooltip-content"][data-variant="statistic"] [data-ui="sb-tooltip-arrow"] {
+  background-color: var(--color-surface-main);
 }
 
 /* Radix PopperArrow wrapper (positions diamond; do not override left) */

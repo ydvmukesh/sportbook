@@ -6,9 +6,11 @@ import { usePathname } from "next/navigation";
 import {
   IconChevronDown,
   IconChevronUp,
-  IconListNumbers,
+  IconPodium,
   IconSearch,
 } from "@tabler/icons-react";
+import { SbScrollArea } from "@/components/ui/sb-scroll-area";
+import { SbTooltip } from "@/components/ui/sb-tooltip";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import {
@@ -30,6 +32,9 @@ interface StatisticSidebarProps {
   rankings: StatisticRankingLink[];
   countries: StatisticCountryNode[];
 }
+
+const sectionHeaderClass =
+  "bg-statistic-header-bg bg-[linear-gradient(to_right,var(--color-statistic-header-accent)_3px,var(--color-statistic-header-bg)_3px)] bg-origin-padding px-4 py-2.5 min-h-9 text-sm font-bold uppercase tracking-wide text-text-on-nav";
 
 export function StatisticSidebar({
   locale,
@@ -72,166 +77,172 @@ export function StatisticSidebar({
   };
 
   return (
-    <aside className="flex w-full shrink-0 flex-col gap-2 lg:w-sidebar">
-      {/* TOP COMPETITIONS */}
-      <section className="overflow-hidden rounded-sm border border-border-list bg-surface-main">
-        <header className="bg-primary-hover px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-text-on-nav">
-          {t(locale, "statistic.normal.topCompetitions")}
-        </header>
-        <ul className="m-0 list-none divide-y divide-border-list p-0">
-          {topCompetitions.map((item) => {
-            const active = activeTournamentId === item.id;
-            return (
-              <li key={item.id}>
-                <Link
-                  href={buildStatisticTournamentPath(
-                    locale,
-                    item.sportSlug,
-                    item.id,
-                  )}
-                  className={cn(
-                    "flex min-h-8 items-center gap-2 px-3 py-1.5 text-sm text-text-primary transition-colors hover:bg-sidebar-row-active",
-                    active && "bg-sidebar-row-active font-semibold",
-                  )}
-                >
-                  <SidebarSportIcon
-                    token={item.flagToken}
-                    className="h-4 w-4 shrink-0"
-                  />
-                  <span className="truncate">{item.name}</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+    <aside className="flex w-full shrink-0 flex-col lg:fixed lg:left-[var(--layout-page-gutter-desktop)] lg:top-[var(--sticky-sidebar-top)] lg:z-30 lg:max-h-[var(--sidebar-max-height)] lg:w-statistic-sidebar">
+      <SbScrollArea
+        orientation="vertical"
+        type="auto"
+        className="min-h-0 w-full lg:max-h-[var(--sidebar-max-height)]"
+      >
+        <div className="flex w-full min-w-0 flex-col gap-2">
+          {/* TOP COMPETITIONS */}
+          <section className="overflow-hidden bg-surface-main">
+            <header className={sectionHeaderClass}>
+              {t(locale, "statistic.normal.topCompetitions")}
+            </header>
+            <ul className="m-0 list-none divide-y divide-border-list p-0">
+              {topCompetitions.map((item) => {
+                const active = activeTournamentId === item.id;
+                return (
+                  <li key={item.id}>
+                    <SbTooltip content={item.name} side="top" variant="statistic">
+                      <Link
+                        href={buildStatisticTournamentPath(
+                          locale,
+                          item.sportSlug,
+                          item.id,
+                        )}
+                        className={cn(
+                          "flex min-h-7 items-center gap-1.5 px-2.5 py-1.25 text-sm font-medium leading-[0.875rem] text-text-primary transition-colors outline-none focus:outline-none focus-visible:bg-statistic-row-hover hover:bg-statistic-row-hover",
+                          active && "bg-sidebar-row-active font-semibold",
+                        )}
+                      >
+                        <SidebarSportIcon
+                          token={item.flagToken}
+                          className="h-5 w-5 shrink-0"
+                        />
+                        <span className="truncate">{item.name}</span>
+                      </Link>
+                    </SbTooltip>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
 
-      {/* RANKINGS */}
-      <section className="overflow-hidden rounded-sm border border-border-list bg-surface-main">
-        <header className="bg-primary-hover px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-text-on-nav">
-          {t(locale, "statistic.normal.rankings")}
-        </header>
-        <ul className="m-0 list-none divide-y divide-border-list p-0">
-          {rankings.map((item) => {
-            const active = activeRatingId === item.id;
-            return (
-              <li key={item.id}>
-                <Link
-                  href={buildStatisticRatingPath(
-                    locale,
-                    item.sportSlug,
-                    item.id,
-                  )}
-                  className={cn(
-                    "flex min-h-8 items-center gap-2 px-3 py-1.5 text-sm text-text-primary transition-colors hover:bg-sidebar-row-active",
-                    active && "bg-sidebar-row-active font-semibold",
-                  )}
-                >
-                  <IconListNumbers
-                    size={16}
-                    stroke={1.8}
-                    className="shrink-0 text-text-primary"
-                    aria-hidden="true"
-                  />
-                  <span className="truncate">{item.name}</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+          {/* RANKINGS */}
+          <section className="overflow-hidden bg-surface-main">
+            <header className={sectionHeaderClass}>
+              {t(locale, "statistic.normal.rankings")}
+            </header>
+            <ul className="m-0 list-none divide-y divide-border-list p-0">
+              {rankings.map((item) => {
+                const active = activeRatingId === item.id;
+                return (
+                  <li key={item.id}>
+                    <SbTooltip content={item.name} side="top" variant="statistic">
+                      <Link
+                        href={buildStatisticRatingPath(
+                          locale,
+                          item.sportSlug,
+                          item.id,
+                        )}
+                        className={cn(
+                          "flex min-h-8 items-center gap-1.5 px-2.5 py-1.5 text-sm font-medium leading-[0.875rem] text-text-primary transition-colors outline-none focus:outline-none focus-visible:bg-statistic-row-hover hover:bg-statistic-row-hover",
+                          active && "bg-sidebar-row-active font-semibold",
+                        )}
+                      >
+                        <IconPodium
+                          size={20}
+                          stroke={1.75}
+                          className="shrink-0 text-text-primary"
+                          aria-hidden="true"
+                        />
+                        <span className="truncate">{item.name}</span>
+                      </Link>
+                    </SbTooltip>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
 
-      {/* CHOOSE TOURNAMENT */}
-      <section className="overflow-hidden rounded-sm border border-border-list bg-surface-main">
-        <header className="bg-primary-hover px-3 py-2.5 text-sm font-bold uppercase tracking-wide text-text-on-nav">
-          {t(locale, "statistic.normal.chooseTournament")}
-        </header>
-        <div className="border-b border-border-list p-2">
-          <div className="relative flex items-center">
-            <input
-              type="search"
-              value={countryQuery}
-              onChange={(e) => setCountryQuery(e.target.value)}
-              placeholder={t(locale, "statistic.normal.searchPlaceholder")}
-              aria-label={t(locale, "statistic.normal.chooseTournament")}
-              className="h-8 w-full rounded-sm border border-border-list bg-surface-main pl-2.5 pr-8 text-sm text-text-primary placeholder:text-text-muted focus:border-nav-mid focus:outline-none"
-            />
-            <IconSearch
-              size={15}
-              stroke={1.8}
-              className="pointer-events-none absolute right-2.5 text-nav-mid"
-              aria-hidden="true"
-            />
-          </div>
+          {/* CHOOSE TOURNAMENT */}
+          <section className="overflow-hidden bg-surface-main">
+            <header className={sectionHeaderClass}>
+              {t(locale, "statistic.normal.chooseTournament")}
+            </header>
+            <div className="relative flex items-center border-b border-border-list bg-surface-main">
+              <input
+                type="search"
+                value={countryQuery}
+                onChange={(e) => setCountryQuery(e.target.value)}
+                placeholder={t(locale, "statistic.normal.searchPlaceholder")}
+                aria-label={t(locale, "statistic.normal.chooseTournament")}
+                className="h-[1.875rem] w-full border-0 bg-transparent pl-2.5 pr-8 text-sm text-text-primary placeholder:text-text-muted transition-colors focus:bg-statistic-input-focus-bg focus:outline-none"
+              />
+              <IconSearch
+                size={16}
+                stroke={1.75}
+                className="pointer-events-none absolute right-3 text-nav-mid"
+                aria-hidden="true"
+              />
+            </div>
+
+            <ul className="m-0 list-none divide-y divide-border-list p-0">
+              {filteredCountries.map((country) => {
+                const isExpanded =
+                  Boolean(expandedCountries[country.id]) ||
+                  countryQuery.trim().length > 0;
+                return (
+                  <li key={country.id}>
+                    <SbTooltip content={country.name} side="top" variant="statistic">
+                      <button
+                        type="button"
+                        onClick={() => toggleCountry(country.id)}
+                        aria-expanded={isExpanded}
+                        className="flex min-h-8 w-full items-center gap-2 px-2.5 py-1.5 text-left text-sm font-medium leading-[0.875rem] text-text-primary transition-colors outline-none focus:outline-none focus-visible:bg-statistic-row-hover hover:bg-statistic-row-hover"
+                      >
+                        <SidebarSportIcon
+                          token={country.flagToken}
+                          className="h-5 w-5 shrink-0"
+                        />
+                        <span className="min-w-0 flex-1 truncate">
+                          {country.name}
+                        </span>
+                        <span className="inline-flex h-[1.375rem] min-w-[2.75rem] shrink-0 items-center justify-between gap-1.5 rounded-sm bg-statistic-counter-bg p-[0.3125rem] text-sm font-medium tabular-nums text-text-primary">
+                          <span>{country.count}</span>
+                          {isExpanded ? (
+                            <IconChevronUp size={13} stroke={2} aria-hidden="true" />
+                          ) : (
+                            <IconChevronDown size={13} stroke={2} aria-hidden="true" />
+                          )}
+                        </span>
+                      </button>
+                    </SbTooltip>
+
+                    {isExpanded && country.tournaments.length > 0 ? (
+                      <ul className="m-0 list-none divide-y divide-border-list border-t border-border-list bg-sidebar-menu-section-band p-0">
+                        {country.tournaments.map((trn) => {
+                          const active = activeTournamentId === trn.id;
+                          return (
+                            <li key={trn.id}>
+                              <SbTooltip content={trn.name} side="top" variant="statistic">
+                                <Link
+                                  href={buildStatisticTournamentPath(
+                                    locale,
+                                    trn.sportSlug,
+                                    trn.id,
+                                  )}
+                                  className={cn(
+                                    "flex min-h-8 items-center py-1.5 pl-8 pr-3 text-sm font-medium leading-[0.875rem] text-text-primary transition-colors outline-none focus:outline-none focus-visible:bg-statistic-row-hover hover:bg-statistic-row-hover",
+                                    active && "bg-sidebar-row-active font-semibold",
+                                  )}
+                                >
+                                  <span className="truncate">{trn.name}</span>
+                                </Link>
+                              </SbTooltip>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
         </div>
-
-        <ul className="m-0 list-none divide-y divide-border-list p-0">
-          {filteredCountries.map((country) => {
-            const isExpanded =
-              Boolean(expandedCountries[country.id]) ||
-              countryQuery.trim().length > 0;
-            return (
-              <li key={country.id}>
-                <button
-                  type="button"
-                  onClick={() => toggleCountry(country.id)}
-                  aria-expanded={isExpanded}
-                  className="flex min-h-8 w-full items-center gap-2 px-3 py-1.5 text-left text-sm text-text-primary transition-colors hover:bg-sidebar-row-active"
-                >
-                  <SidebarSportIcon
-                    token={country.flagToken}
-                    className="h-4 w-4 shrink-0"
-                  />
-                  <span className="min-w-0 flex-1 truncate">{country.name}</span>
-                  <span className="text-sm tabular-nums text-text-muted">
-                    {country.count}
-                  </span>
-                  {isExpanded ? (
-                    <IconChevronUp
-                      size={14}
-                      stroke={2}
-                      className="shrink-0 text-text-primary"
-                      aria-hidden="true"
-                    />
-                  ) : (
-                    <IconChevronDown
-                      size={14}
-                      stroke={2}
-                      className="shrink-0 text-text-primary"
-                      aria-hidden="true"
-                    />
-                  )}
-                </button>
-
-                {isExpanded && country.tournaments.length > 0 ? (
-                  <ul className="m-0 list-none divide-y divide-border-list border-t border-border-list bg-sidebar-menu-section-band p-0">
-                    {country.tournaments.map((trn) => {
-                      const active = activeTournamentId === trn.id;
-                      return (
-                        <li key={trn.id}>
-                          <Link
-                            href={buildStatisticTournamentPath(
-                              locale,
-                              trn.sportSlug,
-                              trn.id,
-                            )}
-                            className={cn(
-                              "flex min-h-8 items-center py-1.5 pl-9 pr-3 text-sm text-text-primary transition-colors hover:bg-sidebar-row-active",
-                              active && "bg-sidebar-row-active font-semibold",
-                            )}
-                          >
-                            <span className="truncate">{trn.name}</span>
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                ) : null}
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+      </SbScrollArea>
     </aside>
   );
 }

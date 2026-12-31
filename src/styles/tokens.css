@@ -8,6 +8,7 @@
 
   /* —— Color leaders (1:1 → primitives) —— */
   --color-page-bg: var(--palette-navy-page);
+  --color-statistic-page-bg: var(--palette-statistic-page-bg);
   --color-primary: var(--palette-primary);
   --color-primary-hover: var(--palette-primary-hover);
   --color-primary-emphasis: var(--palette-primary-emphasis);
@@ -25,6 +26,12 @@
   --color-sidebar-subrow-hover: var(--palette-subrow-hover);
   --color-sidebar-subrow-active: var(--palette-subrow-active);
   --color-sidebar-menu-section-label: var(--palette-label-navy);
+  /* INSPECTED (P8.44) — Statistic sidebar section header (#224f7c + 3px #73b5e7 left accent) */
+  --color-statistic-header-bg: var(--palette-label-navy);
+  --color-statistic-header-accent: var(--palette-statistic-header-accent);
+  --color-statistic-row-hover: var(--palette-statistic-row-hover);
+  --color-statistic-input-focus-bg: var(--palette-statistic-input-focus-bg);
+  --color-statistic-counter-bg: var(--palette-statistic-counter-bg);
   --color-sidebar-sport-sublink-bg-hover: var(--palette-sublink-hover);
   --padding-sidebar-sport-sublink: 0.25rem;
   --color-tooltip-border: var(--palette-tooltip-border);
@@ -147,6 +154,8 @@
   --font-size-clear-modal-title: 1.25rem; /* INSPECTED — P8.33 title 20px */
 
   --layout-sidebar-width: 15.875rem;
+  --layout-statistic-sidebar-width: 19.9375rem; /* INSPECTED (P8.44) — 319px */
+  --layout-statistic-column-gap: 0.8125rem; /* INSPECTED (P8.44) — 13px gap between statistic sidebar & main */
   --layout-betting-panel-width: 15.875rem;
   /* Desktop grid: legacy alias; prefer gap-left / gap-right (P1.5 / P1.2) */
   --layout-column-gap: 0.5rem;

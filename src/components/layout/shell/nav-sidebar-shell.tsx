@@ -109,6 +109,7 @@ export function NavSidebarShell({
           <SbScrollArea
             orientation="vertical"
             type="auto"
+            tone="dark"
             reserveVerticalGutter={!collapsed || hoverPeek}
             className={cn(
               "min-h-0 max-h-[var(--sidebar-max-height)] flex-1",

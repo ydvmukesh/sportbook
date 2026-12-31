@@ -68,6 +68,7 @@ type SbTooltipProps = {
   /** Only applied when `align` is `start` or `end`. */
   alignOffset?: number;
   disableTooltip?: boolean;
+  variant?: "default" | "statistic";
   children: ReactNode;
 };
 
@@ -77,6 +78,7 @@ export function SbTooltip({
   align = "center",
   alignOffset = 0,
   disableTooltip = false,
+  variant = "default",
   children,
 }: SbTooltipProps) {
   const triggerRef = useRef<HTMLElement>(null);
@@ -118,6 +120,7 @@ export function SbTooltip({
       <Tooltip.Portal>
         <Tooltip.Content
           data-ui="sb-tooltip-content"
+          data-variant={variant}
           side={resolvedSide}
           align={align}
           alignOffset={alignOffset}
@@ -126,7 +129,10 @@ export function SbTooltip({
           avoidCollisions
           collisionPadding={{ top: topCollisionPadding, bottom: 8, left: 8, right: 8 }}
           className={cn(
-            "z-[60] max-w-[13.75rem] select-none overflow-visible",
+            "z-[60] select-none overflow-visible",
+            variant === "statistic"
+              ? "w-max max-w-none whitespace-nowrap"
+              : "max-w-[13.75rem]",
             "motion-reduce:animate-none",
           )}
         >

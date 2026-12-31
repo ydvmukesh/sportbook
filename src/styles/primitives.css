@@ -20,6 +20,7 @@
      ===================================================== */
 
   --palette-navy-page: #1c4268; /* BACKGROUND — Page gutter and site chrome (--color-page-bg) */
+  --palette-statistic-page-bg: #e3e4f2; /* INSPECTED (P8.44) — Statistic page body background rgb(227, 228, 242) */
   --palette-navy-sidebar: #1a4371; /* BACKGROUND — Left/right column shell inset (--color-sidebar-column) */
   --palette-stream-outer: #132b44; /* BACKGROUND — Stream widget outer frame (--color-stream-outer) */
 
@@ -31,6 +32,9 @@
   --palette-surface-panel: #e2e8ee; /* SURFACE — Main column panel tone (--color-surface-panel) */
   --palette-list-surface: #e9eef2; /* SURFACE — List rows, registration panel, odds idle (--color-border-list) */
   --palette-mist-band: #f3f8fc; /* SURFACE — Sidebar section bands, tooltips (--color-sidebar-menu-section-band) */
+  --palette-statistic-row-hover: #ebf5ff; /* INSPECTED (P8.44) — Statistic sidebar row hover hsl(210deg, 100%, 96%) */
+  --palette-statistic-input-focus-bg: #f5f5fa; /* INSPECTED (P8.44) — Statistic search input focus background */
+  --palette-statistic-counter-bg: #f0f0f5; /* INSPECTED (P8.44) — Statistic country count pill background */
   --palette-express-surface: #e8eef3; /* SURFACE — Express panel body (--color-express-surface; @theme reserved) */
   --palette-express-band: #dce8f2; /* SURFACE — Express leg band (--color-express-band; @theme reserved) */
   --palette-booster-bg: #f3fde2; /* SURFACE — Booster/highlight chips (--color-booster-bg) */
@@ -55,7 +59,8 @@
 
   --palette-navy-text: #1d4268; /* TEXT — Primary body copy (--color-text-primary); SHADOW — champ-head stuck tint source */
   --palette-scoreboard-edge: #132b44; /* SURFACE — Event scoreboard radial-gradient outer edge */
-  --palette-label-navy: #224f7c; /* TEXT — Sidebar section labels, odds values (--color-sidebar-menu-section-label) */
+  --palette-label-navy: #224f7c; /* TEXT — Sidebar section labels, odds values (--color-sidebar-menu-section-label); INSPECTED statistic header bg */
+  --palette-statistic-header-accent: #73b5e7; /* INSPECTED (P8.44) — Statistic sidebar header 3px left accent */
   --palette-toggle-text: #a1bcd4; /* TEXT — Collapse/flush tab idle labels (--color-nav-toggle-text) */
 
   /* =====================================================

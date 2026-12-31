@@ -727,6 +727,20 @@
       ],
       "status": "IN_PROGRESS",
       "evidenceNotes": "User green overlays on left/right navy gutters between side rails and main; compare own vs 1xBet reference. SCREENSHOT_DERIVED gap ~12px left, ~8–12px right between column panels (not white-card inset)."
+    },
+    {
+      "id": "P8.44",
+      "received": "2026-12-31",
+      "viewport": "1920x1080",
+      "region": "statistic-sidebar",
+      "file": "p8-44-statistic-sidebar.png",
+      "componentTargets": [
+        "src/components/statistic/statistic-sidebar.tsx",
+        "src/components/statistic/statistic-shell.tsx",
+        "src/data/en/statistic.json"
+      ],
+      "status": "IN_PROGRESS",
+      "evidenceNotes": "Statistic left sidebar: TOP COMPETITIONS, RANKINGS, CHOOSE TOURNAMENT (Search + country rows with count badge & chevron)."
     }
   ],
   "entrySchema": {

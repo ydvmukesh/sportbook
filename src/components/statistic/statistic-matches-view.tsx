@@ -111,7 +111,7 @@ export function StatisticMatchesView({
   };
 
   return (
-    <div className="rounded-b-sm border border-t-0 border-border-list bg-surface-main p-3">
+    <div className="bg-surface-main p-3">
       {/* Heading + Search */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-list pb-3">
         <h1 className="m-0 text-sm font-semibold uppercase tracking-wide text-nav-mid">

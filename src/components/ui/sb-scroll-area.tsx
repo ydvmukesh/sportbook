@@ -5,6 +5,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 export type SbScrollAreaOrientation = "vertical" | "horizontal" | "both";
+export type SbScrollAreaTone = "light" | "dark";
 
 type SbScrollAreaProps = {
   children: ReactNode;
@@ -12,6 +13,7 @@ type SbScrollAreaProps = {
   viewportClassName?: string;
   scrollbarClassName?: string;
   thumbClassName?: string;
+  tone?: SbScrollAreaTone;
   style?: CSSProperties;
   orientation?: SbScrollAreaOrientation;
   type?: "auto" | "always" | "scroll" | "hover";
@@ -21,11 +23,16 @@ type SbScrollAreaProps = {
   "aria-label"?: string;
 };
 
-const thumbClass = cn(
-  "relative flex-1 rounded-full bg-scrollbar-thumb transition-colors",
-  "hover:bg-scrollbar-thumb-hover active:bg-scrollbar-thumb-hover",
+const thumbBaseClass = cn(
+  "relative flex-1 rounded-full transition-colors",
   "before:absolute before:top-1/2 before:left-1/2 before:h-full before:w-full before:min-h-5 before:min-w-5 before:-translate-x-1/2 before:-translate-y-1/2 before:content-['']",
 );
+
+const thumbToneClasses: Record<SbScrollAreaTone, string> = {
+  light:
+    "bg-statistic-header-bg/30 hover:bg-statistic-header-bg/90 active:bg-statistic-header-bg/90",
+  dark: "bg-surface-main/30 hover:bg-surface-main/60 active:bg-surface-main/90",
+};
 
 /**
  * Centralized thin (6px) overlay scrollbar powered by `@radix-ui/react-scroll-area`.
@@ -37,6 +44,7 @@ export function SbScrollArea({
   viewportClassName,
   scrollbarClassName,
   thumbClassName,
+  tone = "light",
   style,
   orientation = "vertical",
   type = "auto",
@@ -46,6 +54,7 @@ export function SbScrollArea({
 }: SbScrollAreaProps) {
   const showVertical = orientation === "vertical" || orientation === "both";
   const showHorizontal = orientation === "horizontal" || orientation === "both";
+  const resolvedThumbClass = cn(thumbBaseClass, thumbToneClasses[tone], thumbClassName);
 
   return (
     <ScrollAreaPrimitive.Root
@@ -87,7 +96,7 @@ export function SbScrollArea({
             scrollbarClassName,
           )}
         >
-          <ScrollAreaPrimitive.Thumb className={cn(thumbClass, thumbClassName)} />
+          <ScrollAreaPrimitive.Thumb className={resolvedThumbClass} />
         </ScrollAreaPrimitive.Scrollbar>
       ) : null}
 
@@ -100,7 +109,7 @@ export function SbScrollArea({
             scrollbarClassName,
           )}
         >
-          <ScrollAreaPrimitive.Thumb className={cn(thumbClass, thumbClassName)} />
+          <ScrollAreaPrimitive.Thumb className={resolvedThumbClass} />
         </ScrollAreaPrimitive.Scrollbar>
       ) : null}
 
