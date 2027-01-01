@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Roboto } from "next/font/google";
 import { DEFAULT_LOCALE } from "@/lib/locale";
@@ -14,6 +14,12 @@ const roboto = Roboto({
 export const metadata: Metadata = {
   title: "Sportbook",
   description: "Sportbook application",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

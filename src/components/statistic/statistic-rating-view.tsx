@@ -2,7 +2,13 @@ import Link from "next/link";
 import { IconArrowLeft } from "@tabler/icons-react";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
-import { buildStatisticPath } from "@/lib/statistic-route";
+import {
+  buildStatisticPath,
+  buildStatisticSportDatePath,
+  DEFAULT_STATISTIC_DATE,
+} from "@/lib/statistic-route";
+import { StatisticBreadcrumbBar } from "@/components/statistic/statistic-breadcrumb-bar";
+import { StatisticSectionHeader } from "@/components/statistic/statistic-section-header";
 import type { Locale } from "@/types/sportbook";
 import type { StatisticRatingDetail } from "@/types/statistic";
 
@@ -33,31 +39,34 @@ export function StatisticRatingView({
   }
 
   return (
-    <div className="flex flex-col gap-4 rounded-b-sm border border-t-0 border-border-list bg-surface-main p-3">
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-list pb-3">
-        <div>
-          <h1 className="m-0 text-base font-bold text-text-primary">
-            {rating.name}
-          </h1>
-          <p className="m-0 text-sm text-text-muted">
+    <div className="flex flex-col gap-3">
+      <StatisticBreadcrumbBar
+        ariaLabel={t(locale, "statistic.normal.breadcrumbStatistics")}
+        items={[
+          {
+            label: t(locale, "statistic.normal.breadcrumbStatistics"),
+            href: buildStatisticPath(locale),
+          },
+          {
+            label: rating.sportSlug,
+            href: buildStatisticSportDatePath(
+              locale,
+              rating.sportSlug,
+              DEFAULT_STATISTIC_DATE,
+            ),
+          },
+          { label: rating.name },
+        ]}
+        rightSlot={
+          <span className="text-sm text-text-muted">
             {t(locale, "statistic.normal.updatedLabel")}: {rating.updatedAt}
-          </p>
-        </div>
-        <Link
-          href={buildStatisticPath(locale)}
-          className="inline-flex h-8 items-center gap-1.5 rounded-sm border border-border-list bg-surface-main px-3 text-sm font-medium text-nav-mid transition-colors hover:bg-sidebar-row-active"
-        >
-          <IconArrowLeft size={15} stroke={2} aria-hidden="true" />
-          <span>{t(locale, "statistic.normal.backToOverview")}</span>
-        </Link>
-      </div>
+          </span>
+        }
+      />
 
       {/* Ranking table */}
-      <section className="overflow-hidden rounded-sm border border-border-list">
-        <header className="bg-primary-hover px-3 py-2 text-sm font-semibold uppercase tracking-wide text-text-on-nav">
-          {rating.name}
-        </header>
+      <section className="overflow-hidden rounded-none border border-border-list">
+        <StatisticSectionHeader>{rating.name}</StatisticSectionHeader>
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-sm">
             <thead>

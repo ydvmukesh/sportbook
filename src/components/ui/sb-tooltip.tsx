@@ -68,7 +68,7 @@ type SbTooltipProps = {
   /** Only applied when `align` is `start` or `end`. */
   alignOffset?: number;
   disableTooltip?: boolean;
-  variant?: "default" | "statistic";
+  variant?: "default" | "statistic" | "pill";
   children: ReactNode;
 };
 
@@ -130,16 +130,18 @@ export function SbTooltip({
           collisionPadding={{ top: topCollisionPadding, bottom: 8, left: 8, right: 8 }}
           className={cn(
             "z-[60] select-none overflow-visible",
-            variant === "statistic"
+            variant === "statistic" || variant === "pill"
               ? "w-max max-w-none whitespace-nowrap"
               : "max-w-[13.75rem]",
             "motion-reduce:animate-none",
           )}
         >
           {content}
-          <Tooltip.Arrow asChild width={TOOLTIP_ARROW_PX} height={TOOLTIP_ARROW_PX}>
-            <span data-ui="sb-tooltip-arrow" aria-hidden />
-          </Tooltip.Arrow>
+          {variant !== "pill" ? (
+            <Tooltip.Arrow asChild width={TOOLTIP_ARROW_PX} height={TOOLTIP_ARROW_PX}>
+              <span data-ui="sb-tooltip-arrow" aria-hidden />
+            </Tooltip.Arrow>
+          ) : null}
         </Tooltip.Content>
       </Tooltip.Portal>
     </Tooltip.Root>

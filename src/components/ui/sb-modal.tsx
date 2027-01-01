@@ -197,7 +197,7 @@ export function SbModal({
           onClick={onClose}
           className="group absolute top-2.5 right-2.5 flex size-6 cursor-pointer items-center justify-center rounded border-0 bg-transparent p-0"
         >
-          <TimesIcon className="size-4" />
+          <TimesIcon className="size-5" />
         </button>
         {children}
       </div>

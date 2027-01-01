@@ -277,7 +277,7 @@ export function ChampionshipGroup({
           className="size-4 shrink-0 rounded-full object-cover"
         />
       ) : (
-        <IconWorld className="size-4.5 shrink-0 text-nav-mid" stroke={1.75} aria-hidden />
+        <IconWorld className="size-5 shrink-0 text-nav-mid" stroke={1.75} aria-hidden />
       )}
       {championship.isTop ? (
         <span className="shrink-0 rounded-sm bg-accent-cta px-1.5 py-0.5 text-2xs font-bold leading-none text-white uppercase">

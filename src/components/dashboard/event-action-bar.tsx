@@ -82,7 +82,7 @@ function ActionButton({
     >
       <Icon
         className={cn(
-          "size-4",
+          "size-5",
           action.accent ? "text-accent-cta" : "opacity-75",
         )}
         stroke={1.75}

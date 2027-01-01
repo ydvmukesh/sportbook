@@ -87,7 +87,7 @@ export function BottomSheet({
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
-      className="relative flex max-h-[85vh] w-full flex-col rounded-t-xl bg-surface-panel p-3 shadow-xl"
+      className="relative flex max-h-[85dvh] w-full flex-col rounded-t-xl bg-surface-panel p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-xl"
     >
       <div className="mb-2 flex items-center justify-between gap-2">
         <h2 id={titleId} className="text-sm font-semibold text-text-primary">

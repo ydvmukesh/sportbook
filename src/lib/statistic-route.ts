@@ -70,10 +70,26 @@ export function parseStatisticRoute(
     if (kind === "game") {
       return { mode: "game", sportSlug, gameId: id, tab: "main" };
     }
+    if (kind === "team") {
+      return { mode: "team", sportSlug, teamId: id };
+    }
   }
 
   if (segments.length === 4) {
     const [kind, sportSlug, id, tab] = segments;
+    if (
+      kind === "tournament" &&
+      SLUG_RE.test(sportSlug) &&
+      ID_RE.test(id) &&
+      ID_RE.test(tab)
+    ) {
+      return {
+        mode: "tournament",
+        sportSlug,
+        tournamentId: id,
+        seasonId: tab,
+      };
+    }
     if (
       kind === "game" &&
       SLUG_RE.test(sportSlug) &&
@@ -107,11 +123,10 @@ export function buildStatisticTournamentPath(
   locale: Locale,
   sportSlug: string,
   tournamentId: string,
+  seasonId?: string,
 ): string {
-  return buildLocalePath(
-    locale,
-    `statistic/tournament/${sportSlug}/${tournamentId}`,
-  );
+  const base = `statistic/tournament/${sportSlug}/${tournamentId}`;
+  return buildLocalePath(locale, seasonId ? `${base}/${seasonId}` : base);
 }
 
 export function buildStatisticRatingPath(
@@ -132,4 +147,12 @@ export function buildStatisticGamePath(
     locale,
     `statistic/game/${sportSlug}/${gameId}/${tab}`,
   );
+}
+
+export function buildStatisticTeamPath(
+  locale: Locale,
+  sportSlug: string,
+  teamId: string,
+): string {
+  return buildLocalePath(locale, `statistic/team/${sportSlug}/${teamId}`);
 }

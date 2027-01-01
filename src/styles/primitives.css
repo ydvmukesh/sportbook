@@ -101,6 +101,20 @@
    /* STATISTIC — Sidebar tournament/ranking link hover & active background */
    --palette-statistic-score-bg: #4b89b9;
    /* STATISTIC — Match table score cell background */
+   --palette-statistic-zone-cl: #b7f2b1;
+   /* STATISTIC — Standings Champions League zone row background */
+   --palette-statistic-zone-el: #ffe5b8;
+   /* STATISTIC — Standings Europa League zone row background */
+   --palette-statistic-zone-rel: #feb9bc;
+   /* STATISTIC — Standings Relegation zone row background */
+   --palette-statistic-form-neutral: #c0cad4;
+   /* STATISTIC — Standings Draw form badge background */
+   --palette-statistic-form-loss: #c84337;
+   /* STATISTIC — Standings Loss form badge background */
+   --palette-statistic-form-loss-hover: #be3737;
+   /* STATISTIC — Standings Loss form badge hover background */
+   --palette-statistic-avatar-icon: #7599b8;
+   /* STATISTIC — Team placeholder avatar icon color */
 
    /* === STATISTIC PAGE COLORS (`/statistic`) — END === */
    --palette-toggle-text: #a1bcd4;

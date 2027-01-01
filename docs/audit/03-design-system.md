@@ -786,7 +786,7 @@ So 11px `text-xs` is a **documented retained exception**, not an accidental left
 
 ### Icon sizing
 
-No icon-size tokens. Components use `size-4`, `h-3.5`, `size-16`, etc.
+No icon-size tokens. Components use `size-5`, `h-3.5`, `size-16`, etc.
 
 ### Radius consistency
 

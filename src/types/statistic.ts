@@ -4,9 +4,10 @@ export type StatisticRouteState =
   | { mode: "overview"; date: string }
   | { mode: "date"; date: string }
   | { mode: "sport-date"; sportSlug: string; date: string }
-  | { mode: "tournament"; sportSlug: string; tournamentId: string }
+  | { mode: "tournament"; sportSlug: string; tournamentId: string; seasonId?: string }
   | { mode: "rating"; sportSlug: string; ratingId: string }
-  | { mode: "game"; sportSlug: string; gameId: string; tab: string };
+  | { mode: "game"; sportSlug: string; gameId: string; tab: string }
+  | { mode: "team"; sportSlug: string; teamId: string };
 
 export type StatisticCompetitionLink = {
   id: string;
@@ -62,6 +63,14 @@ export type StatisticTournamentGroup = {
   matches: StatisticMatchRow[];
 };
 
+export type StatisticFormMatch = {
+  gameId: string;
+  date: string;
+  home: string;
+  away: string;
+  score: string;
+};
+
 export type StatisticStandingRow = {
   pos: number;
   team: string;
@@ -70,16 +79,28 @@ export type StatisticStandingRow = {
   drawn: number;
   lost: number;
   goals: string;
+  goalsFor?: number;
+  goalsAgainst?: number;
+  goalDiff?: string;
   points: number;
+  form?: ("W" | "D" | "L")[];
+  formTooltips?: string[];
+  formMatches?: StatisticFormMatch[];
+  upcomingMatch?: StatisticFormMatch;
+  zone?: "cl" | "el" | "rel";
 };
 
 export type StatisticTournamentDetail = {
   id: string;
   sportSlug: string;
+  flagToken?: string;
   name: string;
   season: string;
+  seasons?: string[];
   standings: StatisticStandingRow[];
   matches: StatisticMatchRow[];
+  finishedMatches?: StatisticMatchRow[];
+  upcomingMatches?: StatisticMatchRow[];
 };
 
 export type StatisticRatingRow = {

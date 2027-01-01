@@ -25,6 +25,8 @@ import {
 import { SbCalendar } from "@/components/ui/sb-calendar";
 import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
+import { StatisticBreadcrumbBar } from "@/components/statistic/statistic-breadcrumb-bar";
+import { StatisticSectionHeader } from "@/components/statistic/statistic-section-header";
 import type { Locale } from "@/types/sportbook";
 import type {
   StatisticRouteState,
@@ -59,6 +61,7 @@ export function StatisticMatchesView({
 }: StatisticMatchesViewProps) {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
+  const [appliedSearch, setAppliedSearch] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
@@ -139,7 +142,7 @@ export function StatisticMatchesView({
   );
 
   const filteredGroups = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
+    const q = appliedSearch.trim().toLowerCase();
     if (!q) return groups;
     return groups
       .map((g) => {
@@ -155,7 +158,7 @@ export function StatisticMatchesView({
         return { ...g, matches: matchingRows };
       })
       .filter((g): g is StatisticTournamentGroup => g !== null);
-  }, [groups, searchQuery]);
+  }, [groups, appliedSearch]);
 
   const totalPages = Math.max(
     1,
@@ -188,168 +191,185 @@ export function StatisticMatchesView({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-2">
-      {/* Heading + Search */}
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-surface-main px-4 py-1.5">
-        <h1 className="m-0 text-md font-normal uppercase tracking-wide text-nav-mid">
-          {t(locale, "statistic.normal.topMatchesHeading")}
-        </h1>
-        <div ref={searchBoxRef} className="relative w-full sm:w-72">
-          <div className="flex h-[1.875rem] w-full items-stretch border border-border-list bg-surface-main">
-            <input
-              type="search"
-              value={searchQuery}
-              onFocus={() => setSearchOpen(true)}
-              onChange={(e) => {
-                setSearchQuery(e.target.value);
-                setSearchOpen(true);
-                setCurrentPage(1);
-              }}
-              onKeyDown={(e) => {
-                if (e.key === "Escape") setSearchOpen(false);
-              }}
-              placeholder={t(locale, "statistic.normal.searchPlaceholder")}
-              aria-label={t(locale, "statistic.normal.searchPlaceholder")}
-              className="min-w-0 flex-1 border-0 bg-transparent px-2.5 text-sm text-text-primary placeholder:text-text-muted transition-colors focus:bg-statistic-input-focus-bg focus:outline-none"
-            />
-            <span className="flex w-8 shrink-0 items-center justify-center bg-surface-main text-statistic-header-bg">
-              <IconSearch className="size-4" stroke={1.8} aria-hidden="true" />
-            </span>
+      <StatisticBreadcrumbBar
+          ariaLabel={t(locale, "statistic.normal.breadcrumbStatistics")}
+          items={[{ label: t(locale, "statistic.normal.topMatchesHeading") }]}
+          rightSlot={
+            <div ref={searchBoxRef} className="relative w-full sm:w-72">
+              <div className="flex h-[1.875rem] w-full items-stretch border border-border-list bg-surface-main">
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onFocus={() => setSearchOpen(true)}
+                  onChange={(e) => {
+                    const next = e.target.value;
+                    setSearchQuery(next);
+                    if (!next.trim()) {
+                      setAppliedSearch("");
+                    }
+                    setSearchOpen(true);
+                    setCurrentPage(1);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") {
+                      setSearchOpen(false);
+                    } else if (e.key === "Enter") {
+                      setAppliedSearch(searchQuery);
+                      setSearchOpen(false);
+                      setCurrentPage(1);
+                    }
+                  }}
+                  placeholder={t(locale, "statistic.normal.searchPlaceholder")}
+                  aria-label={t(locale, "statistic.normal.searchPlaceholder")}
+                  className="min-w-0 flex-1 border-0 bg-transparent px-2.5 text-sm text-text-primary placeholder:text-text-muted transition-colors focus:bg-statistic-input-focus-bg focus:outline-none"
+                />
+                <span className="flex w-8 shrink-0 items-center justify-center bg-surface-main text-statistic-header-bg">
+                  <IconSearch className="size-4" stroke={1.8} aria-hidden="true" />
+                </span>
+              </div>
+
+              {searchOpen && searchQuery.trim().length > 0 ? (
+                <div className="absolute left-0 right-0 top-full z-30 border border-t-0 border-border-list bg-surface-main shadow-md">
+                  {searchSuggestions.length > 0 ? (
+                    <SbScrollArea orientation="vertical" type="auto" className="max-h-56">
+                      <ul className="m-0 list-none divide-y divide-border-list p-0">
+                        {searchSuggestions.map((item) => (
+                          <li key={item.key}>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setSearchOpen(false);
+                                if (item.href) {
+                                  router.push(item.href);
+                                } else {
+                                  setSearchQuery(item.label);
+                                  setAppliedSearch(item.label);
+                                  setCurrentPage(1);
+                                }
+                              }}
+                              className="flex w-full cursor-pointer flex-col gap-0.5 px-2.5 py-1.5 text-left transition-colors outline-none hover:bg-statistic-row-hover focus-visible:bg-statistic-row-hover"
+                            >
+                              <span className="text-2xs font-bold uppercase leading-tight text-text-primary">
+                                {item.category}
+                              </span>
+                              <span className="flex items-center gap-1.5 text-sm leading-tight text-nav-mid">
+                                <SidebarSportIcon
+                                  token={item.sportIconToken}
+                                  className="h-3.5 w-3.5 shrink-0 text-text-primary"
+                                />
+                                <span className="truncate">{item.label}</span>
+                              </span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </SbScrollArea>
+                  ) : (
+                    <div className="px-3 py-2.5 text-center text-sm uppercase text-nav-mid">
+                      {t(locale, "statistic.normal.nothingFound")}
+                    </div>
+                  )}
+                </div>
+              ) : null}
+            </div>
+          }
+        />
+
+        {/* Date Stepper + Pagination */}
+        <div className="flex min-h-10 flex-wrap items-center justify-between gap-2 bg-surface-main px-2.5 sm:px-4 lg:h-10">
+          <div ref={calendarRef} className="relative flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => shiftDate(-1)}
+              aria-label={t(locale, "common.normal.previous")}
+              className="flex h-7 w-5 cursor-pointer items-center justify-center rounded-none text-statistic-header-bg transition-colors outline-none focus:outline-none hover:bg-statistic-row-hover"
+            >
+              <IconChevronLeft className="size-5" stroke={2.2} aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setCalendarOpen((prev) => !prev)}
+              aria-expanded={calendarOpen}
+              className="flex h-7 cursor-pointer items-center gap-2 rounded-none border border-border-list bg-surface-main px-3 text-md font-semibold text-text-primary transition-colors outline-none focus:outline-none hover:bg-statistic-row-hover"
+            >
+              <span>{formatStepperDateLabel(activeDate)}</span>
+              {calendarOpen ? (
+                <IconCaretUpFilled className="size-3" aria-hidden="true" />
+              ) : (
+                <IconCaretDownFilled className="size-3" aria-hidden="true" />
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => shiftDate(1)}
+              aria-label={t(locale, "common.normal.next")}
+              className="flex h-7 w-5 cursor-pointer items-center justify-center rounded-none text-statistic-header-bg transition-colors outline-none focus:outline-none hover:bg-statistic-row-hover"
+            >
+              <IconChevronRight className="size-5" stroke={2.2} aria-hidden="true" />
+            </button>
+
+            {calendarOpen ? (
+              <div className="absolute left-0 top-full z-30 mt-1">
+                <SbCalendar
+                  variant="flat"
+                  selected={selectedDate}
+                  disablePast={false}
+                  onSelect={(date) => {
+                    setCalendarOpen(false);
+                    if (date) {
+                      navigateToDate(date);
+                    }
+                  }}
+                />
+              </div>
+            ) : null}
           </div>
 
-          {searchOpen && searchSuggestions.length > 0 ? (
-            <div className="absolute left-0 right-0 top-full z-30 border border-t-0 border-border-list bg-surface-main shadow-md">
-              <SbScrollArea orientation="vertical" type="auto" className="max-h-56">
-                <ul className="m-0 list-none divide-y divide-border-list p-0">
-                  {searchSuggestions.map((item) => (
-                    <li key={item.key}>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSearchOpen(false);
-                          if (item.href) {
-                            router.push(item.href);
-                          } else {
-                            setSearchQuery(item.label);
-                            setCurrentPage(1);
-                          }
-                        }}
-                        className="flex w-full cursor-pointer flex-col gap-0.5 px-2.5 py-1.5 text-left transition-colors outline-none hover:bg-statistic-row-hover focus-visible:bg-statistic-row-hover"
-                      >
-                        <span className="text-2xs font-bold uppercase leading-tight text-text-primary">
-                          {item.category}
-                        </span>
-                        <span className="flex items-center gap-1.5 text-sm leading-tight text-nav-mid">
-                          <SidebarSportIcon
-                            token={item.sportIconToken}
-                            className="h-3.5 w-3.5 shrink-0 text-text-primary"
-                          />
-                          <span className="truncate">{item.label}</span>
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </SbScrollArea>
-            </div>
-          ) : null}
+          {/* Pagination */}
+          <nav aria-label="Pagination" className="flex items-center gap-1">
+            <button
+              type="button"
+              disabled={safePage <= 1}
+              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+              aria-label={t(locale, "common.normal.previous")}
+              className="flex h-5 w-5 cursor-pointer items-center justify-center rounded-none text-nav-mid transition-colors outline-none focus:outline-none hover:bg-statistic-row-hover disabled:cursor-not-allowed disabled:opacity-35"
+            >
+              <IconChevronLeft className="size-3.5" stroke={2} aria-hidden="true" />
+            </button>
+
+            {Array.from({ length: totalPages }).map((_, idx) => {
+              const pageNum = idx + 1;
+              const active = pageNum === safePage;
+              return (
+                <button
+                  key={pageNum}
+                  type="button"
+                  onClick={() => setCurrentPage(pageNum)}
+                  className={cn(
+                    "flex h-5 min-w-5 cursor-pointer items-center justify-center rounded-none px-1 text-sm tabular-nums transition-colors outline-none focus:outline-none",
+                    active
+                      ? "bg-nav-mid font-semibold text-text-on-nav"
+                      : "text-nav-mid hover:bg-statistic-row-hover",
+                  )}
+                >
+                  {pageNum}
+                </button>
+              );
+            })}
+
+            <button
+              type="button"
+              disabled={safePage >= totalPages}
+              onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+              aria-label={t(locale, "common.normal.next")}
+              className="flex h-5 w-5 cursor-pointer items-center justify-center rounded-none text-nav-mid transition-colors outline-none focus:outline-none hover:bg-statistic-row-hover disabled:cursor-not-allowed disabled:opacity-35"
+            >
+              <IconChevronRight className="size-3.5" stroke={2} aria-hidden="true" />
+            </button>
+          </nav>
         </div>
-      </div>
-
-      {/* Date Stepper + Pagination */}
-      <div className="flex min-h-10 flex-wrap items-center justify-between gap-2 bg-surface-main px-4 lg:h-10">
-        <div ref={calendarRef} className="relative flex items-center gap-1">
-          <button
-            type="button"
-            onClick={() => shiftDate(-1)}
-            aria-label={t(locale, "common.normal.previous")}
-            className="flex h-7 w-5 cursor-pointer items-center justify-center rounded-none text-statistic-header-bg transition-colors outline-none focus:outline-none hover:bg-statistic-row-hover"
-          >
-            <IconChevronLeft className="size-5" stroke={2.2} aria-hidden="true" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setCalendarOpen((prev) => !prev)}
-            aria-expanded={calendarOpen}
-            className="flex h-7 cursor-pointer items-center gap-2 rounded-none border border-border-list bg-surface-main px-3 text-md font-semibold text-text-primary transition-colors outline-none focus:outline-none hover:bg-statistic-row-hover"
-          >
-            <span>{formatStepperDateLabel(activeDate)}</span>
-            {calendarOpen ? (
-              <IconCaretUpFilled className="size-3" aria-hidden="true" />
-            ) : (
-              <IconCaretDownFilled className="size-3" aria-hidden="true" />
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => shiftDate(1)}
-            aria-label={t(locale, "common.normal.next")}
-            className="flex h-7 w-5 cursor-pointer items-center justify-center rounded-none text-statistic-header-bg transition-colors outline-none focus:outline-none hover:bg-statistic-row-hover"
-          >
-            <IconChevronRight className="size-5" stroke={2.2} aria-hidden="true" />
-          </button>
-
-          {calendarOpen ? (
-            <div className="absolute left-0 top-full z-30 mt-1">
-              <SbCalendar
-                variant="flat"
-                selected={selectedDate}
-                disablePast={false}
-                onSelect={(date) => {
-                  setCalendarOpen(false);
-                  if (date) {
-                    navigateToDate(date);
-                  }
-                }}
-              />
-            </div>
-          ) : null}
-        </div>
-
-        {/* Pagination */}
-        <nav aria-label="Pagination" className="flex items-center gap-1">
-          <button
-            type="button"
-            disabled={safePage <= 1}
-            onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-            aria-label={t(locale, "common.normal.previous")}
-            className="flex h-5 w-5 cursor-pointer items-center justify-center rounded-none text-nav-mid transition-colors outline-none focus:outline-none hover:bg-statistic-row-hover disabled:cursor-not-allowed disabled:opacity-35"
-          >
-            <IconChevronLeft className="size-3.5" stroke={2} aria-hidden="true" />
-          </button>
-
-          {Array.from({ length: totalPages }).map((_, idx) => {
-            const pageNum = idx + 1;
-            const active = pageNum === safePage;
-            return (
-              <button
-                key={pageNum}
-                type="button"
-                onClick={() => setCurrentPage(pageNum)}
-                className={cn(
-                  "flex h-5 min-w-5 cursor-pointer items-center justify-center rounded-none px-1 text-sm tabular-nums transition-colors outline-none focus:outline-none",
-                  active
-                    ? "bg-nav-mid font-semibold text-text-on-nav"
-                    : "text-nav-mid hover:bg-statistic-row-hover",
-                )}
-              >
-                {pageNum}
-              </button>
-            );
-          })}
-
-          <button
-            type="button"
-            disabled={safePage >= totalPages}
-            onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-            aria-label={t(locale, "common.normal.next")}
-            className="flex h-5 w-5 cursor-pointer items-center justify-center rounded-none text-nav-mid transition-colors outline-none focus:outline-none hover:bg-statistic-row-hover disabled:cursor-not-allowed disabled:opacity-35"
-          >
-            <IconChevronRight className="size-3.5" stroke={2} aria-hidden="true" />
-          </button>
-        </nav>
-      </div>
 
       {/* Tournament match tables */}
       {pagedGroups.length === 0 ? (
@@ -375,7 +395,7 @@ export function StatisticMatchesView({
                 key={group.id}
                 className="rounded-none border border-border-list"
               >
-                <header className="flex min-h-9 items-center gap-2 bg-statistic-header-bg bg-[linear-gradient(to_right,var(--color-statistic-header-accent)_3px,var(--color-statistic-header-bg)_3px)] bg-origin-padding px-4 py-1.5 text-sm font-normal text-text-on-nav">
+                <StatisticSectionHeader className="font-normal normal-case tracking-normal">
                   <SidebarSportIcon
                     token={group.sportIconToken}
                     className="size-5.5 shrink-0 text-text-on-nav"
@@ -394,9 +414,9 @@ export function StatisticMatchesView({
                   >
                     {group.name}
                   </Link>
-                </header>
+                </StatisticSectionHeader>
 
-                <div className="overflow-x-auto md:overflow-x-visible">
+                <div className="overflow-x-auto overflow-y-hidden md:overflow-visible">
                   <table className="w-full border-collapse">
                     <tbody className="divide-y divide-border-list">
                       {group.matches.map((row) => {
@@ -421,7 +441,7 @@ export function StatisticMatchesView({
                                 router.push(targetHref);
                               }
                             }}
-                            className="h-[1.625rem] cursor-pointer bg-surface-main text-sm font-normal text-text-primary transition-colors outline-none focus-visible:bg-statistic-item-active focus-visible:text-text-on-nav hover:bg-statistic-item-active hover:text-text-on-nav"
+                            className="cursor-pointer bg-surface-main text-sm font-normal text-text-primary transition-colors outline-none focus-visible:bg-statistic-item-active focus-visible:text-text-on-nav hover:bg-statistic-item-active hover:text-text-on-nav"
                           >
                             <td className="w-[15%] min-w-[7.125rem] whitespace-nowrap px-3 py-0 tabular-nums">
                               {row.dateTime}

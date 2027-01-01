@@ -38,6 +38,13 @@
   --color-statistic-counter-bg: var(--color-statistic-counter-bg);
   --color-statistic-item-active: var(--color-statistic-item-active);
   --color-statistic-score-bg: var(--color-statistic-score-bg);
+  --color-statistic-zone-cl: var(--color-statistic-zone-cl);
+  --color-statistic-zone-el: var(--color-statistic-zone-el);
+  --color-statistic-zone-rel: var(--color-statistic-zone-rel);
+  --color-statistic-form-neutral: var(--color-statistic-form-neutral);
+  --color-statistic-form-loss: var(--color-statistic-form-loss);
+  --color-statistic-form-loss-hover: var(--color-statistic-form-loss-hover);
+  --color-statistic-avatar-icon: var(--color-statistic-avatar-icon);
   --width-statistic-sidebar: var(--layout-statistic-sidebar-width);
   /* === STATISTIC PAGE (`/statistic`) — END === */
   --color-sidebar-sport-sublink-text: var(--color-sidebar-sport-sublink-text);
@@ -167,6 +174,14 @@
 
 [data-ui="sb-tooltip-content"][data-variant="statistic"] [data-ui="sb-tooltip-arrow"] {
   background-color: var(--color-surface-main);
+}
+
+[data-ui="sb-tooltip-content"][data-variant="pill"] {
+  background-color: var(--color-statistic-header-bg);
+  color: var(--color-text-on-nav);
+  border-color: var(--color-text-on-nav);
+  border-radius: 9999px;
+  padding: 0.25rem 0.75rem;
 }
 /* === STATISTIC PAGE TOOLTIP VARIANT (`/statistic`) — END === */
 

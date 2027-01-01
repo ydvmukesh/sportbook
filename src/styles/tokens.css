@@ -34,6 +34,13 @@
   --color-statistic-counter-bg: var(--palette-statistic-counter-bg);
   --color-statistic-item-active: var(--palette-statistic-item-active);
   --color-statistic-score-bg: var(--palette-statistic-score-bg);
+  --color-statistic-zone-cl: var(--palette-statistic-zone-cl);
+  --color-statistic-zone-el: var(--palette-statistic-zone-el);
+  --color-statistic-zone-rel: var(--palette-statistic-zone-rel);
+  --color-statistic-form-neutral: var(--palette-statistic-form-neutral);
+  --color-statistic-form-loss: var(--palette-statistic-form-loss);
+  --color-statistic-form-loss-hover: var(--palette-statistic-form-loss-hover);
+  --color-statistic-avatar-icon: var(--palette-statistic-avatar-icon);
   /* === STATISTIC PAGE COLORS (`/statistic`) — END === */
   --color-sidebar-sport-sublink-bg-hover: var(--palette-sublink-hover);
   --padding-sidebar-sport-sublink: 0.25rem;
@@ -140,6 +147,8 @@
   --shadow-champ-head-stuck: 0 0.25rem 0.75rem rgb(from var(--palette-navy-text) r g b / 0.25);
   --shadow-deck-inset-ring: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
   --shadow-live-tile-highlight: 0 -1px 8px 0 var(--palette-reg-link);
+  --shadow-statistic-handle-idle: 0 0 0.625em 0 rgba(0, 0, 0, 0.3);
+  --shadow-statistic-drawer: 0 0 0.625em 0 rgba(0, 0, 0, 0.5);
   --tooltip-arrow-size: 0.5rem;
   --tooltip-arrow-overlap: 0.25rem;
   --tooltip-arrow-position-bottom: 0.46875rem;

@@ -17,6 +17,7 @@ import {
   parseStatisticRoute,
 } from "@/lib/statistic-route";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
+import { StatisticSectionHeader } from "@/components/statistic/statistic-section-header";
 import type { Locale } from "@/types/sportbook";
 import type { StatisticSportTab } from "@/types/statistic";
 
@@ -67,9 +68,9 @@ export function StatisticSportsStrip({
 
   return (
     <section className="mb-2 overflow-hidden bg-surface-main">
-      <header className="bg-statistic-header-bg bg-[linear-gradient(to_right,var(--color-statistic-header-accent)_3px,var(--color-statistic-header-bg)_3px)] bg-origin-padding px-4 py-2.5 text-sm font-bold uppercase tracking-wide text-text-on-nav">
+      <StatisticSectionHeader>
         {t(locale, "statistic.normal.sports")}
-      </header>
+      </StatisticSectionHeader>
 
       <div className="relative flex items-stretch bg-surface-main">
         <button

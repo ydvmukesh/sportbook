@@ -5,10 +5,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   IconChevronDown,
+  IconChevronLeft,
+  IconChevronRight,
   IconChevronUp,
   IconPodium,
   IconSearch,
 } from "@tabler/icons-react";
+import { useStatisticMobile } from "@/components/statistic/statistic-mobile-frame";
 import { SbScrollArea } from "@/components/ui/sb-scroll-area";
 import { SbTooltip } from "@/components/ui/sb-tooltip";
 import { cn } from "@/lib/cn";
@@ -19,6 +22,7 @@ import {
   parseStatisticRoute,
 } from "@/lib/statistic-route";
 import { SidebarSportIcon } from "@/components/ui/sidebar-sport-icon";
+import { StatisticSectionHeader } from "@/components/statistic/statistic-section-header";
 import type { Locale } from "@/types/sportbook";
 import type {
   StatisticCompetitionLink,
@@ -33,9 +37,6 @@ interface StatisticSidebarProps {
   countries: StatisticCountryNode[];
 }
 
-const sectionHeaderClass =
-  "bg-statistic-header-bg bg-[linear-gradient(to_right,var(--color-statistic-header-accent)_3px,var(--color-statistic-header-bg)_3px)] bg-origin-padding px-4 py-2 min-h-9 text-sm font-bold uppercase tracking-wide text-text-on-nav flex items-center";
-
 export function StatisticSidebar({
   locale,
   topCompetitions,
@@ -43,6 +44,7 @@ export function StatisticSidebar({
   countries,
 }: StatisticSidebarProps) {
   const pathname = usePathname() ?? "";
+  const { mobileOpen, toggleMobile } = useStatisticMobile();
   const [countryQuery, setCountryQuery] = useState("");
   const [expandedCountries, setExpandedCountries] = useState<
     Record<string, boolean>
@@ -77,18 +79,44 @@ export function StatisticSidebar({
   };
 
   return (
-    <aside className="flex w-full shrink-0 flex-col lg:fixed lg:left-[var(--layout-page-gutter-desktop)] lg:top-[var(--sticky-sidebar-top)] lg:z-30 lg:max-h-[var(--sidebar-max-height)] lg:w-statistic-sidebar">
+    <aside
+      className={cn(
+        "fixed inset-y-0 left-0 z-40 flex w-[14em] min-w-[14em] shrink-0 flex-col bg-statistic-page pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] transition-transform duration-300 ease-linear",
+        mobileOpen
+          ? "translate-x-0 shadow-[var(--shadow-statistic-drawer)]"
+          : "-translate-x-full shadow-none",
+        "lg:fixed lg:left-[var(--layout-page-gutter-desktop)] lg:top-[var(--sticky-sidebar-top)] lg:z-30 lg:max-h-[var(--sidebar-max-height)] lg:w-statistic-sidebar lg:min-w-0 lg:translate-x-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:transition-none",
+      )}
+    >
+      <button
+        type="button"
+        onClick={toggleMobile}
+        aria-expanded={mobileOpen}
+        aria-label={t(locale, "statistic.normal.topCompetitions")}
+        className={cn(
+          "absolute top-1/2 left-full flex h-12.5 w-4.5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-r-md border-0 text-text-on-nav transition-colors lg:hidden",
+          mobileOpen
+            ? "bg-statistic-header-bg shadow-[var(--shadow-statistic-drawer)]"
+            : "bg-statistic-header-bg/80 shadow-[var(--shadow-statistic-handle-idle)]",
+        )}
+      >
+        {mobileOpen ? (
+          <IconChevronLeft className="size-5" stroke={2} aria-hidden />
+        ) : (
+          <IconChevronRight className="size-5" stroke={2} aria-hidden />
+        )}
+      </button>
       <SbScrollArea
         orientation="vertical"
         type="auto"
-        className="min-h-0 w-full lg:max-h-[var(--sidebar-max-height)]"
+        className="min-h-0 flex-1 w-full lg:max-h-[var(--sidebar-max-height)]"
       >
         <div className="flex w-full min-w-0 flex-col gap-2">
           {/* TOP COMPETITIONS */}
           <section className="overflow-hidden bg-surface-main">
-            <header className={sectionHeaderClass}>
+            <StatisticSectionHeader>
               {t(locale, "statistic.normal.topCompetitions")}
-            </header>
+            </StatisticSectionHeader>
             <ul className="m-0 list-none divide-y divide-border-list p-0">
               {topCompetitions.map((item) => {
                 const active = activeTournamentId === item.id;
@@ -102,8 +130,10 @@ export function StatisticSidebar({
                           item.id,
                         )}
                         className={cn(
-                          "flex min-h-7 items-center gap-1.5 px-2.5 py-1.25 text-sm font-medium leading-[0.875rem] text-text-primary transition-colors outline-none focus:outline-none focus-visible:bg-statistic-row-hover hover:bg-statistic-row-hover",
-                          active && "bg-statistic-item-active text-text-on-nav font-semibold",
+                          "flex min-h-7 items-center gap-1.5 px-2.5 py-1.25 text-sm font-medium leading-[0.875rem] transition-colors outline-none focus:outline-none",
+                          active
+                            ? "bg-statistic-item-active font-semibold text-text-on-nav hover:brightness-95"
+                            : "text-text-primary focus-visible:bg-statistic-row-hover hover:bg-statistic-row-hover",
                         )}
                       >
                         <SidebarSportIcon
@@ -121,9 +151,9 @@ export function StatisticSidebar({
 
           {/* RANKINGS */}
           <section className="overflow-hidden bg-surface-main">
-            <header className={sectionHeaderClass}>
+            <StatisticSectionHeader>
               {t(locale, "statistic.normal.rankings")}
-            </header>
+            </StatisticSectionHeader>
             <ul className="m-0 list-none divide-y divide-border-list p-0">
               {rankings.map((item) => {
                 const active = activeRatingId === item.id;
@@ -137,8 +167,10 @@ export function StatisticSidebar({
                           item.id,
                         )}
                         className={cn(
-                          "flex min-h-8 items-center gap-1.5 px-2.5 py-1.5 text-sm font-medium leading-[0.875rem] text-text-primary transition-colors outline-none focus:outline-none focus-visible:bg-statistic-row-hover hover:bg-statistic-row-hover",
-                          active && "bg-statistic-item-active text-text-on-nav font-semibold",
+                          "flex min-h-8 items-center gap-1.5 px-2.5 py-1.5 text-sm font-medium leading-[0.875rem] transition-colors outline-none focus:outline-none",
+                          active
+                            ? "bg-statistic-item-active font-semibold text-text-on-nav hover:brightness-95"
+                            : "text-text-primary focus-visible:bg-statistic-row-hover hover:bg-statistic-row-hover",
                         )}
                       >
                         <IconPodium
@@ -157,9 +189,9 @@ export function StatisticSidebar({
 
           {/* CHOOSE TOURNAMENT */}
           <section className="overflow-hidden bg-surface-main">
-            <header className={sectionHeaderClass}>
+            <StatisticSectionHeader>
               {t(locale, "statistic.normal.chooseTournament")}
-            </header>
+            </StatisticSectionHeader>
             <div className="relative flex items-center border-b border-border-list bg-surface-main">
               <input
                 type="search"
@@ -232,8 +264,10 @@ export function StatisticSidebar({
                                     trn.id,
                                   )}
                                   className={cn(
-                                    "flex min-h-8 items-center gap-2 py-1.5 pl-5 pr-2.5 text-sm font-medium leading-[0.875rem] text-text-primary transition-colors outline-none focus:outline-none focus-visible:bg-statistic-item-active focus-visible:text-text-on-nav hover:bg-statistic-item-active hover:text-text-on-nav",
-                                    active && "bg-statistic-item-active text-text-on-nav font-semibold",
+                                    "flex min-h-8 items-center gap-2 py-1.5 pl-5 pr-2.5 text-sm font-medium leading-[0.875rem] transition-colors outline-none focus:outline-none",
+                                    active
+                                      ? "bg-statistic-item-active font-semibold text-text-on-nav hover:brightness-95"
+                                      : "text-text-primary focus-visible:bg-statistic-item-active focus-visible:text-text-on-nav hover:bg-statistic-item-active hover:text-text-on-nav",
                                   )}
                                 >
                                   <SidebarSportIcon

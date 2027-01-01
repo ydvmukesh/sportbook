@@ -48,6 +48,26 @@ async function StatisticPageContent({
     );
   }
 
+  if (route.mode === "team") {
+    const teamLabel = route.teamId.replace(/-/g, " ");
+    return (
+      <section className="border border-border-list bg-surface-main">
+        <header className="flex min-h-9 items-center justify-between gap-2 bg-statistic-header-bg bg-[linear-gradient(to_right,var(--color-statistic-header-accent)_3px,var(--color-statistic-header-bg)_3px)] bg-origin-padding px-4 py-1.5 text-sm font-bold uppercase tracking-wide text-text-on-nav">
+          <span className="truncate">{teamLabel}</span>
+          <Link
+            href={buildStatisticPath(locale)}
+            className="shrink-0 text-sm font-normal normal-case text-text-on-nav hover:underline"
+          >
+            {t(locale, "statistic.normal.backToOverview")}
+          </Link>
+        </header>
+        <div className="px-4 py-8 text-center text-sm text-text-muted">
+          {t(locale, "statistic.normal.noStats")}
+        </div>
+      </section>
+    );
+  }
+
   if (route.mode === "game") {
     const matchedGroup = feed.tournamentGroups.find(
       (g) =>
