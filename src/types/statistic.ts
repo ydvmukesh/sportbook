@@ -48,6 +48,7 @@ export type StatisticMatchRow = {
   away: string;
   score: string;
   hasInfo?: boolean;
+  periodScores?: string[];
 };
 
 export type StatisticTournamentGroup = {

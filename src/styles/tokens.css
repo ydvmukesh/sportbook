@@ -8,7 +8,6 @@
 
   /* —— Color leaders (1:1 → primitives) —— */
   --color-page-bg: var(--palette-navy-page);
-  --color-statistic-page-bg: var(--palette-statistic-page-bg);
   --color-primary: var(--palette-primary);
   --color-primary-hover: var(--palette-primary-hover);
   --color-primary-emphasis: var(--palette-primary-emphasis);
@@ -26,12 +25,16 @@
   --color-sidebar-subrow-hover: var(--palette-subrow-hover);
   --color-sidebar-subrow-active: var(--palette-subrow-active);
   --color-sidebar-menu-section-label: var(--palette-label-navy);
-  /* INSPECTED (P8.44) — Statistic sidebar section header (#224f7c + 3px #73b5e7 left accent) */
+  /* === STATISTIC PAGE COLORS (`/statistic`) — START === */
+  --color-statistic-page-bg: var(--palette-statistic-page-bg);
   --color-statistic-header-bg: var(--palette-label-navy);
   --color-statistic-header-accent: var(--palette-statistic-header-accent);
   --color-statistic-row-hover: var(--palette-statistic-row-hover);
   --color-statistic-input-focus-bg: var(--palette-statistic-input-focus-bg);
   --color-statistic-counter-bg: var(--palette-statistic-counter-bg);
+  --color-statistic-item-active: var(--palette-statistic-item-active);
+  --color-statistic-score-bg: var(--palette-statistic-score-bg);
+  /* === STATISTIC PAGE COLORS (`/statistic`) — END === */
   --color-sidebar-sport-sublink-bg-hover: var(--palette-sublink-hover);
   --padding-sidebar-sport-sublink: 0.25rem;
   --color-tooltip-border: var(--palette-tooltip-border);
@@ -65,11 +68,16 @@
   --color-express-surface: var(--palette-express-surface);
   --color-express-band: var(--palette-express-band);
   --color-odds-cell-border: var(--palette-odds-border);
-  --color-bet-slip-divider: var(--palette-subrow-hover); /* SCREENSHOT_DERIVED — P8.32 stake hairline #bfcfde */
-  --color-modal-question: var(--palette-modal-question); /* SCREENSHOT_DERIVED — P8.33 */
-  --color-modal-title: var(--palette-modal-title); /* SCREENSHOT_DERIVED — P8.33 */
-  --color-modal-body: var(--palette-modal-body); /* SCREENSHOT_DERIVED — P8.33 */
-  --color-modal-cancel-text: var(--palette-modal-cancel-text); /* SCREENSHOT_DERIVED — P8.33 */
+  --color-bet-slip-divider: var(--palette-subrow-hover);
+  /* SCREENSHOT_DERIVED — P8.32 stake hairline #bfcfde */
+  --color-modal-question: var(--palette-modal-question);
+  /* SCREENSHOT_DERIVED — P8.33 */
+  --color-modal-title: var(--palette-modal-title);
+  /* SCREENSHOT_DERIVED — P8.33 */
+  --color-modal-body: var(--palette-modal-body);
+  /* SCREENSHOT_DERIVED — P8.33 */
+  --color-modal-cancel-text: var(--palette-modal-cancel-text);
+  /* SCREENSHOT_DERIVED — P8.33 */
   --color-booster-bg: var(--palette-booster-bg);
   --color-market-highlight: var(--palette-market-highlight);
   --color-stream-outer: var(--palette-stream-outer);
@@ -123,7 +131,8 @@
   --border-radius-tooltip: 0.5rem;
   --padding-tooltip: 0.5rem;
   --shadow-tooltip: 0 0 0.3125rem var(--palette-shadow-tooltip);
-  --shadow-bet-slip-popover: 0 0.125rem 0.625rem rgba(0, 0, 0, 0.2); /* SCREENSHOT_DERIVED — P8.34; neutral elevation */
+  --shadow-bet-slip-popover: 0 0.125rem 0.625rem rgba(0, 0, 0, 0.2);
+  /* SCREENSHOT_DERIVED — P8.34; neutral elevation */
   --shadow-deck-elevated: 0 2px 6px rgba(0, 0, 0, 0.12);
   --shadow-surface-hairline: 0 1px 0 rgba(0, 0, 0, 0.06);
   --shadow-flyout-panel: 0 4px 16px rgba(0, 0, 0, 0.25);
@@ -151,12 +160,17 @@
   --font-size-sm: 0.75rem;
   --font-size-md: 0.875rem;
   --font-size-lg: 1rem;
-  --font-size-clear-modal-title: 1.25rem; /* INSPECTED — P8.33 title 20px */
+  --font-size-clear-modal-title: 1.25rem;
+  /* INSPECTED — P8.33 title 20px */
 
   --layout-sidebar-width: 15.875rem;
-  --layout-statistic-sidebar-width: 19.9375rem; /* INSPECTED (P8.44) — 319px */
-  --layout-statistic-column-gap: 0.8125rem; /* INSPECTED (P8.44) — 13px gap between statistic sidebar & main */
   --layout-betting-panel-width: 15.875rem;
+  /* === STATISTIC PAGE LAYOUT (`/statistic`) — START === */
+  --layout-statistic-sidebar-width: 19.9375rem;
+  /* 319px */
+  --layout-statistic-column-gap: 0.625rem;
+  /* 13px gap between statistic sidebar & main */
+  /* === STATISTIC PAGE LAYOUT (`/statistic`) — END === */
   /* Desktop grid: legacy alias; prefer gap-left / gap-right (P1.5 / P1.2) */
   --layout-column-gap: 0.5rem;
   /* MEASURED — desktop crop x=12; P1.5 left–main 12px, main–right 8px */
@@ -164,22 +178,14 @@
   --layout-column-gap-left: var(--space-2);
   --layout-column-gap-right: var(--space-2);
   /* SCREENSHOT_DERIVED — main content band 333→1587 (1254px) @ 1920; scrollport starts @ 278 */
-  --layout-main-scrollport-left: calc(
-    var(--layout-page-gutter-desktop) + var(--layout-sidebar-width) +
-      var(--layout-column-gap-left)
-  );
+  --layout-main-scrollport-left: calc(var(--layout-page-gutter-desktop) + var(--layout-sidebar-width) + var(--layout-column-gap-left));
   --layout-main-content-width: 78.375rem;
   --layout-main-content-inset-left: 0rem;
   --layout-main-content-inner-gutter-right: 0rem;
   --layout-scrollbar-gutter: 0.9375rem;
-  --layout-betting-panel-right: calc(
-    var(--layout-page-gutter-desktop) + var(--layout-scrollbar-gutter)
-  );
+  --layout-betting-panel-right: calc(var(--layout-page-gutter-desktop) + var(--layout-scrollbar-gutter));
   /* Main track ends before page+rail+gap (8px column gutter visible @ lg) */
-  --layout-main-track-margin-right: calc(
-    var(--layout-page-gutter-desktop) + var(--layout-betting-panel-width) +
-      var(--layout-column-gap-right)
-  );
+  --layout-main-track-margin-right: calc(var(--layout-page-gutter-desktop) + var(--layout-betting-panel-width) + var(--layout-column-gap-right));
   --layout-gutter-width: 0.625rem;
   --layout-mobile-icon-rail-width: 3rem;
   --layout-collapsed-rail-width: 2rem;
@@ -230,104 +236,70 @@
   --viewport-mobile-file-height-scale: 1.867;
 
   /* Hero banner text backdrop */
-  --gradient-hero-content-backdrop: linear-gradient(
-    to right,
-    rgb(0, 0, 0) 410px,
-    rgba(255, 255, 255, 0) 560px
-  );
+  --gradient-hero-content-backdrop: linear-gradient(to right,
+      rgb(0, 0, 0) 410px,
+      rgba(255, 255, 255, 0) 560px);
 
   /* TOKEN-001 — game strip card artwork gradients */
-  --gradient-game-1xgames: linear-gradient(
-    135deg,
-    var(--palette-game-1xgames-from) 0%,
-    var(--palette-game-1xgames-to) 100%
-  );
-  --gradient-game-crash: linear-gradient(
-    135deg,
-    var(--palette-game-crash-from) 0%,
-    var(--palette-game-crash-mid) 55%,
-    var(--palette-game-crash-to) 100%
-  );
-  --gradient-game-crystal: linear-gradient(
-    135deg,
-    var(--palette-game-crystal-from) 0%,
-    var(--palette-game-crystal-mid) 55%,
-    var(--palette-game-crystal-to) 100%
-  );
-  --gradient-game-hot: linear-gradient(
-    135deg,
-    var(--palette-game-hot-from) 0%,
-    var(--palette-game-hot-mid) 55%,
-    var(--palette-game-hot-to) 100%
-  );
-  --gradient-game-slots: linear-gradient(
-    135deg,
-    var(--palette-game-slots-from) 0%,
-    var(--palette-game-slots-to) 100%
-  );
-  --gradient-game-roulette: linear-gradient(
-    135deg,
-    var(--palette-game-roulette-strip-from) 0%,
-    var(--palette-game-roulette-strip-to) 100%
-  );
-  --gradient-game-poker: linear-gradient(
-    135deg,
-    var(--palette-game-poker-from) 0%,
-    var(--palette-game-poker-mid) 55%,
-    var(--palette-game-poker-to) 100%
-  );
-  --gradient-game-western: linear-gradient(
-    135deg,
-    var(--palette-game-western-from) 0%,
-    var(--palette-game-western-mid) 55%,
-    var(--palette-game-western-to) 100%
-  );
-  --gradient-game-solitaire: linear-gradient(
-    135deg,
-    var(--palette-game-solitaire-from) 0%,
-    var(--palette-game-solitaire-mid) 55%,
-    var(--palette-game-solitaire-to) 100%
-  );
-  --gradient-game-dice: linear-gradient(
-    135deg,
-    var(--palette-game-dice-from) 0%,
-    var(--palette-game-dice-mid) 55%,
-    var(--palette-game-dice-to) 100%
-  );
-  --gradient-game-crashPoint: linear-gradient(
-    135deg,
-    var(--palette-game-crash-point-from) 0%,
-    var(--palette-game-crash-point-mid) 55%,
-    var(--palette-game-crash-point-to) 100%
-  );
-  --gradient-live-tile-highlight: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--palette-reg-link) 50%,
-    transparent 100%
-  );
-  --gradient-live-tile-glow: radial-gradient(
-    circle at 50% 100%,
-    rgb(from var(--palette-reg-link) r g b / 0.4) 0%,
-    transparent 50%
-  );
-  --gradient-scoreboard-backdrop: radial-gradient(
-    closest-side,
-    var(--palette-navy-text),
-    var(--palette-scoreboard-edge)
-  ) var(--palette-scoreboard-edge);
-  --gradient-scoreboard-overlay: radial-gradient(
-    closest-side,
-    rgb(from var(--palette-navy-text) r g b / 0.78),
-    rgb(from var(--palette-scoreboard-edge) r g b / 0.96)
-  );
-  --mask-scoreboard-bg: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--palette-navy-text) 25%,
-    var(--palette-navy-text) 75%,
-    transparent 100%
-  );
+  --gradient-game-1xgames: linear-gradient(135deg,
+      var(--palette-game-1xgames-from) 0%,
+      var(--palette-game-1xgames-to) 100%);
+  --gradient-game-crash: linear-gradient(135deg,
+      var(--palette-game-crash-from) 0%,
+      var(--palette-game-crash-mid) 55%,
+      var(--palette-game-crash-to) 100%);
+  --gradient-game-crystal: linear-gradient(135deg,
+      var(--palette-game-crystal-from) 0%,
+      var(--palette-game-crystal-mid) 55%,
+      var(--palette-game-crystal-to) 100%);
+  --gradient-game-hot: linear-gradient(135deg,
+      var(--palette-game-hot-from) 0%,
+      var(--palette-game-hot-mid) 55%,
+      var(--palette-game-hot-to) 100%);
+  --gradient-game-slots: linear-gradient(135deg,
+      var(--palette-game-slots-from) 0%,
+      var(--palette-game-slots-to) 100%);
+  --gradient-game-roulette: linear-gradient(135deg,
+      var(--palette-game-roulette-strip-from) 0%,
+      var(--palette-game-roulette-strip-to) 100%);
+  --gradient-game-poker: linear-gradient(135deg,
+      var(--palette-game-poker-from) 0%,
+      var(--palette-game-poker-mid) 55%,
+      var(--palette-game-poker-to) 100%);
+  --gradient-game-western: linear-gradient(135deg,
+      var(--palette-game-western-from) 0%,
+      var(--palette-game-western-mid) 55%,
+      var(--palette-game-western-to) 100%);
+  --gradient-game-solitaire: linear-gradient(135deg,
+      var(--palette-game-solitaire-from) 0%,
+      var(--palette-game-solitaire-mid) 55%,
+      var(--palette-game-solitaire-to) 100%);
+  --gradient-game-dice: linear-gradient(135deg,
+      var(--palette-game-dice-from) 0%,
+      var(--palette-game-dice-mid) 55%,
+      var(--palette-game-dice-to) 100%);
+  --gradient-game-crashPoint: linear-gradient(135deg,
+      var(--palette-game-crash-point-from) 0%,
+      var(--palette-game-crash-point-mid) 55%,
+      var(--palette-game-crash-point-to) 100%);
+  --gradient-live-tile-highlight: linear-gradient(90deg,
+      transparent 0%,
+      var(--palette-reg-link) 50%,
+      transparent 100%);
+  --gradient-live-tile-glow: radial-gradient(circle at 50% 100%,
+      rgb(from var(--palette-reg-link) r g b / 0.4) 0%,
+      transparent 50%);
+  --gradient-scoreboard-backdrop: radial-gradient(closest-side,
+      var(--palette-navy-text),
+      var(--palette-scoreboard-edge)) var(--palette-scoreboard-edge);
+  --gradient-scoreboard-overlay: radial-gradient(closest-side,
+      rgb(from var(--palette-navy-text) r g b / 0.78),
+      rgb(from var(--palette-scoreboard-edge) r g b / 0.96));
+  --mask-scoreboard-bg: linear-gradient(90deg,
+      transparent 0%,
+      var(--palette-navy-text) 25%,
+      var(--palette-navy-text) 75%,
+      transparent 100%);
 
   /* INTENTIONAL_RESERVED — P3.2 hover-peek shadow; wire in nav-sidebar when peek polish adopts token (DS-013) */
   --shadow-sidebar-hover-peek: rgb(from var(--palette-navy-text) r g b / 1) -0.9375rem 0 0 0.625rem,

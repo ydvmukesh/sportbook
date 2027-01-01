@@ -34,7 +34,7 @@ interface StatisticSidebarProps {
 }
 
 const sectionHeaderClass =
-  "bg-statistic-header-bg bg-[linear-gradient(to_right,var(--color-statistic-header-accent)_3px,var(--color-statistic-header-bg)_3px)] bg-origin-padding px-4 py-2.5 min-h-9 text-sm font-bold uppercase tracking-wide text-text-on-nav";
+  "bg-statistic-header-bg bg-[linear-gradient(to_right,var(--color-statistic-header-accent)_3px,var(--color-statistic-header-bg)_3px)] bg-origin-padding px-4 py-2 min-h-9 text-sm font-bold uppercase tracking-wide text-text-on-nav";
 
 export function StatisticSidebar({
   locale,
@@ -103,7 +103,7 @@ export function StatisticSidebar({
                         )}
                         className={cn(
                           "flex min-h-7 items-center gap-1.5 px-2.5 py-1.25 text-sm font-medium leading-[0.875rem] text-text-primary transition-colors outline-none focus:outline-none focus-visible:bg-statistic-row-hover hover:bg-statistic-row-hover",
-                          active && "bg-sidebar-row-active font-semibold",
+                          active && "bg-statistic-item-active text-text-on-nav font-semibold",
                         )}
                       >
                         <SidebarSportIcon
@@ -138,13 +138,12 @@ export function StatisticSidebar({
                         )}
                         className={cn(
                           "flex min-h-8 items-center gap-1.5 px-2.5 py-1.5 text-sm font-medium leading-[0.875rem] text-text-primary transition-colors outline-none focus:outline-none focus-visible:bg-statistic-row-hover hover:bg-statistic-row-hover",
-                          active && "bg-sidebar-row-active font-semibold",
+                          active && "bg-statistic-item-active text-text-on-nav font-semibold",
                         )}
                       >
                         <IconPodium
-                          size={20}
                           stroke={1.75}
-                          className="shrink-0 text-text-primary"
+                          className="size-5 shrink-0 text-current"
                           aria-hidden="true"
                         />
                         <span className="truncate">{item.name}</span>
@@ -171,9 +170,8 @@ export function StatisticSidebar({
                 className="h-[1.875rem] w-full border-0 bg-transparent pl-2.5 pr-8 text-sm text-text-primary placeholder:text-text-muted transition-colors focus:bg-statistic-input-focus-bg focus:outline-none"
               />
               <IconSearch
-                size={16}
                 stroke={1.75}
-                className="pointer-events-none absolute right-3 text-nav-mid"
+                className="pointer-events-none absolute right-3 size-4 text-nav-mid"
                 aria-hidden="true"
               />
             </div>
@@ -190,7 +188,10 @@ export function StatisticSidebar({
                         type="button"
                         onClick={() => toggleCountry(country.id)}
                         aria-expanded={isExpanded}
-                        className="flex min-h-8 w-full items-center gap-2 px-2.5 py-1.5 text-left text-sm font-medium leading-[0.875rem] text-text-primary transition-colors outline-none focus:outline-none focus-visible:bg-statistic-row-hover hover:bg-statistic-row-hover"
+                        className={cn(
+                          "flex min-h-8 w-full items-center gap-2 px-2.5 py-1.5 text-left text-sm font-medium cursor-pointer leading-[0.875rem] text-text-primary transition-colors outline-none focus:outline-none focus-visible:bg-statistic-row-hover hover:bg-statistic-row-hover",
+                          isExpanded && "bg-statistic-row-hover",
+                        )}
                       >
                         <SidebarSportIcon
                           token={country.flagToken}
@@ -199,19 +200,26 @@ export function StatisticSidebar({
                         <span className="min-w-0 flex-1 truncate">
                           {country.name}
                         </span>
-                        <span className="inline-flex h-[1.375rem] min-w-[2.75rem] shrink-0 items-center justify-between gap-1.5 rounded-sm bg-statistic-counter-bg p-[0.3125rem] text-sm font-medium tabular-nums text-text-primary">
+                        <span
+                          className={cn(
+                            "inline-flex h-[1.375rem] min-w-[2.75rem] shrink-0 items-center justify-between gap-1.5 rounded-sm p-[0.3125rem] text-sm font-medium tabular-nums text-text-primary",
+                            isExpanded
+                              ? "bg-surface-main"
+                              : "bg-statistic-counter-bg",
+                          )}
+                        >
                           <span>{country.count}</span>
                           {isExpanded ? (
-                            <IconChevronUp size={13} stroke={2} aria-hidden="true" />
+                            <IconChevronUp className="size-3.5 shrink-0" stroke={2} aria-hidden="true" />
                           ) : (
-                            <IconChevronDown size={13} stroke={2} aria-hidden="true" />
+                            <IconChevronDown className="size-3.5 shrink-0" stroke={2} aria-hidden="true" />
                           )}
                         </span>
                       </button>
                     </SbTooltip>
 
                     {isExpanded && country.tournaments.length > 0 ? (
-                      <ul className="m-0 list-none divide-y divide-border-list border-t border-border-list bg-sidebar-menu-section-band p-0">
+                      <ul className="m-0 list-none divide-y divide-border-list border-t border-border-list bg-surface-main p-0">
                         {country.tournaments.map((trn) => {
                           const active = activeTournamentId === trn.id;
                           return (
@@ -224,10 +232,14 @@ export function StatisticSidebar({
                                     trn.id,
                                   )}
                                   className={cn(
-                                    "flex min-h-8 items-center py-1.5 pl-8 pr-3 text-sm font-medium leading-[0.875rem] text-text-primary transition-colors outline-none focus:outline-none focus-visible:bg-statistic-row-hover hover:bg-statistic-row-hover",
-                                    active && "bg-sidebar-row-active font-semibold",
+                                    "flex min-h-8 items-center gap-2 py-1.5 pl-5 pr-2.5 text-sm font-medium leading-[0.875rem] text-text-primary transition-colors outline-none focus:outline-none focus-visible:bg-statistic-item-active focus-visible:text-text-on-nav hover:bg-statistic-item-active hover:text-text-on-nav",
+                                    active && "bg-statistic-item-active text-text-on-nav font-semibold",
                                   )}
                                 >
+                                  <SidebarSportIcon
+                                    token={country.flagToken}
+                                    className="h-5 w-5 shrink-0"
+                                  />
                                   <span className="truncate">{trn.name}</span>
                                 </Link>
                               </SbTooltip>

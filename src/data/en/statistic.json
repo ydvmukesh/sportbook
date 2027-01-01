@@ -1,5 +1,5 @@
 {
-  "defaultDate": "30.12.2026",
+  "defaultDate": "01.01.2027",
   "topCompetitions": [
     {
       "id": "5ab11e1e494765f3ca234b91",
@@ -146,9 +146,156 @@
     { "slug": "volleyball", "name": "Volleyball", "iconToken": "sports:6" },
     { "slug": "handball", "name": "Handball", "iconToken": "sports:16" },
     { "slug": "table-tennis", "name": "Table Tennis", "iconToken": "sports:29" },
-    { "slug": "futsal", "name": "Futsal", "iconToken": "sports:44" }
+    { "slug": "futsal", "name": "Futsal", "iconToken": "sports:44" },
+    { "slug": "beach-soccer", "name": "Beach Soccer", "iconToken": "sports:1" }
   ],
   "tournamentGroups": [
+    {
+      "id": "stat-eng-pl-0101",
+      "sportSlug": "football",
+      "sportIconToken": "sports:1",
+      "flagToken": "flag:en",
+      "name": "England. Premier League",
+      "date": "01.01.2027",
+      "matches": [
+        {
+          "id": "sm-0101-1",
+          "dateTime": "02/01/2027 01:30",
+          "status": "upcoming",
+          "home": "Leeds United",
+          "away": "Everton",
+          "score": "-- : --"
+        }
+      ]
+    },
+    {
+      "id": "stat-isr-leumit-0101",
+      "sportSlug": "football",
+      "sportIconToken": "sports:1",
+      "flagToken": "flag:il",
+      "name": "Israel. Liga Leumit",
+      "date": "01.01.2027",
+      "matches": [
+        {
+          "id": "sm-0101-2",
+          "dateTime": "01/01/2027 18:30",
+          "status": "upcoming",
+          "home": "Hapoel Kfar Saba",
+          "away": "Maccabi Herzliya",
+          "score": "-- : --"
+        },
+        {
+          "id": "sm-0101-3",
+          "dateTime": "01/01/2027 18:30",
+          "status": "upcoming",
+          "home": "Maccabi Ahi Nazareth",
+          "away": "Maccabi Yafo Kabilyo",
+          "score": "-- : --"
+        },
+        {
+          "id": "sm-0101-4",
+          "dateTime": "01/01/2027 18:30",
+          "status": "upcoming",
+          "home": "Bnei Yehuda Tel Aviv",
+          "away": "Hapoel Ironi Acre",
+          "score": "-- : --"
+        },
+        {
+          "id": "sm-0101-5",
+          "dateTime": "01/01/2027 18:30",
+          "status": "upcoming",
+          "home": "Hapoel Ra'anana",
+          "away": "Hapoel Afula",
+          "score": "-- : --"
+        },
+        {
+          "id": "sm-0101-6",
+          "dateTime": "01/01/2027 18:30",
+          "status": "upcoming",
+          "home": "Maccabi Kiryat Gat",
+          "away": "Ironi Modiin",
+          "score": "-- : --"
+        }
+      ]
+    },
+    {
+      "id": "stat-jpn-emp-0101",
+      "sportSlug": "football",
+      "sportIconToken": "sports:1",
+      "flagToken": "flag:jp",
+      "name": "Japan. Emperors Cup",
+      "date": "01.01.2027",
+      "matches": [
+        {
+          "id": "sm-0101-7",
+          "dateTime": "01/01/2027 10:15",
+          "status": "finished",
+          "home": "Kashima Antlers",
+          "away": "Gamba Osaka",
+          "score": "1 : 0",
+          "hasInfo": true,
+          "periodScores": ["0 : 0", "1 : 0"]
+        }
+      ]
+    },
+    {
+      "id": "stat-eng-l2-0101",
+      "sportSlug": "football",
+      "sportIconToken": "sports:1",
+      "flagToken": "flag:en",
+      "name": "England. League Two",
+      "date": "01.01.2027",
+      "matches": [
+        {
+          "id": "sm-0101-8",
+          "dateTime": "01/01/2027 20:30",
+          "status": "upcoming",
+          "home": "Rochdale",
+          "away": "Chesterfield",
+          "score": "-- : --"
+        },
+        {
+          "id": "sm-0101-9",
+          "dateTime": "01/01/2027 20:30",
+          "status": "upcoming",
+          "home": "Walsall",
+          "away": "Cheltenham Town",
+          "score": "-- : --"
+        },
+        {
+          "id": "sm-0101-10",
+          "dateTime": "01/01/2027 20:30",
+          "status": "upcoming",
+          "home": "Port Vale",
+          "away": "Fleetwood Town",
+          "score": "-- : --"
+        },
+        {
+          "id": "sm-0101-11",
+          "dateTime": "01/01/2027 20:30",
+          "status": "upcoming",
+          "home": "Crewe Alexandra",
+          "away": "Oldham Athletic",
+          "score": "-- : --"
+        },
+        {
+          "id": "sm-0101-12",
+          "dateTime": "01/01/2027 20:30",
+          "status": "upcoming",
+          "home": "Colchester United",
+          "away": "Rotherham United",
+          "score": "-- : --"
+        },
+        {
+          "id": "sm-0101-13",
+          "dateTime": "01/01/2027 20:30",
+          "status": "upcoming",
+          "home": "Newport County",
+          "away": "Barnet",
+          "score": "-- : --"
+        }
+      ]
+    },
     {
       "id": "stat-eng-pl",
       "sportSlug": "football",

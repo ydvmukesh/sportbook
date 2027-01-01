@@ -29,11 +29,17 @@
   --color-sidebar-subrow-active: var(--color-sidebar-subrow-active);
   --color-sidebar-menu-section-band: var(--color-sidebar-menu-section-band);
   --color-sidebar-menu-section-label: var(--color-sidebar-menu-section-label);
+  /* === STATISTIC PAGE (`/statistic`) — START === */
+  --color-statistic-page: var(--color-statistic-page-bg);
   --color-statistic-header-bg: var(--color-statistic-header-bg);
   --color-statistic-header-accent: var(--color-statistic-header-accent);
   --color-statistic-row-hover: var(--color-statistic-row-hover);
   --color-statistic-input-focus-bg: var(--color-statistic-input-focus-bg);
   --color-statistic-counter-bg: var(--color-statistic-counter-bg);
+  --color-statistic-item-active: var(--color-statistic-item-active);
+  --color-statistic-score-bg: var(--color-statistic-score-bg);
+  --width-statistic-sidebar: var(--layout-statistic-sidebar-width);
+  /* === STATISTIC PAGE (`/statistic`) — END === */
   --color-sidebar-sport-sublink-text: var(--color-sidebar-sport-sublink-text);
   --color-sidebar-sport-sublink-bg: var(--color-sidebar-sport-sublink-bg);
   --color-sidebar-sport-sublink-bg-hover: var(--color-sidebar-sport-sublink-bg-hover);
@@ -93,10 +99,8 @@
   --color-champ-head: var(--color-champ-head);
   --color-odds-value: var(--color-odds-value);
   --color-page: var(--color-page-bg);
-  --color-statistic-page: var(--color-statistic-page-bg);
   --color-gutter: var(--color-gutter);
   --width-sidebar: var(--layout-sidebar-width);
-  --width-statistic-sidebar: var(--layout-statistic-sidebar-width);
   --width-betting-panel: var(--layout-betting-panel-width);
   --width-mobile-icon-rail: var(--layout-mobile-icon-rail-width);
   --width-collapsed-rail: var(--layout-collapsed-rail-width);
@@ -154,6 +158,7 @@
   text-align: center;
 }
 
+/* === STATISTIC PAGE TOOLTIP VARIANT (`/statistic`) — START === */
 [data-ui="sb-tooltip-content"][data-variant="statistic"] {
   background-color: var(--color-surface-main);
   padding: 0.25rem 0.5rem;
@@ -163,6 +168,7 @@
 [data-ui="sb-tooltip-content"][data-variant="statistic"] [data-ui="sb-tooltip-arrow"] {
   background-color: var(--color-surface-main);
 }
+/* === STATISTIC PAGE TOOLTIP VARIANT (`/statistic`) — END === */
 
 /* Radix PopperArrow wrapper (positions diamond; do not override left) */
 [data-ui="sb-tooltip-content"][data-side="top"]>span:has([data-ui="sb-tooltip-arrow"]) {

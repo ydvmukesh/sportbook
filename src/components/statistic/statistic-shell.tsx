@@ -37,12 +37,12 @@ export function StatisticShell({
             />
           </Suspense>
 
-          <main className="min-w-0 flex-1 lg:fixed lg:inset-y-0 lg:left-[var(--layout-page-gutter-desktop)] lg:right-0 lg:overflow-y-auto lg:[scrollbar-gutter:stable]">
+          <main className="min-w-0 flex-1 lg:fixed lg:inset-y-0 lg:left-[var(--layout-page-gutter-desktop)] lg:right-0 lg:overflow-y-auto">
             <div
               aria-hidden="true"
               className="pointer-events-none hidden lg:sticky lg:top-0 lg:z-30 lg:block lg:h-2 lg:w-full lg:bg-statistic-page"
             />
-            <div className="lg:ml-[calc(var(--layout-statistic-sidebar-width)+var(--layout-statistic-column-gap))] lg:pb-2 lg:pr-2">
+            <div className="lg:ml-[calc(var(--layout-statistic-sidebar-width)+var(--layout-statistic-column-gap))] lg:flex lg:h-[calc(100dvh-var(--space-2))] lg:flex-col lg:pb-2 lg:pr-2">
               <Suspense fallback={<StatisticSportsStripSkeleton locale={locale} />}>
                 <StatisticSportsStrip locale={locale} sports={feed.sports} />
               </Suspense>

@@ -47,7 +47,8 @@
       "colRank": "Rank",
       "colPrevRank": "Prev",
       "updatedLabel": "Updated",
-      "backToOverview": "Back to statistics"
+      "backToOverview": "Back to statistics",
+      "noStats": "No stats at the moment"
     }
   },
   "common": {
@@ -60,6 +61,7 @@
       "clear": "Clear",
       "ok": "OK",
       "delete": "Delete",
+      "noResults": "No results found",
       "support": "Support",
       "loading": "Loading",
       "retry": "Retry",

@@ -276,7 +276,7 @@ function SportsTimeFilterDropdown({ locale }: { locale: Locale }) {
             left: `${coords.left}px`,
             width: `${coords.width}px`,
           }}
-          className="fixed z-20 rounded-lg border border-dropdown-row-border bg-surface-main shadow-md"
+          className="fixed z-50 rounded-lg border border-dropdown-row-border bg-surface-main shadow-md"
         >
           <ul className="m-0 list-none divide-y divide-dropdown-row-border rounded-lg p-0">
             {TIME_FILTER_TREE.map((item, idx) => {
@@ -470,7 +470,7 @@ function SportsTimeFilterDropdown({ locale }: { locale: Locale }) {
                 }
                 : { top: "-9999px", left: "-9999px" }
             }
-            className="fixed z-[25] w-[15.75rem]"
+            className="fixed z-[55] w-[15.75rem]"
           >
             <SbCalendar
               selected={activeField === "from" ? fromDateObj : toDateObj}
