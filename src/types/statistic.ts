@@ -5,7 +5,8 @@ export type StatisticRouteState =
   | { mode: "date"; date: string }
   | { mode: "sport-date"; sportSlug: string; date: string }
   | { mode: "tournament"; sportSlug: string; tournamentId: string }
-  | { mode: "rating"; sportSlug: string; ratingId: string };
+  | { mode: "rating"; sportSlug: string; ratingId: string }
+  | { mode: "game"; sportSlug: string; gameId: string; tab: string };
 
 export type StatisticCompetitionLink = {
   id: string;

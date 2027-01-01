@@ -34,7 +34,7 @@ interface StatisticSidebarProps {
 }
 
 const sectionHeaderClass =
-  "bg-statistic-header-bg bg-[linear-gradient(to_right,var(--color-statistic-header-accent)_3px,var(--color-statistic-header-bg)_3px)] bg-origin-padding px-4 py-2 min-h-9 text-sm font-bold uppercase tracking-wide text-text-on-nav";
+  "bg-statistic-header-bg bg-[linear-gradient(to_right,var(--color-statistic-header-accent)_3px,var(--color-statistic-header-bg)_3px)] bg-origin-padding px-4 py-2 min-h-9 text-sm font-bold uppercase tracking-wide text-text-on-nav flex items-center";
 
 export function StatisticSidebar({
   locale,

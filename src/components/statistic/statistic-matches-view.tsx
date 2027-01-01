@@ -16,6 +16,7 @@ import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import {
   buildStatisticDatePath,
+  buildStatisticGamePath,
   buildStatisticSportDatePath,
   buildStatisticTournamentPath,
   formatStatisticDateParam,
@@ -368,96 +369,111 @@ export function StatisticMatchesView({
           type="auto"
           className="min-h-0 flex-1"
         >
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-3">
             {pagedGroups.map((group) => (
-            <section
-              key={group.id}
-              className="rounded-none border border-border-list"
-            >
-              <header className="flex min-h-9 items-center gap-2 bg-statistic-header-bg bg-[linear-gradient(to_right,var(--color-statistic-header-accent)_3px,var(--color-statistic-header-bg)_3px)] bg-origin-padding px-4 py-1.5 text-sm font-normal text-text-on-nav">
-                <SidebarSportIcon
-                  token={group.sportIconToken}
-                  className="size-5.5 shrink-0 text-text-on-nav"
-                />
-                <SidebarSportIcon
-                  token={group.flagToken}
-                  className="size-5.5 shrink-0"
-                />
-                <Link
-                  href={buildStatisticTournamentPath(
-                    locale,
-                    group.sportSlug,
-                    group.id,
-                  )}
-                  className="truncate hover:underline"
-                >
-                  {group.name}
-                </Link>
-              </header>
+              <section
+                key={group.id}
+                className="rounded-none border border-border-list"
+              >
+                <header className="flex min-h-9 items-center gap-2 bg-statistic-header-bg bg-[linear-gradient(to_right,var(--color-statistic-header-accent)_3px,var(--color-statistic-header-bg)_3px)] bg-origin-padding px-4 py-1.5 text-sm font-normal text-text-on-nav">
+                  <SidebarSportIcon
+                    token={group.sportIconToken}
+                    className="size-5.5 shrink-0 text-text-on-nav"
+                  />
+                  <SidebarSportIcon
+                    token={group.flagToken}
+                    className="size-5.5 shrink-0"
+                  />
+                  <Link
+                    href={buildStatisticTournamentPath(
+                      locale,
+                      group.sportSlug,
+                      group.id,
+                    )}
+                    className="truncate hover:underline"
+                  >
+                    {group.name}
+                  </Link>
+                </header>
 
-              <div className="overflow-x-auto md:overflow-x-visible">
-                <table className="w-full border-collapse">
-                  <tbody className="divide-y divide-border-list">
-                    {group.matches.map((row) => {
-                      const periodScores =
-                        row.periodScores && row.periodScores.length > 0
-                          ? row.periodScores
-                          : ["0 : 0", "0 : 0"];
-                      return (
-                        <tr
-                          key={row.id}
-                          className="h-[1.625rem] bg-surface-main text-sm font-normal text-text-primary transition-colors hover:bg-statistic-item-active hover:text-text-on-nav"
-                        >
-                          <td className="w-[15%] min-w-[7.125rem] whitespace-nowrap px-3 py-0 tabular-nums">
-                            {row.dateTime}
-                          </td>
-                          <td className="w-[15%] min-w-[5rem] whitespace-nowrap px-3 py-0">
-                            {row.status === "finished"
-                              ? t(locale, "statistic.normal.matchFinished")
-                              : t(locale, "statistic.normal.matchUpcoming")}
-                          </td>
-                          <td className="w-[32%] min-w-[14.0625rem] whitespace-nowrap px-3 py-0 text-right">
-                            {row.home}
-                          </td>
-                          <td className="h-[1.625rem] w-[6%] min-w-[7.5rem] p-0">
-                            <div className="relative flex h-[1.625rem] w-full items-center justify-center bg-statistic-score-bg px-2 font-normal tabular-nums text-text-on-nav">
-                              <span>{row.score}</span>
-                              {row.hasInfo ? (
-                                <>
-                                  <button
-                                    type="button"
-                                    aria-label={row.score}
-                                    className="peer/info absolute right-1.5 flex cursor-pointer items-center justify-center text-text-on-nav outline-none focus:outline-none"
-                                  >
-                                    <IconInfoCircleFilled
-                                      className="size-4"
-                                      aria-hidden="true"
-                                    />
-                                  </button>
-                                  <div
-                                    role="tooltip"
-                                    className="pointer-events-none invisible absolute left-1/2 top-full z-40 w-[4.5rem] -translate-x-1/2 divide-y divide-white/20 border border-white/25 bg-statistic-header-bg text-center text-sm font-medium tabular-nums text-text-on-nav shadow-md peer-hover/info:visible peer-focus-visible/info:visible"
-                                  >
-                                    {periodScores.map((period, pIdx) => (
-                                      <div key={pIdx} className="py-1">
-                                        {period}
-                                      </div>
-                                    ))}
-                                  </div>
-                                </>
-                              ) : null}
-                            </div>
-                          </td>
-                          <td className="w-[32%] min-w-[14.0625rem] whitespace-nowrap px-3 py-0 text-left">
-                            {row.away}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            </section>
+                <div className="overflow-x-auto md:overflow-x-visible">
+                  <table className="w-full border-collapse">
+                    <tbody className="divide-y divide-border-list">
+                      {group.matches.map((row) => {
+                        const periodScores =
+                          row.periodScores && row.periodScores.length > 0
+                            ? row.periodScores
+                            : ["0 : 0", "0 : 0"];
+                        const targetHref = buildStatisticGamePath(
+                          locale,
+                          group.sportSlug,
+                          row.id,
+                        );
+                        return (
+                          <tr
+                            key={row.id}
+                            tabIndex={0}
+                            role="link"
+                            onClick={() => router.push(targetHref)}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" || e.key === " ") {
+                                e.preventDefault();
+                                router.push(targetHref);
+                              }
+                            }}
+                            className="h-[1.625rem] cursor-pointer bg-surface-main text-sm font-normal text-text-primary transition-colors outline-none focus-visible:bg-statistic-item-active focus-visible:text-text-on-nav hover:bg-statistic-item-active hover:text-text-on-nav"
+                          >
+                            <td className="w-[15%] min-w-[7.125rem] whitespace-nowrap px-3 py-0 tabular-nums">
+                              {row.dateTime}
+                            </td>
+                            <td className="w-[15%] min-w-[5rem] whitespace-nowrap px-3 py-0">
+                              {row.status === "finished"
+                                ? t(locale, "statistic.normal.matchFinished")
+                                : t(locale, "statistic.normal.matchUpcoming")}
+                            </td>
+                            <td className="w-[32%] min-w-[14.0625rem] whitespace-nowrap px-3 py-0 text-right">
+                              {row.home}
+                            </td>
+                            <td className="h-[1.625rem] w-[6%] min-w-[7.5rem] p-0">
+                              <div className="relative flex h-[1.625rem] w-full items-center justify-center bg-statistic-score-bg px-2 font-normal tabular-nums text-text-on-nav">
+                                <span>{row.score}</span>
+                                {row.hasInfo ? (
+                                  <>
+                                    <button
+                                      type="button"
+                                      aria-label={row.score}
+                                      onClick={(e) => e.stopPropagation()}
+                                      className="peer/info absolute right-1.5 flex cursor-pointer items-center justify-center text-text-on-nav outline-none focus:outline-none"
+                                    >
+                                      <IconInfoCircleFilled
+                                        className="size-4"
+                                        aria-hidden="true"
+                                      />
+                                    </button>
+                                    <div
+                                      role="tooltip"
+                                      className="pointer-events-none invisible absolute left-1/2 top-full z-40 w-[4.5rem] -translate-x-1/2 divide-y divide-white/20 border border-white/25 bg-statistic-header-bg text-center text-sm font-medium tabular-nums text-text-on-nav shadow-md peer-hover/info:visible peer-focus-visible/info:visible"
+                                    >
+                                      {periodScores.map((period, pIdx) => (
+                                        <div key={pIdx} className="py-1">
+                                          {period}
+                                        </div>
+                                      ))}
+                                    </div>
+                                  </>
+                                ) : null}
+                              </div>
+                            </td>
+                            <td className="w-[32%] min-w-[14.0625rem] whitespace-nowrap px-3 py-0 text-left">
+                              {row.away}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
             ))}
           </div>
         </SbScrollArea>

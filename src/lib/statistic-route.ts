@@ -67,6 +67,21 @@ export function parseStatisticRoute(
     if (kind === "rating") {
       return { mode: "rating", sportSlug, ratingId: id };
     }
+    if (kind === "game") {
+      return { mode: "game", sportSlug, gameId: id, tab: "main" };
+    }
+  }
+
+  if (segments.length === 4) {
+    const [kind, sportSlug, id, tab] = segments;
+    if (
+      kind === "game" &&
+      SLUG_RE.test(sportSlug) &&
+      ID_RE.test(id) &&
+      SLUG_RE.test(tab)
+    ) {
+      return { mode: "game", sportSlug, gameId: id, tab };
+    }
   }
 
   return null;
@@ -105,4 +120,16 @@ export function buildStatisticRatingPath(
   ratingId: string,
 ): string {
   return buildLocalePath(locale, `statistic/rating/${sportSlug}/${ratingId}`);
+}
+
+export function buildStatisticGamePath(
+  locale: Locale,
+  sportSlug: string,
+  gameId: string,
+  tab = "main",
+): string {
+  return buildLocalePath(
+    locale,
+    `statistic/game/${sportSlug}/${gameId}/${tab}`,
+  );
 }
